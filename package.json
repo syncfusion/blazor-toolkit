@@ -26,6 +26,6 @@
     "gulp-sass": "6.0.1",
     "sass": "1.108.2",
     "shelljs": "^0.10.0",
-    "typescript-eslint": "^8.73.0"
+    "typescript-eslint": "^8.74.0"
   }
 }
