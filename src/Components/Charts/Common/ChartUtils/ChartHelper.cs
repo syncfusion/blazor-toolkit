@@ -1229,6 +1229,88 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
         }
 
         /// <summary>
+        /// Determines whether the supplied point's own X value lies within the visible range of the X-axis.
+        /// </summary>
+        /// <remarks>
+        /// Unlike <see cref="WithInRange(Point, Point, Point, ChartAxisRenderer)"/>, which returns <c>true</c>
+        /// when any of the previous, current, or next points is within range (correct for line and area edge
+        /// interpolation), this helper returns <c>true</c> only when the current point's own X value is within
+        /// the visible axis range.
+        ///
+        /// <para>
+        /// It is used by the column-family renderers (<c>Column</c>, <c>Bar</c>, <c>StackingColumn</c>, and
+        /// <c>StackingBar</c>) to avoid emitting SVG path elements for off-range points. Such columns would
+        /// otherwise remain hidden in the DOM, making them unreachable through keyboard navigation and increasing
+        /// DOM size unnecessarily.
+        /// </para>
+        ///
+        /// <para>
+        /// When the user explicitly sets <see cref="ChartAxis.Minimum"/> and <see cref="ChartAxis.Maximum"/>
+        /// (a fixed range; see <see cref="ChartAxisRenderer.IsFixedRange"/>) and the axis type is
+        /// <see cref="ValueType.Double"/>, the range-padding logic still expands
+        /// <see cref="ChartAxisRenderer.VisibleRange"/> by the between-ticks padding so that the first and last
+        /// visible categories are rendered at their full column width. Without additional handling, this padding
+        /// could allow adjacent off-range points (for example, the category immediately below
+        /// <see cref="ChartAxis.Minimum"/> or above <see cref="ChartAxis.Maximum"/>) to pass an in-range check
+        /// based solely on <see cref="ChartAxisRenderer.VisibleRange"/>.
+        ///
+        /// To keep the DOM clean, when the axis is a fixed numeric range, this helper compares against the
+        /// user-configured Minimum and Maximum values instead of the padded visible range. As a result, columns
+        /// that fall strictly outside the configured range are never rendered.
+        /// </para>
+        ///
+        /// <para>
+        /// The fixed-range check is limited to <see cref="ValueType.Double"/> axes. Other axis types
+        /// (such as logarithmic, DateTime, and category axes) transform point values through
+        /// <c>GetPointValue</c> (for example, <c>log10(x)</c>, ticks since epoch, or category indices),
+        /// whereas <see cref="ChartAxis.Minimum"/> and <see cref="ChartAxis.Maximum"/> remain in the original
+        /// data units. Consequently, direct numeric comparisons are only valid for
+        /// <see cref="ValueType.Double"/> axes.
+        ///
+        /// For all other axis types, the helper falls back to the original behavior of checking against the
+        /// padded <see cref="ChartAxisRenderer.VisibleRange"/>, which has been the established behavior for
+        /// several releases and is covered by existing logarithmic-axis test fixtures.
+        /// </para>
+        /// </remarks>
+        /// <param name="currentPoint">
+        /// The point whose X value is being evaluated.
+        /// </param>
+        /// <param name="xAxis">
+        /// The X-axis renderer that provides visible-range information.
+        /// </param>
+        /// <returns>
+        /// <c>true</c> if the current point's X value falls within the visible axis range; otherwise,
+        /// <c>false</c>.
+        /// </returns>
+        internal static bool IsCurrentPointWithinVisibleRange(Point currentPoint, ChartAxisRenderer xAxis)
+        {
+            double currentX = xAxis.GetPointValue(currentPoint.XValue);
+            double xStart, xEnd;
+
+            // Only apply the Minimum/Maximum-based check on numeric axes (ValueType.Double). On logarithmic,
+            // DateTime, or category axes the comparison below would compare transformed coordinates against
+            // data-space bounds, which is wrong (see remarks). The auto-range fallback that uses VisibleRange
+            // remains correct for every axis type.
+            if (xAxis.Axis is not null
+                && xAxis.Axis.ValueType == ValueType.Double
+                && xAxis.IsFixedRange())
+            {
+                // The user has explicitly restricted the visible categories via Minimum/Maximum. Use those exact
+                // bounds (not the padded VisibleRange) so off-range adjacent points stay out of the DOM. On a
+                // numeric axis GetPointValue is the identity, so Floor(Ceil) rounding matches the previous logic.
+                xStart = Math.Floor(Convert.ToDouble(xAxis.Axis.Minimum, null));
+                xEnd = Math.Ceiling(Convert.ToDouble(xAxis.Axis.Maximum, null));
+            }
+            else
+            {
+                xStart = Math.Floor(xAxis.VisibleRange.Start);
+                xEnd = Math.Ceiling(xAxis.VisibleRange.End);
+            }
+
+            return currentX >= xStart && currentX <= xEnd;
+        }
+
+        /// <summary>
         /// Appends path animation elements to the chart's animation collection.
         /// </summary>
         /// <param name="chart">The chart instance containing the animation elements.</param>
