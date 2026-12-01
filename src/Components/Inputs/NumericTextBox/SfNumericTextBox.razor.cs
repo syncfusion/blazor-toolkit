@@ -65,8 +65,6 @@ namespace Syncfusion.Blazor.Toolkit
 
         private bool IsClearIconClick { get; set; }
 
-        private bool ClearBtnStopPropagation { get; set; }
-
         /// <summary>
         /// Specifies the class value that is appended to container of TextBox.
         /// </summary>
@@ -2019,7 +2017,6 @@ namespace Syncfusion.Blazor.Toolkit
             InputTextValue = default;
             Value = default;
             await RaiseChangeEventAsync(args).ConfigureAwait(true);
-            ClearBtnStopPropagation = true;
             await FocusAsync().ConfigureAwait(true);
             IsClearIconClick = false;
             HasClearableContent = false;
