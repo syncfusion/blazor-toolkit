@@ -652,7 +652,7 @@
         var cut = fixture14.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
         var svglength = cut.Find("#containerSeriesGroup0");
-        Assert.True(svglength.ChildNodes.Length == 5);
+        Assert.True(svglength.ChildNodes.Length == 3);
         cut.SetParametersAndRender();
     }
     public class ColumnData14

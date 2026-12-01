@@ -1,0 +1,53 @@
+@page "/common/security"
+
+<PageTitle>Security | Syncfusion Blazor Toolkit</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="How Syncfusion Blazor Toolkit components run inside your Blazor application, and how the open-source repository supports transparency and review." />
+</HeadContent>
+
+<div class="sf-sec">
+    <header class="sf-sec-hero">
+        <h1 id="security">Security</h1>
+        <p class="sf-sec-lead">
+            Understand how Syncfusion Blazor Toolkit components run inside your application, which
+            security tasks remain with your application, and where to verify the Toolkit's source.
+        </p>
+    </header>
+
+    <section aria-labelledby="security-overview">
+        <h2 id="security-overview" class="sf-sec-h2">How the Toolkit runs</h2>
+        <p>Toolkit components render and execute inside your Blazor application. Their source code is public on GitHub, so you can review it and its dependencies before you adopt it. The Toolkit does not secure your application for you; the sections below separate what it provides from what you own.</p>
+    </section>
+
+    <section aria-labelledby="sec-steps">
+        <h2 id="sec-steps" class="sf-sec-h2">Secure your application</h2>
+        <p class="sf-sec-lead">Complete these tasks in your own application. The Toolkit does not perform them.</p>
+
+        <h3 id="authenticate-and-authorize" class="sf-sec-h3">1. Authenticate and authorize</h3>
+        <p>Protect pages with <code>[Authorize]</code> and enforce the same rules on the server. In Blazor WebAssembly, client code can be inspected and modified, so never rely on it alone.</p>
+
+        <h3 id="validate-input" class="sf-sec-h3">2. Validate input and encode output</h3>
+        <p>Validate user input on the server. Blazor encodes rendered text by default; avoid <code>MarkupString</code> with untrusted content.</p>
+
+        <h3 id="secrets-and-transport" class="sf-sec-h3">3. Protect secrets and transport</h3>
+        <p>Keep keys and connection strings on the server, never in client code or source control. Serve the app and its APIs over HTTPS.</p>
+
+        <h3 id="dependencies" class="sf-sec-h3">4. Keep dependencies current</h3>
+        <p>Update the Toolkit and other packages regularly, and check them for known vulnerabilities.</p>
+        <pre class="sf-sec-code"><code>dotnet list package --vulnerable --include-transitive</code></pre>
+        <p><strong>Verify:</strong> the command reports no vulnerable packages for your projects.</p>
+    </section>
+
+    <section aria-labelledby="repository-transparency">
+        <h2 id="repository-transparency" class="sf-sec-h2">Review the source</h2>
+        <p>The Toolkit is developed in the open, so you can inspect it before you adopt it:</p>
+        <ul class="sf-sec-list">
+            <li><a href="https://github.com/syncfusion/blazor-toolkit" target="_blank" rel="noopener noreferrer">Public GitHub repository<span class="sf-sec-sr"> (opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/syncfusion/blazor-toolkit/issues" target="_blank" rel="noopener noreferrer">Public issue tracking<span class="sf-sec-sr"> (opens in a new tab)</span></a></li>
+            <li>Review <a href="https://github.com/syncfusion/blazor-toolkit/pulls" target="_blank" rel="noopener noreferrer">public pull requests<span class="sf-sec-sr"> (opens in a new tab)</span></a> to see proposed fixes and ongoing code review.</li>
+            <li><a href="https://github.com/syncfusion/blazor-toolkit/releases" target="_blank" rel="noopener noreferrer">Versioned releases<span class="sf-sec-sr"> (opens in a new tab)</span></a></li>
+            <li>Community contributions: see the <a href="/contribution-guide">Contributing Guide</a>.</li>
+        </ul>
+    </section>
+</div>
