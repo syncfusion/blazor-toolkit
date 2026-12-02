@@ -853,6 +853,10 @@ const SfChart = (function () {
                 chart.isLegendHighlighting = false;
                 chart.prevHighlightedSeriesIndex = -1;
                 storeToggledLegendIndexes(target, chart, e);
+                const elements = Array.from(document.getElementsByClassName(chart.unSelected));
+                elements.forEach(element => {
+                    removeSvgClass(element, element.getAttribute('class'));
+                });
             }
         }
         if (!(e instanceof PointerEvent) && !(e instanceof TouchEvent)) {
@@ -1137,49 +1141,52 @@ const SfChart = (function () {
                     targetElement.removeAttribute('tabindex');
                     targetElement.blur();
                     if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') {
-                        const seriesIndexes = [];
-                        for (let i = 0; i < groupElement.children.length; i++) {
-                            if (groupElement.children[parseInt(i.toString(), 10)].id.indexOf('SeriesGroup') > -1) {
-                                seriesIndexes.push(+groupElement.children[parseInt(i.toString(), 10)].id.match(/SeriesGroup(\d+)/)[1]);
+                        const seriesCollection = document.getElementById(this.element.id + 'SeriesCollection').querySelectorAll("[id*='SeriesGroup']");
+                        if ((e.code === 'ArrowRight' || e.code === 'ArrowLeft') && seriesCollection.length > 1) {
+                            const seriesIndexes = [];
+                            for (let i = 0; i < groupElement.children.length; i++) {
+                                if (groupElement.children[parseInt(i.toString(), 10)].id.indexOf('SeriesGroup') > -1) {
+                                    seriesIndexes.push(+groupElement.children[parseInt(i.toString(), 10)].id.match(/SeriesGroup(\d+)/)[1]);
+                                }
                             }
-                        }
-                        const previousSeriesIndex = seriesIndexes.indexOf(this.currentSeriesIndex);
-                        this.currentSeriesIndex = seriesIndexes.indexOf(this.currentSeriesIndex) + (e.code === 'ArrowRight' ? 1 : -1);
-                        this.currentSeriesIndex = seriesIndexes[getActualIndex(this.currentSeriesIndex, seriesIndexes.length)];
-                        currentSeries = getCurrentSeries(this, targetId, this.currentSeriesIndex);
-                        const maxAttempts = seriesIndexes.length;
-                        let attempts = 0;
-                        while ((!currentSeries || !currentSeries.focusable || !currentSeries.visible || 
-                                currentSeries.index !== this.currentSeriesIndex) && attempts < maxAttempts) {
+                            const previousSeriesIndex = seriesIndexes.indexOf(this.currentSeriesIndex);
                             this.currentSeriesIndex = seriesIndexes.indexOf(this.currentSeriesIndex) + (e.code === 'ArrowRight' ? 1 : -1);
                             this.currentSeriesIndex = seriesIndexes[getActualIndex(this.currentSeriesIndex, seriesIndexes.length)];
                             currentSeries = getCurrentSeries(this, targetId, this.currentSeriesIndex);
-                        }
-                        groupElement = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSeriesGroup' : 'SeriesGroup') + this.currentSeriesIndex);
-                        markerGroup = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSymbolGroup' : 'SymbolGroup') + this.currentSeriesIndex);
-                        const previousGroupElement = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSeriesGroup' : 'SeriesGroup') + previousSeriesIndex);
-                        const previousMarkerGroup = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSymbolGroup' : 'SymbolGroup') + previousSeriesIndex);
-                        pointIndex = parseInt(targetId.split('_Series_')[1].replace('_Symbol', '').split('_Point_')[1], 10);
-                        const previousIndex = this.seriesPathElement ? parseInt(this.seriesPathElement.id.split('_Series_')[1].replace('_Symbol', '').split('_Point_')[1], 10) : 0;
-                        const currentGroup = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup : groupElement;
-                        const previousGroup = previousGroupElement && previousGroupElement.children[1].id.indexOf('_Point_') === -1 && previousMarkerGroup ? previousMarkerGroup : previousGroupElement;
-                        isNotSamePointsLength = checkPointsLength(currentSeries);
-                        if (!isNaN(pointIndex) && !isNaN(previousIndex)) {
-                            if (previousGroup && currentGroup.childElementCount === previousGroup.childElementCount) {
-                                this.currentPointIndex = getActualIndex(this.currentPointIndex, markerGroup ? markerGroup.childElementCount : groupElement.childElementCount);
-                                currentPoint = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup.children[this.currentPointIndex + 1] : groupElement.children[this.currentPointIndex + 1];
+                            const maxAttempts = seriesIndexes.length;
+                            let attempts = 0;
+                            while ((!currentSeries || !currentSeries.focusable || !currentSeries.visible || 
+                                    currentSeries.index !== this.currentSeriesIndex) && attempts < maxAttempts) {
+                                this.currentSeriesIndex = seriesIndexes.indexOf(this.currentSeriesIndex) + (e.code === 'ArrowRight' ? 1 : -1);
+                                this.currentSeriesIndex = seriesIndexes[getActualIndex(this.currentSeriesIndex, seriesIndexes.length)];
+                                currentSeries = getCurrentSeries(this, targetId, this.currentSeriesIndex);
+                            }
+                            groupElement = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSeriesGroup' : 'SeriesGroup') + this.currentSeriesIndex);
+                            markerGroup = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSymbolGroup' : 'SymbolGroup') + this.currentSeriesIndex);
+                            const previousGroupElement = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSeriesGroup' : 'SeriesGroup') + previousSeriesIndex);
+                            const previousMarkerGroup = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSymbolGroup' : 'SymbolGroup') + previousSeriesIndex);
+                            pointIndex = parseInt(targetId.split('_Series_')[1].replace('_Symbol', '').split('_Point_')[1], 10);
+                            const previousIndex = this.seriesPathElement ? parseInt(this.seriesPathElement.id.split('_Series_')[1].replace('_Symbol', '').split('_Point_')[1], 10) : 0;
+                            const currentGroup = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup : groupElement;
+                            const previousGroup = previousGroupElement && previousGroupElement.children[1].id.indexOf('_Point_') === -1 && previousMarkerGroup ? previousMarkerGroup : previousGroupElement;
+                            isNotSamePointsLength = checkPointsLength(currentSeries);
+                            if (!isNaN(pointIndex) && !isNaN(previousIndex)) {
+                                if (previousGroup && currentGroup.childElementCount === previousGroup.childElementCount) {
+                                    this.currentPointIndex = getActualIndex(this.currentPointIndex, markerGroup ? markerGroup.childElementCount : groupElement.childElementCount);
+                                    currentPoint = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup.children[this.currentPointIndex + 1] : groupElement.children[this.currentPointIndex + 1];
+                                }
+                                else {
+                                    this.currentPointIndex = pointIndex;
+                                    currentPoint = getCurrentPointElement(this, currentGroup, e.code);
+                                }
                             }
                             else {
-                                this.currentPointIndex = pointIndex;
-                                currentPoint = getCurrentPointElement(this, currentGroup, e.code);
+                                currentPoint = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup.children[this.currentPointIndex + 1] : (currentSeries.type === 'MultiColoredArea' ? getElement(targetId) : groupElement.children[this.currentPointIndex + 1]);
                             }
-                        }
-                        else {
-                            currentPoint = groupElement.children[1].id.indexOf('_Point_') === -1 && markerGroup ? markerGroup.children[this.currentPointIndex + 1] : (currentSeries.type === 'MultiColoredArea' ? getElement(targetId) : groupElement.children[this.currentPointIndex + 1]);
                         }
                     }
                     else {
-                        this.currentPointIndex += e.code === 'ArrowUp' ? 1 : -1;
+                        this.currentPointIndex += e.code === 'ArrowUp' ? 1 : (e.code === 'ArrowDown' ? -1 : 0);
                         pointIndex = parseInt(targetId.split('_Series_')[1].replace('_Symbol', '').split('_Point_')[1], 10);
                         currentSeries = getCurrentSeries(this, targetId, this.currentSeriesIndex);
                         groupElement = getElement(this.element.id + (targetId.indexOf('_TrendLine_') > -1 ? 'TrendLineSeriesGroup' : 'SeriesGroup') + this.currentSeriesIndex);
@@ -1269,7 +1276,7 @@ const SfChart = (function () {
                             removeElement(this.element.id + '_Series_' + parseInt(this.seriesPathElement.id.split('_Series_')[1].split('_PointIndex_')[0], 10) + '_Point_' + parseInt(this.seriesPathElement.id.split('_Series_')[1].replace('_Symbol', '').split('_PointIndex_')[1], 10) + '_Trackball_1');
                             this.seriesPathElement = null;
                         }
-                        if (currentSeries.points[parseInt(pointIndex.toString(), 10)]) {
+                        if (currentSeries.points[parseInt(pointIndex.toString(), 10)] && (e.code == 'ArrowUp' || e.code == 'ArrowDown')) {
                             this.seriesPathElement = this.userInteractionBase.svgRenderer.drawPath({
                                 'id': targetId,
                                 'stroke-width': 2,
@@ -1317,7 +1324,9 @@ const SfChart = (function () {
                             }
                         });
                     }
-                    tooltipMousemovehandler(this);
+                    if (currentSeries.enableTooltip) {
+                        tooltipMousemovehandler(this);
+                    }
                     crosshairMousemoveHandler(this);
                     if (this.markerExplodeBase.markerExploded) {
                         markerMove(this, false);
@@ -4012,7 +4021,8 @@ export function getData(chart) {
                         mouseY = series.y_Axis.isAxisInverse ? mouseY - markerHeight : mouseY + markerHeight;
                     }
                 }
-                if (series.visible && !sfBlazorToolkit.base.isNullOrUndefined(series.clipRect) && svgbase.withInAreaBounds(mouseX, mouseY, new svgbase.Rect(series.clipRect.x - (!series.chartIsTransposed ? series.x_Axis.plotOffset / 2 : 0), series.clipRect.y - (series.chartIsTransposed ? series.x_Axis.plotOffset / 2 : 0), series.clipRect.w, series.clipRect.h), width, height)) {
+                if (series.visible && (!chart.isChartKeyDown || series.index === chart.currentSeriesIndex) &&
+                    !sfBlazorToolkit.base.isNullOrUndefined(series.clipRect) && svgbase.withInAreaBounds(mouseX, mouseY, new svgbase.Rect(series.clipRect.x - (!series.chartIsTransposed ? series.x_Axis.plotOffset / 2 : 0), series.clipRect.y - (series.chartIsTransposed ? series.x_Axis.plotOffset / 2 : 0), series.clipRect.w, series.clipRect.h), width, height)) {
                     point = getRectPoint(series, series.clipRect, mouseX, mouseY, chart);
                 }
                 if (point) {

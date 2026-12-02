@@ -56,7 +56,7 @@
         <h2 id="responsive">Responsive</h2>
     </Header>
     <Content>
-        Adapt navigation to viewport changes with <code>Responsive</code> and <code>Breakpoint</code>. The sample lets you choose <code>SidebarBreakpoint.None</code>, <code>SidebarBreakpoint.Sm</code>, <code>SidebarBreakpoint.Md</code>, <code>SidebarBreakpoint.Lg</code>, <code>SidebarBreakpoint.Xl</code>, or <code>SidebarBreakpoint.Always</code>; <code>OnBreakpointChanged</code> lets the application respond when the breakpoint state changes. <code>CloseOnNavigate</code> dismisses navigation after a selection.
+        Adapt navigation to viewport changes with <code>Responsive</code> and <code>Breakpoint</code>. The sample lets you choose <code>SidebarBreakpoint.None</code>, <code>SidebarBreakpoint.Sm</code>, <code>SidebarBreakpoint.Md</code>, <code>SidebarBreakpoint.Lg</code>, <code>SidebarBreakpoint.Xl</code>, or <code>SidebarBreakpoint.Always</code>; <code>OnBreakpointChanged</code> lets the application respond when the breakpoint state changes.
     </Content>
 </Description>
 
@@ -156,10 +156,6 @@
 
     .sbd-toolbar-spacer {
         flex: 1 1 auto;
-    }
-
-    .sbd-toolbar-search {
-        width: min(16rem, 35vw);
     }
 
     .sbd-toolbar .sbd-toolbar-button.e-btn {
@@ -276,10 +272,7 @@
 
     .sbd-content p,
     .sbd-content h3,
-    .sbd-content h4,
-    .sbd-agenthub-content p,
-    .sbd-agenthub-content h3,
-    .sbd-agenthub-content h4 {
+    .sbd-content h4 {
         margin: 0;
     }
 
@@ -465,12 +458,6 @@
         gap: .5rem;
     }
 
-    .sbd-stage-toggle {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .5rem;
-    }
-
     .sbd-status {
         display: grid;
         grid-template-columns: max-content 1fr;
@@ -503,32 +490,22 @@
 
     @@media (forced-colors: active) {
 
-        .sbd-shell,
-        .sbd-stage {
-            --sbd-surface: Canvas;
-            --sbd-surface-alt: Canvas;
-            --sbd-text: CanvasText;
-            --sbd-muted: CanvasText;
-            --sbd-border: CanvasText;
-            --sbd-hover-bg: Highlight;
-            --sbd-selected-bg: Highlight;
-            --sbd-selected-text: HighlightText;
-            --sbd-active-bg: Highlight;
-            --sbd-control-hover-bg: ButtonFace;
-            --sbd-focus-color: Canvas;
-            --sbd-skeleton-bg: ButtonFace;
-            --sbd-skeleton-border: CanvasText;
-            forced-color-adjust: none;
-        }
-
-        .e-checkbox-wrapper .e-label,
-        .e-css.e-checkbox-wrapper .e-label,
         div h3,
         div h5,
         div h6,
         .sbd-controls span,
         .sbd-api-event-log li {
             color: CanvasText !important;
+        }
+
+        .sbd-folder-count {
+            color: ButtonText !important;
+        }
+
+        .sbd-stage .sbd-nav li[role="option"]:hover>.sbd-folder-count,
+        .sbd-stage .sbd-nav li[role="option"]:active>.sbd-folder-count,
+        .sbd-stage .sbd-nav li[role="option"].sbd-nav-selected>.sbd-folder-count {
+            color: HighlightText !important;
         }
 
         #sbd-api-properties,

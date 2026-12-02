@@ -1,0 +1,105 @@
+.sbd-student-placeholders {
+    display: grid;
+    gap: .5rem;
+    width: 100%;
+    min-height: 21.5rem;
+    grid-template-rows: 7rem 14rem;
+}
+
+.sbd-student-placeholder-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    min-width: 0;
+}
+
+.sbd-student-course-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.sbd-student-summary-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.sbd-dual-stage .sbd-dual-main {
+    min-width: 0;
+    background: var(--sbd-surface);
+}
+
+.sbd-dual-stage .sbd-student-toolbar {
+    border: 0;
+    border-block-end: 1px solid var(--sbd-border);
+    border-radius: 0;
+}
+
+.sbd-profile-header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: .125rem;
+}
+
+.sbd-profile-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.sbd-dual-stage ::deep .sbd-profile-close.e-btn {
+    flex: none;
+    width: 2rem;
+    min-width: 2rem;
+    padding: .25rem;
+}
+
+.sbd-dual-stage ::deep .sbd-profile-close svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.sbd-student-content {
+    min-height: 260px;
+    background: var(--sbd-surface);
+}
+
+.sbd-student-profile>span:last-child {
+    color: var(--sbd-muted);
+    font-size: .75rem;
+}
+
+.sbd-student-profile {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    padding: .5rem .25rem .75rem;
+    text-align: center;
+}
+
+.sbd-student-avatar {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-block-end: .125rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sbd-control-hover-bg);
+    color: var(--sbd-text);
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .sbd-dual-stage #sbd-dual-start {
+        width: min(11rem, 34vw) !important;
+    }
+
+    .sbd-dual-stage #sbd-dual-end {
+        width: min(15rem, calc(100vw - 1rem)) !important;
+    }
+}

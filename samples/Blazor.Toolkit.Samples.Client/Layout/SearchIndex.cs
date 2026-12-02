@@ -1,4 +1,4 @@
-﻿namespace Blazor.Toolkit.Samples.Client.Layout
+namespace Blazor.Toolkit.Samples.Client.Layout
 {
     public class SearchIndex
     {
@@ -13,6 +13,7 @@
             new("Contributors", "contributors"),
             new("Blazor Web App", "blazor-web-app"),
             new("Blazor WebAssembly App", "blazor-webassembly-app"),
+            new("Security", "common/security"),
             new("Right-to-Left", "common/right-to-left"),
             new("State persistence", "common/state-persistence"),
             new("Globalization", "common/globalization"),
@@ -230,7 +231,14 @@
             new("Crosshair Interactivity Charts", "charts/interactivity/crosshair"),
             new("Zoom and Pan Interactivity Charts", "charts/interactivity/zooming-and-panning"),
             new("Selection and Highlight Interactivity Charts", "charts/interactivity/selection-and-highlight"),
-            new("Animation Interactivity Charts", "charts/interactivity/animation")
+            new("Animation Interactivity Charts", "charts/interactivity/animation"),
+
+            new("Toolbar", "navigations/toolbar"),
+            new("Overflow & Priority", "navigations/toolbar#overflow"),
+            new("Item Types", "navigations/toolbar#items"),
+            new("Templates", "navigations/toolbar#templates"),
+            new("Editor", "navigations/toolbar#editor"),
+            new("Orientation", "navigations/toolbar#orientation")
         };
     }
     public record SearchItem(string Title, string Url);

@@ -36,7 +36,6 @@
                   OnClick="Toggle" />
         <span class="sbd-toolbar-title">Fieldnotes</span>
         <span class="sbd-toolbar-spacer"></span>
-        <SfButton CssClass="sbd-neutral-button sbd-navigate-button" OnClick="NavigateAway">Navigate away</SfButton>
     </div>
 
     <div class="sbd-stage">
@@ -46,7 +45,6 @@
                    Responsive="true"
                    Breakpoint="_breakpoint"
                    OnBreakpointChanged="HandleBreakpointChanged"
-                   CloseOnNavigate="true"
                    Fixed="false"
                    Width="236px"
                    AriaLabel="Fieldnotes navigation">
@@ -188,62 +186,4 @@
         }
     }
 
-    private void NavigateAway() => Navigation.NavigateTo("/navigations/sidebar");
-
 }
-
-<style>
-    .sbd-responsive-status {
-        grid-template-columns: max-content 1fr max-content 1fr;
-    }
-
-    .sbd-responsive-content {
-        background: var(--sbd-surface);
-    }
-
-    .sbd-navigate-button.e-btn {
-        justify-self: start;
-        min-height: 1.875rem;
-        padding-block: .25rem;
-    }
-
-    .sbd-navigate-button.e-btn:hover,
-    .sbd-navigate-button.e-btn:focus-visible {
-        background: var(--sbd-control-hover-bg);
-        color: var(--sbd-text);
-    }
-
-    .sbd-fieldnotes-heading {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: end;
-        justify-content: space-between;
-        gap: .75rem;
-    }
-
-    .sbd-fieldnotes-heading p {
-        color: var(--sbd-muted);
-        font-size: .75rem;
-        letter-spacing: .06em;
-    }
-
-    .sbd-responsive-content .sbd-fieldnotes-heading h3 {
-        margin: 10px 0 10px 0;
-        font-size: 1.25rem;
-    }
-
-    .sbd-fieldnotes-heading > span {
-        color: var(--sbd-muted);
-        font-size: .85rem;
-    }
-
-    .sbd-fieldnotes-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-        gap: .75rem;
-    }
-
-    .sbd-fieldnotes-card {
-        min-width: 0;
-    }
-</style>
