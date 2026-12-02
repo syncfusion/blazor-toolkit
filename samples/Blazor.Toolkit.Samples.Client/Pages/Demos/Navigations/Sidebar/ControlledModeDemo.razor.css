@@ -1,0 +1,73 @@
+.sbd-controlled-stage {
+    min-height: 24rem;
+}
+
+.sbd-agenthub-brand {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.sbd-agenthub-mark {
+    display: grid;
+    flex: none;
+    width: 1.875rem;
+    height: 1.875rem;
+    place-items: center;
+    border-radius: .5rem;
+    background: var(--sbd-control-hover-bg);
+    color: var(--sbd-text);
+    font-weight: 700;
+}
+
+.sbd-agenthub-nav svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.sbd-controlled-target {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    min-width: 0;
+    min-height: 24rem;
+    background: var(--sbd-surface);
+}
+
+.sbd-controlled-stage ::deep .sbd-agenthub-toggle.e-btn {
+    justify-self: start;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    margin-block: .875rem .5rem;
+    margin-inline-start: .875rem;
+    padding: .25rem;
+}
+
+.sbd-content.sbd-controlled-skeletons {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 6.25rem 12.5rem;
+    align-content: start;
+    gap: .375rem;
+    min-height: 0;
+    padding: 0 .875rem .875rem;
+}
+
+.sbd-controlled-skeleton {
+    width: 100%;
+    min-height: 0;
+}
+
+.sbd-controlled-stage ::deep .sbd-agenthub-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.sbd-controlled-stage ::deep .sbd-agenthub-toggle-icon-open {
+    transform: scaleX(-1);
+}

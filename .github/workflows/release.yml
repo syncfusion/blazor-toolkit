@@ -172,6 +172,7 @@ jobs:
 
           spdx_work="${RUNNER_TEMP}/spdx"
           rm -rf "$spdx_work"
+          mkdir -p "$spdx_work"
 
           sbom-tool generate \
             -b "${{ env.NUGET_PACKAGES_DIR }}" \

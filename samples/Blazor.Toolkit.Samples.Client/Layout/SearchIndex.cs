@@ -1,4 +1,4 @@
-﻿namespace Blazor.Toolkit.Samples.Client.Layout
+namespace Blazor.Toolkit.Samples.Client.Layout
 {
     public class SearchIndex
     {
@@ -13,6 +13,7 @@
             new("Contributors", "contributors"),
             new("Blazor Web App", "blazor-web-app"),
             new("Blazor WebAssembly App", "blazor-webassembly-app"),
+            new("Security", "common/security"),
             new("Right-to-Left", "common/right-to-left"),
             new("State persistence", "common/state-persistence"),
             new("Globalization", "common/globalization"),
