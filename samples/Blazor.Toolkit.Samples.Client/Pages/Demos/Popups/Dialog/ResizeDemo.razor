@@ -7,7 +7,7 @@
 </div>
 @code {
     private bool IsResizeVisible { get; set; } = false;
-    private ResizeDirection[] dialogResizeDirections { get; set; } = new ResizeDirection[] { ResizeDirection.All };
+    private ResizeDirection[] dialogResizeDirections { get; set; } = new ResizeDirection[] { ResizeDirection.SouthEast };
     private void OpenResizeDialog()
     {
         this.IsResizeVisible = true;
