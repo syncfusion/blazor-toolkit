@@ -1,0 +1,5 @@
+.sbd-folder-count {
+    margin-inline-start: auto;
+    color: var(--sbd-muted);
+    font-size: .8rem;
+}
