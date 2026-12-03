@@ -167,11 +167,12 @@ jobs:
         run: |
           set -euo pipefail
 
-          dotnet tool update --global Microsoft.Sbom.DotNetTool
+          dotnet tool update --global Microsoft.Sbom.DotNetTool --version 4.1.13
           export PATH="$PATH:$HOME/.dotnet/tools"
 
           spdx_work="${RUNNER_TEMP}/spdx"
           rm -rf "$spdx_work"
+          mkdir -p "$spdx_work"
 
           sbom-tool generate \
             -b "${{ env.NUGET_PACKAGES_DIR }}" \
@@ -184,7 +185,11 @@ jobs:
             -V Verbose
 
           src="$(find "$spdx_work" -name 'manifest.spdx.json' | head -n 1)"
-          test -s "$src"
+          if [ -z "$src" ] || [ ! -s "$src" ]; then
+            echo "::error::manifest.spdx.json not found or empty under $spdx_work"
+            find "$spdx_work" -type f -print || true
+            exit 1
+          fi
 
           cp "$src" "${{ env.SBOM_DIR }}/Syncfusion.Blazor.Toolkit-${{ github.event.release.tag_name }}.spdx.json"
 
