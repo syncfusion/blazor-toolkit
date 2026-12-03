@@ -2,7 +2,7 @@
 
 The Syncfusion Blazor Toolkit **aims to conform** to **WCAG 2.2 Level AA**.
 
-> Evidence and commitments last reviewed for package **2.0.1** (includes `SfThemeRoot` theme delivery and component CSS isolation). Re-validate after major theme or styling changes.
+> Evidence and commitments last reviewed for package **2.0.1** (includes `SfThemeRoot` theme delivery and component CSS isolation). The **2.0.2** release candidate adds Card, Chip, Sidebar, and Toolbar components and has not yet replaced this evidence baseline. Revalidation and evaluator signoff are required before candidate-specific conformance claims.
 
 ## What this means
 

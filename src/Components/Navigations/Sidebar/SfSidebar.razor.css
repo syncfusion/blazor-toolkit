@@ -124,16 +124,6 @@
   margin-right: var(--e-sidebar-occupied-width);
 }
 
-/* A fixed panel is positioned against the viewport and takes no space in the container, so Push and Shrink must not move the content. */
-.e-sidebar-container-fixed.e-sidebar-container-push > .e-sidebar-target {
-  transform: none;
-}
-
-.e-sidebar-container-fixed.e-sidebar-container-shrink > .e-sidebar-target {
-  margin-left: 0;
-  margin-right: 0;
-}
-
 .e-sidebar-backdrop {
   position: absolute;
   inset: 0;

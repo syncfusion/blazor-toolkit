@@ -260,7 +260,7 @@ Alternatively, add it directly in your `.csproj` file:
 
 ```xml
 <!-- Example version — prefer latest: https://www.nuget.org/packages/Syncfusion.Blazor.Toolkit -->
-<PackageReference Include="Syncfusion.Blazor.Toolkit" Version="2.0.1" />
+<PackageReference Include="Syncfusion.Blazor.Toolkit" Version="2.0.2" />
 ```
 
 #### 2. Register services in `Program.cs`
