@@ -4,7 +4,30 @@ Notable changes to the **Syncfusion® Toolkit for Blazor**, with historical summ
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Historical version labels are preserved as published; see the [development guide](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/DEVELOPMENT.md#versioning-and-evidence-status) for versioning and compatibility guidance.
 
-## [Unreleased]
+## [2.0.2] - 2026-12-03
+
+### New Components
+
+- **Card Component** - Implemented the new Card component in Blazor Toolkit ([#130](https://github.com/syncfusion/blazor-toolkit/pull/130))
+- **Chip Component** - Implemented the new Chip component in Blazor Toolkit ([#138](https://github.com/syncfusion/blazor-toolkit/pull/138))
+- **Sidebar Component** - Added the SfSidebar component to Blazor Toolkit ([#136](https://github.com/syncfusion/blazor-toolkit/pull/136))
+- **Toolbar Component** - Added the Toolbar component to Blazor Toolkit ([#139](https://github.com/syncfusion/blazor-toolkit/pull/139))
+
+### Fixes & Enhancements
+
+- Updated Toolkit changelog with recent component enhancements and improvements ([#106](https://github.com/syncfusion/blazor-toolkit/pull/106))
+- Fixed Chart runtime exceptions, Button Group multi-selection issues, and Picker input validation ([#116](https://github.com/syncfusion/blazor-toolkit/pull/116))
+- Added accessibility and security documentation page ([#115](https://github.com/syncfusion/blazor-toolkit/pull/115))
+- Improved product roadmap documentation ([#124](https://github.com/syncfusion/blazor-toolkit/pull/124))
+- Aligned AI skills with shipped APIs, added fail-closed scan scripts, and reconciled signing/SBOM documentation ([#123](https://github.com/syncfusion/blazor-toolkit/pull/123))
+- Refreshed markdown documentation for latest release changes ([#117](https://github.com/syncfusion/blazor-toolkit/pull/117))
+- Completed README validation updates ([#121](https://github.com/syncfusion/blazor-toolkit/pull/121))
+- Fixed TextBox and TextArea clear button keyboard focus and activation behavior ([#131](https://github.com/syncfusion/blazor-toolkit/pull/131))
+- Updated Chip component changes and synchronized public GitHub repository updates ([#145](https://github.com/syncfusion/blazor-toolkit/pull/145), [#148](https://github.com/syncfusion/blazor-toolkit/pull/148))
+- Fixed SpinButton increment/decrement behavior to respect configured step values ([#141](https://github.com/syncfusion/blazor-toolkit/pull/141))
+- Synchronized GitHub source with Gitea changes ([#151](https://github.com/syncfusion/blazor-toolkit/pull/151))
+- Moved demo styles to dedicated CSS isolation files for improved maintainability ([#152](https://github.com/syncfusion/blazor-toolkit/pull/152))
+- Fixed Dialog resizing behavior where resize handles were incorrectly displayed on both sides ([#153](https://github.com/syncfusion/blazor-toolkit/pull/153))
 
 ### Changed
 
@@ -194,6 +217,7 @@ Initial public release of the open-source, MIT-licensed toolkit.
 - Support for **.NET 8, .NET 9, and .NET 10** across Blazor Server, WebAssembly, and Auto render modes.
 - `Syncfusion.Blazor.Toolkit.Templates` project templates (`blazortoolkitweb`, `blazortoolkitwasm`).
 
+[2.0.2]: https://github.com/syncfusion/blazor-toolkit/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/syncfusion/blazor-toolkit/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/syncfusion/blazor-toolkit/compare/v1.0.2...v2.0.0
 [1.0.2]: https://github.com/syncfusion/blazor-toolkit/releases/tag/v1.0.2

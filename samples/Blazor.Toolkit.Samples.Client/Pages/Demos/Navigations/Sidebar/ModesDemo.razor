@@ -8,7 +8,6 @@
                 <Button Selected="@(_mode == SidebarMode.Shrink)" SelectedChanged="@(selected => SetMode(selected, SidebarMode.Shrink))">Shrink</Button>
             </SfButtonGroup>
         </div>
-        <SfCheckBox TChecked="bool" Label="Fixed" @bind-Checked="_fixed" />
     </div>
 
     <div class="sbd-toolbar">
@@ -26,7 +25,6 @@
         <SfSidebar Id="sbd-modes"
                    @bind-IsOpen="_isOpen"
                    Mode="_mode"
-                   Fixed="_fixed"
                    Responsive="false"
                    Width="244px"
                    AriaLabel="Code Studio project navigation">
@@ -85,7 +83,6 @@
 
 @code {
     private SidebarMode _mode = SidebarMode.Shrink;
-    private bool _fixed;
     private bool _isOpen = true;
     private int _selectedNavigationIndex;
     private readonly ElementReference[] _navigationItems = new ElementReference[7];
