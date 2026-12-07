@@ -38,21 +38,34 @@ export default {
  */
 async function routeToContainer(request: Request, env: Env): Promise<Response> {
   const shards = Math.max(1, Number.parseInt(env.SHARDS, 10) || 1);
-  const cookie = request.headers.get("Cookie") ?? "";
-  const match = cookie.match(new RegExp(`(?:^|;\s*)${SHARD_COOKIE}=(\d+)`));
-  const shard = match ? Number(match[1]) % shards : Math.floor(Math.random() * shards);
+  const pinned = readShardCookie(request.headers.get("Cookie"));
+  const shard = pinned !== undefined ? pinned % shards : Math.floor(Math.random() * shards);
 
   const response = await getContainer(env.SAMPLES, `samples-${shard}`).fetch(request);
 
   // Keep an existing pin, and never touch a WebSocket upgrade.
-  if (match || response.status === 101) {
+  if (pinned !== undefined || response.status === 101) {
     return response;
   }
 
-  const pinned = new Response(response.body, response);
-  pinned.headers.append(
+  const withPin = new Response(response.body, response);
+  withPin.headers.append(
     "Set-Cookie",
     `${SHARD_COOKIE}=${shard}; Path=${BASE}; Secure; HttpOnly; SameSite=Lax`,
   );
-  return pinned;
+  return withPin;
+}
+
+/** Returns the shard number from the Cookie header, or undefined when there's no valid pin. */
+function readShardCookie(header: string | null): number | undefined {
+  for (const part of (header ?? "").split(";")) {
+    const eq = part.indexOf("=");
+    if (eq < 0 || part.slice(0, eq).trim() !== SHARD_COOKIE) {
+      continue;
+    }
+    const value = part.slice(eq + 1).trim();
+    const shard = Number(value);
+    return value !== "" && Number.isInteger(shard) && shard >= 0 ? shard : undefined;
+  }
+  return undefined;
 }
