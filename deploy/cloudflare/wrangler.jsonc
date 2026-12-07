@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blazor-toolkit",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // Default URL until the custom domain is set up: https://blazor-toolkit.<subdomain>.workers.dev/blazor-toolkit/
+  "workers_dev": true,
+
+  "vars": {
+    // Number of container instances a visitor can be pinned to. Must be <= max_instances.
+    "SHARDS": "1"
+  },
+
+  "containers": [
+    {
+      "class_name": "SamplesContainer",
+      "image": "./container/Dockerfile",
+      "instance_type": "basic",
+      "max_instances": 2
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "SAMPLES", "class_name": "SamplesContainer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SamplesContainer"] }],
+
+  "observability": { "enabled": true }
+}
