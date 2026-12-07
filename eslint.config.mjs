@@ -26,11 +26,6 @@ export default tseslint.config(
       '**/bootstrap/**',
       '**/wwwroot/lib/**',
 
-      // Cloudflare deploy: published app output and generated Worker types
-      'deploy/cloudflare/container/app/**',
-      '**/.wrangler/**',
-      '**/worker-configuration.d.ts',
-
       // Samples (demo site, not product source)
       'samples/**',
 

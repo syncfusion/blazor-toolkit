@@ -71,9 +71,10 @@ jobs:
             -p:ContinuousIntegrationBuild=true \
             -o "$DEPLOY_DIR/container/app"
 
+      # Versions are pinned exactly in package.json (the repo doesn't commit lock files).
       - name: Install pinned Wrangler
         working-directory: ${{ env.DEPLOY_DIR }}
-        run: npm ci
+        run: npm install --no-fund --no-audit
 
       - name: Type-check Worker
         working-directory: ${{ env.DEPLOY_DIR }}

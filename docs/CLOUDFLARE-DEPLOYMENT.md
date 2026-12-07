@@ -74,7 +74,6 @@ deploy/cloudflare/
 ├── src/index.ts          ← Worker + SamplesContainer class
 ├── wrangler.jsonc
 ├── package.json          ← wrangler, @cloudflare/containers, typescript (exact versions)
-├── package-lock.json
 ├── tsconfig.json
 └── .gitignore
 ```
@@ -99,11 +98,9 @@ Key settings:
 | `release: published` | Deploys the released tag. Runs next to `release.yml` (NuGet publish); one doesn't block the other. |
 | `workflow_dispatch` | Re-deploy by hand, optionally from a given tag or branch |
 
-Steps: check secrets → `dotnet publish -r linux-x64 --self-contained false` → `npm ci` (pinned Wrangler) → type-check the Worker → `wrangler deploy` (builds the image on the runner's Docker Engine and pushes it) → smoke test that `/blazor-toolkit/` returns 200, retrying for up to 3 minutes to allow for the cold start.
+Steps: check secrets → `dotnet publish -r linux-x64 --self-contained false` → `npm install` (versions pinned in `package.json`) → type-check the Worker → `wrangler deploy` (builds the image on the runner's Docker Engine and pushes it) → smoke test that `/blazor-toolkit/` returns 200, retrying for up to 3 minutes to allow for the cold start.
 
 The job uses the `cloudflare` GitHub environment, so it can later get required reviewers or branch rules without a workflow change. `DOCKER_CONFIG` points to a temp folder so the registry login isn't left on the runner.
-
-The repo-wide ESLint security scan ignores the published app and generated Worker types (`eslint.config.mjs`).
 
 ---
 
@@ -223,7 +220,7 @@ Routing only `/blazor-toolkit*` leaves the rest of the site untouched. If the sa
 | **Data Protection keys** | Container disk is temporary, so keys regenerate on restart. The samples have no sign-in, so only an in-flight antiforgery form post can fail; accepted. |
 | **Capacity** | Raise `SHARDS` and `max_instances` together when one instance isn't enough. |
 | **Secrets** | None needed today. If a sample ever needs one, store it with `wrangler secret put` and pass it through `envVars` in `SamplesContainer`; never in the Dockerfile. |
-| **Tool versions** | `wrangler`, `@cloudflare/containers` and `typescript` are pinned in `deploy/cloudflare/package.json`; update them on purpose and commit the lock file. |
+| **Tool versions** | `wrangler`, `@cloudflare/containers` and `typescript` are pinned in `deploy/cloudflare/package.json`; update them on purpose. The repo doesn't commit lock files, so the exact versions are the pin. |
 
 ---
 
