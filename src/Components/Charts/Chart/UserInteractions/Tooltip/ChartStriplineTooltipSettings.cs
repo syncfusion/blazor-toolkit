@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using Syncfusion.Blazor.Toolkit.Internal;
@@ -13,8 +13,10 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
     /// This internal helper responds to mouse movement, resolves target striplines,
     /// builds content (with formatting and template parsing) and renders tooltips via JS interop.
     /// </remarks>
-    internal class ChartStriplineTooltipSettings : TooltipBase
+    internal partial class ChartStriplineTooltipSettings : TooltipBase
     {
+        [GeneratedRegex("^(<br/>|<br>|</br>)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+        private static partial Regex LeadingBreakRegex();
         #region Fields
 
         private string _striplineId = string.Empty;
@@ -393,7 +395,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
                            .Replace("<br  />", "<br/>", StringComparison.OrdinalIgnoreCase);
 
             // Trim accidental leading break.
-            format = Regex.Replace(format, "^(<br/>|<br>|</br>)", "", RegexOptions.IgnoreCase);
+            format = LeadingBreakRegex().Replace(format, "");
 
             return format;
         }

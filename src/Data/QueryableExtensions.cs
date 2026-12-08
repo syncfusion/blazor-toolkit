@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -19,8 +19,10 @@ namespace Syncfusion.Blazor.Toolkit
     /// </remarks>
     [RequiresUnreferencedCode("The Syncfusion data query engine builds LINQ expressions and reflects over the queried model type at runtime; members it depends on may be removed by the trimmer.")]
     [RequiresDynamicCode("The Syncfusion data query engine constructs generic methods and compiles expression trees at runtime, which is not supported by Native AOT.")]
-    public static class QueryableExtensions
+    public static partial class QueryableExtensions
     {
+        [GeneratedRegex(@"\{0:(.*?)\}", RegexOptions.CultureInvariant)]
+        private static partial Regex FormatTokenRegex();
         /// <exclude />
         private static readonly Type[] _emptyTypes = Type.EmptyTypes;
 
@@ -1211,13 +1213,19 @@ namespace Syncfusion.Blazor.Toolkit
         /// <param name="sourceType"></param>
         /// <param name="expressionFunc"></param>
         /// <param name="memberType"></param>
-        public static Expression Predicate(this IQueryable source, ParameterExpression paramExpression,
-                                           string propertyName, object constValue, FilterType filterType,
-                                           FilterBehavior filterBehaviour, bool isCaseSensitive, Type sourceType,
-            /*Expression<Func<string, object, object>>*/ Delegate expressionFunc, Type? memberType = null)
-
-        // Predicate2
+        public static Expression Predicate(
+            this IQueryable source,
+            ParameterExpression paramExpression,
+            string propertyName,
+            object constValue,
+            FilterType filterType,
+            FilterBehavior filterBehaviour,
+            bool isCaseSensitive,
+            Type sourceType,
+            Delegate expressionFunc,
+            Type? memberType = null)
         {
+            // Predicate2. expressionFunc was previously annotated as Expression<Func<string, object, object>>.
             ArgumentNullException.ThrowIfNull(source);
             IEnumerator enumerator = source.GetEnumerator();
             if (!enumerator.MoveNext())
@@ -3938,7 +3946,7 @@ namespace Syncfusion.Blazor.Toolkit
 
                         if (!string.IsNullOrEmpty(format))
                         {
-                            format = Regex.Match(format, @"{0:(.*?)}").Groups[1].Value;
+                            format = FormatTokenRegex().Match(format).Groups[1].Value;
                         }
                     }
 
