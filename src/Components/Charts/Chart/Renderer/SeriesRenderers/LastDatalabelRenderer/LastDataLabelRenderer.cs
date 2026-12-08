@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -12,8 +12,10 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
     /// This renderer is attached to ChartSeries.LastDataLabel.Renderer and produces
     /// background rect, connector path and centered text for the last visible point.
     /// </remarks>
-    internal class LastDataLabelRenderer : ChartRenderer, IChartElementRenderer
+    internal partial class LastDataLabelRenderer : ChartRenderer, IChartElementRenderer
     {
+        [GeneratedRegex(@"^\d+(\.\d+)?$", RegexOptions.CultureInvariant)]
+        private static partial Regex NumericSizeRegex();
         #region Constants
         private const double DEFAULT_PADDING = 6;
         private const int ANIMATION_DURATION_MS = 500;
@@ -308,7 +310,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
 
             string lastLabelText = yAxis.Renderer?.FormatValue(rawValue) ?? string.Empty;
             ChartFontOptions font = lastDataLabel.Font.GetFontOptions(Owner?._chartThemeStyle ?? null!);
-            font.Size = Regex.IsMatch(font.Size, @"^\d+(\.\d+)?$") ? font.Size + "px" : font.Size;
+            font.Size = NumericSizeRegex().IsMatch(font.Size) ? font.Size + "px" : font.Size;
             Size textSize = ChartHelper.MeasureText(lastLabelText, font);
 
             Rect labelRect = ComputeLabelRect(lastDataLabel, yAxis, textSize);
