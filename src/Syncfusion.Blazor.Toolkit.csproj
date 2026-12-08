@@ -99,3 +99,4 @@
 	  <Exec Command="npx gulp blazor-toolkit-themes" />
 	</Target>
 </Project>
+
