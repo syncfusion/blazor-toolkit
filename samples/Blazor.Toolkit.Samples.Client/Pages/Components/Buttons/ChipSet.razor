@@ -1,0 +1,382 @@
+@page "/buttons/chip-set"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Buttons.ChipSet
+
+<PageTitle>Blazor ChipSet Demo | Syncfusion Toolkit</PageTitle>
+
+<Description>
+    <Header>
+        <h1 id="blazor-toolkit-chipset-component">Blazor Toolkit ChipSet Component</h1>
+    </Header>
+    <Content>
+        Use <code>SfChipSet&lt;TItem&gt;</code> to render a collection of chips from data or child content and coordinate
+        selection, removable values, form binding, and responsive overflow. The opening framework picker uses
+        <code>ChipType.Choice</code> and <code>ChipSelectionMode.Single</code>. These demos focus on collection behavior;
+        see the <a href="buttons/chip">Chip demos</a> for standalone chips.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(BasicDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/BasicDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="filters">Filters</h2>
+    </Header>
+    <Content>
+        Select skills with <code>ChipType.Filter</code>. Use the segmented <code>SfButtonGroup</code> to switch
+        <code>SelectionMode</code> between <code>None</code>, <code>Single</code>, and <code>Multiple</code>.
+        <code>ChipSelectionMode.None</code> is supported and turns off selection tracking; selected values clear when it is chosen.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(FiltersDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/FiltersDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="removable-chips">Removable Chips</h2>
+    </Header>
+    <Content>
+        Add and remove email recipients as <code>ChipType.Input</code> tokens. The set handles removal from its rendered
+        items while the sample owns and updates the recipient collection.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(RemovableChipsDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/RemovableChipsDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="responsive-layout">Responsive Layout</h2>
+    </Header>
+    <Content>
+        Switch one filter set between <code>ChipOverflowMode.Wrap</code>, <code>Scroll</code>, and <code>Collapse</code>.
+        Collapse measures available browser width and requires interactive rendering.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(ResponsiveDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/ResponsiveDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="forms">Forms</h2>
+    </Header>
+    <Content>
+        Bind multiple filter values to an <code>EditForm</code> and validate that at least one notification topic is selected
+        before showing the sample's local confirmation.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(FormsDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/FormsDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="selected-selectable-disabled">Selected, Selectable, and Disabled</h2>
+    </Header>
+    <Content>
+        Processing starts selected and enables Packed. Delivered becomes available only when both Processing and Packed
+        are selected, while Cancelled stays disabled. Deselecting either prerequisite clears the downstream selection.
+        Controlled <code>SelectedValues</code> keeps the progression in sync.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(StatesDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/StatesDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="customization">Customization</h2>
+    </Header>
+    <Content>
+        Enter a contact name in the centered TextBox and use the adjacent plus button to add it. The ChipSet appears
+        below the input, with one message beneath the set that changes from the favourite instruction to red validation
+        feedback when needed. The selected state adds a leading star, while
+        <code>CssClassSelector</code> cycles filled theme colors.
+        Data-bound state, <code>SelectedValues</code>, <code>Removable</code>, and <code>RemoveTemplate</code>
+        keep adding, selecting, and removing contacts in sync.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(CustomizationDemo)" SourceFile="/Pages/Demos/Buttons/ChipSet/CustomizationDemo.razor" />
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList =
+    [
+        new("filters", "Filters"),
+        new("removable-chips", "Removable Chips"),
+        new("responsive-layout", "Responsive Layout"),
+        new("forms", "Forms"),
+        new("selected-selectable-disabled", "Selected, Selectable, and Disabled"),
+        new("customization", "Customization"),
+    ];
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}
+
+<style>
+    .chip-demo-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-inline: auto;
+        max-width: 860px;
+        width: 100%;
+    }
+
+    .chip-demo-panel {
+        align-items: stretch;
+        border: 1px solid var(--color-sf-border, #d0d5dd);
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    .chip-demo-section-heading {
+        align-items: flex-start;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .chip-demo-panel-title {
+        color: var(--text-color, inherit);
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .chip-demo-field-label {
+        font-weight: 600;
+    }
+
+    .chip-demo-field {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .chip-demo-count {
+        font-weight: 600;
+    }
+
+    .chip-demo-subheading {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .chip-demo-selection-mode {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .chip-demo-selected-row,
+    .chip-demo-row {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .chip-demo-selected-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .chip-demo-empty {
+        color: var(--color-sf-content-text-color, #555);
+    }
+
+    .chip-demo-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .chip-demo-preferences {
+        border: 0;
+        margin: 0;
+        min-width: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .chip-demo-preferences legend {
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .chip-demo-validation,
+    .chip-demo-token-feedback {
+        overflow-wrap: anywhere;
+        width: 100%;
+    }
+
+    .chip-demo-success {
+        background: var(--sf-success-bg, #ecfdf3);
+        border: 1px solid var(--sf-success-border, #abefc6);
+        border-radius: 6px;
+        color: var(--sf-success-text, #067647);
+        margin: 0;
+        overflow-wrap: anywhere;
+        padding: 10px 12px;
+        width: 100%;
+    }
+
+    .chip-demo-recipient-panel {
+        box-sizing: border-box;
+        max-width: 960px;
+    }
+
+    .chip-demo-recipient-panel .e-chipset {
+        box-sizing: border-box;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .chip-demo-token-form {
+        width: 100%;
+    }
+
+    .chip-demo-token-row {
+        align-items: flex-end;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .chip-demo-token-input {
+        flex: 1 1 20rem;
+        min-width: min(100%, 14rem);
+    }
+
+    .chip-demo-token-input .e-control-wrapper,
+    .chip-demo-token-input .e-input-group {
+        width: 100%;
+    }
+
+    .chip-demo-token-feedback {
+        min-height: 1.5em;
+    }
+
+    .chip-demo-narrow {
+        border: 1px solid var(--color-sf-border, #d0d5dd);
+        border-radius: 8px;
+        margin-inline: auto;
+        max-width: 520px;
+        min-width: 0;
+        padding: 14px;
+        width: 100%;
+    }
+
+    .chip-demo-narrow .e-chipset-collapse {
+        max-block-size: calc(var(--e-chip-height, 2rem) + 1rem + 2px);
+    }
+
+    .chip-demo-mode-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .chip-demo-mode-controls button {
+        background: transparent;
+        border: 1px solid var(--color-sf-border, #d0d5dd);
+        border-radius: 6px;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        min-height: 2.5rem;
+        padding: 7px 14px;
+    }
+
+    .chip-demo-mode-controls button.is-selected {
+        border-color: var(--color-sf-primary, #635bff);
+        box-shadow: inset 0 0 0 1px var(--color-sf-primary, #635bff);
+        font-weight: 600;
+    }
+
+    .chip-demo-mode-controls button:focus-visible {
+        outline: 2px solid var(--color-sf-primary, #635bff);
+        outline-offset: 2px;
+    }
+
+    .e-chipset.chipset-favorites .e-chip-check {
+        display: none;
+    }
+
+    .chipset-custom-demo {
+        align-items: center;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        margin-inline: auto;
+        max-width: 860px;
+        width: 100%;
+    }
+
+    .chipset-custom-instruction {
+        color: var(--color-sf-content-text-color, #555);
+        margin: 0;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .chipset-custom-input-form {
+        align-items: center;
+        display: grid;
+        gap: 8px;
+        grid-template-columns: minmax(0, 200px) auto;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .chipset-custom-textbox {
+        max-width: 100%;
+        min-width: 0;
+        width: 220px;
+    }
+
+
+    .chipset-custom-contacts {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .chipset-custom-contacts .e-chipset {
+        justify-content: center;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .chipset-contact-star {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .chipset-custom-demo p.chipset-custom-instruction {
+        margin: 0;
+        color: blueviolet;
+    }
+
+    .chipset-custom-demo p.chipset-custom-instruction.is-error {
+        margin: 0;
+        color: red;
+    }
+
+    @@media (max-width: 720px) {
+        .chip-demo-panel {
+            padding: 16px;
+        }
+
+        .chip-demo-token-row {
+            align-items: stretch;
+        }
+    }
+</style>
