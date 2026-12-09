@@ -32,6 +32,15 @@ builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();
 
+// Hosting under a sub-path (for example "/blazor-toolkit" on Cloudflare Containers).
+// Set through the "PathBase" setting or environment variable; empty when run locally.
+var pathBase = app.Configuration["PathBase"];
+var behindProxy = !string.IsNullOrEmpty(pathBase);
+if (behindProxy)
+{
+    app.UsePathBase(pathBase);
+}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -44,7 +53,11 @@ else
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
+// Behind Cloudflare, HTTPS ends at the edge and the container only listens on HTTP.
+if (!behindProxy)
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAntiforgery();
 
