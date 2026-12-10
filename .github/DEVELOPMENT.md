@@ -108,8 +108,9 @@ The short version of the policy is:
 - **Minor (`x.y.0`)** — backwards-compatible additions only.
 - **Patch (`x.y.z`)** — backwards-compatible bug fixes only.
 
-The package version is declared in `src/Syncfusion.Blazor.Toolkit.csproj`
-(currently `2.0.1`). The latest published GitHub release is `v2.0.1`.
+The release-candidate package version is declared in `src/Syncfusion.Blazor.Toolkit.csproj`
+(currently `2.0.2`). The latest verified published GitHub release remains `v2.0.1`
+until 2.0.2 is published.
 
 The pre-1.0 SemVer exception no longer applies. On **2.x**, breaking changes
 require a new major version. **2.0.0** was a breaking re-baseline; see

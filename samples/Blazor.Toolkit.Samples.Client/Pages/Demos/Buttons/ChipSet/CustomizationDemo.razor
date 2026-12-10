@@ -1,0 +1,124 @@
+@using Syncfusion.Blazor.Toolkit
+
+<section class="chipset-custom-demo" aria-label="Favorite contacts">
+    <form class="chipset-custom-input-form" @onsubmit="AddContact" @onsubmit:preventDefault>
+        <SfTextBox ID="contact-name"
+                   AriaLabel="Contact name"
+                   CssClass="chipset-custom-textbox"
+                   Placeholder="Enter contact name"
+                   Width="200px"
+                   @bind-Value="draftName" />
+        <SfButton CssClass="e-primary e-round"
+                  HtmlAttributes="@AddContactButtonAttributes"
+                  IconCss="sb-icons e-plus"
+                  Type="ButtonType.Submit" />
+    </form>
+
+    <div class="chipset-custom-contacts">
+        @if (contacts.Length > 0)
+        {
+            <SfChipSet TItem="TeamMember"
+                       DataSource="@contacts"
+                       ItemKey="member => member.Id"
+                       TextSelector="member => member.Name"
+                       ValueSelector="member => member.Id"
+                       CssClassSelector="member => member.ColorClass"
+                       ChipType="ChipType.Filter"
+                       Variant="ChipVariant.Filled"
+                       SelectionMode="ChipSelectionMode.Multiple"
+                       Removable="true"
+                       SelectedValues="@selectedValues"
+                       SelectedValuesChanged="OnSelectedValuesChanged"
+                       Removed="OnMemberRemoved"
+                       AriaLabel="Favorite contacts"
+                       HtmlAttributes="@FavoriteChipSetAttributes"
+                       CssClass="chipset-favorites">
+                <LeadingTemplate Context="member">
+                    @if (member.Selected)
+                    {
+                        <span class="chipset-contact-star" aria-hidden="true">★</span>
+                    }
+                </LeadingTemplate>
+                <RemoveTemplate Context="member">
+                    <span class="e-toolkit-icons e-close" aria-hidden="true"></span>
+                </RemoveTemplate>
+            </SfChipSet>
+        }
+        <p id="favorites-instruction"
+           class="chipset-custom-instruction@(hasValidationError ? " is-error" : string.Empty)"
+           role="status"
+           aria-live="polite">@chipsetMessage</p>
+    </div>
+</section>
+
+@code {
+    private sealed record TeamMember(string Id, string Name, bool Selected, string ColorClass);
+
+    private static readonly string[] ContactColorClasses = ["e-primary", "e-info", "e-danger", "e-warning"];
+    private static readonly Dictionary<string, object> FavoriteChipSetAttributes = new()
+    {
+        ["aria-describedby"] = "favorites-instruction"
+    };
+    private static readonly Dictionary<string, object> AddContactButtonAttributes = new()
+    {
+        ["aria-label"] = "Add contact",
+        ["title"] = "Add contact"
+    };
+
+    private TeamMember[] contacts =
+    [
+        new("maya", "Maya", false, "e-primary"),
+        new("alex", "Alex", false, "e-info"),
+        new("priya", "Priya", false, "e-danger"),
+        new("noah", "Noah", false, "e-warning")
+    ];
+
+    private IEnumerable<object?> selectedValues = Array.Empty<object?>();
+    private string draftName = string.Empty;
+    private string chipsetMessage = "Select a chip to move it to favourites.";
+    private bool hasValidationError;
+    private int nextContactColorIndex;
+
+    private void OnSelectedValuesChanged(IEnumerable<object?> values)
+    {
+        selectedValues = values.ToArray();
+        HashSet<object?> selected = selectedValues.ToHashSet();
+        contacts = contacts
+            .Select(member => member with { Selected = selected.Contains(member.Id) })
+            .ToArray();
+    }
+
+    private void OnMemberRemoved(ChipRemovedEventArgs<TeamMember> args)
+    {
+        contacts = contacts.Where(member => member.Id != args.Item.Id).ToArray();
+        selectedValues = selectedValues
+            .Where(value => !Equals(value, args.Item.Id))
+            .ToArray();
+    }
+
+    private void AddContact()
+    {
+        string name = draftName.Trim();
+        if (string.IsNullOrEmpty(name))
+        {
+            chipsetMessage = "Enter a contact name.";
+            hasValidationError = true;
+            return;
+        }
+
+        if (contacts.Any(contact => contact.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+        {
+            chipsetMessage = $"{name} is already in the contact list.";
+            hasValidationError = true;
+            return;
+        }
+
+        string id = $"contact-{Guid.NewGuid():N}";
+        string colorClass = ContactColorClasses[nextContactColorIndex];
+        nextContactColorIndex = (nextContactColorIndex + 1) % ContactColorClasses.Length;
+        contacts = [.. contacts, new TeamMember(id, name, false, colorClass)];
+        draftName = string.Empty;
+        chipsetMessage = "Select a chip to move it to favourites.";
+        hasValidationError = false;
+    }
+}

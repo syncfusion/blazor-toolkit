@@ -1,0 +1,95 @@
+@implements IAsyncDisposable
+@using System.Globalization
+@using Syncfusion.Blazor.Toolkit
+
+<div class="chip-office-clock-grid" role="group" aria-label="Live office clocks">
+    <SfChip ChipType="ChipType.Informational"
+            Variant="ChipVariant.Outlined"
+            CssClass="chip-office-clock e-primary"
+            AriaLabel="@($"New York current time {FormatClock(newYorkTime)}")">
+        <LeadingTemplate>
+            <span class="chip-office-clock-mark">US</span>
+        </LeadingTemplate>
+        <ChildContent>
+            <span class="chip-office-clock-copy">
+                <strong>New York</strong>
+                <time datetime="@FormatMachineTime(newYorkTime)">@FormatClock(newYorkTime)</time>
+            </span>
+        </ChildContent>
+    </SfChip>
+
+    <SfChip ChipType="ChipType.Informational"
+            Variant="ChipVariant.Outlined"
+            CssClass="chip-office-clock e-info"
+            AriaLabel="@($"India current time {FormatClock(indiaTime)}")">
+        <LeadingTemplate>
+            <span class="chip-office-clock-mark">IN</span>
+        </LeadingTemplate>
+        <ChildContent>
+            <span class="chip-office-clock-copy">
+                <strong>India</strong>
+                <time datetime="@FormatMachineTime(indiaTime)">@FormatClock(indiaTime)</time>
+            </span>
+        </ChildContent>
+    </SfChip>
+</div>
+
+@code {
+    private static readonly TimeZoneInfo NewYorkZone = FindTimeZone("America/New_York", "Eastern Standard Time");
+    private static readonly TimeZoneInfo IndiaZone = FindTimeZone("Asia/Kolkata", "India Standard Time");
+
+    private readonly CancellationTokenSource clockCancellation = new();
+    private DateTimeOffset utcInstant = DateTimeOffset.UtcNow;
+    private Task clockTask = Task.CompletedTask;
+
+    private DateTimeOffset newYorkTime => TimeZoneInfo.ConvertTime(utcInstant, NewYorkZone);
+
+    private DateTimeOffset indiaTime => TimeZoneInfo.ConvertTime(utcInstant, IndiaZone);
+
+    protected override void OnInitialized()
+    {
+        clockTask = UpdateClockAsync(clockCancellation.Token);
+    }
+
+    private static string FormatClock(DateTimeOffset value) =>
+        value.ToString("h:mm:ss tt", CultureInfo.InvariantCulture);
+
+    private static string FormatMachineTime(DateTimeOffset value) =>
+        value.ToString("O", CultureInfo.InvariantCulture);
+
+    private async Task UpdateClockAsync(CancellationToken cancellationToken)
+    {
+        using PeriodicTimer timer = new(TimeSpan.FromSeconds(1));
+        while (await timer.WaitForNextTickAsync(cancellationToken))
+        {
+            utcInstant = DateTimeOffset.UtcNow;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await clockCancellation.CancelAsync();
+        try
+        {
+            await clockTask;
+        }
+        catch (OperationCanceledException) when (clockCancellation.IsCancellationRequested)
+        {
+        }
+
+        clockCancellation.Dispose();
+    }
+
+    private static TimeZoneInfo FindTimeZone(string ianaId, string windowsId)
+    {
+        try
+        {
+            return TimeZoneInfo.FindSystemTimeZoneById(ianaId);
+        }
+        catch (TimeZoneNotFoundException)
+        {
+            return TimeZoneInfo.FindSystemTimeZoneById(windowsId);
+        }
+    }
+}
