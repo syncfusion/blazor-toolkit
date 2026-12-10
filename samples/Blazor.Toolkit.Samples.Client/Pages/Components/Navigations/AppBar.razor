@@ -1,0 +1,107 @@
+@page "/navigations/appbar"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Navigations.AppBar
+<PageTitle>Blazor Toolkit AppBar Component | Syncfusion Toolkit</PageTitle>
+
+<div class="appbar-demo-page">
+<Description>
+    <Header>
+        <h1 id="appbar-showcase">Blazor Toolkit AppBar Component</h1>
+    </Header>
+    <Content>
+        Explore nine ways to compose <code>SfAppBar</code> using its public parameters and regular child content.
+    </Content>
+</Description>
+
+<Description>
+    <Header>
+        <h2 id="basic-appbar">Basic AppBar</h2>
+    </Header>
+    <Content>Compose a menu button and Syncfusion brand in <code>LeadingContent</code>, then use <code>AppBarSpacer</code> to align the profile action at the end of <code>ChildContent</code>.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(BasicShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/BasicShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="configurable-appbar">Configurable AppBar</h2>
+    </Header>
+    <Content>Configure <code>Title</code>, <code>Color</code>, and <code>WrapContent</code>, and compose <code>LeadingContent</code> and <code>ChildContent</code>.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(ConfigurableShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/ConfigurableShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="dense-appbar">Dense AppBar</h2>
+    </Header>
+    <Content>Set <code>Mode</code> to Dense and group the Filter, Refresh, and Download report actions with an optional <code>AppBarSeparator</code>.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(DenseShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/DenseShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="prominent-appbar">Prominent AppBar</h2>
+    </Header>
+    <Content>Set <code>Mode</code> to Prominent with <code>Title</code>, <code>Subtitle</code>, and <code>TitleLevel</code>, then compose leading content and child actions.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(ProminentShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/ProminentShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="theme-variants">Theme variants</h2>
+    </Header>
+    <Content>Choose an <code>AppBarColor</code> value and bind it to the built-in <code>Color</code> parameter.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(ThemeShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/ThemeShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="navigation-style-variations">Navigation style variations</h2>
+    </Header>
+    <Content>
+        Set <code>Mode</code> to Regular and compose navigation in <code>ChildContent</code>; horizontal and vertical layouts come from the sample markup, not an AppBar mode.
+    </Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(NavigationStylesDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/NavigationStylesDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="position-variations">Position variations</h2>
+    </Header>
+    <Content>Choose built-in <code>Position</code> values Top or Bottom and <code>Placement</code> values Static, Sticky, or Fixed.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(PositionVariationsDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/PositionVariationsDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="scroll-behavior">Scroll behavior</h2>
+    </Header>
+    <Content>Set <code>Placement</code> to Sticky and configure <code>ScrollTarget</code>, <code>HideOnScroll</code>, and <code>LiftOnScroll</code>. HideOnScroll hides the AppBar after a downward scroll; LiftOnScroll raises its shadow after leaving the top.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(ScrollBehaviorShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/ScrollBehaviorShowcaseDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="workspace-appbar">Workspace AppBar</h2>
+    </Header>
+    <Content>A compact interactive <code>SfAppBar</code> workspace with live search, activity filters and read state, local sample creation, and light/dark themes that adapt to Windows high contrast.</Content>
+</Description>
+<CodePreview IsFullWidth="true" PreviewComponent="typeof(WorkspaceShowcaseDemo)" SourceFile="/Pages/Demos/Navigations/AppBar/WorkspaceShowcaseDemo.razor" />
+
+</div>
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList = new RightToc.TocItem[]
+    {
+        new("basic-appbar", "Basic AppBar"),
+        new("configurable-appbar", "Configurable AppBar"),
+        new("dense-appbar", "Dense AppBar"),
+        new("prominent-appbar", "Prominent AppBar"),
+        new("theme-variants", "Theme variants"),
+        new("navigation-style-variations", "Navigation styles"),
+        new("position-variations", "Position variations"),
+        new("scroll-behavior", "Scroll behavior"),
+        new("workspace-appbar", "Workspace AppBar"),
+    };
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}

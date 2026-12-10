@@ -45,6 +45,7 @@ namespace Syncfusion.Blazor.Toolkit
                 return factory.Create("Base.SfToolkitResources", typeof(SyncfusionBlazorToolkit).Assembly.GetName().Name!);
             });
             _ = services.AddScoped<SyncfusionBlazorToolkitService>();
+            _ = services.AddScoped<AppBarContextualRegistry>();
             if (configure is not null)
             {
                 _ = services.Configure(configure);

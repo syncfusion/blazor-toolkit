@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 1440 360" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142f91"/>
+      <stop offset=".54" stop-color="#4837a6"/>
+      <stop offset="1" stop-color="#943b9b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="990" y1="28" x2="1360" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#d8d9ff" stop-opacity=".04"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#fff" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1440v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h1440v360H0z"/>
+  <path fill="url(#panel)" d="m980 48 320-32 110 64v198l-303 52-158-96z"/>
+  <path d="m1010 235 108-91 74 40 95-105 124 69" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+  <path d="m1010 268 108-91 74 40 95-105 124 69" stroke="#fff" stroke-opacity=".17" stroke-width="1"/>
+  <circle cx="1118" cy="144" r="7" fill="#fff" fill-opacity=".72"/>
+  <circle cx="1192" cy="184" r="7" fill="#fff" fill-opacity=".72"/>
+  <circle cx="1287" cy="79" r="7" fill="#fff" fill-opacity=".72"/>
+  <circle cx="1411" cy="148" r="7" fill="#fff" fill-opacity=".72"/>
+  <circle cx="1350" cy="280" r="74" fill="#efb8ff" fill-opacity=".07"/>
+  <circle cx="1350" cy="280" r="48" stroke="#fff" stroke-opacity=".18"/>
+</svg>

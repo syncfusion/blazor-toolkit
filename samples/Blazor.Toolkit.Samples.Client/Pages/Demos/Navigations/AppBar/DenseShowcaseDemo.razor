@@ -1,0 +1,39 @@
+<div class="appbar-showcase-demo">
+    <div class="showcase-control-row">
+        <label><input type="checkbox" @bind="_showSeparator" /> Show separator</label>
+        <span class="showcase-hint">Dense mode uses a 48px minimum height by default.</span>
+    </div>
+    <SfAppBar Mode="AppBarMode.Dense"
+              Color="AppBarColor.Default"
+              Title="Reports">
+        <LeadingContent>
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open reports navigation" />
+        </LeadingContent>
+        <ChildContent>
+            <AppBarSpacer />
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-filter" aria-label="Filter reports" />
+            @if (_showSeparator)
+            {
+                <AppBarSeparator />
+            }
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-refresh" aria-label="Refresh reports" />
+            @if (_showSeparator)
+            {
+                <AppBarSeparator />
+            }
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-download" aria-label="Download reports" />
+            @if (_showSeparator)
+            {
+                <AppBarSeparator />
+            }
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-print" aria-label="Print reports" />
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-send" aria-label="Share reports" />
+        </ChildContent>
+    </SfAppBar>
+</div>
+
+
+
+@code {
+    private bool _showSeparator = true;
+}

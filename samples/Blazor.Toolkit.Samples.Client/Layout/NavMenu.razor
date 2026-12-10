@@ -249,6 +249,11 @@
                             <span class="sf-caret" aria-hidden="true"></span>
                         </summary>
                         <ul class="sf-sub-list">
+                            <li class="sf-nav-item sf-sub-item @(IsActive("navigations/appbar") ? "is-active" : "")">
+                                <NavLink class="sf-nav-link" href="navigations/appbar" Match="NavLinkMatch.All">
+                                    <span>AppBar</span>
+                                </NavLink>
+                            </li>
                             <li class="sf-nav-item sf-sub-item @(IsActive("navigations/sidebar") ? "is-active" : "")">
                                 <NavLink class="sf-nav-link" href="navigations/sidebar" Match="NavLinkMatch.All">
                                     <span>Sidebar</span>

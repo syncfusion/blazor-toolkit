@@ -398,8 +398,8 @@ body {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(255, 255, 255, 0.95);
-    z-index: 100;
+    background: var(--color-sf-content-bg-color, #fff);
+    z-index: 101;
 }
 
 .loader-class ~ .main-area ::deep .e-sidebar-container {
@@ -412,7 +412,7 @@ body {
     justify-content: center;
     position: absolute;
     inset: 0;
-    z-index: 101;
+    z-index: 102;
 }
 
 .syncfusion-logo-large {
