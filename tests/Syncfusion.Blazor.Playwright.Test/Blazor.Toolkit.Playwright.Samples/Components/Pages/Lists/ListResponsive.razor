@@ -1,0 +1,9 @@
+@page "/list/responsive"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-responsive" DataSource="_items" AriaLabel="Responsive list" Height="160px" />
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+}

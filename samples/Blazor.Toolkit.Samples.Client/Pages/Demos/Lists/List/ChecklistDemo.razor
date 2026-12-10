@@ -1,0 +1,28 @@
+<div class="checklist-demo">
+    <SfList TItem="string"
+            CheckMode="ListCheckMode.Multiple"
+            DataSource="_items"
+            TextSelector="item => item"
+            @bind-CheckedValues="_checkedItems"
+            AriaLabel="Travel checklist">
+        <HeaderTemplate>
+            <strong>Travel checklist</strong>
+        </HeaderTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly string[] _items =
+    [
+        "Passport valid for 6+ months",
+        "Visa/ESTA approval confirmed",
+        "Travel insurance purchased",
+        "Currency or travel card prepared",
+        "Vaccinations and meds packed",
+        "Itinerary and hotel confirmations",
+        "Airport transfer arranged",
+        "Baggage within airline limits"
+    ];
+
+    private IEnumerable<string>? _checkedItems = ["Passport valid for 6+ months"];
+}

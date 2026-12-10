@@ -1,0 +1,9 @@
+@page "/list/multiple"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-multiple" SelectionMode="ListSelectionMode.Multiple" DataSource="_items" AriaLabel="Multiple list" />
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon"];
+}

@@ -1,0 +1,62 @@
+<div class="templates-demo">
+    <SfList TItem="Listing"
+            DataSource="@listings"
+            TextSelector="listing => listing.Title"
+            ItemKey="listing => listing.Id"
+            AriaLabel="Property listings">
+        <HeaderTemplate>
+            <strong>Available stays</strong>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="listing-card">
+                <img class="listing-photo" src="@context.ImageUrl" alt="@context.ImageAlt" />
+                <div class="listing-details">
+                    <strong>@context.Title</strong>
+                    <span>@context.Details</span>
+                    <span>
+                        <span class="sb-icons e-star-filled" aria-hidden="true"></span>
+                        <span class="visually-hidden">Rating:</span>
+                        @context.Rating.ToString("0.00")
+                        (@context.ReviewCount reviews)
+                    </span>
+                </div>
+                <strong class="listing-price">@context.Price</strong>
+            </div>
+        </ItemTemplate>
+        <FooterTemplate>
+            <span>Showing all recommended stays</span>
+        </FooterTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly Listing[] listings =
+    [
+        new("l1", "Private room in Amsterdam", "Comfortable single room",
+            4.90, 305, "$1,140",
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&h=400&q=80",
+            "Bedroom in a private Amsterdam room"),
+        new("l2", "Home in Amsterdam", "Large room in Sarphatistraat",
+            4.77, 57, "$510",
+            "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&h=400&q=80",
+            "Bedroom in an Amsterdam home"),
+        new("l3", "Luxurious spacious suite Jordan", "Canal view · King bed",
+            4.86, 129, "$980",
+            "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&h=400&q=80",
+            "Spacious suite with a king bed"),
+        new("l4", "Modern studio near Central Station", "Studio · Free Wi-Fi",
+            4.72, 88, "$620",
+            "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&h=400&q=80",
+            "Modern studio interior near Central Station")
+    ];
+
+    private sealed record Listing(
+        string Id,
+        string Title,
+        string Details,
+        double Rating,
+        int ReviewCount,
+        string Price,
+        string ImageUrl,
+        string ImageAlt);
+}

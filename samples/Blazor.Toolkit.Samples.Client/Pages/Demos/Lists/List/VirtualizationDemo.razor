@@ -1,0 +1,41 @@
+<div class="virtualization-demo">
+    <SfList TItem="SupportTicket"
+            DataSource="@tickets"
+            TextSelector="ticket => ticket.Details"
+            ItemKey="ticket => ticket.Id"
+            EnableVirtualization="true"
+            Height="360px"
+            AriaLabel="Support ticket queue">
+        <HeaderTemplate>
+            <strong>Support ticket queue</strong>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="ticket-row">
+                <strong class="ticket-id">@context.Id</strong>
+                <span class="ticket-details">@context.Details</span>
+                <span class="ticket-priority">@context.Priority</span>
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+
+@code {
+    private static readonly string[] subjects =
+    [
+        "Password reset link expired", "Unable to access shared mailbox",
+        "Invoice export returns a blank file", "VPN disconnects during sign-in",
+        "MFA code rejected on new phone", "Dashboard shows stale totals",
+        "Unable to upload an attachment", "Account locked after SSO login"
+    ];
+
+    private static readonly string[] priorities = ["Urgent", "High", "Normal", "Low"];
+
+    private readonly SupportTicket[] tickets = Enumerable.Range(1, 500)
+        .Select(index => new SupportTicket(
+            $"Ticket-{index}",
+            subjects[(index - 1) % subjects.Length],
+            priorities[(index - 1) % priorities.Length]))
+        .ToArray();
+
+    private sealed record SupportTicket(string Id, string Details, string Priority);
+}

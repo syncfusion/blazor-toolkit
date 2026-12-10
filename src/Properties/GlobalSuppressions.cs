@@ -1787,6 +1787,13 @@ using System.Diagnostics.CodeAnalysis;
     Scope = "member",
     Target = "~F:Syncfusion.Blazor.Toolkit.ChipSelectionMode.Single")]
 
+[assembly: SuppressMessage(
+    "Naming",
+    "CA1720:Identifier contains type name",
+    Justification = "2026-11-18: Public API. 'Single' is the clearest name for single-item selection in ListSelectionMode and matches the SelectionMode vocabulary already suppressed above; renaming is a binary/source breaking change for consumers. The collision with System.Single is cosmetic.",
+    Scope = "member",
+    Target = "~F:Syncfusion.Blazor.Toolkit.ListSelectionMode.Single")]
+
 
 // -------------------------------------------------------------------------
 // CA1024: Use properties where appropriate.

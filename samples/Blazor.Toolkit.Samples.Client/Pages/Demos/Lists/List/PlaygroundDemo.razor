@@ -1,0 +1,195 @@
+<div class="playground-demo">
+    <SfSidebar Id="list-playground-properties"
+               @bind-IsOpen="propertiesOpen"
+               Mode="SidebarMode.Shrink"
+               Position="SidebarPosition.End"
+               Responsive="false"
+               Fixed="false"
+               Width="50%"
+               AriaLabel="List properties">
+        <HeaderTemplate>
+            <h6 class="playground-properties-title">List properties</h6>
+        </HeaderTemplate>
+        <ChildContent>
+            <div class="playground-properties">
+                <div class="playground-property-toggle">
+                    <label for="playground-checks">Show checkboxes</label>
+                    <SfSwitch id="playground-checks" @bind-Checked="checksEnabled" />
+                </div>
+
+                <div class="playground-property-toggle">
+                    <label for="playground-disabled">Disable list</label>
+                    <SfSwitch id="playground-disabled" @bind-Checked="listDisabled" />
+                </div>
+
+                <section class="playground-action-group" aria-labelledby="playground-data-source">
+                    <h4 id="playground-data-source">Data source</h4>
+                    <div class="playground-action-row" role="group" aria-label="Data source actions">
+                        <SfButton OnClick="AddSampleItem">Add sample</SfButton>
+                        <SfButton OnClick="RemoveLastSampleItem">Remove last item</SfButton>
+                        <SfButton OnClick="RestoreSampleData">Restore sample</SfButton>
+                    </div>
+                </section>
+
+                <section class="playground-action-group" aria-labelledby="playground-preview-state">
+                    <h4 id="playground-preview-state">Preview state</h4>
+                    <div class="playground-action-row" role="group" aria-label="Preview state actions">
+                        <SfButton OnClick="ShowLoadedState">Loaded</SfButton>
+                        <SfButton OnClick="ShowLoadingState">Loading</SfButton>
+                        <SfButton OnClick="ShowErrorState">Error</SfButton>
+                        <SfButton OnClick="ShowEmptyState">Empty</SfButton>
+                    </div>
+                </section>
+
+                <section class="playground-action-group" aria-labelledby="playground-density">
+                    <h4 id="playground-density">Density</h4>
+                    <SfButtonGroup Mode="SelectionMode.Single">
+                        <Button Selected="@(density == ListDensity.Comfortable)"
+                                SelectedChanged="@(value => SetDensity(ListDensity.Comfortable, value))">
+                            Comfortable
+                        </Button>
+                        <Button Selected="@(density == ListDensity.Dense)"
+                                SelectedChanged="@(value => SetDensity(ListDensity.Dense, value))">
+                            Dense
+                        </Button>
+                    </SfButtonGroup>
+                </section>
+            </div>
+        </ChildContent>
+        <TargetContent>
+            <div class="playground-preview-pane">
+                <div class="playground-toolbar">
+                    <h6 class="playground-toolbar-title">List API playground</h6>
+                    <SfButton CssClass="e-flat playground-settings-button"
+                              IconCss="sb-icons e-settings"
+                              aria-label="@(propertiesOpen ? "Hide List properties" : "Show List properties")"
+                              aria-controls="list-playground-properties"
+                              aria-expanded="@(propertiesOpen ? "true" : "false")"
+                              OnClick="TogglePropertiesPane" />
+                </div>
+
+                <div class="playground-preview">
+                    <SfList TItem="PlaygroundItem"
+                            DataSource="@items"
+                            TextSelector="item => item.Name"
+                            ItemKey="item => item.Id"
+                            CheckMode="@(checksEnabled ? ListCheckMode.Multiple : ListCheckMode.None)"
+                            @bind-CheckedValues="checkedItems"
+                            Density="@density"
+                            Disabled="@listDisabled"
+                            IsLoading="@isLoading"
+                            HasError="@hasError"
+                            AriaLabel="List playground preview"
+                            Height="330px">
+                        <HeaderTemplate>
+                            <strong>List playground</strong>
+                        </HeaderTemplate>
+                        <LoadingTemplate>
+                            <span>Loading sample items…</span>
+                        </LoadingTemplate>
+                        <ErrorTemplate>
+                            <span>Sample items could not be loaded.</span>
+                        </ErrorTemplate>
+                        <EmptyTemplate>
+                            <span>No preview items. Add a sample or restore the data.</span>
+                        </EmptyTemplate>
+                    </SfList>
+                </div>
+            </div>
+        </TargetContent>
+    </SfSidebar>
+</div>
+
+@code {
+    private IEnumerable<PlaygroundItem> items = [];
+    private IEnumerable<PlaygroundItem> checkedItems = [];
+    private bool checksEnabled;
+    private bool listDisabled;
+    private bool isLoading;
+    private bool hasError;
+    private bool propertiesOpen = true;
+    private ListDensity density = ListDensity.Comfortable;
+
+    protected override void OnInitialized() => RestoreSampleData();
+
+    private void TogglePropertiesPane() => propertiesOpen = !propertiesOpen;
+
+    private void AddSampleItem()
+    {
+        ClearPreviewState();
+        int count = items.Count();
+        PlaygroundItem next = new(Guid.NewGuid().ToString("N"), $"Sample item {count + 1}");
+        items = [.. items, next];
+    }
+
+    private void RemoveLastSampleItem()
+    {
+        ClearPreviewState();
+        PlaygroundItem[] current = [.. items];
+        if (current.Length == 0)
+        {
+            return;
+        }
+
+        items = current[..^1];
+        checkedItems = checkedItems
+            .Where(item => item.Id != current[^1].Id)
+            .ToArray();
+    }
+
+    private void RestoreSampleData()
+    {
+        ClearPreviewState();
+        items =
+        [
+            new("p1", "Build completed"),
+            new("p2", "Review requested"),
+            new("p3", "Branch updated"),
+            new("p4", "Tests passed"),
+            new("p5", "Documentation published"),
+            new("p6", "Release scheduled")
+        ];
+        checkedItems = [];
+    }
+
+    private void ShowLoadedState()
+    {
+        RestoreSampleData();
+    }
+
+    private void ShowLoadingState()
+    {
+        isLoading = true;
+        hasError = false;
+    }
+
+    private void ShowErrorState()
+    {
+        isLoading = false;
+        hasError = true;
+    }
+
+    private void ShowEmptyState()
+    {
+        isLoading = false;
+        hasError = false;
+        items = [];
+        checkedItems = [];
+    }
+
+    private void SetDensity(ListDensity value, bool selected)
+    {
+        if (selected)
+        {
+            density = value;
+        }
+    }
+
+    private void ClearPreviewState()
+    {
+        isLoading = false;
+        hasError = false;
+    }
+
+    private sealed record PlaygroundItem(string Id, string Name);
+}

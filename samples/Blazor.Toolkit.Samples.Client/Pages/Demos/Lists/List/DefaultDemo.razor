@@ -1,0 +1,38 @@
+<div class="mail-folder-demo">
+    <SfList TItem="MailFolder"
+            DataSource="@folders"
+            TextSelector="folder => folder.Name"
+            DisabledField="Disabled"
+            AriaLabel="Mailbox">
+        <HeaderTemplate>
+            <span>Mailbox</span>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="mail-folder-row">
+                <span class="@context.Icon" aria-hidden="true"></span>
+                <span class="mail-folder-name">@context.Name</span>
+                @if (context.Count is int count)
+                {
+                    <span class="mail-folder-count"
+                          aria-label="@GetCountDescription(context)">@count</span>
+                }
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly MailFolder[] folders =
+    [
+        new("Inbox", "sb-icons e-folder-open", 12),
+        new("Drafts", "sb-icons e-file-new", 1, true),
+        new("Sent", "sb-icons e-send", null),
+        new("Trash", "sb-icons e-trash", 7),
+        new("Notes", "sb-icons e-notes", 10)
+    ];
+
+    private static string GetCountDescription(MailFolder folder) =>
+        folder.Name == "Inbox" ? $"{folder.Count} unread messages" : $"{folder.Count} items";
+
+    private sealed record MailFolder(string Name, string Icon, int? Count, bool Disabled = false);
+}

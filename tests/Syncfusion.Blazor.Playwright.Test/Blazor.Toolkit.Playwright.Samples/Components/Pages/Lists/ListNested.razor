@@ -1,0 +1,15 @@
+@page "/list/nested"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-nested" SelectionMode="ListSelectionMode.Single" DataSource="_items" AriaLabel="Nested list">
+    <ItemTemplate Context="item">
+        <span>@item</span>
+        <button type="button" data-testid="nested-button">Open</button>
+        <a href="#detail" data-testid="nested-link">Detail</a>
+    </ItemTemplate>
+</SfList>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Parent", "Sibling"];
+}

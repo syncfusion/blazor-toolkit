@@ -1,0 +1,50 @@
+<div class="grouped-list-demo list-demo">
+    <SfList TItem="ChatContact"
+            DataSource="@contacts"
+            TextSelector="contact => contact.Name"
+            GroupSelector="contact => contact.Category"
+            ItemKey="contact => contact.Id"
+            AriaLabel="Chat contacts">
+        <HeaderTemplate>
+            <div class="chat-list-title">
+                <strong>Chats</strong>
+            </div>
+        </HeaderTemplate>
+        <GroupTemplate>
+            <strong class="chat-group-heading">@context</strong>
+        </GroupTemplate>
+        <ItemTemplate>
+            <div class="e-list-line">
+                <span class="chat-avatar">
+                    <span class="e-avatar @context.AvatarClass" aria-hidden="true">@context.Initials</span>
+                    <span class="chat-presence @context.PresenceClass" aria-hidden="true"></span>
+                </span>
+                <span class="member-details">
+                    <strong>@context.Name</strong>
+                    <small>@context.Status</small>
+                </span>
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly ChatContact[] contacts =
+    [
+        new("c1", "Maya Patel", "MP", "Pinned", "Available", "avatar-peach", "presence-available"),
+        new("c2", "Noah Kim", "NK", "Frequent", "Busy", "avatar-blue", "presence-busy"),
+        new("c3", "Amira Hassan", "AH", "Frequent", "Available", "avatar-green", "presence-available"),
+        new("c4", "Leo Martin", "LM", "Recent", "Away", "avatar-purple", "presence-away"),
+        new("c5", "Grace Wilson", "GW", "Recent", "Available", "avatar-rose", "presence-available"),
+        new("c6", "Ethan Brooks", "EB", "Recent", "Available", "avatar-cyan", "presence-available")
+    ];
+
+    private sealed record ChatContact(
+        string Id,
+        string Name,
+        string Initials,
+        string Category,
+        string Status,
+        string AvatarClass,
+        string PresenceClass);
+}
