@@ -1,0 +1,1336 @@
+.appbar-demo-page ::deep .appbar-showcase-demo {
+width: 100%;
+}
+.appbar-demo-page ::deep .showcase-brand {
+display: flex; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-brand-name {
+font-weight: 600;
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+display: grid; gap: 12px; width: 100%;
+}
+.appbar-demo-page ::deep .showcase-control-row {
+display: flex; flex-wrap: wrap; gap: 12px 20px;
+}
+.appbar-demo-page ::deep .showcase-control-row label {
+display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer;
+}
+.appbar-demo-page ::deep .showcase-control-row input {
+width: 16px; height: 16px; margin: 0; accent-color: var(--color-sf-primary, #0b57d0);
+}
+.appbar-demo-page ::deep .showcase-static-icon {
+display: inline-grid;
+flex: 0 0 36px;
+width: 36px;
+height: 36px;
+place-items: center;
+border-radius: 50%;
+font-size: 18px;
+line-height: 36px;
+}
+.appbar-demo-page ::deep .showcase-static-activity {
+margin-inline: 2px;
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+display: grid; gap: 12px; width: 100%;
+}
+.appbar-demo-page ::deep .showcase-control-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+}
+.appbar-demo-page ::deep .showcase-control-row label {
+display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer;
+}
+.appbar-demo-page ::deep .showcase-control-row input {
+width: 16px; height: 16px; margin: 0; accent-color: var(--color-sf-primary, #0b57d0);
+}
+.appbar-demo-page ::deep .showcase-appbar-sidebar {
+display: grid; gap: 4px; padding: 12px;
+}
+.appbar-demo-page ::deep .showcase-configurable-dashboard,
+.appbar-demo-page ::deep .showcase-prominent-dashboard {
+gap: 8px;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar.e-sidebar-open {
+isolation: isolate;
+background:
+linear-gradient(110deg, rgba(25, 63, 196, .92) 0%, rgba(64, 59, 194, .88) 54%, rgba(171, 103, 207, .82) 100%),
+url("/images/appbar/prominent-dashboard.svg") center / cover no-repeat;
+color: #fff;
+border: none;
+box-shadow: 8px 0 24px rgba(31,41,55,.18);
+}
+.appbar-demo-page ::deep #configurable-appbar-sidebar.e-sidebar-open {
+background: var(--color-sf-primary);
+color: #fff;
+border: none;
+box-shadow: 8px 0 24px rgba(31,41,55,.18);
+}
+.appbar-demo-page ::deep .showcase-prominent-sidebar-header {
+display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding-bottom: 8px;
+}
+.appbar-demo-page ::deep .e-btn.e-flat.showcase-prominent-sidebar-close {
+min-width: 36px; width: 36px; height: 36px; padding: 0; border: 0; border-style: none; border-radius: 6px; background: transparent; color: #fff; transition: background-color 120ms ease-in-out;
+}
+.appbar-demo-page ::deep .showcase-configurable-sidebar-header {
+display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding-bottom: 8px;
+}
+.appbar-demo-page ::deep .e-btn.e-flat.showcase-configurable-sidebar-close {
+min-width: 36px; width: 36px; height: 36px; padding: 0; border: 0; border-style: none; border-radius: 6px; background: transparent; color: #fff; transition: background-color 120ms ease-in-out;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .e-btn.e-flat.showcase-prominent-sidebar-close:hover,
+.appbar-demo-page ::deep #configurable-appbar-sidebar .e-btn.e-flat.showcase-configurable-sidebar-close:hover {
+background: rgba(255,255,255,.2);
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .e-btn.e-flat.showcase-prominent-sidebar-close:focus-visible,
+.appbar-demo-page ::deep #configurable-appbar-sidebar .e-btn.e-flat.showcase-configurable-sidebar-close:focus-visible {
+outline: 2px solid #fff;
+outline-offset: 2px;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn {
+min-height: 42px; border-block-end: 1px solid rgba(255,255,255,.38); border-radius: 0; color: #fff;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:last-child,
+.appbar-demo-page ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:last-child {
+border-block-end: 0;
+}
+.appbar-demo-page ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn {
+min-height: 42px; border-block-end: 1px solid rgba(255,255,255,.38); border-radius: 0; color: #fff;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:hover,
+.appbar-demo-page ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:focus-visible,
+.appbar-demo-page ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:hover,
+.appbar-demo-page ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:focus-visible {
+background: rgba(255,255,255,.16);
+color: #fff;
+}
+.appbar-demo-page ::deep #configurable-appbar-sidebar.e-sidebar-open,
+.appbar-demo-page ::deep #prominent-appbar-sidebar.e-sidebar-open {
+min-width: 270px;
+min-height: 220px;
+}
+.appbar-demo-page ::deep .showcase-appbar-sidebar strong {
+margin-bottom: 4px;
+}
+.appbar-demo-page ::deep .showcase-appbar-sidebar .e-btn {
+justify-content: start;
+}
+.appbar-demo-page ::deep .showcase-appbar-sidebar .showcase-sidebar-nav-item {
+display: flex; align-items: center; gap: 8px; text-align: start;
+}
+.appbar-demo-page ::deep .showcase-appbar-sidebar .showcase-sidebar-nav-icon {
+display: inline-grid; flex: 0 0 20px; width: 20px; place-items: center; font-size: 18px;
+}
+.appbar-demo-page ::deep #prominent-appbar-sidebar .showcase-sidebar-nav-item[aria-current="page"],
+.appbar-demo-page ::deep #configurable-appbar-sidebar .showcase-sidebar-nav-item[aria-current="page"] {
+background: rgba(0,0,0,.22); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 rgba(255,255,255,.9);
+}
+.appbar-demo-page ::deep .showcase-configurable-action-panel {
+display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--color-sf-border, #d6d9df); border-radius: 8px; background: var(--color-sf-content-bg-color, #fff);
+}
+.appbar-demo-page ::deep .showcase-configurable-action-panel [data-testid="configurable-activity"] {
+display: inline-flex; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-configurable-action-panel [data-testid="configurable-activity-count"] {
+display: inline-grid; min-width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--color-sf-primary, #0b57d0); color: #fff;
+}
+.appbar-demo-page ::deep .showcase-hint {
+color: var(--color-sf-text-color-secondary, #5f6368); font-size: 0.875rem;
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+width: 100%;
+}
+.appbar-demo-page ::deep .appbar-showcase-demo {
+width: 100%;
+}
+.appbar-demo-page ::deep .showcase-prominent-dashboard {
+position: relative; overflow: visible; container-type: inline-size;
+}
+.appbar-demo-page ::deep .e-appbar.e-primary.showcase-prominent-appbar {
+position: relative;
+        isolation: isolate;
+        background:
+            linear-gradient(110deg, rgba(25, 63, 196, .92) 0%, rgba(64, 59, 194, .88) 54%, rgba(171, 103, 207, .82) 100%),
+            url("/images/appbar/prominent-dashboard.svg") center / cover no-repeat;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(34, 43, 125, 0.2);
+}
+.appbar-demo-page ::deep .e-appbar.e-primary.showcase-prominent-appbar::before {
+position: absolute;
+        z-index: 0;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse at 82% 18%, rgba(255,255,255,.18) 0 2%, transparent 2.4%),
+            linear-gradient(130deg, transparent 0 70%, rgba(255,255,255,.12) 70% 71%, transparent 71%),
+            linear-gradient(145deg, transparent 0 79%, rgba(21,19,104,.2) 79% 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 28% 100%);
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-appbar-content {
+position: relative; z-index: 1;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-appbar-leading {
+align-items: center;
+}
+.appbar-demo-page ::deep .showcase-prominent-toolbar {
+display: inline-flex; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-prominent-brand {
+display: inline-flex; align-items: center; white-space: nowrap; font-size: 0.9rem;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-appbar-spacer,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-input-group {
+order: 0;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-input-group {
+z-index: 1;
+        background: transparent;
+        color: inherit;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-calendar,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-calendar:hover,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-calendar:focus,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-calendar:active {
+display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-report {
+min-height: 34px;
+        margin-block-start: 10px;
+        padding-inline: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        border-radius: 5px;
+        color: inherit;
+        white-space: nowrap;
+}
+.appbar-demo-page ::deep .showcase-prominent-notification {
+position: relative; display: inline-flex; order: 0;
+}
+.appbar-demo-page ::deep .showcase-prominent-unread {
+position: absolute;
+        width: 7px;
+        height: 7px;
+        inset-block-start: 6px;
+        inset-inline-end: 7px;
+        border: 1px solid #fff;
+        border-radius: 50%;
+        background: #ffcf66;
+}
+.appbar-demo-page ::deep .showcase-prominent-divider {
+width: 1px; height: 28px; margin-inline: 4px; background: rgba(255, 255, 255, 0.32);
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:hover,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:focus,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:active {
+display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #f3d9cd;
+        color: #373147;
+        font-weight: 700;
+        line-height: 1;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:hover,
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:active {
+background: #eac2b1;
+}
+.appbar-demo-page ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile:focus-visible {
+outline: 2px solid #fff; outline-offset: 2px;
+}
+.appbar-demo-page ::deep .showcase-prominent-toolbar-rule {
+flex: 1 0 100%;
+        height: 1px;
+        margin: -12px 0 0;
+        background: rgba(255, 255, 255, 0.22);
+        order: 1;
+}
+.appbar-demo-page ::deep .showcase-prominent-overview {
+display: grid; flex: 1 0 100%; order: 2; grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding: 14px 24px 12px;
+}
+.appbar-demo-page ::deep .showcase-prominent-copy {
+min-width: 0;
+}
+.appbar-demo-page ::deep .showcase-prominent-copy h2 {
+margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.15;
+}
+.appbar-demo-page ::deep .showcase-prominent-copy p {
+margin: 6px 0 0; max-width: 620px; font-size: 0.88rem; opacity: 0.86;
+}
+.appbar-demo-page ::deep .showcase-prominent-copy h2,
+.appbar-demo-page ::deep .showcase-prominent-copy p {
+color: #fff !important;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics {
+z-index: 101;
+        display: grid;
+        position: relative;
+        width: calc(100% - 48px);
+        max-width: 1380px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        flex: 1 0 100%;
+        order: 3;
+        margin: 0 auto 16px;
+        border: 1px solid #eceef5;
+        border-radius: 10px;
+        background: #fff;
+        color: #18172d;
+        box-shadow: 0 10px 28px rgba(29, 35, 91, 0.14);
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics article {
+display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        min-height: 84px;
+        padding: 12px 16px;
+        border-inline-end: 1px solid #e8eaf2;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics article:last-child {
+border-inline-end: 0;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics article > div {
+display: grid; min-width: 0;
+}
+.appbar-demo-page ::deep .showcase-prominent-metric-icon {
+display: grid;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: #eef0ff;
+        color: #4b51bd;
+        font-size: 18px;
+        font-weight: 700;
+}
+.appbar-demo-page ::deep .showcase-prominent-metric-label {
+margin-bottom: 3px; color: #74778a; font-size: 0.75rem;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics strong {
+font-size: 1.35rem; line-height: 1.1;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics small {
+margin-top: 5px; color: #7a7c8d; font-size: 0.72rem;
+}
+.appbar-demo-page ::deep .showcase-prominent-metrics .status-up {
+color: #16835a;
+}
+.appbar-demo-page ::deep .showcase-prominent-feedback {
+position: absolute;
+z-index: 102;
+inset-inline-end: 24px;
+inset-block-start: 54px;
+max-width: calc(100% - 48px);
+padding: 6px 10px;
+border: 1px solid rgba(255,255,255,.5);
+border-radius: 6px;
+background: #fff;
+color: #202124;
+box-shadow: 0 4px 12px rgba(24,23,45,.18);
+font-size: 0.75rem;
+}
+@media (max-width: 768px) {
+    .appbar-demo-page ::deep .showcase-prominent-overview {
+padding: 12px 16px 10px;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics {
+width: calc(100% - 32px); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics article:nth-child(2) {
+border-inline-end: 0;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics article:nth-child(-n+2) {
+border-block-end: 1px solid #e8eaf2;
+    }
+}
+@media (max-width: 640px) {
+    .appbar-demo-page ::deep .showcase-prominent-brand strong {
+display: none;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-appbar .e-input-group {
+width: 112px !important;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-divider {
+display: none;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-overview {
+padding: 10px 12px 8px;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-copy h2 {
+font-size: 1.15rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-copy p {
+max-width: none; font-size: 0.78rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-report {
+max-width: 92px; font-size: 0.68rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics {
+width: calc(100% - 24px); margin-top: 8px;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics article {
+min-height: 96px; padding: 12px 8px; gap: 7px;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metric-icon {
+flex-basis: 30px; width: 30px; height: 30px; font-size: 0.9rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metric-label {
+font-size: 0.68rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics strong {
+font-size: 1.05rem;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics small {
+font-size: 0.64rem;
+    }
+}
+@container (max-width: 400px) {
+    .appbar-demo-page ::deep .showcase-prominent-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics article,
+    .appbar-demo-page ::deep .showcase-prominent-metrics article:nth-child(2) {
+        border-inline-end: 0;
+        border-block-end: 1px solid #e8eaf2;
+    }
+    .appbar-demo-page ::deep .showcase-prominent-metrics article:last-child {
+        border-block-end: 0;
+    }
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+display: grid; gap: 12px; width: 100%;
+}
+.appbar-demo-page ::deep .showcase-control-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-control-row label {
+font-weight: 600;
+}
+.appbar-demo-page ::deep .showcase-control-row select {
+max-width: 100%; min-height: 38px; padding: 6px 28px 6px 8px; border: 1px solid var(--color-sf-border, #aeb4bd); border-radius: 6px; background: var(--color-sf-content-bg-color, #fff); color: inherit; font: inherit; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px); background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+display: grid; gap: 12px; width: 100%;
+}
+.appbar-demo-page ::deep .showcase-control-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-control-row label {
+font-weight: 600;
+}
+.appbar-demo-page ::deep .showcase-control-row select {
+max-width: 100%; min-height: 38px; padding-inline: 8px 28px; border: 1px solid var(--color-sf-border, #aeb4bd); border-radius: 6px; background: var(--color-sf-content-bg-color, #fff); color: inherit; font: inherit; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px); background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+.appbar-demo-page ::deep .showcase-control-row select:dir(rtl),
+.appbar-demo-page ::deep .showcase-position-controls select:dir(rtl) {
+background-position: 12px calc(50% - 2px), 16px calc(50% - 2px);
+}
+.appbar-demo-page ::deep .showcase-navigation-leading {
+display: inline-flex; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-navigation-appbar--vertical .showcase-navigation-leading {
+padding-block-start: 12px;
+}
+.appbar-demo-page ::deep .showcase-navigation-heading {
+font-weight: 600;
+}
+.appbar-demo-page ::deep .showcase-navigation {
+display: flex; min-width: 0; align-items: center; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-navigation--horizontal {
+flex-wrap: wrap;
+}
+.appbar-demo-page ::deep .showcase-navigation--vertical {
+display: flex; width: 100%; align-items: stretch; flex-direction: column; gap: 6px; padding: 12px 0 8px;
+}
+.appbar-demo-page ::deep .showcase-navigation .navigation-item {
+display: inline-flex; align-items: center; column-gap: 8px; min-height: 40px; padding: 8px 12px; justify-content: flex-start; line-height: 1;
+}
+.appbar-demo-page ::deep .showcase-navigation .navigation-item .e-btn-icon {
+display: inline-grid; width: 18px; height: 18px; place-items: center; margin-inline-start: 0; margin-inline-end: 0; line-height: 1;
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+display: grid; gap: 12px; width: 100%;
+}
+.appbar-demo-page ::deep .showcase-position-controls {
+display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+}
+.appbar-demo-page ::deep .showcase-position-controls label {
+font-weight: 600;
+}
+.appbar-demo-page ::deep .showcase-position-controls select {
+max-width: 100%; min-height: 38px; padding-inline: 8px 28px; border: 1px solid var(--color-sf-border, #aeb4bd); border-radius: 6px; background: var(--color-sf-content-bg-color, #fff); color: inherit; font: inherit; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px); background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+.appbar-demo-page ::deep .showcase-position-frame {
+position: relative; display: flex; flex-direction: column; height: 340px; overflow: auto; scrollbar-gutter: stable; border: 1px solid var(--color-sf-border, #d6d9df); border-radius: 12px; background: var(--color-sf-content-bg-color, #fff); box-shadow: 0 8px 24px rgba(31, 41, 55, 0.1); transform: translateZ(0);
+}
+.appbar-demo-page ::deep .showcase-position-fixed-spacer {
+flex: 0 0 56px;
+}
+.appbar-demo-page ::deep .showcase-position-content {
+display: grid; order: 0; gap: 14px; padding: 16px;
+}
+.appbar-demo-page ::deep .showcase-position-frame-fixed .showcase-position-content {
+flex: 1 1 auto; min-height: 0; overflow: auto;
+}
+.appbar-demo-page ::deep .showcase-position-frame > footer {
+order: 1;
+}
+.appbar-demo-page ::deep .showcase-position-frame-fixed.showcase-position-frame-bottom .showcase-position-fixed-spacer {
+order: 2;
+}
+.appbar-demo-page ::deep .showcase-position-content > p {
+margin-top: 0;
+}
+.appbar-demo-page ::deep .showcase-position-grid {
+display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.appbar-demo-page ::deep .showcase-position-hero {
+position: relative; display: flex; height: auto; min-height: 144px; flex-direction: column; justify-content: center; overflow: hidden; padding: 16px; border-radius: 12px; color: #fff; background: linear-gradient(105deg, #5657d9 0%, #a362e8 64%, #cb8be8 100%);
+}
+.appbar-demo-page ::deep .showcase-position-hero::after {
+position: absolute; inset: 0 0 0 auto; width: 48%; content: ""; background: linear-gradient(145deg, #f3c6ed 0 30%, #8e7ae9 30% 54%, #3227b8 54%); clip-path: polygon(0 100%, 30% 48%, 47% 68%, 72% 24%, 100% 100%); opacity: 0.9;
+}
+.appbar-demo-page ::deep .showcase-position-eyebrow {
+position: relative; z-index: 1; font-size: .68rem; font-weight: 700; letter-spacing: .12em; opacity: .8;
+}
+.appbar-demo-page ::deep .showcase-position-hero h3,
+.appbar-demo-page ::deep .showcase-position-hero p {
+position: relative; z-index: 1; margin: 3px 0 0; color: #fff;
+}
+.appbar-demo-page ::deep .showcase-position-hero h3 {
+font-size: 1.25rem;
+}
+.appbar-demo-page ::deep .showcase-position-hero p {
+font-size: .85rem; opacity: .88;
+}
+.appbar-demo-page ::deep .showcase-position-grid article {
+display: flex; min-width: 0; align-items: center; gap: 12px; padding: 12px; border: 1px solid rgba(86, 87, 217, 0.18); border-radius: 10px; background: linear-gradient(135deg, rgba(86, 87, 217, 0.16), rgba(203, 139, 232, 0.22)); box-shadow: 0 6px 16px rgba(86, 87, 217, 0.08);
+}
+.appbar-demo-page ::deep .showcase-position-card-icon {
+display: grid; flex: 0 0 52px; width: 52px; height: 52px; place-items: center; border: 1px solid rgba(255, 255, 255, 0.62); border-radius: 10px; background: linear-gradient(135deg, #dcdcff, #b4aef0); color: #5045d8; font-size: 18px; box-shadow: 0 4px 10px rgba(80, 69, 216, 0.12);
+}
+.appbar-demo-page ::deep .showcase-position-grid article > div {
+flex: 1 1 0; min-width: 0;
+}
+.appbar-demo-page ::deep .showcase-position-grid h4,
+.appbar-demo-page ::deep .showcase-position-grid p {
+margin: 0;
+}
+.appbar-demo-page ::deep .showcase-position-grid h4 {
+font-size: 1rem; line-height: 1.3;
+}
+.appbar-demo-page ::deep .showcase-position-grid p {
+margin-top: 4px; color: var(--color-sf-text-color-secondary, #5f6368); font-size: .85rem;
+}
+@media (max-width: 640px) {
+    .appbar-demo-page ::deep .showcase-position-grid {
+grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.appbar-demo-page ::deep .appbar-showcase-demo {
+width: 100%;
+}
+.appbar-demo-page ::deep .showcase-scroll-demo {
+display: grid; gap: 12px; container-type: inline-size;
+}
+.appbar-demo-page ::deep .showcase-scroll-layout {
+position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+}
+.appbar-demo-page ::deep .showcase-scroll-area {
+position: relative; height: 480px; overflow-x: hidden; overflow-y: auto; border: 1px solid var(--color-sf-border, #d6d9df); border-radius: 12px; background: var(--color-sf-content-bg-color, #fff);
+}
+.appbar-demo-page ::deep .showcase-scroll-top-anchor {
+position: absolute; inset-block-start: 0; inset-inline-start: 0;
+}
+.appbar-demo-page ::deep .showcase-scroll-content {
+display: grid; gap: 16px; padding: 16px;
+}
+.appbar-demo-page ::deep .showcase-scroll-hero {
+position: relative; display: flex; min-height: 156px; flex-direction: column; justify-content: center; overflow: hidden; padding: 24px; border-radius: 12px; color: #fff; background: linear-gradient(105deg, #5657d9 0%, #a362e8 64%, #cb8be8 100%);
+}
+.appbar-demo-page ::deep .showcase-scroll-hero::after {
+position: absolute; inset: 0 0 0 auto; width: 48%; content: ""; background: linear-gradient(145deg, #f3c6ed 0 30%, #8e7ae9 30% 54%, #3227b8 54%); clip-path: polygon(0 100%, 30% 48%, 47% 68%, 72% 24%, 100% 100%); opacity: 0.9;
+}
+.appbar-demo-page ::deep .showcase-scroll-demo .showcase-scroll-hero h3,
+.appbar-demo-page ::deep .showcase-scroll-demo .showcase-scroll-hero p {
+position: relative; z-index: 1; max-width: 62%; margin: 0; color: #fff;
+}
+.appbar-demo-page ::deep .showcase-scroll-hero h3 {
+font-size: 1.5rem;
+}
+.appbar-demo-page ::deep .showcase-scroll-hero p {
+margin-top: 6px;
+}
+.appbar-demo-page ::deep .showcase-scroll-cards {
+display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.appbar-demo-page ::deep .showcase-scroll-card {
+display: flex; min-width: 0; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--color-sf-border, #d6d9df); border-radius: 10px; background: var(--color-sf-content-bg-color, #fff);
+}
+.appbar-demo-page ::deep .showcase-scroll-card-icon {
+display: grid; flex: 0 0 52px; width: 52px; height: 52px; place-items: center; border-radius: 10px; background: #e8e7ff; color: #5045d8; font-size: 18px;
+}
+.appbar-demo-page ::deep .showcase-scroll-card > div {
+flex: 1 1 0; min-width: 0;
+}
+.appbar-demo-page ::deep .showcase-scroll-card h4,
+.appbar-demo-page ::deep .showcase-scroll-card p {
+margin: 0;
+}
+.appbar-demo-page ::deep .showcase-scroll-card h4 {
+font-size: 1rem; line-height: 1.3;
+}
+.appbar-demo-page ::deep .showcase-scroll-card p {
+margin-top: 4px; color: var(--color-sf-text-color-secondary, #5f6368); font-size: 0.85rem;
+}
+.appbar-demo-page ::deep .showcase-scroll-row {
+display: flex; align-items: center; gap: 14px; padding: 8px 0 14px; border-bottom: 1px solid var(--color-sf-border, #d6d9df);
+}
+.appbar-demo-page ::deep .showcase-scroll-row > div {
+display: grid; flex: 1; gap: 8px;
+}
+.appbar-demo-page ::deep .showcase-scroll-image {
+flex: 0 0 64px; height: 58px; border-radius: 8px; background: linear-gradient(145deg, #dedbff, #b3b0f3);
+}
+.appbar-demo-page ::deep .showcase-scroll-line {
+display: block; width: 78%; height: 10px; border-radius: 8px; background: #c1c8e5;
+}
+.appbar-demo-page ::deep .showcase-scroll-line.short {
+width: 48%;
+}
+.appbar-demo-page ::deep .showcase-scroll-config {
+display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--color-sf-border, #d6d9df); border-radius: 12px; background: var(--color-sf-content-bg-color, #fff);
+}
+.appbar-demo-page ::deep .showcase-scroll-config h3 {
+margin: 0; font-size: 1.05rem;
+}
+.appbar-demo-page ::deep .showcase-scroll-config-controls,
+.appbar-demo-page ::deep .showcase-configurable-dashboard .showcase-control-row {
+display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem;
+}
+.appbar-demo-page ::deep .showcase-scroll-config label,
+.appbar-demo-page ::deep .showcase-configurable-dashboard .showcase-control-row label {
+display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.appbar-demo-page ::deep .showcase-scroll-config input,
+.appbar-demo-page ::deep .showcase-configurable-dashboard .showcase-control-row input {
+width: 18px; height: 18px; margin: 0; accent-color: var(--color-sf-primary, #0b57d0);
+}
+.appbar-demo-page ::deep .e-btn.showcase-scroll-back-top {
+display: grid; width: 52px; min-width: 52px; height: 52px; justify-self: end; place-items: center; margin-top: 4px; padding: 0; border: 0; border-radius: 50%; background: #e4e4e4; color: #202124; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.appbar-demo-page ::deep .e-btn.showcase-scroll-back-top:hover {
+background: #d9d9d9; color: #202124;
+}
+.appbar-demo-page ::deep .e-btn.showcase-scroll-back-top:focus-visible {
+outline: 3px solid #202124; outline-offset: 3px;
+}
+@container (max-width: 800px) {
+    .appbar-demo-page ::deep .showcase-scroll-back-top {
+width: 48px; height: 48px; font-size: 1.5rem;
+    }
+}
+@container (max-width: 480px) {
+    .appbar-demo-page ::deep .showcase-scroll-cards {
+grid-template-columns: minmax(0, 1fr);
+    }
+    .appbar-demo-page ::deep .showcase-scroll-hero h3,
+    .appbar-demo-page ::deep .showcase-scroll-hero p {
+max-width: 72%;
+    }
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo {
+    --page: #11151b;
+    --surface: #191e26;
+    --raised: #222a35;
+    --border: #343c48;
+    --text: #f0f3f8;
+    --muted: #a9b2c0;
+    --accent: #a9c8ff;
+    --toolbar: #202630;
+    container: workspace / inline-size;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--page);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo[data-theme="light"] {
+    --page: #f5f7fb;
+    --surface: #fff;
+    --raised: #eef2f8;
+    --border: #d7dce5;
+    --text: #202b3a;
+    --muted: #59677a;
+    --accent: #2459a6;
+    --toolbar: #e7edf6;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo button,
+.appbar-demo-page ::deep .workspace-showcase-demo input {
+    font: inherit;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo button {
+    cursor: pointer;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo [hidden] {
+    display: none !important;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar.e-appbar.e-primary {
+    --e-appbar-bg: var(--toolbar);
+    --e-appbar-color: var(--text);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-appbar-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-appbar-leading {
+    min-width: 0;
+}
+
+.appbar-demo-page ::deep .workspace-brand,
+.appbar-demo-page ::deep .toolbar-actions {
+    display: flex;
+    align-items: center;
+}
+
+.appbar-demo-page ::deep .workspace-brand {
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.appbar-demo-page ::deep .workspace-brand strong {
+    font-size: 15px;
+}
+
+.appbar-demo-page ::deep .avatar {
+    display: inline-flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: #17243b;
+    background: #a9c8ff;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.appbar-demo-page ::deep .toolbar-actions {
+    flex: 1 1 650px;
+    gap: 8px;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.appbar-demo-page ::deep .icon-button,
+.appbar-demo-page ::deep .action-button,
+.appbar-demo-page ::deep .avatar {
+    min-height: 36px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.appbar-demo-page ::deep .icon-button {
+    position: relative;
+    width: 36px;
+    flex: 0 0 36px;
+    font-size: 17px;
+}
+
+.appbar-demo-page ::deep .icon-button:hover,
+.appbar-demo-page ::deep .action-button:hover {
+    background: var(--raised);
+}
+
+.appbar-demo-page ::deep .action-button {
+    padding: 0 11px;
+    white-space: nowrap;
+}
+
+.appbar-demo-page ::deep .new-button {
+    color: #17243b;
+    background: #a9c8ff;
+    font-weight: 650;
+}
+
+.appbar-demo-page ::deep .new-button:hover {
+    color: #17243b;
+    background: #d3e2ff;
+}
+
+.appbar-demo-page ::deep .notification-count {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    place-items: center;
+    padding: 0 3px;
+    color: #fff;
+    background: #c74646;
+    border-radius: 9px;
+    font-size: 10px;
+}
+
+.appbar-demo-page ::deep .avatar {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    background: #6656a8;
+    border-radius: 50%;
+}
+
+.appbar-demo-page ::deep .notification-control {
+    position: relative;
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+}
+
+.appbar-demo-page ::deep .notification-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.appbar-demo-page ::deep .notification-popup {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(300px, calc(100vw - 32px));
+    max-height: min(360px, calc(100vh - 120px));
+    overflow: auto;
+    padding: 14px 16px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+}
+
+.appbar-demo-page ::deep .notification-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .notification-popup-title {
+    margin: 0;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.appbar-demo-page ::deep .notification-popup-close {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    font-size: 20px;
+}
+
+.appbar-demo-page ::deep .notification-popup-close:hover {
+    background: var(--raised);
+}
+
+.appbar-demo-page ::deep .notification-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.appbar-demo-page ::deep .notification-item {
+    display: flex;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .notification-item > span:last-child {
+    min-width: 0;
+}
+
+.appbar-demo-page ::deep .notification-item strong,
+.appbar-demo-page ::deep .notification-item small {
+    display: block;
+}
+
+.appbar-demo-page ::deep .notification-item strong {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.appbar-demo-page ::deep .notification-item small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.appbar-demo-page ::deep .notification-empty {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.appbar-demo-page ::deep .workspace-layout {
+    min-width: 0;
+    min-height: 360px;
+}
+
+.appbar-demo-page ::deep .workspace-layout .e-sidebar-container {
+    min-height: 360px;
+}
+
+.appbar-demo-page ::deep .workspace-layout .e-sidebar {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.appbar-demo-page ::deep .navigation-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 100%;
+    padding: 8px 0;
+}
+
+.appbar-demo-page ::deep .navigation-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.appbar-demo-page ::deep .navigation-item {
+    padding: 8px 10px;
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 12px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.appbar-demo-page ::deep .navigation-item:hover {
+    color: var(--accent);
+    background: var(--raised);
+}
+
+.appbar-demo-page ::deep .rail-label,
+.appbar-demo-page ::deep .section-heading p {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.appbar-demo-page ::deep .workspace-target {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    min-width: 0;
+    min-height: 360px;
+    color: var(--text);
+}
+
+.appbar-demo-page ::deep .component-area {
+    min-width: 0;
+    padding: 26px 28px;
+}
+
+.appbar-demo-page ::deep .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.appbar-demo-page ::deep .section-heading p {
+    margin: 0 0 6px;
+}
+
+.appbar-demo-page ::deep .section-heading h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: 23px;
+}
+
+.appbar-demo-page ::deep .section-heading > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.appbar-demo-page ::deep .component-list,
+.appbar-demo-page ::deep .activity-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.appbar-demo-page ::deep .component-list {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.appbar-demo-page ::deep .component-row {
+    display: grid;
+    grid-template-columns: 34px minmax(100px, 1fr) minmax(100px, 1.2fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .component-row:last-child {
+    border-bottom: 0;
+}
+
+.appbar-demo-page ::deep .component-icon,
+.appbar-demo-page ::deep .activity-mark {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: var(--accent);
+    background: var(--raised);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.appbar-demo-page ::deep .component-name {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.appbar-demo-page ::deep .component-description,
+.appbar-demo-page ::deep .component-status {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.appbar-demo-page ::deep .component-status {
+    padding: 4px 8px;
+    color: #77d8a2;
+    background: color-mix(in srgb, #20995a 15%, transparent);
+    border-radius: 20px;
+}
+
+.appbar-demo-page ::deep .empty-state {
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.appbar-demo-page ::deep .activities-panel {
+    min-width: 0;
+    padding: 22px 18px;
+    color: var(--text);
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.appbar-demo-page ::deep .panel-heading h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.appbar-demo-page ::deep .panel-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.appbar-demo-page ::deep .panel-close {
+    color: var(--muted);
+    background: none;
+    border: 0;
+    font-size: 20px;
+}
+
+.appbar-demo-page ::deep .activity-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 18px 0 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .activity-tabs button,
+.appbar-demo-page ::deep .mark-read-button {
+    padding: 6px 9px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.appbar-demo-page ::deep .activity-tabs button.is-selected {
+    color: var(--accent);
+    background: var(--raised);
+}
+
+.appbar-demo-page ::deep .activity-item {
+    display: flex;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.appbar-demo-page ::deep .activity-item > span:last-child {
+    min-width: 0;
+}
+
+.appbar-demo-page ::deep .activity-item strong,
+.appbar-demo-page ::deep .activity-item small {
+    display: block;
+}
+
+.appbar-demo-page ::deep .activity-item strong {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.appbar-demo-page ::deep .activity-item small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.appbar-demo-page ::deep .activity-item.is-unread .activity-mark {
+    color: #17243b;
+    background: #a9c8ff;
+}
+
+.appbar-demo-page ::deep .mark-read-button {
+    margin-top: 12px;
+    color: var(--accent);
+    border-color: var(--border);
+}
+
+@container workspace (max-width: 900px) {
+    .appbar-demo-page ::deep .workspace-target {
+        grid-template-columns: minmax(0, 1fr) 270px;
+    }
+
+    .appbar-demo-page ::deep .component-area {
+        padding: 22px 18px;
+    }
+
+    .appbar-demo-page ::deep .component-row {
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+    }
+
+    .appbar-demo-page ::deep .component-description {
+        display: none;
+    }
+}
+
+@container workspace (max-width: 620px) {
+    .appbar-demo-page ::deep .workspace-toolbar {
+        padding: 8px;
+    }
+
+    .appbar-demo-page ::deep .workspace-toolbar .e-appbar-content {
+        gap: 7px;
+    }
+
+    .appbar-demo-page ::deep .workspace-brand {
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .appbar-demo-page ::deep .workspace-brand strong {
+        max-width: 105px;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 13px;
+        text-overflow: ellipsis;
+    }
+
+    .appbar-demo-page ::deep .toolbar-actions {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+        .appbar-demo-page ::deep .workspace-toolbar .appbar-search-box {
+        order: -1;
+    }
+
+    .appbar-demo-page ::deep .action-button {
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+
+    .appbar-demo-page ::deep .workspace-target {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .appbar-demo-page ::deep .component-area {
+        padding: 18px 10px;
+    }
+
+    .appbar-demo-page ::deep .activities-panel {
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .appbar-demo-page ::deep .component-row {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 12px 9px;
+    }
+
+    .appbar-demo-page ::deep .component-status {
+        padding: 3px 6px;
+    }
+
+    .appbar-demo-page ::deep .component-name {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .appbar-demo-page ::deep .activity-tabs button {
+        padding-inline: 5px;
+    }
+}
+
+@container workspace (max-width: 220px) {
+    .appbar-demo-page ::deep .workspace-brand strong {
+        display: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .appbar-demo-page ::deep .workspace-showcase-demo {
+        --workspace-high-contrast-text: CanvasText;
+        color: var(--workspace-high-contrast-text);
+        background: Canvas;
+        border-color: CanvasText;
+    }
+
+    .appbar-demo-page ::deep .workspace-toolbar.e-appbar.e-primary {
+        --e-appbar-bg: ButtonFace;
+        --e-appbar-color: ButtonText;
+        border-bottom: 1px solid CanvasText;
+    }
+
+    .appbar-demo-page ::deep .workspace-showcase-demo button,
+    .appbar-demo-page ::deep .workspace-showcase-demo .appbar-search-box .e-input-group,
+    .appbar-demo-page ::deep .workspace-showcase-demo .appbar-search-box .e-input-group input,
+    .appbar-demo-page ::deep .workspace-showcase-demo .notification-popup {
+        color: ButtonText;
+        background: ButtonFace;
+        border-color: ButtonText;
+    }
+
+    .appbar-demo-page ::deep .workspace-showcase-demo button:hover,
+    .appbar-demo-page ::deep .workspace-showcase-demo .activity-tabs button.is-selected {
+        color: CanvasText;
+        background: Canvas;
+        border-color: Highlight;
+    }
+
+    .appbar-demo-page ::deep .workspace-showcase-demo :focus-visible {
+        outline-color: Highlight;
+    }
+
+    .appbar-demo-page ::deep .component-list,
+    .appbar-demo-page ::deep .activities-panel,
+    .appbar-demo-page ::deep .navigation-rail {
+        color: CanvasText;
+        background: Canvas;
+        border-color: CanvasText;
+    }
+
+    .appbar-demo-page ::deep .workspace-showcase-demo .component-icon,
+    .appbar-demo-page ::deep .workspace-showcase-demo .activity-mark,
+    .appbar-demo-page ::deep .workspace-showcase-demo .activity-item.is-unread .activity-mark {
+        color: CanvasText;
+        background: Canvas;
+        border: 1px solid CanvasText;
+    }
+}

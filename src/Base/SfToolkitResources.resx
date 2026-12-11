@@ -318,6 +318,15 @@
   <data name="Toolbar_ScrollEnd" xml:space="preserve">
     <value>Scroll to end</value>
   </data>
+  <data name="AppBar_More" xml:space="preserve">
+    <value>More actions</value>
+  </data>
+  <data name="AppBar_Actions" xml:space="preserve">
+    <value>AppBar actions</value>
+  </data>
+  <data name="AppBar_Action" xml:space="preserve">
+    <value>AppBar action</value>
+  </data>
   <data name="Chip_Remove" xml:space="preserve">
     <value>Remove {0}</value>
   </data>
@@ -335,5 +344,8 @@
   </data>
   <data name="Sidebar_Closed" xml:space="preserve">
     <value>Sidebar closed</value>
+  </data>
+  <data name="AppBar_Back" xml:space="preserve">
+    <value>Back</value>
   </data>
 </root>

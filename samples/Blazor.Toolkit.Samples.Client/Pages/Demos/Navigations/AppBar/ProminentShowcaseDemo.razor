@@ -1,0 +1,50 @@
+<div class="appbar-showcase-demo showcase-prominent-dashboard">
+    <SfAppBar CssClass="showcase-prominent-appbar"
+              Mode="AppBarMode.Prominent"
+              WrapContent="true"
+              Color="AppBarColor.Primary">
+        <LeadingContent>
+            <div class="showcase-prominent-toolbar">
+                <span class="sb-icons e-menu showcase-static-icon" role="img" aria-label="Menu" data-testid="prominent-menu"></span>
+                <span class="showcase-prominent-brand">
+                    <strong>Syncfusion</strong>
+                </span>
+            </div>
+        </LeadingContent>
+        <ChildContent>
+            <AppBarSpacer />
+            <AppBarSearchBox Placeholder="Workspace search" AriaLabel="Search workspace" Width="170px" />
+            <span class="sb-icons e-notes showcase-static-icon showcase-static-activity" role="img" aria-label="Notifications" data-testid="prominent-notifications"></span>
+            <span class="sb-icons e-user showcase-static-icon showcase-static-activity" role="img" aria-label="Profile" data-testid="prominent-profile"></span>
+            <div class="showcase-prominent-toolbar-rule" role="separator" aria-orientation="horizontal"></div>
+
+            <section class="showcase-prominent-overview" aria-labelledby="prominent-workspace-title">
+                <div class="showcase-prominent-copy">
+                    <h2 id="prominent-workspace-title">AI Dashboard Workspace</h2>
+                    <p>Manage enterprise productivity with powerful Blazor components.</p>
+                    <SfButton CssClass="showcase-prominent-report e-inherit">View reports</SfButton>
+                </div>
+            </section>
+
+            <section class="showcase-prominent-metrics" role="group" aria-label="Workspace summary">
+                <article>
+                    <span class="showcase-prominent-metric-icon sb-icons e-user" aria-hidden="true"></span>
+                    <div><span class="showcase-prominent-metric-label">Active users</span><strong>1,248</strong><small class="status-up"><span class="sb-icons e-arrow-up" aria-hidden="true"></span> 12.5%</small></div>
+                </article>
+                <article>
+                    <span class="showcase-prominent-metric-icon sb-icons e-folder" aria-hidden="true"></span>
+                    <div><span class="showcase-prominent-metric-label">Projects</span><strong>342</strong><small class="status-up"><span class="sb-icons e-arrow-up" aria-hidden="true"></span> 8.2%</small></div>
+                </article>
+                <article>
+                    <span class="showcase-prominent-metric-icon sb-icons e-check" aria-hidden="true"></span>
+                    <div><span class="showcase-prominent-metric-label">System uptime</span><strong>98.7%</strong><small class="status-up">Healthy</small></div>
+                </article>
+                <article>
+                    <span class="showcase-prominent-metric-icon sb-icons e-people" aria-hidden="true"></span>
+                    <div><span class="showcase-prominent-metric-label">Teams</span><strong>24</strong><small>3 added this month</small></div>
+                </article>
+            </section>
+        </ChildContent>
+    </SfAppBar>
+</div>
+
