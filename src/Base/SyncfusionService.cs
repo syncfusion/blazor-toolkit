@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using Syncfusion.Blazor.Toolkit.Internal;
 
 namespace Syncfusion.Blazor.Toolkit
 {
@@ -45,6 +46,7 @@ namespace Syncfusion.Blazor.Toolkit
                 return factory.Create("Base.SfToolkitResources", typeof(SyncfusionBlazorToolkit).Assembly.GetName().Name!);
             });
             _ = services.AddScoped<SyncfusionBlazorToolkitService>();
+            _ = services.AddScoped<ListDragCoordinator>();
             if (configure is not null)
             {
                 _ = services.Configure(configure);

@@ -1,0 +1,9 @@
+@page "/list/themes"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-themes" SelectionMode="ListSelectionMode.Single" DataSource="_items" Density="ListDensity.Dense" AriaLabel="Theme list" />
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta"];
+}

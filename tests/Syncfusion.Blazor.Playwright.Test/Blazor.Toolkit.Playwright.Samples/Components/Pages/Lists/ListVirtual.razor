@@ -1,0 +1,9 @@
+@page "/list/virtual"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-virtual" EnableVirtualization="true" Height="200px" SelectionMode="ListSelectionMode.Single" DataSource="_items" AriaLabel="Virtual list" />
+<ListTestReady data-count="@_items.Length" />
+
+@code {
+    private readonly string[] _items = Enumerable.Range(0, 1000).Select(index => "Item " + index).ToArray();
+}

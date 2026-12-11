@@ -201,6 +201,10 @@
         {
             new("Card", "layout/card", "ci-card", "e-box"),
         }),
+        new("Lists",      "Selectable, checkable, and expandable lists", "e-list-view", "e-list-view", new List<ComponentItem>
+        {
+            new("List", "lists/list", "ci-list", "e-list-view"),
+        }),
     };
 
     private static readonly Dictionary<string, string> IconSvgFiles = new(StringComparer.OrdinalIgnoreCase)

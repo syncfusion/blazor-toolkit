@@ -1,0 +1,125 @@
+<div class="external-drag-demo">
+    <header class="workflow-board-header">
+        <div>
+            <p class="workflow-board-eyebrow">Product engineering · Sprint 24</p>
+            <h3 id="workflow-board-title" class="workflow-board-title">Sprint workflow</h3>
+        </div>
+        <p class="workflow-board-intro">Move selected work between stages as the team makes progress.</p>
+    </header>
+
+    <div class="workflow-board" aria-labelledby="workflow-board-title">
+        <section class="workflow-column" aria-labelledby="todo-heading">
+            <div class="workflow-column-heading">
+                <h4 id="todo-heading">To do</h4>
+                <span class="workflow-column-note">Ready to start</span>
+            </div>
+            <SfList TItem="Entry"
+                    DataSource="@toDo"
+                    TextSelector="task => task.Title"
+                    ItemKey="task => task.Id"
+                    SelectionMode="ListSelectionMode.Multiple"
+                    AllowDragAndDrop="true"
+                    AriaLabelledBy="todo-heading"
+                    Dropped="args => MoveAsync(args, toDo)">
+                <ItemTemplate>
+                    <article class="workflow-task">
+                        <strong class="workflow-task-title">@context.Title</strong>
+                        <span class="workflow-task-assignee">
+                            <span class="workflow-task-avatar" aria-hidden="true">@context.Initials</span>
+                            <span>@context.Assignee</span>
+                        </span>
+                    </article>
+                </ItemTemplate>
+            </SfList>
+        </section>
+
+        <section class="workflow-column" aria-labelledby="in-progress-heading">
+            <div class="workflow-column-heading">
+                <h4 id="in-progress-heading">In progress</h4>
+                <span class="workflow-column-note">Being worked on</span>
+            </div>
+            <SfList TItem="Entry"
+                    DataSource="@inProgress"
+                    TextSelector="task => task.Title"
+                    ItemKey="task => task.Id"
+                    SelectionMode="ListSelectionMode.Multiple"
+                    AllowDragAndDrop="true"
+                    AriaLabelledBy="in-progress-heading"
+                    Dropped="args => MoveAsync(args, inProgress)">
+                <ItemTemplate>
+                    <article class="workflow-task">
+                        <strong class="workflow-task-title">@context.Title</strong>
+                        <span class="workflow-task-assignee">
+                            <span class="workflow-task-avatar" aria-hidden="true">@context.Initials</span>
+                            <span>@context.Assignee</span>
+                        </span>
+                    </article>
+                </ItemTemplate>
+            </SfList>
+        </section>
+
+        <section class="workflow-column" aria-labelledby="review-heading">
+            <div class="workflow-column-heading">
+                <h4 id="review-heading">Ready for review</h4>
+                <span class="workflow-column-note">Awaiting feedback</span>
+            </div>
+            <SfList TItem="Entry"
+                    DataSource="@readyForReview"
+                    TextSelector="task => task.Title"
+                    ItemKey="task => task.Id"
+                    SelectionMode="ListSelectionMode.Multiple"
+                    AllowDragAndDrop="true"
+                    AriaLabelledBy="review-heading"
+                    Dropped="args => MoveAsync(args, readyForReview)">
+                <ItemTemplate>
+                    <article class="workflow-task">
+                        <strong class="workflow-task-title">@context.Title</strong>
+                        <span class="workflow-task-assignee">
+                            <span class="workflow-task-avatar" aria-hidden="true">@context.Initials</span>
+                            <span>@context.Assignee</span>
+                        </span>
+                    </article>
+                </ItemTemplate>
+            </SfList>
+        </section>
+    </div>
+</div>
+
+@code {
+    private List<Entry> toDo =
+    [
+        new("todo-1", "Add request tracing to batch endpoints", "Maya Chen", "MC"),
+        new("todo-2", "Improve keyboard navigation in filters", "Jordan Lee", "JL"),
+        new("todo-3", "Document rate limits for public APIs", "Sam Rivera", "SR")
+    ];
+
+    private List<Entry> inProgress =
+    [
+        new("progress-1", "Refresh session before token expiry", "Avery Patel", "AP"),
+        new("progress-2", "Reduce dashboard query latency", "Noah Kim", "NK")
+    ];
+
+    private List<Entry> readyForReview = [];
+
+    private void MoveAsync(ListDroppedEventArgs<Entry> args, List<Entry> destination)
+    {
+        if (!args.IsExternal)
+        {
+            return;
+        }
+
+        foreach (List<Entry> source in new[] { toDo, inProgress, readyForReview })
+        {
+            source.RemoveAll(task => args.Items.Contains(task));
+        }
+
+        // The dropped keys hold the destination order; the first batch item's key marks where the batch lands.
+        int index = args.OrderedKeys.ToList().IndexOf(args.Items[0].Id);
+        destination.InsertRange(Math.Clamp(index, 0, destination.Count), args.Items);
+        toDo = [.. toDo];
+        inProgress = [.. inProgress];
+        readyForReview = [.. readyForReview];
+    }
+
+    private sealed record Entry(string Id, string Title, string Assignee, string Initials);
+}

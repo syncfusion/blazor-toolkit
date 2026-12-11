@@ -1,0 +1,238 @@
+@namespace Syncfusion.Blazor.Toolkit
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Microsoft.Extensions.Localization
+@typeparam TItem
+@inherits SfBaseComponent
+@inject IStringLocalizer Localizer
+
+@{
+    IReadOnlyList<ListRow<TItem>> visibleRows = BuildVisible();
+    List<ListGroup<ListRow<TItem>>> groups = GroupRows(visibleRows);
+}
+
+<div id="@RootId"
+     class="@RootClass"
+     style="@RootStyle"
+     role="@RootRole"
+     data-testid="list-root"
+     aria-label="@AriaLabel"
+     aria-labelledby="@AriaLabelledBy"
+     aria-disabled="@(Disabled ? "true" : null)"
+     aria-busy="@(ShowLoading ? "true" : null)"
+     aria-multiselectable="@(SelectionMode == ListSelectionMode.Multiple ? "true" : null)"
+     tabindex="-1"
+     @onkeydown="OnKeyDownAsync"
+     @onpointermove="UpdateDragPointerPositionAsync"
+     @onpointerup="OnRootPointerUp"
+     @onpointercancel="OnPointerCancel"
+     @attributes="AdditionalAttributes">
+    @if (HeaderTemplate is not null)
+    {
+         <div class="e-list-header" data-testid="list-header">@HeaderTemplate</div>
+    }
+    @if (AllowFiltering)
+    {
+         <input class="e-list-filter" data-testid="list-filter" value="@Query" placeholder="@FilterPlaceholder" aria-label="@FilterPlaceholder" @oninput="OnFilterInput" @onkeydown:stopPropagation="true" />
+    }
+    @if (ShowError)
+    {
+        <div class="e-list-error" data-testid="list-error" role="alert" aria-live="polite">
+            @if (ErrorTemplate is not null)
+            {
+                @ErrorTemplate
+            }
+            else
+            {
+                <span>@LocalizedText("List_Error", "The list could not be loaded.")</span>
+            }
+        </div>
+    }
+    else if (ShowLoading)
+    {
+        <div class="e-list-loading" data-testid="list-loading" aria-live="polite">
+            @if (LoadingTemplate is not null)
+            {
+                @LoadingTemplate
+            }
+            else
+            {
+                <span>@LocalizedText("List_Loading", "Loading")</span>
+            }
+        </div>
+    }
+    else
+    {
+        @if (visibleRows.Count == 0)
+        {
+            <div class="@(_emptyDropTarget ? "e-list-empty e-list-empty-drop-target" : "e-list-empty")" data-testid="list-empty" role="@ItemRole" aria-selected="@AriaSelected(false)" aria-disabled="true" aria-live="polite"
+                 @onpointermove="OnEmptyPointerMove"
+                 @onpointerleave="OnEmptyPointerLeave"
+                 @onpointerup="OnEmptyPointerUpAsync"
+                 @onpointerup:stopPropagation="true">
+                @if (EmptyTemplate is not null)
+                {
+                    @EmptyTemplate
+                }
+                else
+                {
+                    <span class="e-list-item">@LocalizedText("List_Empty", "No items to display.")</span>
+                }
+            </div>
+        }
+        else
+        {
+            @foreach (ListGroup<ListRow<TItem>> group in groups)
+            {
+                @if (group.Label is not null)
+                {
+                    <div class="e-list-group" role="presentation" data-testid="list-group">
+                        @if (GroupTemplate is not null)
+                        {
+                            <div role="@(HasNestedItems ? "presentation" : ItemRole)">@GroupTemplate(group.Label)</div>
+                        }
+                        else
+                        {
+                            <div class="e-list-subheader" role="@(HasNestedItems ? "presentation" : ItemRole)" data-testid="list-subheader">@group.Label</div>
+                        }
+                        @foreach (ListRow<TItem> row in group.Items)
+                        {
+                            @RowView(row)
+                        }
+                    </div>
+                }
+                else if (_virtualizationAllowed && group.Items.Count > 40)
+                {
+                    <div class="e-list-virtual" data-testid="list-virtual" data-count="@group.Items.Count" style="@VirtualStyle">
+                        <Virtualize Items="@group.Items" Context="row" ItemSize="44" OverscanCount="3">
+                            @RowView(row)
+                        </Virtualize>
+                    </div>
+                }
+                else
+                {
+                    @foreach (ListRow<TItem> row in group.Items)
+                    {
+                        @RowView(row)
+                    }
+                }
+            }
+        }
+    }
+    @if (_dragSourceKey is not null && _dragPreviewRow is not null)
+    {
+        <div class="e-list-item e-list-drag-preview" data-testid="list-drag-preview" role="presentation" aria-hidden="true" style="@DragPreviewStyle">
+            @if (ItemTemplate is not null)
+            {
+                <div class="e-list-template">@ItemTemplate(_dragPreviewRow.Item)</div>
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(_dragPreviewRow.Icon))
+                {
+                    <span class="@_dragPreviewRow.Icon" data-testid="list-icon"></span>
+                }
+                <span data-testid="list-item-text">@_dragPreviewRow.Text</span>
+            }
+            @if (_dragBatch.Count > 1)
+            {
+                <span class="e-list-drag-badge" data-testid="list-drag-badge">@_dragBatch.Count</span>
+            }
+        </div>
+    }
+    @if (FooterTemplate is not null)
+    {
+        <div class="e-list-footer" data-testid="list-footer">@FooterTemplate</div>
+    }
+</div>
+
+@code {
+    private RenderFragment<ListRow<TItem>> RowView => row => __builder =>
+    {
+        string expandKey = row.ExpandKey;
+        <div class="@ItemClass(row)"
+             role="@ItemRole"
+             data-testid="list-item"
+             data-key="@RowKey(row)"
+             style="@RowIndent(row)"
+             aria-selected="@AriaSelected(State.IsSelected(row.Item))"
+             aria-disabled="@(row.Disabled ? "true" : null)"
+             aria-expanded="@(row.HasChildren ? (row.Expanded ? "true" : "false") : null)"
+             aria-owns="@(row.HasChildren && row.Expanded ? NestedGroupId(row) : null)"
+             tabindex="@RovingTabIndex(row)"
+             @onfocus="() => OnItemFocus(row)"
+             @onclick="args => OnItemClickAsync(row, args)"
+             @onclick:stopPropagation="true"
+             @onpointerdown="args => OnPointerDown(row, args)"
+             @onpointerdown:stopPropagation="true"
+             @onpointerup="args => OnPointerUpAsync(row, args)"
+             @onpointerup:stopPropagation="true"
+             @onpointermove="args => OnPointerMoveAsync(row, args)"
+             @onpointerleave="() => OnPointerLeave(row)"
+             @onpointercancel="OnPointerCancel">
+            @if (CheckMode != ListCheckMode.None)
+            {
+                <input type="checkbox" class="e-list-checkbox" data-testid="list-checkbox" aria-label="@LocalizedText("List_Check", "Check {0}", row.Text)" aria-checked="@(row.Checked ? "true" : "false")" checked="@row.Checked" disabled="@row.Disabled" @onchange="args => OnCheckAsync(row, args)" @onchange:stopPropagation="true" @onclick:stopPropagation="true" @onkeydown="HandleCheckboxKeyDownAsync" @onkeydown:stopPropagation="true" />
+            }
+            @if (ItemTemplate is not null)
+            {
+                <div class="e-list-template"
+                     @onclick="args => OnTemplateClickAsync(row, args)"
+                     @onclick:stopPropagation="true">
+                    @ItemTemplate(row.Item)
+                </div>
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(row.Icon))
+                {
+                    <span class="@row.Icon"></span>
+                }
+                <span data-testid="list-item-text">@row.Text</span>
+            }
+            @if (row.HasChildren)
+            {
+                <button type="button" class="e-list-expand" data-testid="list-expand" aria-label="@(row.Expanded ? LocalizedText("List_Collapse", "Collapse") : LocalizedText("List_Expand", "Expand"))" aria-expanded="@(row.Expanded ? "true" : "false")" @onclick="() => OnExpandAsync(expandKey)" @onclick:stopPropagation="true"></button>
+            }
+        </div>
+        @if (row.Expanded)
+        {
+            <div id="@NestedGroupId(row)" class="e-list-nested" data-testid="list-nested" role="group" style="@NestedIndent(row)">
+                @foreach (ListRow<TItem> child in ChildrenOf(row))
+                {
+                    @RowView(child)
+                }
+            </div>
+        }
+    };
+
+    private string FilterPlaceholder => string.IsNullOrWhiteSpace(FilterBarPlaceholder)
+        ? LocalizedText("List_FilterPlaceholder", "Search")
+        : FilterBarPlaceholder;
+
+    private string LocalizedText(string key, string fallback, params object[] arguments)
+    {
+        LocalizedString localized = Localizer[key, arguments];
+        return localized.ResourceNotFound || string.IsNullOrEmpty(localized.Value)
+            ? string.Format(fallback, arguments)
+            : localized.Value;
+    }
+
+    private void OnFilterInput(ChangeEventArgs args)
+    {
+        string? next = args.Value?.ToString();
+        if (string.Equals(Query, next, StringComparison.Ordinal) && _filterVersion > 0)
+        {
+            return;
+        }
+
+        Query = next;
+        _appliedQuery = null;
+        if (QueryChanged.HasDelegate)
+        {
+            QueryChanged.InvokeAsync(next).GetAwaiter().GetResult();
+        }
+
+        RebuildWindow();
+        StateHasChanged();
+    }
+}

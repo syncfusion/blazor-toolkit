@@ -1,0 +1,81 @@
+<div class="filtering-demo">
+    <div class="sort-control-row" role="group" aria-label="Sort by name">
+        <strong>Sort by name</strong>
+        <SfButtonGroup Mode="SelectionMode.Single">
+            <Button Selected="@(sortOrder == ListSortOrder.None)"
+                    SelectedChanged="@(value => SetSortOrder(ListSortOrder.None, value))">
+                None
+            </Button>
+            <Button Selected="@(sortOrder == ListSortOrder.Ascending)"
+                    SelectedChanged="@(value => SetSortOrder(ListSortOrder.Ascending, value))">
+                Ascending
+            </Button>
+            <Button Selected="@(sortOrder == ListSortOrder.Descending)"
+                    SelectedChanged="@(value => SetSortOrder(ListSortOrder.Descending, value))">
+                Descending
+            </Button>
+        </SfButtonGroup>
+    </div>
+
+    <SfList TItem="Product"
+            DataSource="@products"
+            TextSelector="product => product.Name"
+            ItemKey="product => product.Sku"
+            AllowFiltering="true"
+            @bind-Query="query"
+            FilterBarPlaceholder="Search inventory"
+            SortOrder="@sortOrder"
+            Filtering="FilterProducts"
+            AriaLabel="Inventory">
+        <HeaderTemplate>
+            <strong>Inventory</strong>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="product-row">
+                <strong class="product-name">@context.Name</strong>
+                <span class="product-trailing">
+                    <span class="product-category">@context.Category</span>
+                    <span class="product-price">@context.Price.ToString("C")</span>
+                </span>
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+
+@code {
+    private string? query;
+    private ListSortOrder sortOrder = ListSortOrder.None;
+    private readonly Product[] products =
+    [
+        new("SKU-101", "Alpine Bottle", "Travel", 24m),
+        new("SKU-102", "Zest Tea Tin", "Pantry", 9.25m),
+        new("SKU-103", "Coffee Beans", "Pantry", 18.75m),
+        new("SKU-104", "Wool Blanket", "Travel", 68m),
+        new("SKU-105", "Tea Infuser", "Kitchen", 14m),
+        new("SKU-106", "Everyday Tote", "Travel", 32m),
+        new("SKU-107", "Ceramic Mug", "Kitchen", 16.5m)
+        
+    ];
+
+    private Task FilterProducts(ListFilteringEventArgs<Product> args)
+    {
+        string term = args.Query?.Trim() ?? string.Empty;
+        IEnumerable<Product> result = string.IsNullOrEmpty(term)
+            ? products
+            : products.Where(product =>
+                (product.Name + " " + product.Category).Contains(
+                    term, StringComparison.OrdinalIgnoreCase));
+        args.Result = result.ToArray();
+        return Task.CompletedTask;
+    }
+
+    private void SetSortOrder(ListSortOrder value, bool selected)
+    {
+        if (selected)
+        {
+            sortOrder = value;
+        }
+    }
+
+    private sealed record Product(string Sku, string Name, string Category, decimal Price);
+}

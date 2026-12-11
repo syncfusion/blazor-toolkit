@@ -1,0 +1,731 @@
+@page "/lists/list"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Lists.List
+
+<PageTitle>Blazor List Demo | Syncfusion Toolkit</PageTitle>
+
+<style>
+    .mail-folder-demo,
+    .grouped-list-demo.list-demo,
+    .nested-demo {
+        width: 350px;
+        max-width: 100%;
+    }
+
+    .playground-demo {
+        width: 100%;
+    }
+
+    .mail-folder-demo .e-list-template,
+    .filtering-demo .e-list-template,
+    .templates-demo .e-list-template,
+    .virtualization-demo .e-list-template {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .mail-folder-demo .mail-folder-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mail-folder-demo .mail-folder-name {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .mail-folder-demo .mail-folder-count {
+        flex: 0 0 auto;
+        min-width: 1.75rem;
+        margin-inline-start: auto;
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        background: var(--sf-surface-subtle, #f3f4f6);
+        color: var(--sf-text-secondary, #4b5563);
+        font-size: 0.875rem;
+        text-align: center;
+    }
+
+    .selection-demo,
+    .filtering-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .selection-demo .selection-toolbar,
+    .selection-demo .selection-actions,
+    .filtering-demo .sort-control-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .selection-demo .selection-toolbar {
+        justify-content: space-between;
+    }
+
+    .filtering-demo .sort-control-row {
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+    }
+
+    .filtering-demo .sort-control-row > strong {
+        margin-inline-end: auto;
+    }
+
+    .grouped-list-demo .e-avatar,
+    .selection-demo .e-avatar {
+        flex: 0 0 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 0.875rem;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-peach,
+    .selection-demo .e-avatar.avatar-peach {
+        color: #9a3412;
+        background-color: #fde7d6;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-blue,
+    .selection-demo .e-avatar.avatar-blue {
+        color: #1d4ed8;
+        background-color: #dbeafe;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-green,
+    .selection-demo .e-avatar.avatar-green {
+        color: #166534;
+        background-color: #dcfce7;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-purple,
+    .selection-demo .e-avatar.avatar-purple {
+        color: #6d28d9;
+        background-color: #ede9fe;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-rose,
+    .selection-demo .e-avatar.avatar-rose {
+        color: #9f1239;
+        background-color: #ffe4e6;
+    }
+
+    .grouped-list-demo .e-avatar.avatar-cyan,
+    .selection-demo .e-avatar.avatar-cyan {
+        color: #155e75;
+        background-color: #cffafe;
+    }
+
+    .grouped-list-demo .e-list-header {
+        padding: 0.875rem 1rem;
+    }
+
+    .grouped-list-demo .chat-list-title {
+        font-size: 1.125rem;
+    }
+
+    .grouped-list-demo .chat-group-heading {
+        display: block;
+        padding: 0.75rem 1rem 0.5rem;
+        color: var(--sf-text-2);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .grouped-list-demo .chat-avatar {
+        position: relative;
+        display: inline-flex;
+        flex: 0 0 3rem;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .grouped-list-demo .chat-avatar .e-avatar {
+        flex: 0 0 3rem;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .grouped-list-demo .member-details,
+    .selection-demo .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .grouped-list-demo .member-details small,
+    .selection-demo .contact-details small {
+        color: var(--sf-text-2);
+        font-size: 0.875rem;
+    }
+
+    .grouped-list-demo .chat-presence {
+        position: absolute;
+        inset-inline-end: 0;
+        bottom: 0;
+        width: 0.75rem;
+        height: 0.75rem;
+        border: 2px solid #fff;
+        border-radius: 50%;
+    }
+
+    .grouped-list-demo .presence-available {
+        background-color: #1b5e20;
+    }
+
+    .grouped-list-demo .presence-busy {
+        background-color: #b42318;
+    }
+
+    .grouped-list-demo .presence-away {
+        background-color: #9a5b00;
+    }
+
+    .grouped-list-demo .e-list-group + .e-list-group {
+        margin-block-start: 0.5rem;
+        padding-block-start: 0.5rem;
+        border-block-start: 1px solid var(--sf-border);
+    }
+
+    .filtering-demo .product-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filtering-demo .product-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .filtering-demo .product-trailing {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 0 0 auto;
+        gap: 1rem;
+        margin-inline-start: auto;
+    }
+
+    .filtering-demo .product-category {
+        color: var(--sf-text-2);
+        white-space: nowrap;
+    }
+
+    .filtering-demo .product-price {
+        min-width: 5.5rem;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .templates-demo .listing-card {
+        display: grid;
+        grid-template-columns: minmax(0, 11.25rem) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .templates-demo .listing-photo {
+        width: 11.25rem;
+        height: 7rem;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+
+    .templates-demo .listing-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .templates-demo .listing-price {
+        justify-self: end;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .templates-demo .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .drag-reorder-demo .widget-row {
+        display: grid;
+        grid-template-columns: 1.25rem 1.5rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .drag-reorder-demo .widget-drag-icon {
+        color: var(--sf-text-2);
+    }
+
+    .drag-reorder-demo .widget-icon {
+        font-size: 1.125rem;
+    }
+
+    .drag-reorder-demo .widget-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .virtualization-demo .ticket-row {
+        display: grid;
+        grid-template-columns: 6rem minmax(0, 1fr) 5rem;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .virtualization-demo .ticket-id,
+    .virtualization-demo .ticket-details,
+    .virtualization-demo .ticket-priority {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .virtualization-demo .ticket-priority {
+        text-align: right;
+    }
+
+    .external-drag-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    .external-drag-demo .workflow-board-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1.25rem;
+        border: 1px solid var(--sf-border, #d1d5db);
+        border-radius: 0.5rem;
+        background: var(--sf-surface, #fff);
+    }
+
+    .external-drag-demo .workflow-board-eyebrow {
+        margin: 0 0 0.375rem;
+        color: var(--sf-text-2, #4b5563);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .external-drag-demo .workflow-board-title {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+    .external-drag-demo .workflow-board-intro {
+        flex: 1 1 18rem;
+        max-width: 24rem;
+        margin: 0;
+        color: var(--sf-text-2, #4b5563);
+        font-size: 0.875rem;
+        text-align: right;
+    }
+
+    .external-drag-demo .workflow-board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(17rem, 1fr));
+        align-items: start;
+        gap: 1rem;
+        overflow-x: auto;
+    }
+
+    .external-drag-demo .workflow-column {
+        min-width: 0;
+        padding: 0.875rem;
+        border: 1px solid var(--sf-border, #d1d5db);
+        border-radius: 0.5rem;
+        background: var(--sf-surface-subtle, #f3f4f6);
+    }
+
+    .external-drag-demo .workflow-column-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-block-end: 0.875rem;
+    }
+
+    .external-drag-demo .workflow-column-heading h4 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .external-drag-demo .workflow-column-note {
+        color: var(--sf-text-2, #4b5563);
+        font-size: 0.75rem;
+        text-align: right;
+    }
+
+    .external-drag-demo .workflow-column .e-list-template {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .external-drag-demo .workflow-column .e-list {
+        width: 100%;
+        min-width: 0;
+        gap: 0.625rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+
+    .external-drag-demo .workflow-column .e-list-item {
+        align-items: stretch;
+        min-width: 0;
+        height: auto;
+        padding: 0;
+        background: transparent;
+    }
+
+    .external-drag-demo .workflow-column .e-list-item:not(.e-list-item-drop-target) {
+        border: 0;
+    }
+
+    .external-drag-demo .workflow-task {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        min-width: 0;
+        padding: 0.75rem;
+        border: 1px solid var(--sf-border, #d1d5db);
+        border-radius: 0.375rem;
+        background: var(--sf-surface, #fff);
+    }
+
+    .external-drag-demo .workflow-column .e-list-item:hover:not(.e-list-item-selected) .workflow-task,
+    .external-drag-demo .workflow-column .e-list-item-focused:not(.e-list-item-selected) .workflow-task,
+    .external-drag-demo .workflow-column .e-list-item:focus-visible:not(.e-list-item-selected) .workflow-task {
+        background: var(--e-list-theme-hover-bg, #f0f0f0);
+    }
+
+    .external-drag-demo .workflow-column .e-list-item-selected .workflow-task {
+        background: var(--e-list-theme-selected-bg, #e6e6e6);
+        color: var(--e-list-theme-selected-color, #242424);
+    }
+
+    .external-drag-demo .workflow-task-title {
+        display: block;
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 0.9375rem;
+        line-height: 1.4;
+    }
+
+    .external-drag-demo .workflow-task-assignee {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--sf-text-2, #4b5563);
+        font-size: 0.8125rem;
+    }
+
+    .external-drag-demo .workflow-task-avatar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 1.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: var(--sf-surface-subtle, #f3f4f6);
+        color: var(--sf-text-primary, #1f2937);
+        font-size: 0.6875rem;
+        font-weight: 600;
+    }
+
+    .playground-demo .playground-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-block-end: 1rem;
+    }
+
+    .playground-demo .playground-toolbar-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .playground-demo .playground-settings-button.e-btn {
+        flex: 0 0 2.5rem;
+    }
+
+    .playground-demo .playground-properties {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    .playground-demo .playground-preview-pane {
+        display: flex;
+        flex-direction: column;
+        min-height: 26rem;
+        margin-inline-end: 0.75rem;
+    }
+
+    .playground-demo .playground-properties-title {
+        margin: 0;
+    }
+
+    .playground-demo .playground-property-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .playground-demo .playground-property-toggle label {
+        margin: 0;
+    }
+
+    .playground-demo .playground-action-group {
+        min-width: 0;
+    }
+
+    .playground-demo .playground-action-group h4 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+    }
+
+    .playground-demo .playground-action-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .playground-demo .playground-action-row > .e-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: 0.5rem;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .playground-demo .playground-preview {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .playground-demo #list-playground-properties.e-sidebar {
+        max-width: 90vw;
+    }
+
+    @@media (max-width: 420px) {
+        .playground-demo .playground-action-row {
+            flex-wrap: wrap;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .filtering-demo .product-row {
+            flex-wrap: wrap;
+            row-gap: 0.5rem;
+        }
+
+        .filtering-demo .product-name,
+        .filtering-demo .product-trailing {
+            flex-basis: 100%;
+        }
+
+        .templates-demo .listing-card {
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+        }
+
+        .templates-demo .listing-photo {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 11.25rem;
+        }
+
+        .templates-demo .listing-details {
+            grid-column: 1;
+        }
+
+        .templates-demo .listing-price {
+            grid-column: 2;
+            align-self: start;
+        }
+    }
+
+</style>
+
+<Description>
+    <Header>
+        <h1 id="blazor-toolkit-list-component">Blazor Toolkit List Component</h1>
+    </Header>
+    <Content>
+        Present mail folders with unread counts using <code>DataSource</code> and <code>ItemTemplate</code>. Use <code>DisabledField</code> to disable Drafts while keeping each count aligned with its folder.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DefaultDemo)" SourceFile="/Pages/Demos/Lists/List/DefaultDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="selection">Selection</h2>
+    </Header>
+    <Content>
+        Choose one or multiple contacts with <code>SelectionMode</code> and bound <code>SelectedValue</code> or <code>SelectedValues</code>. Use <code>ClearSelection</code> or <code>SelectAll</code> to manage the selection programmatically.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(SelectionDemo)" SourceFile="/Pages/Demos/Lists/List/SelectionDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="checklist">Checklist</h2>
+    </Header>
+    <Content>
+        Create a travel checklist from a data source. Bind <code>CheckedValues</code> and enable independent checks with <code>CheckMode.Multiple</code>.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(ChecklistDemo)" SourceFile="/Pages/Demos/Lists/List/ChecklistDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="nested">Nested Lists</h2>
+    </Header>
+    <Content>
+        Represent a project file hierarchy with data-bound nested items using <code>ChildItemsSelector</code>.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(NestedDemo)" SourceFile="/Pages/Demos/Lists/List/NestedDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="grouped">Grouped List</h2>
+    </Header>
+    <Content>
+        Group chat contacts with <code>GroupSelector</code> and <code>GroupTemplate</code>, then use an <code>ItemTemplate</code> to show each contact's avatar and availability.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(GroupedDemo)" SourceFile="/Pages/Demos/Lists/List/GroupedDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="virtualization">Virtualization</h2>
+    </Header>
+    <Content>
+        Browse 500 support tickets with <code>EnableVirtualization</code>. Each row presents the ticket ID, issue details, and priority.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(VirtualizationDemo)" SourceFile="/Pages/Demos/Lists/List/VirtualizationDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="filtering">Search and Sort List</h2>
+    </Header>
+    <Content>
+        Search inventory by name or category, then sort products by name. This example combines the filter bar, <code>Query</code>, a custom <code>Filtering</code> callback, and <code>SortOrder</code>.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(FilteringDemo)" SourceFile="/Pages/Demos/Lists/List/FilteringDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="drag-reordering">Drag and Drop</h2>
+    </Header>
+    <Content>
+        Reorder dashboard widgets within the List by enabling <code>AllowDragAndDrop</code>. An <code>ItemTemplate</code> presents each widget's icon and supporting details.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DragReorderDemo)" SourceFile="/Pages/Demos/Lists/List/DragReorderDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="drag-between-lists">Drag and Drop Between Lists</h2>
+    </Header>
+    <Content>
+        Move one item or a selected batch between flat lists of the same item type. The page updates both collections in the <code>Dropped</code> handler, because the List never changes the bound data of another list.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(ExternalDragDropDemo)" SourceFile="/Pages/Demos/Lists/List/ExternalDragDropDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="templates">Customization</h2>
+    </Header>
+    <Content>
+        Customize accommodation rows with <code>ItemTemplate</code> and add context with <code>HeaderTemplate</code> and <code>FooterTemplate</code>. The layout organizes photos, details, ratings, and prices within each item.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(TemplatesDemo)" SourceFile="/Pages/Demos/Lists/List/TemplatesDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="playground">List Playground</h2>
+    </Header>
+    <Content>
+        Explore List settings interactively, including data updates, checkbox mode, density, disabled state, and loaded, loading, error, and empty previews.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(PlaygroundDemo)" SourceFile="/Pages/Demos/Lists/List/PlaygroundDemo.razor" IsFullWidth="true" />
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList = new RightToc.TocItem[]
+    {
+        new("selection", "Selection"),
+        new("checklist", "Checklist"),
+        new("nested", "Nested Lists"),
+        new("grouped", "Grouped List"),
+        new("virtualization", "Virtualization"),
+        new("filtering", "Search and Sort List"),
+        new("drag-reordering", "Drag and Drop"),
+        new("drag-between-lists", "Drag and Drop Between Lists"),
+        new("templates", "Customization"),
+        new("playground", "List Playground"),
+    };
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}

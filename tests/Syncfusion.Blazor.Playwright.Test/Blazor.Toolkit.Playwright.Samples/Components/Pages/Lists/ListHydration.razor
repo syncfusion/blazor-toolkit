@@ -1,0 +1,8 @@
+@page "/list/hydration"
+
+<SfList TItem="string" Id="list-hydration" SelectionMode="ListSelectionMode.None" DataSource="_items" AriaLabel="Hydration list" />
+<div id="list-ready" data-ready="true"></div>
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta"];
+}

@@ -1,0 +1,24 @@
+@page "/list/basic"
+@rendermode InteractiveServer
+
+<PageTitle>List basic</PageTitle>
+<div style="width:280px">
+    <SfList TItem="string" Id="list-basic" SelectionMode="ListSelectionMode.None" DataSource="_items" AriaLabel="Basic list">
+    </SfList>
+</div>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items =
+    [
+        "Andrew Fuller",
+        "Anne Dodsworth",
+        "Janet Leverling",
+        "Laura Callahan",
+        "Margaret Peacock",
+        "Michael Suyama",
+        "Nancy Davolio",
+        "Robert King",
+        "Steven Buchanan"
+    ];
+}

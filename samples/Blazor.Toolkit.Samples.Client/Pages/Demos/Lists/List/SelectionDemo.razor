@@ -1,0 +1,131 @@
+<div class="selection-demo list-demo">
+    <div class="selection-toolbar">
+        <SfButtonGroup Mode="SelectionMode.Single">
+            <Button Selected="@(mode == ListSelectionMode.Single)"
+                    SelectedChanged="@(value => SetMode(ListSelectionMode.Single, value))">
+                Single
+            </Button>
+            <Button Selected="@(mode == ListSelectionMode.Multiple)"
+                    SelectedChanged="@(value => SetMode(ListSelectionMode.Multiple, value))">
+                Multiple
+            </Button>
+        </SfButtonGroup>
+        <div class="selection-actions">
+            <SfButton OnClick="Clear">Clear</SfButton>
+            <SfButton OnClick="SelectAll" Disabled="@(mode != ListSelectionMode.Multiple)">Select all</SfButton>
+        </div>
+    </div>
+
+    <SfList @ref="contactsList"
+            TItem="Contact"
+            DataSource="@contacts"
+            TextSelector="contact => contact.Name"
+            ItemKey="contact => contact.Id"
+            SelectionMode="@mode"
+            SelectedValue="@selectedContact"
+            SelectedValueChanged="OnSelectedValueChanged"
+            SelectedValues="@selectedContacts"
+            SelectedValuesChanged="OnSelectedValuesChanged"
+            SelectionChanged="OnSelectionChanged"
+            AriaLabel="Chat contacts">
+        <HeaderTemplate>
+            <strong>Team contacts</strong>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="e-list-line">
+                <span class="e-avatar @context.AvatarClass" aria-hidden="true">@context.Initials</span>
+                <span class="contact-details">
+                    <strong>@context.Name</strong>
+                    <small>@context.Role</small>
+                </span>
+            </div>
+        </ItemTemplate>
+        <FooterTemplate>
+            <span class="selection-count" role="status">@selectedCount contacts selected</span>
+        </FooterTemplate>
+    </SfList>
+</div>
+
+@code {
+    private SfList<Contact>? contactsList;
+    private ListSelectionMode mode = ListSelectionMode.Single;
+    private Contact? selectedContact;
+    private IEnumerable<Contact> selectedContacts = Array.Empty<Contact>();
+    private int selectedCount;
+    private readonly Contact[] contacts =
+    [
+        new("c1", "Maya Patel", "Product designer", "avatar-peach"),
+        new("c2", "Noah Kim", "Frontend engineer", "avatar-blue"),
+        new("c3", "Amira Hassan", "Content strategist", "avatar-green"),
+        new("c4", "Leo Martin", "Customer success", "avatar-purple"),
+        new("c5", "Grace Wilson", "Product manager", "avatar-rose"),
+        new("c6", "Ethan Brooks", "Support engineer", "avatar-cyan")
+    ];
+
+    private void SetMode(ListSelectionMode next, bool selected)
+    {
+        if (!selected)
+        {
+            return;
+        }
+
+        if (next == ListSelectionMode.Single)
+        {
+            selectedContact = selectedContacts.FirstOrDefault();
+            selectedContacts = selectedContact is null ? [] : [selectedContact];
+            selectedCount = selectedContact is null ? 0 : 1;
+        }
+        else
+        {
+            selectedContacts = selectedContact is null
+                ? selectedContacts
+                : selectedContacts.Any() ? selectedContacts : [selectedContact];
+            selectedCount = selectedContacts.Count();
+        }
+
+        mode = next;
+    }
+
+    private void OnSelectedValueChanged(Contact? value)
+    {
+        selectedContact = value;
+        selectedContacts = value is null ? [] : [value];
+        selectedCount = value is null ? 0 : 1;
+    }
+
+    private void OnSelectedValuesChanged(IEnumerable<Contact>? values)
+    {
+        selectedContacts = values?.ToArray() ?? [];
+        selectedContact = selectedContacts.FirstOrDefault();
+        selectedCount = selectedContacts.Count();
+    }
+
+    private void OnSelectionChanged(ListSelectionChangedEventArgs<Contact> args)
+    {
+        selectedCount = args.SelectedItems.Count;
+    }
+
+    private void Clear()
+    {
+        contactsList?.ClearSelection();
+        selectedContact = null;
+        selectedContacts = [];
+        selectedCount = 0;
+    }
+
+    private void SelectAll()
+    {
+        contactsList?.SelectAll();
+        if (mode == ListSelectionMode.Multiple)
+        {
+            selectedContacts = contacts;
+            selectedCount = contacts.Length;
+        }
+    }
+
+    private sealed record Contact(string Id, string Name, string Role, string AvatarClass)
+    {
+        public string Initials => string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(part => part[0].ToString()));
+    }
+}

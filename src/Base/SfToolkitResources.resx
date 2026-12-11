@@ -336,4 +336,25 @@
   <data name="Sidebar_Closed" xml:space="preserve">
     <value>Sidebar closed</value>
   </data>
+  <data name="List_FilterPlaceholder" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="List_Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="List_Error" xml:space="preserve">
+    <value>The list could not be loaded.</value>
+  </data>
+  <data name="List_Empty" xml:space="preserve">
+    <value>No items to display.</value>
+  </data>
+  <data name="List_Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="List_Collapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="List_Check" xml:space="preserve">
+    <value>Check {0}</value>
+  </data>
 </root>

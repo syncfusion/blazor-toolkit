@@ -1,0 +1,36 @@
+<div class="nested-demo">
+    <SfList TItem="FileNode"
+            DataSource="_items"
+            TextSelector="item => item.Name"
+            IconSelector="item => item.Icon"
+            ChildItemsSelector="item => item.Children"
+            AriaLabel="Project files">
+        <HeaderTemplate>
+            <strong>Project files</strong>
+        </HeaderTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly FileNode[] _items =
+    [
+        new("Documents", "sb-icons e-folder-open",
+        [
+            new("Project brief.pdf", "sb-icons e-file-new"),
+            new("Meeting notes.docx", "sb-icons e-file-new"),
+            new("Release plan.xlsx", "sb-icons e-file-new")
+        ]),
+        new("Images", "sb-icons e-folder-open",
+        [
+            new("Logo.svg", "sb-icons e-file-new"),
+            new("Diagram.png", "sb-icons e-file-new")
+        ]),
+        new("Source code", "sb-icons e-folder-open",
+        [
+            new("Program.cs", "sb-icons e-file-new"),
+            new("App.razor", "sb-icons e-file-new")
+        ])
+    ];
+
+    private sealed record FileNode(string Name, string Icon, IEnumerable<FileNode>? Children = null);
+}

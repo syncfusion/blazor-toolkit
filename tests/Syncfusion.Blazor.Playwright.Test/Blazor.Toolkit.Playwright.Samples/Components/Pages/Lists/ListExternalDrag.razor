@@ -1,0 +1,65 @@
+@page "/list/external-drag"
+@rendermode InteractiveServer
+
+<PageTitle>List external drag</PageTitle>
+<div style="display:flex;gap:16px">
+    <div style="width:220px">
+        <SfList TItem="Entry" Id="list-foo" DataSource="_foo" TextSelector="e => e.Name" ItemKey="e => e.Name"
+                GroupSelector="e => e.Group" SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
+                AriaLabel="Foo" Dropped="args => Move(args, 0)" />
+    </div>
+    <div style="width:220px">
+        <SfList TItem="Entry" Id="list-bar" DataSource="_bar" TextSelector="e => e.Name" ItemKey="e => e.Name"
+                GroupSelector="e => e.Group" SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
+                AriaLabel="Bar" Dropped="args => Move(args, 1)" />
+    </div>
+    <div style="width:220px">
+        <SfList TItem="Entry" Id="list-empty" DataSource="_empty" TextSelector="e => e.Name" ItemKey="e => e.Name"
+                SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
+                AriaLabel="Empty" Dropped="args => Move(args, 2)" />
+    </div>
+    <div style="width:220px">
+        <SfList TItem="Entry" Id="list-field" DataSource="_field" TextSelector="e => e.Name" ItemKey="e => e.Name"
+                ChildItemsField="Children" AllowDragAndDrop="true" AriaLabel="Child field" />
+    </div>
+    <div style="width:220px">
+        <SfList TItem="Entry" Id="list-selector" DataSource="_selector" TextSelector="e => e.Name" ItemKey="e => e.Name"
+                ChildItemsSelector="e => e.Children" AllowDragAndDrop="true" AriaLabel="Child selector" />
+    </div>
+</div>
+<ListTestReady />
+
+@code {
+    private List<Entry> _foo = [new("F1", "G"), new("F2", "G"), new("F3", "H"), new("F4", "H")];
+    private List<Entry> _bar = [new("B1", "G"), new("B2", "H")];
+    private List<Entry> _empty = [];
+    private readonly List<Entry> _field = [new("P1", null, []), new("P2", null, null)];
+    private readonly List<Entry> _selector = [new("S1", null, []), new("S2", null, null)];
+
+    private void Move(ListDroppedEventArgs<Entry> args, int destination)
+    {
+        if (!args.IsExternal)
+        {
+            return;
+        }
+
+        _foo = [.. _foo.Where(e => !args.Items.Contains(e))];
+        _bar = [.. _bar.Where(e => !args.Items.Contains(e))];
+        _empty = [.. _empty.Where(e => !args.Items.Contains(e))];
+        List<Entry> list = destination == 0 ? _foo : destination == 1 ? _bar : _empty;
+        int index = args.OrderedKeys.ToList().IndexOf(args.Items[0].Name);
+        list.InsertRange(Math.Clamp(index, 0, list.Count), args.Items);
+        // Items take the destination group of the row they landed after.
+        Entry? before = index > 0 && index - 1 < list.Count ? list[index - 1] : null;
+        if (before is not null)
+        {
+            for (int i = 0; i < args.Items.Count; i++)
+            {
+                int position = list.IndexOf(args.Items[i]);
+                list[position] = args.Items[i] with { Group = before.Group };
+            }
+        }
+    }
+
+    public sealed record Entry(string Name, string? Group, List<Entry>? Children = null);
+}
