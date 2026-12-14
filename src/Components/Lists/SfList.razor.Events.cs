@@ -20,6 +20,16 @@ namespace Syncfusion.Blazor.Toolkit
             }
         }
 
+        private void OnItemBlur()
+        {
+            _hasItemFocus = false;
+        }
+
+        private void OnRootPointerDown(PointerEventArgs _)
+        {
+            _hasItemFocus = false;
+        }
+
         private async Task OnTemplateClickAsync(ListRow<TItem> row, MouseEventArgs args)
         {
             if (!CanActivate(row) || await IsInteractiveTemplateClickAsync(row, args).ConfigureAwait(true))
@@ -173,10 +183,15 @@ namespace Syncfusion.Blazor.Toolkit
                     {
                         if (CheckMode != ListCheckMode.None)
                         {
-                            OnCheckAsync(checkedRow, new Microsoft.AspNetCore.Components.ChangeEventArgs
+                            if (CanActivate(checkedRow))
                             {
-                                Value = !State.IsChecked(checkedRow.Item)
-                            });
+                                bool next = !State.IsChecked(checkedRow.Item);
+                                OnCheckAsync(checkedRow, new Microsoft.AspNetCore.Components.ChangeEventArgs
+                                {
+                                    Value = next
+                                });
+                                _announcement = $"{checkedRow.Text} {LocalizedText(next ? "Checked" : "Unchecked", next ? "checked" : "unchecked")}";
+                            }
                         }
                         else
                         {
@@ -224,10 +239,20 @@ namespace Syncfusion.Blazor.Toolkit
                 return;
             }
 
-            SetFocusedRow(navigationRows[next]);
+            ListRow<TItem> nextRow = navigationRows[next];
+            SetFocusedRow(nextRow);
             if (SelectionMode == ListSelectionMode.Single)
             {
-                CommitSelectionAsync(State.NextSingle(navigationRows[next].Item));
+                bool wasSelected = State.IsSelected(nextRow.Item);
+                CommitSelectionAsync(State.NextSingle(nextRow.Item));
+                if (!wasSelected && State.IsSelected(nextRow.Item))
+                {
+                    _announcement = LocalizedText(
+                        "List_ItemSelected",
+                        "{0} selected, item {1}",
+                        nextRow.Text,
+                        nextRow.Position);
+                }
             }
             else if (SelectionMode == ListSelectionMode.Multiple && shift)
             {
@@ -244,7 +269,7 @@ namespace Syncfusion.Blazor.Toolkit
                 CommitSelectionAsync(merged);
             }
 
-            _ = await InvokeListAsync("focus", RootId, RowKey(navigationRows[next])).ConfigureAwait(false);
+            _ = await InvokeListAsync("focus", RootId, RowKey(nextRow)).ConfigureAwait(false);
         }
 
         private void OnPointerDown(ListRow<TItem> row, PointerEventArgs args)
@@ -721,10 +746,21 @@ namespace Syncfusion.Blazor.Toolkit
             object? key = keys[from];
             keys.RemoveAt(from);
             keys.Insert(to, key);
-            await CommitReorderAsync(source.Item, [source.Item], target.Item, keys).ConfigureAwait(false);
+            string announcement = LocalizedText(
+                "List_ItemMoved",
+                "{0} moved to position {1} of {2}",
+                source.Text,
+                to + 1,
+                _rows.Count);
+            await CommitReorderAsync(source.Item, [source.Item], target.Item, keys, announcement).ConfigureAwait(false);
         }
 
-        private async Task CommitReorderAsync(TItem primary, IReadOnlyList<TItem> items, TItem target, List<object?> keys)
+        private async Task CommitReorderAsync(
+            TItem primary,
+            IReadOnlyList<TItem> items,
+            TItem target,
+            List<object?> keys,
+            string? announcement = null)
         {
             try
             {
@@ -748,6 +784,11 @@ namespace Syncfusion.Blazor.Toolkit
                 _displayOrder.AddRange(keys);
                 ClearDragFeedback();
                 RebuildWindow(reorderCommitted: true);
+                if (announcement is not null)
+                {
+                    _announcement = announcement;
+                }
+
                 _persistenceDirty = true;
                 StateHasChanged();
                 if (Dropped.HasDelegate)
@@ -955,8 +996,42 @@ namespace Syncfusion.Blazor.Toolkit
                 return;
             }
 
-            TItem[] next = [.. CurrentSource().Where(item => !_identity.Disabled(item))];
+            TItem[] next = [.. EnabledItemsForSelectAll()];
             _ = InvokeAsync(() => CommitSelectionAsync(next));
+        }
+
+        private IEnumerable<TItem> EnabledItemsForSelectAll()
+        {
+            Stack<(TItem Item, int Depth)> pending = new();
+            foreach (TItem item in CurrentSource().Reverse())
+            {
+                pending.Push((item, 0));
+            }
+
+            while (pending.Count > 0)
+            {
+                (TItem item, int depth) = pending.Pop();
+                if (!_identity.Disabled(item))
+                {
+                    yield return item;
+                }
+
+                if (depth >= ListIdentity<TItem>.MaximumDepth)
+                {
+                    continue;
+                }
+
+                IEnumerable<TItem>? children = _identity.Children(item);
+                if (children is null)
+                {
+                    continue;
+                }
+
+                foreach (TItem child in children.Reverse())
+                {
+                    pending.Push((child, depth + 1));
+                }
+            }
         }
 
         private IReadOnlyList<TItem> NextSelection(ListRow<TItem> row, bool shift, bool toggle)
@@ -1047,6 +1122,7 @@ namespace Syncfusion.Blazor.Toolkit
         {
             _focusedKey = KeyString(row.Key);
             _focusedRow = row;
+            _hasItemFocus = true;
             _anchorKey ??= _focusedKey;
         }
 
@@ -1239,12 +1315,48 @@ namespace Syncfusion.Blazor.Toolkit
                 _ = _expanded.Add(key);
             }
 
-            List<string> order = ReadArray(payload, "order");
+            List<object?> order = MatchStoredOrder(ReadArray(payload, "order"));
             if (order.Count > 0)
             {
                 _displayOrder.Clear();
-                _displayOrder.AddRange(order.Cast<object?>());
+                _displayOrder.AddRange(order);
                 RebuildWindow();
+            }
+        }
+
+        private List<object?> MatchStoredOrder(List<string> keys)
+        {
+            Dictionary<string, object?> sourceKeys = new(StringComparer.Ordinal);
+            AddSourceKeys(CurrentSource(), sourceKeys, 0);
+
+            List<object?> restored = [];
+            foreach (string key in keys)
+            {
+                if (sourceKeys.TryGetValue(key, out object? sourceKey))
+                {
+                    restored.Add(sourceKey);
+                }
+            }
+
+            return restored;
+        }
+
+        private void AddSourceKeys(IEnumerable<TItem> items, Dictionary<string, object?> keys, int depth)
+        {
+            if (depth > ListIdentity<TItem>.MaximumDepth)
+            {
+                return;
+            }
+
+            foreach (TItem item in items)
+            {
+                object? key = _identity.Key(item);
+                keys.TryAdd(KeyString(key), key);
+                IEnumerable<TItem>? children = _identity.Children(item);
+                if (children is not null && depth < ListIdentity<TItem>.MaximumDepth)
+                {
+                    AddSourceKeys(children, keys, depth + 1);
+                }
             }
         }
 

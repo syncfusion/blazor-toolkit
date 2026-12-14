@@ -29,6 +29,7 @@ namespace Syncfusion.Blazor.Toolkit
         private ListSelectionState<TItem>? _state;
         private string? _focusedKey;
         private ListRow<TItem>? _focusedRow;
+        private bool _hasItemFocus;
         private string? _anchorKey;
         private bool _selectionControlled;
         private bool _checkControlled;
@@ -37,6 +38,7 @@ namespace Syncfusion.Blazor.Toolkit
         private object? _selectionSource;
         private bool _initialSelectionApplied;
         private IReadOnlyList<TItem>? _checkSnapshot;
+        private string _announcement = string.Empty;
         private bool _virtualizationAllowed;
         private bool _persistenceDirty;
         private bool _persistenceKeyChanged;
@@ -51,6 +53,7 @@ namespace Syncfusion.Blazor.Toolkit
         private string? _appliedQuery;
         private ListSortOrder _appliedSort = ListSortOrder.None;
         private bool _windowInitialized;
+        private int _virtualSetSize;
         private object? _dragTargetKey;
         private bool _emptyDropTarget;
         private List<TItem> _dragBatch = [];
@@ -316,15 +319,27 @@ namespace Syncfusion.Blazor.Toolkit
             && string.IsNullOrWhiteSpace(ChildItemsField)
             && ChildItemsSelector is null;
 
-        private bool HasNestedItems => _rows.Any(row => row.HasChildren);
+        private bool HasNestedItems { get; set; }
+
+        private bool IsCheckGrid => CheckMode != ListCheckMode.None
+            && SelectionMode != ListSelectionMode.None
+            && !HasNestedItems;
 
         private string RootRole => HasNestedItems
             ? "tree"
+            : IsCheckGrid ? "grid"
             : SelectionMode == ListSelectionMode.None ? "list" : "listbox";
 
         private string ItemRole => HasNestedItems
             ? "treeitem"
             : SelectionMode == ListSelectionMode.None ? "listitem" : "option";
+
+        private string? AriaSelected(ListRow<TItem> row)
+        {
+            return IsCheckGrid
+                ? State.IsSelected(row.Item) ? "true" : "false"
+                : AriaSelected(State.IsSelected(row.Item));
+        }
 
         private string NestedGroupId(ListRow<TItem> row)
         {

@@ -9,6 +9,8 @@ namespace Syncfusion.Blazor.Toolkit.Internal
 
         public object? Key { get; } = key;
 
+        public int Position { get; set; }
+
         public int Depth { get; } = depth;
 
         public string? Group { get; } = group;

@@ -8,20 +8,24 @@
 @{
     IReadOnlyList<ListRow<TItem>> visibleRows = BuildVisible();
     List<ListGroup<ListRow<TItem>>> groups = GroupRows(visibleRows);
+    bool hasSemanticCollection = visibleRows.Count > 0 || ShowLoading || ShowError;
+    bool hasAccessibleName = !string.IsNullOrWhiteSpace(AriaLabel) || !string.IsNullOrWhiteSpace(AriaLabelledBy);
 }
 
 <div id="@RootId"
      class="@RootClass"
      style="@RootStyle"
-     role="@RootRole"
+     role="@(hasSemanticCollection ? RootRole : hasAccessibleName ? "group" : null)"
      data-testid="list-root"
-     aria-label="@AriaLabel"
-     aria-labelledby="@AriaLabelledBy"
+     aria-label="@(hasSemanticCollection || hasAccessibleName ? AriaLabel : null)"
+     aria-labelledby="@(hasSemanticCollection || hasAccessibleName ? AriaLabelledBy : null)"
      aria-disabled="@(Disabled ? "true" : null)"
      aria-busy="@(ShowLoading ? "true" : null)"
-     aria-multiselectable="@(SelectionMode == ListSelectionMode.Multiple ? "true" : null)"
+     aria-multiselectable="@(hasSemanticCollection && SelectionMode == ListSelectionMode.Multiple ? "true" : null)"
+     aria-rowcount="@(hasSemanticCollection ? VirtualRowCount() : null)"
      tabindex="-1"
      @onkeydown="OnKeyDownAsync"
+     @onpointerdown="OnRootPointerDown"
      @onpointermove="UpdateDragPointerPositionAsync"
      @onpointerup="OnRootPointerUp"
      @onpointercancel="OnPointerCancel"
@@ -64,7 +68,8 @@
     {
         @if (visibleRows.Count == 0)
         {
-            <div class="@(_emptyDropTarget ? "e-list-empty e-list-empty-drop-target" : "e-list-empty")" data-testid="list-empty" role="@ItemRole" aria-selected="@AriaSelected(false)" aria-disabled="true" aria-live="polite"
+            <div class="@(_emptyDropTarget ? "e-list-empty e-list-empty-drop-target" : "e-list-empty")" data-testid="list-empty"
+                 role="@(AllowFiltering ? null : "status")" aria-live="@(AllowFiltering ? null : "polite")"
                  @onpointermove="OnEmptyPointerMove"
                  @onpointerleave="OnEmptyPointerLeave"
                  @onpointerup="OnEmptyPointerUpAsync"
@@ -85,14 +90,34 @@
             {
                 @if (group.Label is not null)
                 {
-                    <div class="e-list-group" role="presentation" data-testid="list-group">
+                    string groupId = GroupId(group, groups);
+                    string groupLabelId = groupId + "-label";
+                    <div class="e-list-group" role="@(IsCheckGrid ? "rowgroup" : "group")" id="@groupId" aria-labelledby="@groupLabelId" data-testid="list-group">
                         @if (GroupTemplate is not null)
                         {
-                            <div role="@(HasNestedItems ? "presentation" : ItemRole)">@GroupTemplate(group.Label)</div>
+                            <div id="@groupLabelId" role="@(IsCheckGrid ? "row" : "presentation")" data-testid="list-subheader">
+                                @if (IsCheckGrid)
+                                {
+                                    <div role="columnheader">@GroupTemplate(group.Label)</div>
+                                }
+                                else
+                                {
+                                    @GroupTemplate(group.Label)
+                                }
+                            </div>
                         }
                         else
                         {
-                            <div class="e-list-subheader" role="@(HasNestedItems ? "presentation" : ItemRole)" data-testid="list-subheader">@group.Label</div>
+                            <div id="@groupLabelId" class="e-list-subheader" role="@(IsCheckGrid ? "row" : "presentation")" data-testid="list-subheader">
+                                @if (IsCheckGrid)
+                                {
+                                    <div role="columnheader">@group.Label</div>
+                                }
+                                else
+                                {
+                                    @group.Label
+                                }
+                            </div>
                         }
                         @foreach (ListRow<TItem> row in group.Items)
                         {
@@ -144,22 +169,35 @@
         <div class="e-list-footer" data-testid="list-footer">@FooterTemplate</div>
     }
 </div>
-
+@if (CheckMode != ListCheckMode.None || SelectionMode == ListSelectionMode.Single || DragEnabled)
+{
+    <span class="e-list-sr-only" data-testid="list-announcement" role="status" aria-live="polite" aria-atomic="true">@_announcement</span>
+}
+@if (AllowFiltering)
+{
+    <span class="e-list-sr-only" data-testid="filter-announcement" role="status" aria-live="polite" aria-atomic="true">
+        @(ShowItems && visibleRows.Count == 0 ? LocalizedText("List_Empty", "No items to display.") : string.Empty)
+    </span>
+}
 @code {
     private RenderFragment<ListRow<TItem>> RowView => row => __builder =>
     {
         string expandKey = row.ExpandKey;
         <div class="@ItemClass(row)"
-             role="@ItemRole"
+             role="@(IsCheckGrid ? "row" : ItemRole)"
              data-testid="list-item"
              data-key="@RowKey(row)"
              style="@RowIndent(row)"
-             aria-selected="@AriaSelected(State.IsSelected(row.Item))"
+             aria-selected="@AriaSelected(row)"
              aria-disabled="@(row.Disabled ? "true" : null)"
              aria-expanded="@(row.HasChildren ? (row.Expanded ? "true" : "false") : null)"
              aria-owns="@(row.HasChildren && row.Expanded ? NestedGroupId(row) : null)"
+             aria-posinset="@VirtualPosInSet(row)"
+             aria-setsize="@VirtualSetSize()"
+             aria-rowindex="@VirtualRowIndex(row)"
              tabindex="@RovingTabIndex(row)"
              @onfocus="() => OnItemFocus(row)"
+             @onblur="OnItemBlur"
              @onclick="args => OnItemClickAsync(row, args)"
              @onclick:stopPropagation="true"
              @onpointerdown="args => OnPointerDown(row, args)"
@@ -169,30 +207,32 @@
              @onpointermove="args => OnPointerMoveAsync(row, args)"
              @onpointerleave="() => OnPointerLeave(row)"
              @onpointercancel="OnPointerCancel">
-            @if (CheckMode != ListCheckMode.None)
-            {
-                <input type="checkbox" class="e-list-checkbox" data-testid="list-checkbox" aria-label="@LocalizedText("List_Check", "Check {0}", row.Text)" aria-checked="@(row.Checked ? "true" : "false")" checked="@row.Checked" disabled="@row.Disabled" @onchange="args => OnCheckAsync(row, args)" @onchange:stopPropagation="true" @onclick:stopPropagation="true" @onkeydown="HandleCheckboxKeyDownAsync" @onkeydown:stopPropagation="true" />
-            }
-            @if (ItemTemplate is not null)
-            {
-                <div class="e-list-template"
-                     @onclick="args => OnTemplateClickAsync(row, args)"
-                     @onclick:stopPropagation="true">
-                    @ItemTemplate(row.Item)
-                </div>
-            }
-            else
-            {
-                @if (!string.IsNullOrEmpty(row.Icon))
+            <div class="@(IsCheckGrid ? "e-list-gridcell" : "e-list-item-content")" role="@(IsCheckGrid ? "gridcell" : null)">
+                @if (CheckMode != ListCheckMode.None)
                 {
-                    <span class="@row.Icon"></span>
+                    <input type="checkbox" class="e-list-checkbox" data-testid="list-checkbox" aria-label="@LocalizedText("List_Check", "Check {0}", row.Text)" aria-checked="@(row.Checked ? "true" : "false")" checked="@row.Checked" disabled="@row.Disabled" @onchange="args => OnCheckAsync(row, args)" @onchange:stopPropagation="true" @onclick:stopPropagation="true" @onkeydown="HandleCheckboxKeyDownAsync" @onkeydown:stopPropagation="true" />
                 }
-                <span data-testid="list-item-text">@row.Text</span>
-            }
-            @if (row.HasChildren)
-            {
-                <button type="button" class="e-list-expand" data-testid="list-expand" aria-label="@(row.Expanded ? LocalizedText("List_Collapse", "Collapse") : LocalizedText("List_Expand", "Expand"))" aria-expanded="@(row.Expanded ? "true" : "false")" @onclick="() => OnExpandAsync(expandKey)" @onclick:stopPropagation="true"></button>
-            }
+                @if (ItemTemplate is not null)
+                {
+                    <div class="e-list-template"
+                         @onclick="args => OnTemplateClickAsync(row, args)"
+                         @onclick:stopPropagation="true">
+                        @ItemTemplate(row.Item)
+                    </div>
+                }
+                else
+                {
+                    @if (!string.IsNullOrEmpty(row.Icon))
+                    {
+                        <span class="@row.Icon"></span>
+                    }
+                    <span data-testid="list-item-text">@row.Text</span>
+                }
+                @if (row.HasChildren)
+                {
+                    <button type="button" class="e-list-expand" data-testid="list-expand" aria-label="@(row.Expanded ? LocalizedText("List_Collapse", "Collapse {0}", row.Text) : LocalizedText("List_Expand", "Expand {0}", row.Text))" aria-expanded="@(row.Expanded ? "true" : "false")" @onclick="() => OnExpandAsync(expandKey)" @onclick:stopPropagation="true"></button>
+                }
+            </div>
         </div>
         @if (row.Expanded)
         {

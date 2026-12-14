@@ -9,6 +9,7 @@ namespace Syncfusion.Blazor.Toolkit
         private List<ListRow<TItem>> BuildVisible()
         {
             List<ListRow<TItem>> rows = [];
+            int position = 0;
             foreach (TItem item in _window)
             {
                 ListRow<TItem> row = _identity.UsesItemIdentity
@@ -19,11 +20,14 @@ namespace Syncfusion.Blazor.Toolkit
                     continue;
                 }
 
+                row.Position = ++position;
                 rows.Add(row);
             }
 
+            _virtualSetSize = rows.Count;
             _rows.Clear();
             _rows.AddRange(rows);
+            HasNestedItems = rows.Any(row => row.HasChildren);
             _rowPathIndex.Clear();
             foreach (ListRow<TItem> row in rows)
             {
@@ -188,7 +192,7 @@ namespace Syncfusion.Blazor.Toolkit
             bool selectedNow = SelectionMode != ListSelectionMode.None && State.IsSelected(row.Item);
             string selected = selectedNow ? " e-list-item-selected" : string.Empty;
             string disabled = row.Disabled ? " e-list-item-disabled" : string.Empty;
-            string focused = row.Focused ? " e-list-item-focused" : string.Empty;
+            string focused = row.Focused && _hasItemFocus ? " e-list-item-focused" : string.Empty;
             string check = row.Checked ? " e-list-item-checked" : string.Empty;
             string level = row.Depth > 0 ? " e-list-item-level-" + row.Depth.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty;
             string dragging = _dragSourceKey is not null && _identity.KeysEqual(row.Key, _dragSourceKey) ? " e-list-item-dragging" : string.Empty;
@@ -198,11 +202,50 @@ namespace Syncfusion.Blazor.Toolkit
 
         private string VirtualStyle => string.IsNullOrWhiteSpace(Height) ? "height:240px;overflow:auto" : "height:100%;overflow:auto";
 
+        private string? VirtualPosInSet(ListRow<TItem> row)
+        {
+            return _virtualizationAllowed && !IsCheckGrid
+                ? row.Position.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : null;
+        }
+
+        private string? VirtualSetSize()
+        {
+            return _virtualizationAllowed && !IsCheckGrid
+                ? _virtualSetSize.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : null;
+        }
+
+        private string? VirtualRowIndex(ListRow<TItem> row)
+        {
+            return _virtualizationAllowed && IsCheckGrid
+                ? row.Position.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : null;
+        }
+
+        private string? VirtualRowCount()
+        {
+            return _virtualizationAllowed && IsCheckGrid
+                ? _virtualSetSize.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : null;
+        }
+
         private static string RowKey(ListRow<TItem> row)
         {
             return row.Key is string or ValueType
                 ? KeyString(row.Key)
                 : "row-" + row.Item?.GetHashCode().ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private string GroupId(ListGroup<ListRow<TItem>> group, IReadOnlyList<ListGroup<ListRow<TItem>>> groups)
+        {
+            int groupIndex = 0;
+            while (groupIndex < groups.Count && !ReferenceEquals(groups[groupIndex], group))
+            {
+                groupIndex++;
+            }
+
+            return RootId + "-group-" + groupIndex.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
 
         private static string? RowIndent(ListRow<TItem> row)
