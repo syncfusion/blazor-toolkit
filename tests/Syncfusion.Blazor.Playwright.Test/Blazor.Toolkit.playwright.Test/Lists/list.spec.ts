@@ -41,6 +41,67 @@ test.describe('List Chromium @list', () => {
     await expect(page.locator('[data-testid="list-item"]').nth(1)).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('T043 Tab-out and blank-area click clear focus styling without losing the active row', async ({ page }) => {
+    await openList(page, '/list/keyboard');
+    const root = page.locator('[data-testid="list-root"]');
+    const rows = page.locator('[data-testid="list-item"]');
+    const firstRow = rows.first();
+
+    for (let index = 0; index < 20; index++) {
+      if (await firstRow.evaluate(row => row === document.activeElement)) {
+        break;
+      }
+
+      await page.keyboard.press('Tab');
+    }
+
+    await expect(firstRow).toBeFocused();
+    await expect(firstRow).toHaveClass(/e-list-item-focused/);
+    await page.keyboard.press('Tab');
+    await expect(firstRow).not.toHaveClass(/e-list-item-focused/);
+    await expect(firstRow).toHaveAttribute('tabindex', '0');
+
+    await root.evaluate(element => { element.style.height = '500px'; });
+    await firstRow.focus();
+    await expect(firstRow).toHaveClass(/e-list-item-focused/);
+    const rootBox = await root.boundingBox();
+    if (rootBox === null) {
+      throw new Error('SfList root has no bounding box.');
+    }
+
+    await page.mouse.click(rootBox.x + rootBox.width / 2, rootBox.y + rootBox.height - 8);
+    await expect(firstRow).not.toHaveClass(/e-list-item-focused/);
+    await expect(firstRow).toHaveAttribute('tabindex', '0');
+
+    await page.keyboard.press('ArrowDown');
+    await expect(rows.nth(1)).toBeFocused();
+    await expect(rows.nth(1)).toHaveClass(/e-list-item-focused/);
+  });
+
+  test('T043 Drag reorder clears focus styling after clicking outside the list', async ({ page }) => {
+    await openList(page, '/list/drag-focus');
+    const root = page.locator('[data-testid="list-root"]');
+    const rows = root.locator('[data-testid="list-item"]');
+    const source = rows.filter({ hasText: 'A' });
+    const target = rows.filter({ hasText: 'C' });
+    const sourceBox = await source.boundingBox();
+    const targetBox = await target.boundingBox();
+    if (sourceBox === null || targetBox === null) {
+      throw new Error('SfList drag rows have no bounding boxes.');
+    }
+
+    await page.mouse.move(sourceBox.x + sourceBox.width / 2, sourceBox.y + sourceBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2, { steps: 5 });
+    await page.mouse.up();
+
+    await expect.poll(async () => rows.allTextContents()).toEqual(['B', 'C', 'A']);
+    await expect(rows.filter({ hasText: 'A' })).toHaveClass(/e-list-item-focused/);
+    await page.locator('[data-testid="outside-space"]').click({ position: { x: 20, y: 20 } });
+    await expect(rows.filter({ hasText: 'A' })).not.toHaveClass(/e-list-item-focused/);
+    await expect(rows.filter({ hasText: 'A' })).toHaveAttribute('tabindex', '0');
+  });
+
   test('P-021 Space checks focused row without scrolling and preserves checkbox behavior', async ({ page }) => {
     await openList(page, '/list/check');
     await page.evaluate(() => {

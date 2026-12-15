@@ -1351,7 +1351,7 @@ namespace Syncfusion.Blazor.Toolkit
             foreach (TItem item in items)
             {
                 object? key = _identity.Key(item);
-                keys.TryAdd(KeyString(key), key);
+                _ = keys.TryAdd(KeyString(key), key);
                 IEnumerable<TItem>? children = _identity.Children(item);
                 if (children is not null && depth < ListIdentity<TItem>.MaximumDepth)
                 {

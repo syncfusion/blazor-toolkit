@@ -1,4 +1,5 @@
 using Bunit;
+using AngleSharp.Dom;
 using Microsoft.AspNetCore.Components;
 using Xunit;
 
@@ -98,6 +99,25 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         }
 
         [Fact]
+        public void GroupTemplate_PreservesSubheaderClassAndAccessibleRelationship()
+        {
+            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+                .Add(list => list.DataSource, new[] { new Person("A", "A", false, "North", null) })
+                .Add(list => list.GroupField, nameof(Person.Group))
+                .Add(list => list.GroupTemplate, group => builder =>
+                    builder.AddContent(0, $"GROUP: {group}")));
+
+            IElement group = cut.Find("[data-testid='list-group']");
+            IElement header = cut.Find("[data-testid='list-subheader']");
+
+            Assert.Equal("group", group.GetAttribute("role"));
+            Assert.DoesNotContain("e-list-subheader", header.ClassName);
+            Assert.Equal(group.GetAttribute("aria-labelledby"), header.GetAttribute("id"));
+            Assert.Equal("presentation", header.GetAttribute("role"));
+            Assert.Contains("GROUP: North", header.TextContent);
+        }
+
+        [Fact]
         public void U024_HeaderAndFooterTemplates()
         {
             var cut = RenderComponent<SfList<string>>(parameters => parameters
@@ -126,6 +146,28 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, "One", null), new Person("B", "B", false, "One", null), new Person("C", "C", false, "Two", null) })
                 .Add(list => list.GroupField, nameof(Person.Group)));
             Assert.Equal(2, cut.FindAll("[data-testid='list-group']").Count);
+        }
+
+        [Fact]
+        public void GroupedList_ExposesNamedGroups()
+        {
+            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+                .Add(list => list.DataSource,
+                    new[] { new Person("A", "A", false, "One", null), new Person("B", "B", false, "Two", null) })
+                .Add(list => list.GroupField, nameof(Person.Group)));
+
+            var groups = cut.FindAll("[data-testid='list-group']");
+            Assert.Equal(2, groups.Count);
+            foreach (IElement group in groups)
+            {
+                string? groupId = group.GetAttribute("id");
+                string? labelId = group.GetAttribute("aria-labelledby");
+                Assert.False(string.IsNullOrWhiteSpace(groupId));
+                Assert.False(string.IsNullOrWhiteSpace(labelId));
+                Assert.Equal("group", group.GetAttribute("role"));
+                Assert.Equal(labelId, group.QuerySelector("[data-testid='list-subheader']")?.GetAttribute("id"));
+                Assert.Contains("e-list-subheader", group.QuerySelector("[data-testid='list-subheader']")?.ClassName);
+            }
         }
 
         [Fact]

@@ -137,6 +137,85 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             });
         }
 
+        [Fact]
+        public void T043_Blur_ClearsFocusedClassAndRetainsActiveTabStop()
+        {
+            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.DataSource, new[]
+                {
+                    new KeyboardRow("A"),
+                    new KeyboardRow("B")
+                }));
+
+            cut.FindAll(Item)[0].Focus();
+            cut.WaitForAssertion(() =>
+                Assert.Contains("e-list-item-focused", cut.FindAll(Item)[0].ClassName));
+
+            cut.FindAll(Item)[0].Blur();
+
+            var rows = cut.FindAll(Item);
+            Assert.DoesNotContain("e-list-item-focused", rows[0].ClassName);
+            Assert.Equal("0", rows[0].GetAttribute("tabindex"));
+            Assert.Equal("-1", rows[1].GetAttribute("tabindex"));
+        }
+
+        [Fact]
+        public async Task T043_DragReorder_BlurOfReusedRowClearsFocusedClassAndRetainsActiveTabStop()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.AllowDragAndDrop, true)
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.DataSource, new[] { "A", "B", "C" }));
+
+            cut.FindAll(Item)[0].Focus();
+            await cut.FindAll(Item)[0].TriggerEventAsync("onpointerdown",
+                new PointerEventArgs { Button = 0, ClientX = 10, ClientY = 10 });
+            await cut.FindAll(Item)[0].TriggerEventAsync("onpointermove",
+                new PointerEventArgs { ClientX = 20, ClientY = 10 });
+            await cut.FindAll(Item)[2].TriggerEventAsync("onpointerup",
+                new PointerEventArgs { Button = 0, ClientX = 30, ClientY = 10 });
+
+            cut.WaitForAssertion(() =>
+            {
+                var rows = cut.FindAll(Item);
+                Assert.Equal(new[] { "B", "C", "A" },
+                    rows.Select(row => row.QuerySelector("[data-testid='list-item-text']")?.TextContent).ToArray());
+                Assert.Contains("e-list-item-focused", rows[2].ClassName);
+                Assert.Equal("0", rows[2].GetAttribute("tabindex"));
+            });
+
+            await cut.FindAll(Item)[0].TriggerEventAsync("onblur", EventArgs.Empty);
+
+            var blurredRows = cut.FindAll(Item);
+            Assert.All(blurredRows, row => Assert.DoesNotContain("e-list-item-focused", row.ClassName));
+            Assert.Equal("0", blurredRows[2].GetAttribute("tabindex"));
+            Assert.All(blurredRows, row => Assert.Equal("false", row.GetAttribute("aria-selected")));
+        }
+
+        [Fact]
+        public void T043_BlankRootPointerDown_ClearsFocusedClassAndRetainsActiveTabStop()
+        {
+            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.DataSource, new[]
+                {
+                    new KeyboardRow("A"),
+                    new KeyboardRow("B")
+                }));
+
+            cut.FindAll(Item)[0].Focus();
+            cut.WaitForAssertion(() =>
+                Assert.Contains("e-list-item-focused", cut.FindAll(Item)[0].ClassName));
+
+            cut.Find(Root).TriggerEvent("onpointerdown", new PointerEventArgs { Button = 0 });
+
+            var rows = cut.FindAll(Item);
+            Assert.DoesNotContain("e-list-item-focused", rows[0].ClassName);
+            Assert.Equal("0", rows[0].GetAttribute("tabindex"));
+            Assert.Equal("-1", rows[1].GetAttribute("tabindex"));
+        }
+
 
 
         [Fact]
@@ -159,6 +238,80 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         }
 
         [Fact]
+        public void T020_SingleMode_ArrowNavigationAnnouncesSelectedItem()
+        {
+            var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
+            module.SetupVoid("focus", _ => true).SetVoidResult();
+            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Single)
+                .Add(list => list.DataSource, new[]
+                {
+                    new KeyboardRow("A"),
+                    new KeyboardRow("B")
+                }));
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
+
+            var announcement = cut.Find("[data-testid='list-announcement']");
+            Assert.Equal("B selected, item 2", announcement.TextContent.Trim());
+            Assert.Equal("status", announcement.GetAttribute("role"));
+            Assert.Equal("polite", announcement.GetAttribute("aria-live"));
+            Assert.Equal("true", announcement.GetAttribute("aria-atomic"));
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
+
+            Assert.Equal("A selected, item 1", announcement.TextContent.Trim());
+            Assert.Equal("false", cut.FindAll(Item)[1].GetAttribute("aria-selected"));
+            Assert.Equal("true", cut.FindAll(Item)[0].GetAttribute("aria-selected"));
+        }
+
+        [Fact]
+        public void T020_SingleMode_ArrowAtBoundaryAnnouncesNewSelection()
+        {
+            var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
+            module.SetupVoid("focus", _ => true).SetVoidResult();
+            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Single)
+                .Add(list => list.DataSource, new[] { new KeyboardRow("A") }));
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
+
+            Assert.Equal(
+                "A selected, item 1",
+                cut.Find("[data-testid='list-announcement']").TextContent.Trim());
+            Assert.Equal("true", cut.Find(Item).GetAttribute("aria-selected"));
+        }
+
+        [Fact]
+        public void T021_AltArrowReorder_AnnouncesMovedItemAndPosition()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.AllowDragAndDrop, true)
+                .Add(list => list.SelectionMode, ListSelectionMode.None)
+                .Add(list => list.DataSource, new[] { "A", "B", "C" }));
+
+            cut.FindAll(Item)[0].Focus();
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowUp", AltKey = true });
+
+            Assert.Equal(new[] { "A", "B", "C" }, cut.FindAll(Item)
+                .Select(row => row.QuerySelector("[data-testid='list-item-text']")?.TextContent ?? string.Empty)
+                .ToArray());
+            var announcement = cut.Find("[data-testid='list-announcement']");
+            Assert.Empty(announcement.TextContent.Trim());
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
+
+            Assert.Equal("A moved to position 2 of 3", announcement.TextContent.Trim());
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
+
+            Assert.Equal(new[] { "B", "C", "A" }, cut.FindAll(Item)
+                .Select(row => row.QuerySelector("[data-testid='list-item-text']")?.TextContent ?? string.Empty)
+                .ToArray());
+            Assert.Equal("A moved to position 3 of 3", announcement.TextContent.Trim());
+        }
+
+        [Fact]
         public void T020_MultipleMode_ShiftArrowDown_ExtendsSelection()
         {
             IEnumerable<KeyboardRow>? selected = null;
@@ -177,6 +330,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             Assert.Equal(2, selected?.Count());
             Assert.Equal("true", cut.FindAll(Item)[0].GetAttribute("aria-selected"));
             Assert.Equal("true", cut.FindAll(Item)[1].GetAttribute("aria-selected"));
+            Assert.Empty(cut.FindAll("[data-testid='list-announcement']"));
         }
 
         [Fact]
@@ -224,6 +378,30 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
             Assert.Null(selected);
             Assert.Equal(new[] { "A" }, checks);
+        }
+
+        [Fact]
+        public void T020_CheckMode_RowSpaceAnnouncesState_WithoutNativeCheckboxAnnouncement()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.CheckMode, ListCheckMode.Multiple)
+                .Add(list => list.DataSource, new[] { "A" }));
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = " " });
+
+            var status = Assert.Single(cut.FindAll("[role='status']"));
+            Assert.Equal("A checked", status.TextContent);
+            Assert.Contains("e-list-sr-only", status.ClassName);
+            Assert.Equal("polite", status.GetAttribute("aria-live"));
+            Assert.Equal("true", status.GetAttribute("aria-atomic"));
+
+            cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = " " });
+            Assert.Equal("A unchecked", cut.Find("[role='status']").TextContent);
+
+            var checkbox = cut.Find("[data-testid='list-checkbox']");
+            checkbox.KeyDown(new KeyboardEventArgs { Key = " " });
+            checkbox.Change(true);
+            Assert.Equal("A unchecked", cut.Find("[role='status']").TextContent);
         }
 
         [Fact]

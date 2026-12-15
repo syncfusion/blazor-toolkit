@@ -190,8 +190,8 @@
     --e-list-item-padding: 0.25rem 0.75rem;
 }
 
-.e-list-item:hover:not(.e-list-item-selected),
-::deep .e-list-item:hover:not(.e-list-item-selected) {
+.e-list-item:hover:not(.e-list-item-selected):not(.e-list-item-disabled):not(.e-disabled),
+::deep .e-list-item:hover:not(.e-list-item-selected):not(.e-list-item-disabled):not(.e-disabled) {
     background: var(--e-list-hover-bg);
     cursor: pointer;
 }
@@ -337,7 +337,47 @@
         forced-color-adjust: none;
         border-color: ButtonText;
         background: Canvas;
-        color: CanvasText;
+        color: ButtonText;
+    }
+
+    .e-list-header,
+    ::deep .e-list-header,
+    .e-list-footer,
+    ::deep .e-list-footer {
+        forced-color-adjust: none;
+        background: transparent;
+        color: ButtonText;
+        font-weight: 600;
+    }
+
+    .e-list-item,
+    ::deep .e-list-item {
+        forced-color-adjust: none;
+        color: ButtonText;
+        background: transparent;
+    }
+
+    .e-list-item:hover:not(.e-list-item-disabled):not(.e-disabled),
+    ::deep .e-list-item:hover:not(.e-list-item-disabled):not(.e-disabled) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .e-list-item:hover:not(.e-list-item-disabled):not(.e-disabled) .e-list-expand,
+    ::deep .e-list-item:hover:not(.e-list-item-disabled):not(.e-disabled) .e-list-expand {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .e-list-item-focused:not(.e-list-item-selected) .e-list-expand,
+    ::deep .e-list-item-focused:not(.e-list-item-selected) .e-list-expand,
+    .e-list-item:focus-visible:not(.e-list-item-selected) .e-list-expand,
+    ::deep .e-list-item:focus-visible:not(.e-list-item-selected) .e-list-expand {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
     }
 
     .e-list-item-selected,
@@ -345,5 +385,58 @@
         forced-color-adjust: none;
         background: Highlight;
         color: HighlightText;
+    }
+
+    .e-list-item-focused:not(.e-list-item-selected),
+    ::deep .e-list-item-focused:not(.e-list-item-selected),
+    .e-list-item:focus-visible:not(.e-list-item-selected),
+    ::deep .e-list-item:focus-visible:not(.e-list-item-selected) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .e-list-item-disabled,
+    ::deep .e-list-item-disabled,
+    .e-disabled {
+        forced-color-adjust: none;
+        color: GrayText;
+        background: transparent;
+    }
+
+    .e-list-expand:focus-visible,
+    ::deep .e-list-expand:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 1px;
+    }
+
+    .e-list-item-disabled,
+    ::deep .e-list-item-disabled,
+    .e-disabled,
+    .e-list-item-disabled:hover,
+    ::deep .e-list-item-disabled:hover,
+    .e-disabled:hover {
+        forced-color-adjust: none;
+        background: transparent !important;
+        color: GrayText;
+        cursor: default;
+    }
+
+    .e-list-filter,
+    ::deep .e-list-filter {
+        forced-color-adjust: none;
+        background: Canvas;
+        color: ButtonText;
+        border: 1px solid ButtonText;
+        outline: none;
+    }
+
+    .e-list-filter:focus,
+    .e-list-filter:focus-visible,
+    ::deep .e-list-filter:focus,
+    ::deep .e-list-filter:focus-visible {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        outline-offset: 1px;
     }
 }

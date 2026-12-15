@@ -349,12 +349,18 @@
     <value>No items to display.</value>
   </data>
   <data name="List_Expand" xml:space="preserve">
-    <value>Expand</value>
+    <value>Expand {0}</value>
   </data>
   <data name="List_Collapse" xml:space="preserve">
-    <value>Collapse</value>
+    <value>Collapse {0}</value>
   </data>
   <data name="List_Check" xml:space="preserve">
     <value>Check {0}</value>
+  </data>
+  <data name="List_ItemSelected" xml:space="preserve">
+    <value>{0} selected, item {1}</value>
+  </data>
+  <data name="List_ItemMoved" xml:space="preserve">
+    <value>{0} moved to position {1} of {2}</value>
   </data>
 </root>

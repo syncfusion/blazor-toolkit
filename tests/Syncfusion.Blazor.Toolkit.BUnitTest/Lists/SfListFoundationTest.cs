@@ -17,8 +17,30 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var cut = RenderComponent<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None));
-            Assert.NotNull(cut.Find("[data-testid='list-empty']"));
-            Assert.Equal("list", cut.Find(Root).GetAttribute("role"));
+            var empty = cut.Find("[data-testid='list-empty']");
+
+            Assert.Equal("status", empty.GetAttribute("role"));
+            Assert.Equal("polite", empty.GetAttribute("aria-live"));
+            Assert.Contains("No items to display.", empty.TextContent);
+            Assert.Null(cut.Find(Root).GetAttribute("role"));
+            Assert.DoesNotContain(
+                cut.FindAll("[role='list'], [role='listbox'], [role='tree'], [role='grid']"),
+                collection => collection.QuerySelector("[data-testid='list-empty']") is not null);
+        }
+
+        [Fact]
+        public void EmptyTemplate_RendersInsidePoliteStatusOutsideCollection()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.EmptyTemplate, builder => builder.AddContent(0, "Custom empty")));
+            var empty = cut.Find("[data-testid='list-empty']");
+
+            Assert.Equal("status", empty.GetAttribute("role"));
+            Assert.Equal("polite", empty.GetAttribute("aria-live"));
+            Assert.Equal("Custom empty", empty.TextContent);
+            Assert.DoesNotContain(
+                cut.FindAll("[role='list'], [role='listbox'], [role='tree'], [role='grid']"),
+                collection => collection.QuerySelector("[data-testid='list-empty']") is not null);
         }
 
         [Fact]
@@ -121,6 +143,25 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 .Add(list => list.Query, "be")
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" }));
             Assert.Equal("Beta", cut.Find("[data-testid='list-item-text']").TextContent);
+        }
+
+        [Fact]
+        public void U202_FilteringToNoResults_UpdatesPersistentAnnouncement()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.AllowFiltering, true)
+                .Add(list => list.SelectionMode, ListSelectionMode.None)
+                .Add(list => list.DataSource, new[] { "Apple", "Banana" }));
+            var announcement = cut.Find("[data-testid='filter-announcement']");
+
+            Assert.Empty(announcement.TextContent.Trim());
+
+            cut.Find("[data-testid='list-filter']")
+                .TriggerEvent("oninput", new ChangeEventArgs { Value = "1" });
+
+            Assert.Equal("No items to display.", announcement.TextContent.Trim());
+            Assert.Equal("No items to display.", cut.Find("[data-testid='list-empty']").TextContent.Trim());
+            Assert.Null(cut.Find("[data-testid='list-empty']").GetAttribute("role"));
         }
 
         [Fact]

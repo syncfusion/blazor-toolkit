@@ -47,6 +47,84 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         }
 
         [Fact]
+        public void T041_VirtualizedListRowsExposePositionAndSetSize()
+        {
+            var items = Enumerable.Range(0, 200).Select(index => "Item " + index).ToArray();
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.EnableVirtualization, true)
+                .Add(list => list.DataSource, items)
+                .Add(list => list.Height, "200px"));
+
+            var rows = cut.FindAll(Item);
+            Assert.NotEmpty(rows);
+            Assert.All(rows, row =>
+            {
+                Assert.NotNull(row.GetAttribute("aria-posinset"));
+                Assert.Equal("200", row.GetAttribute("aria-setsize"));
+            });
+        }
+
+        [Fact]
+        public void T041_VirtualizedGridRowsExposeRowIndexAndCountOnly()
+        {
+            var items = Enumerable.Range(0, 200).Select(index => "Item " + index).ToArray();
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.EnableVirtualization, true)
+                .Add(list => list.DataSource, items)
+                .Add(list => list.Height, "200px")
+                .Add(list => list.SelectionMode, ListSelectionMode.Single)
+                .Add(list => list.CheckMode, ListCheckMode.Multiple));
+
+            var rows = cut.FindAll(Item);
+            Assert.NotEmpty(rows);
+            Assert.Equal("200", cut.Find("[data-testid='list-root']").GetAttribute("aria-rowcount"));
+            Assert.All(rows, row =>
+            {
+                Assert.NotNull(row.GetAttribute("aria-rowindex"));
+                Assert.Null(row.GetAttribute("aria-posinset"));
+                Assert.Null(row.GetAttribute("aria-setsize"));
+            });
+        }
+
+        [Fact]
+        public void T041_NonVirtualizedRowsRemainWithoutVirtualizationMetadata()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.DataSource, new[] { "A", "B", "C" }));
+
+            Assert.All(cut.FindAll(Item), row =>
+            {
+                Assert.Null(row.GetAttribute("aria-posinset"));
+                Assert.Null(row.GetAttribute("aria-setsize"));
+                Assert.Null(row.GetAttribute("aria-rowindex"));
+            });
+        }
+
+        [Fact]
+        public async Task T041_FilteredVirtualizedRowsUseFilteredSetPositions()
+        {
+            var items = Enumerable.Range(0, 100)
+                .Select(index => index < 50 ? "Keep " + index : "Drop " + index)
+                .ToArray();
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.EnableVirtualization, true)
+                .Add(list => list.AllowFiltering, true)
+                .Add(list => list.DataSource, items)
+                .Add(list => list.Height, "200px")
+                .Add(list => list.SortOrder, ListSortOrder.Descending));
+
+            await cut.InvokeAsync(() => cut.Find("[data-testid='list-filter']").Input("Keep"));
+
+            var rows = cut.FindAll(Item);
+            Assert.NotEmpty(rows);
+            Assert.All(rows, row =>
+            {
+                Assert.NotNull(row.GetAttribute("aria-posinset"));
+                Assert.Equal("50", row.GetAttribute("aria-setsize"));
+            });
+        }
+
+        [Fact]
         public void U100_OffScreenSelectionRetained()
         {
             var items = Enumerable.Range(0, 80).Select(index => "Item " + index).ToArray();

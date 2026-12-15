@@ -18,8 +18,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ["List_Loading"] = "Chargement",
                 ["List_Error"] = "Erreur de chargement.",
                 ["List_Empty"] = "Aucun élément.",
-                ["List_Expand"] = "Développer",
-                ["List_Collapse"] = "Réduire",
+                ["List_Expand"] = "Développer {0}",
+                ["List_Collapse"] = "Réduire {0}",
                 ["List_Check"] = "Cocher {0}"
             }));
 
@@ -32,9 +32,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
             Assert.Equal("Rechercher", list.Find("[data-testid='list-filter']").GetAttribute("placeholder"));
             Assert.Equal("Cocher Parent", list.Find("[data-testid='list-checkbox']").GetAttribute("aria-label"));
-            Assert.Equal("Développer", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
+            Assert.Equal("Développer Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
             list.Find("[data-testid='list-expand']").Click();
-            Assert.Equal("Réduire", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
+            Assert.Equal("Réduire Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
             var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Chargement", loading.Find("[data-testid='list-loading']").TextContent);
@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
             Assert.Equal("Search", list.Find("[data-testid='list-filter']").GetAttribute("placeholder"));
             Assert.Equal("Check Parent", list.Find("[data-testid='list-checkbox']").GetAttribute("aria-label"));
-            Assert.Equal("Expand", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
+            Assert.Equal("Expand Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
             var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Loading", loading.Find("[data-testid='list-loading']").TextContent);
@@ -87,9 +87,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
             Assert.Equal("Search", list.Find("[data-testid='list-filter']").GetAttribute("placeholder"));
             Assert.Equal("Check Parent", list.Find("[data-testid='list-checkbox']").GetAttribute("aria-label"));
-            Assert.Equal("Expand", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
+            Assert.Equal("Expand Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
             list.Find("[data-testid='list-expand']").Click();
-            Assert.Equal("Collapse", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
+            Assert.Equal("Collapse Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
             var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Loading", loading.Find("[data-testid='list-loading']").TextContent);

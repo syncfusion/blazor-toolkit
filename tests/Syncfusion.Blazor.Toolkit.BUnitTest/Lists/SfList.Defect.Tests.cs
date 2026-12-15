@@ -12,6 +12,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
         public sealed record PersistenceItem(string Name);
 
+        public sealed record NumericPersistenceItem(int Id, string Name);
+
         public sealed record ScrollItem(string Name)
         {
             public override string ToString() => "ScrollItem";
@@ -53,6 +55,76 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
             Assert.NotNull(cut.Find("[data-testid='list-error']"));
             Assert.Empty(cut.FindAll("[data-testid='list-empty']"));
+        }
+
+        [Fact]
+        public void EmptyState_UsesStatusSemanticsWithoutItemRole()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple));
+
+            var empty = cut.Find("[data-testid='list-empty']");
+
+            Assert.Equal("status", empty.GetAttribute("role"));
+            Assert.Equal("polite", empty.GetAttribute("aria-live"));
+            Assert.Null(empty.GetAttribute("aria-selected"));
+            Assert.Null(empty.GetAttribute("aria-disabled"));
+        }
+
+        [Fact]
+        public void CheckMode_SingleAndMultiple_DoNotNestCheckboxInOption()
+        {
+            foreach (ListSelectionMode mode in new[]
+            {
+                ListSelectionMode.Single,
+                ListSelectionMode.Multiple
+            })
+            {
+                var cut = RenderComponent<SfList<string>>(parameters => parameters
+                    .Add(list => list.SelectionMode, mode)
+                    .Add(list => list.CheckMode, ListCheckMode.Multiple)
+                    .Add(list => list.DataSource, new[] { "A" }));
+
+                var row = cut.Find(Item);
+                Assert.Equal("grid", cut.Find("[data-testid='list-root']").GetAttribute("role"));
+                Assert.Equal("row", row.GetAttribute("role"));
+                Assert.Equal("false", row.GetAttribute("aria-selected"));
+                Assert.Equal("gridcell", row.QuerySelector(".e-list-gridcell")?.GetAttribute("role"));
+                Assert.NotNull(row.QuerySelector("[data-testid='list-checkbox']"));
+            }
+        }
+
+        [Fact]
+        public void CheckMode_None_UsesListitemWithCheckbox()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.None)
+                .Add(list => list.CheckMode, ListCheckMode.Multiple)
+                .Add(list => list.DataSource, new[] { "A" }));
+
+            var row = cut.Find(Item);
+            Assert.Equal("listitem", row.GetAttribute("role"));
+            Assert.NotNull(row.QuerySelector("[data-testid='list-checkbox']"));
+        }
+
+        [Fact]
+        public void CheckMode_GroupedUsesGridRowGroupStructure()
+        {
+            var cut = RenderComponent<SfList<string>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.CheckMode, ListCheckMode.Multiple)
+                .Add(list => list.DataSource, new[] { "A", "B" })
+                .Add(list => list.GroupSelector, item => item == "A" ? "One" : "Two"));
+
+            Assert.Equal("grid", cut.Find("[data-testid='list-root']").GetAttribute("role"));
+            Assert.Equal(2, cut.FindAll("[data-testid='list-group'][role='rowgroup']").Count);
+            Assert.All(cut.FindAll("[data-testid='list-group'] [role='columnheader']"), header =>
+                Assert.False(string.IsNullOrWhiteSpace(header.TextContent)));
+            Assert.All(cut.FindAll(Item), row =>
+            {
+                Assert.Equal("row", row.GetAttribute("role"));
+                Assert.Equal("gridcell", row.QuerySelector(".e-list-gridcell")?.GetAttribute("role"));
+            });
         }
 
         [Fact]
@@ -252,6 +324,37 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
                 var save = JSInterop.Invocations.Last(call => call.Identifier == "setLocalStorageItem");
                 Assert.Contains("\"selected\":[\"B\"]", save.Arguments[1]?.ToString());
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("SF_LIST_PERSISTENCE_INTERACTIVE", null);
+            }
+        }
+
+        [Fact]
+        public void Persistence_RestoresObjectOrderWithNumericKeys()
+        {
+            Environment.SetEnvironmentVariable("SF_LIST_PERSISTENCE_INTERACTIVE", "1");
+            try
+            {
+                var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
+                module.Setup<string?>("getLocalStorageItem", _ => true)
+                    .SetResult("{\"order\":[\"2\",\"1\"]}");
+                var cut = RenderComponent<SfList<NumericPersistenceItem>>(parameters => parameters
+                    .Add(list => list.Id, "numeric-order")
+                    .Add(list => list.EnablePersistence, true)
+                    .Add(list => list.AllowDragAndDrop, true)
+                    .Add(list => list.TextField, nameof(NumericPersistenceItem.Name))
+                    .Add(list => list.ValueField, nameof(NumericPersistenceItem.Id))
+                    .Add(list => list.DataSource, new[]
+                    {
+                        new NumericPersistenceItem(1, "A"),
+                        new NumericPersistenceItem(2, "B")
+                    }));
+
+                cut.WaitForAssertion(() =>
+                    Assert.Equal(new[] { "B", "A" },
+                        cut.FindAll("[data-testid='list-item-text']").Select(element => element.TextContent).ToArray()));
             }
             finally
             {

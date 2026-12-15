@@ -127,6 +127,63 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         }
 
         [Fact]
+        public void SelectAll_NestedSelector_SelectsEveryEnabledDescendant()
+        {
+            IReadOnlyList<NestedProbe>? selected = null;
+            var source = new[]
+            {
+                new NestedProbe("P1", false,
+                [
+                    new NestedProbe("C1", false,
+                    [
+                        new NestedProbe("G1", false, [])
+                    ]),
+                    new NestedProbe("C2", true, [])
+                ]),
+                new NestedProbe("P2", false, [])
+            };
+            var cut = RenderComponent<SfList<NestedProbe>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.DataSource, source)
+                .Add(list => list.TextSelector, item => item.Name)
+                .Add(list => list.ChildItemsSelector, item => item.Children)
+                .Add(list => list.DisabledSelector, item => item.Disabled)
+                .Add(list => list.SelectedValuesChanged, values => selected = values?.ToArray()));
+
+            cut.Instance.SelectAll();
+
+            Assert.Equal(new[] { "P1", "C1", "G1", "P2" }, selected?.Select(item => item.Name));
+            Assert.DoesNotContain(selected ?? [], item => item.Name == "C2");
+        }
+
+        [Fact]
+        public void SelectAll_NestedField_SelectsEveryEnabledDescendant()
+        {
+            IReadOnlyList<NestedProbe>? selected = null;
+            var source = new[]
+            {
+                new NestedProbe("P1", false,
+                [
+                    new NestedProbe("C1", false,
+                    [
+                        new NestedProbe("G1", false, [])
+                    ])
+                ])
+            };
+            var cut = RenderComponent<SfList<NestedProbe>>(parameters => parameters
+                .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
+                .Add(list => list.DataSource, source)
+                .Add(list => list.TextSelector, item => item.Name)
+                .Add(list => list.ChildItemsField, nameof(NestedProbe.Children))
+                .Add(list => list.DisabledSelector, item => item.Disabled)
+                .Add(list => list.SelectedValuesChanged, values => selected = values?.ToArray()));
+
+            cut.Instance.SelectAll();
+
+            Assert.Equal(new[] { "P1", "C1", "G1" }, selected?.Select(item => item.Name));
+        }
+
+        [Fact]
         public void U053_ClearSelection_NoOpWhenNone()
         {
             var cut = RenderComponent<SfList<string>>(parameters => parameters
@@ -210,5 +267,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         }
 
         public sealed record Probe(string Name, bool Disabled);
+
+        public sealed record NestedProbe(string Name, bool Disabled, List<NestedProbe> Children);
     }
 }

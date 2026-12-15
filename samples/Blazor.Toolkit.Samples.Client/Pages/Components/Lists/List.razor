@@ -609,6 +609,47 @@
         }
     }
 
+    @@media (forced-colors: active) {
+        /* Column background */
+        .external-drag-demo .workflow-column {
+            forced-color-adjust: none;
+            background: Canvas;
+            border-color: ButtonText;
+        }
+        /* Initial card state – remove white background */
+        .external-drag-demo .workflow-task {
+            forced-color-adjust: none;
+            background: Canvas;
+            color: ButtonText;
+            border-color: ButtonText;
+        }
+        /* Hover / Focus – match normal List behaviour */
+        .external-drag-demo .workflow-column .e-list-item:hover:not(.e-list-item-selected) .workflow-task,
+        .external-drag-demo .workflow-column .e-list-item-focused:not(.e-list-item-selected) .workflow-task,
+        .external-drag-demo .workflow-column .e-list-item:focus-visible:not(.e-list-item-selected) .workflow-task {
+            forced-color-adjust: none;
+            background: Highlight;
+            color: HighlightText;
+        }
+        /* Selected state */
+        .external-drag-demo .workflow-column .e-list-item-selected .workflow-task {
+            forced-color-adjust: none;
+            background: Highlight;
+            color: HighlightText;
+        }
+        /* Assignee secondary text & avatar */
+        .external-drag-demo .workflow-task-assignee {
+            color: GrayText;
+        }
+
+        .external-drag-demo .workflow-task-avatar {
+            forced-color-adjust: none;
+            background: Canvas;
+            color: ButtonText;
+            border: 1px solid ButtonText;
+        }
+    }
+
 </style>
 
 <Description>
