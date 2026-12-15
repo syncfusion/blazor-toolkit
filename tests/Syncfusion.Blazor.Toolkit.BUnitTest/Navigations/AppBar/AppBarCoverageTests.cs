@@ -942,7 +942,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         private static string RepoFile(params string[] parts)
         {
             DirectoryInfo? directory = new(AppContext.BaseDirectory);
-            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "AGENTS.md")))
+            while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Directory.Build.props")))
             {
                 directory = directory.Parent;
             }

@@ -1,0 +1,28 @@
+@page "/appbar/scroll-ancestor"
+@layout MainLayout
+
+@* Test fixture: sticky bars with HideOnScroll and no ScrollTarget, inside a nested scroll container, plus a focus target before it. *@
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<button id="before-bar" type="button">Before</button>
+<div id="nested-region" style="height:240px;overflow:auto;">
+    <SfAppBar Title="Nested" Placement="AppBarPlacement.Sticky" HideOnScroll="true" aria-label="Nested bar">
+        <SfButton id="nested-share" CssClass="e-inherit" Content="Share" />
+    </SfAppBar>
+    <div style="height:1600px;">Content</div>
+</div>
+<button id="after-region" type="button">After</button>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
