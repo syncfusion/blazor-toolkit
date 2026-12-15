@@ -261,12 +261,12 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
 
             Assert.Contains("e-notes", configurable, StringComparison.Ordinal);
             Assert.Contains("e-user", configurable, StringComparison.Ordinal);
-            Assert.Contains("role=\"img\" aria-label=\"Notifications\"", configurable, StringComparison.Ordinal);
-            Assert.Contains("role=\"img\" aria-label=\"Profile\"", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-notes\" aria-label=\"Notifications\" data-testid=\"configurable-notifications\" />", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit showcase-profile\" IconCss=\"sb-icons e-user\" aria-label=\"Profile\" data-testid=\"configurable-profile\" />", configurable, StringComparison.Ordinal);
             Assert.Contains("data-testid=\"configurable-notifications\"", configurable, StringComparison.Ordinal);
             Assert.Contains("data-testid=\"configurable-profile\"", configurable, StringComparison.Ordinal);
             Assert.Contains("<AppBarSearchBox", configurable, StringComparison.Ordinal);
-            Assert.Contains("role=\"img\" aria-label=\"Menu\"", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-menu\" aria-label=\"Menu\" data-testid=\"configurable-menu\" />", configurable, StringComparison.Ordinal);
             Assert.Contains("data-testid=\"configurable-menu\"", configurable, StringComparison.Ordinal);
             Assert.Contains("e-menu", configurable, StringComparison.Ordinal);
             Assert.Contains("<label><input type=\"checkbox\" @bind=\"_showMenu\" /> Show menu</label>", configurable, StringComparison.Ordinal);

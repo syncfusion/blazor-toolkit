@@ -6,27 +6,27 @@
         <SfAppBar Color="AppBarColor.Primary" Mode="AppBarMode.Dense" CssClass="workspace-toolbar">
         <LeadingContent>
             <div class="workspace-brand">
-                <button class="icon-button menu-button" type="button" aria-label="Toggle navigation" aria-expanded="@(_isNavigationOpen ? "true" : "false")" aria-controls="workspace-navigation" @onclick="ToggleNavigation">☰</button>
-                <strong>Blazor Toolkit Workspace</strong>
+                <SfButton IconCss="sb-icons e-menu" CssClass="workspace-action-button icon-button menu-button" aria-label="Toggle navigation" aria-expanded="@(_isNavigationOpen ? "true" : "false")" aria-controls="workspace-navigation" OnClick="@ToggleNavigation" />
+                <strong>Project Workspace</strong>
             </div>
         </LeadingContent>
         <ChildContent>
             <div class="toolbar-actions">
                 <AppBarSearchBox Placeholder="Search components" AriaLabel="Search workspace" Width="170px" @bind-Value="_searchText" />
-                <button class="action-button new-button" type="button" aria-label="New component" @onclick="AddComponent">＋ New</button>
-                <button class="action-button activities-button" type="button" aria-expanded="@(_isActivitiesOpen ? "true" : "false")" aria-controls="workspace-activities" @onclick="ToggleActivities">◷ All activities</button>
+                <SfButton Content="New" IconCss="sb-icons e-plus" CssClass="workspace-action-button action-button new-button" aria-label="New component" OnClick="@AddComponent" />
+                <SfButton Content="Activity Center" IconCss="sb-icons e-clock" CssClass="workspace-action-button action-button activities-button" aria-expanded="@(_isActivitiesOpen ? "true" : "false")" aria-controls="workspace-activities" OnClick="@ToggleActivities" />
                 <div class="notification-control">
-                    <button @ref="_notificationButton" class="icon-button notification-button" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="@(_isNotificationsOpen ? "true" : "false")" aria-controls="workspace-notifications" @onclick="ToggleNotifications">
+                    <SfButton id="workspace-notifications-button" CssClass="workspace-action-button icon-button notification-button" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="@(_isNotificationsOpen ? "true" : "false")" aria-controls="workspace-notifications" OnClick="@ToggleNotifications">
                         <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
                             <path d="M10 21h4"></path>
                         </svg>
                         <span class="notification-count" data-testid="notification-count">@UnreadCount</span>
-                    </button>
+                    </SfButton>
                     <div class="notification-popup" id="workspace-notifications" role="dialog" aria-label="Notifications" aria-modal="false" hidden="@(!_isNotificationsOpen)">
                         <div class="notification-popup-header">
                             <h2 class="notification-popup-title">Notifications</h2>
-                            <button @ref="_notificationCloseButton" class="notification-popup-close" type="button" aria-label="Close notifications" @onclick="CloseNotifications">×</button>
+                            <button class="notification-popup-close" type="button" aria-label="Close notifications" @onclick="CloseNotifications">×</button>
                         </div>
                         @if (UnreadActivities.Any())
                         {
@@ -39,7 +39,6 @@
                                     </li>
                                 }
                             </ul>
-                            <button class="mark-read-button" type="button" @onclick="MarkAllAsRead">Mark all as read</button>
                         }
                         else
                         {
@@ -47,7 +46,21 @@
                         }
                     </div>
                 </div>
-                <button class="icon-button theme-button" type="button" aria-label="Toggle theme" aria-pressed="@(!_isDarkTheme)" @onclick="() => _isDarkTheme = !_isDarkTheme">@(_isDarkTheme ? "☼" : "☾")</button>
+                <SfButton CssClass="workspace-action-button icon-button theme-button" title="@(_isDarkTheme ? "Switch to light theme" : "Switch to dark theme")" aria-label="Toggle theme" aria-pressed="@_isDarkTheme" OnClick="@ToggleTheme">
+                    @if (_isDarkTheme)
+                    {
+                        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                        </svg>
+                    }
+                    else
+                    {
+                        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                        </svg>
+                    }
+                </SfButton>
                 <span class="avatar" aria-hidden="true">YM</span>
             </div>
         </ChildContent>
@@ -91,8 +104,8 @@
                             }
                         </ul>
                     </main>
-                    <aside class="activities-panel" id="workspace-activities" aria-label="All activities" hidden="@(!_isActivitiesOpen)">
-                        <div class="panel-heading"><div><h2>All activities</h2><p>Recent workspace updates</p></div><button class="panel-close" type="button" aria-label="Close activities" @onclick="ToggleActivities">×</button></div>
+                    <aside class="activities-panel" id="workspace-activities" aria-label="Activity Center" hidden="@(!_isActivitiesOpen)">
+                        <div class="panel-heading"><div><h2><span class="sb-icons e-clock" aria-hidden="true"></span>Activity Center</h2><p>Recent activity and notifications</p></div><button class="panel-close" type="button" aria-label="Close activities" @onclick="ToggleActivities">×</button></div>
                         <div class="activity-tabs" role="tablist" aria-label="Activity type">
                             @foreach (var tab in ActivityTabs)
                             {
@@ -108,7 +121,6 @@
                                 </li>
                             }
                         </ul>
-                        <button class="mark-read-button" type="button" @onclick="MarkAllAsRead">Mark all as read</button>
                     </aside>
                 </div>
             </TargetContent>
@@ -122,6 +134,7 @@
         new("Navigation bar", "Responsive workspace navigation", "N"),
         new("Sidebar navigation", "Collapsible side panel", "S"),
         new("Button", "Accessible action button", "B"),
+        new("Text Box", "Single-line text input", "T"),
         new("Date picker", "Calendar date selection", "D"),
     ];
     private readonly List<ActivityItem> _activities =
@@ -140,9 +153,7 @@
     private bool _isNavigationOpen;
     private bool _isReady;
     private bool _restoreNotificationFocus;
-    private bool _restoreNotificationCloseFocus;
-    private ElementReference _notificationButton;
-    private ElementReference _notificationCloseButton;
+    private bool _themeObserverInitialized;
     private DotNetObjectReference<WorkspaceShowcaseDemo>? _themeReference;
 
     private IEnumerable<ComponentItem> FilteredComponents => _components.Where(item =>
@@ -161,6 +172,7 @@
             _isDarkTheme = string.Equals(currentTheme, "dark", StringComparison.OrdinalIgnoreCase);
             _themeReference = DotNetObjectReference.Create(this);
             await JS.InvokeVoidAsync("mainLayout.observeTheme", _themeReference);
+            _themeObserverInitialized = true;
             _isReady = true;
             StateHasChanged();
         }
@@ -168,13 +180,7 @@
         if (_restoreNotificationFocus)
         {
             _restoreNotificationFocus = false;
-            await _notificationButton.FocusAsync();
-        }
-
-        if (_restoreNotificationCloseFocus)
-        {
-            _restoreNotificationCloseFocus = false;
-            await _notificationCloseButton.FocusAsync();
+            await JS.InvokeVoidAsync("mainLayout.focusElement", "workspace-notifications-button");
         }
     }
 
@@ -198,7 +204,10 @@
     {
         try
         {
-            await JS.InvokeVoidAsync("mainLayout.disposeThemeObserver");
+            if (_themeObserverInitialized)
+            {
+                await JS.InvokeVoidAsync("mainLayout.disposeThemeObserver");
+            }
         }
         finally
         {
@@ -206,15 +215,16 @@
         }
     }
 
-    private void AddComponent()
+    private void AddComponent(MouseEventArgs _)
     {
         _components.Add(new("New component", "Added to this local demo", "＋"));
         _searchText = string.Empty;
     }
 
-    private void ToggleActivities() => _isActivitiesOpen = !_isActivitiesOpen;
-    private void ToggleNotifications() => _isNotificationsOpen = !_isNotificationsOpen;
-    private void ToggleNavigation() => _isNavigationOpen = !_isNavigationOpen;
+    private void ToggleActivities(MouseEventArgs _) => _isActivitiesOpen = !_isActivitiesOpen;
+    private void ToggleNotifications(MouseEventArgs _) => _isNotificationsOpen = !_isNotificationsOpen;
+    private void ToggleNavigation(MouseEventArgs _) => _isNavigationOpen = !_isNavigationOpen;
+    private void ToggleTheme(MouseEventArgs _) => _isDarkTheme = !_isDarkTheme;
     private void CloseNotifications()
     {
         _isNotificationsOpen = false;
@@ -229,12 +239,6 @@
         }
     }
 
-    private void MarkAllAsRead()
-    {
-        _activities.ForEach(activity => activity.IsUnread = false);
-        _restoreNotificationCloseFocus = true;
-    }
-
     private sealed record ComponentItem(string Name, string Description, string Icon);
 
     private sealed class ActivityItem(string category, string title, string description, string time, string icon, bool isUnread)
@@ -244,6 +248,6 @@
         public string Description { get; } = description;
         public string Time { get; } = time;
         public string Icon { get; } = icon;
-        public bool IsUnread { get; set; } = isUnread;
+        public bool IsUnread { get; } = isUnread;
     }
 }

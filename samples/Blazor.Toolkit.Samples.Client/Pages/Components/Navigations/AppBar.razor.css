@@ -20,20 +20,6 @@ display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: p
 .appbar-demo-page ::deep .showcase-control-row input {
 width: 16px; height: 16px; margin: 0; accent-color: var(--color-sf-primary, #0b57d0);
 }
-.appbar-demo-page ::deep .showcase-static-icon {
-display: inline-grid;
-flex: 0 0 36px;
-width: 36px;
-height: 36px;
-place-items: center;
-border-radius: 50%;
-font-size: 18px;
-line-height: 36px;
-}
-.appbar-demo-page ::deep .showcase-static-activity {
-margin-inline: 2px;
-}
-
 .appbar-demo-page ::deep .appbar-showcase-demo {
 display: grid; gap: 12px; width: 100%;
 }
@@ -685,7 +671,7 @@ max-width: 72%;
     background: var(--page);
     border: 1px solid var(--border);
     border-radius: 12px;
-    font-family: "Segoe UI", sans-serif;
+    font-family: var(--font-family, "Segoe UI", sans-serif);
 }
 
 .appbar-demo-page ::deep .workspace-showcase-demo[data-theme="light"] {
@@ -711,6 +697,10 @@ max-width: 72%;
 
 .appbar-demo-page ::deep .workspace-showcase-demo button {
     cursor: pointer;
+}
+
+.appbar-demo-page ::deep .workspace-showcase-demo .e-btn {
+    font-family: inherit;
 }
 
 .appbar-demo-page ::deep .workspace-showcase-demo [hidden] {
@@ -788,8 +778,12 @@ max-width: 72%;
 
 .appbar-demo-page ::deep .icon-button {
     position: relative;
+    display: inline-grid;
     width: 36px;
     flex: 0 0 36px;
+    min-width: 36px;
+    padding: 0;
+    place-items: center;
     font-size: 17px;
 }
 
@@ -814,10 +808,48 @@ max-width: 72%;
     background: #d3e2ff;
 }
 
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button {
+    min-height: 36px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text);
+    background: transparent;
+    transition: color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button:hover {
+    color: var(--text);
+    background: var(--raised);
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button:active,
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button[aria-expanded="true"],
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button[aria-pressed="true"] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 22%, var(--raised));
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button.new-button:hover,
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.workspace-action-button.new-button:active {
+    color: #17243b;
+    background: #d3e2ff;
+}
+
+.appbar-demo-page ::deep .workspace-toolbar .e-btn.activities-button {
+    padding-inline: 11px;
+    white-space: nowrap;
+}
+
 .appbar-demo-page ::deep .notification-count {
     position: absolute;
-    top: -4px;
-    right: -5px;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-end: 2px;
     display: grid;
     min-width: 17px;
     height: 17px;
@@ -846,6 +878,7 @@ max-width: 72%;
 }
 
 .appbar-demo-page ::deep .notification-icon {
+    display: block;
     width: 18px;
     height: 18px;
     fill: none;
@@ -853,6 +886,17 @@ max-width: 72%;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.8;
+}
+
+.appbar-demo-page ::deep .theme-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
 }
 
 .appbar-demo-page ::deep .notification-popup {
@@ -977,7 +1021,7 @@ max-width: 72%;
     padding: 8px 10px;
     color: var(--text);
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     transition: background-color 150ms ease, color 150ms ease;
 }
 
@@ -989,7 +1033,7 @@ max-width: 72%;
 .appbar-demo-page ::deep .rail-label,
 .appbar-demo-page ::deep .section-heading p {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .1em;
 }
@@ -1072,14 +1116,14 @@ max-width: 72%;
 
 .appbar-demo-page ::deep .component-name {
     color: var(--text);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 650;
 }
 
 .appbar-demo-page ::deep .component-description,
 .appbar-demo-page ::deep .component-status {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .appbar-demo-page ::deep .component-status {
@@ -1111,15 +1155,22 @@ max-width: 72%;
 }
 
 .appbar-demo-page ::deep .panel-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     margin: 0;
     color: var(--text);
+    font-size: 16px;
+}
+
+.appbar-demo-page ::deep .panel-heading h2 .sb-icons {
     font-size: 16px;
 }
 
 .appbar-demo-page ::deep .panel-heading p {
     margin: 5px 0 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .appbar-demo-page ::deep .panel-close {
@@ -1136,14 +1187,13 @@ max-width: 72%;
     border-bottom: 1px solid var(--border);
 }
 
-.appbar-demo-page ::deep .activity-tabs button,
-.appbar-demo-page ::deep .mark-read-button {
+.appbar-demo-page ::deep .activity-tabs button {
     padding: 6px 9px;
     color: var(--muted);
     background: transparent;
     border: 1px solid transparent;
     border-radius: 6px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .appbar-demo-page ::deep .activity-tabs button.is-selected {
@@ -1169,24 +1219,18 @@ max-width: 72%;
 
 .appbar-demo-page ::deep .activity-item strong {
     color: var(--text);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .appbar-demo-page ::deep .activity-item small {
     margin-top: 4px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .appbar-demo-page ::deep .activity-item.is-unread .activity-mark {
     color: #17243b;
     background: #a9c8ff;
-}
-
-.appbar-demo-page ::deep .mark-read-button {
-    margin-top: 12px;
-    color: var(--accent);
-    border-color: var(--border);
 }
 
 @container workspace (max-width: 900px) {
@@ -1242,7 +1286,7 @@ max-width: 72%;
 
     .appbar-demo-page ::deep .action-button {
         padding-inline: 8px;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .appbar-demo-page ::deep .workspace-target {
@@ -1307,7 +1351,17 @@ max-width: 72%;
         border-color: ButtonText;
     }
 
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button {
+        color: ButtonText;
+        background: ButtonFace;
+        border-color: ButtonText;
+    }
+
     .appbar-demo-page ::deep .workspace-showcase-demo button:hover,
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button:hover,
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button:active,
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button[aria-expanded="true"],
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button[aria-pressed="true"],
     .appbar-demo-page ::deep .workspace-showcase-demo .activity-tabs button.is-selected {
         color: CanvasText;
         background: Canvas;
@@ -1315,6 +1369,10 @@ max-width: 72%;
     }
 
     .appbar-demo-page ::deep .workspace-showcase-demo :focus-visible {
+        outline-color: Highlight;
+    }
+
+    .appbar-demo-page ::deep .workspace-showcase-demo .workspace-toolbar .e-btn.workspace-action-button:focus-visible {
         outline-color: Highlight;
     }
 

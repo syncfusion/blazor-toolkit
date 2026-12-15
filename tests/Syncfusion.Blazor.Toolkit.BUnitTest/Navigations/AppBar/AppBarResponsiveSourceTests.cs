@@ -258,10 +258,16 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Contains("aria-label=\"Notifications\"", configurable, StringComparison.Ordinal);
             Assert.Contains("aria-label=\"Profile\"", configurable, StringComparison.Ordinal);
             Assert.Contains("aria-label=\"Menu\"", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-menu\" aria-label=\"Menu\" data-testid=\"configurable-menu\" />", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-notes\" aria-label=\"Notifications\" data-testid=\"configurable-notifications\" />", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit showcase-profile\" IconCss=\"sb-icons e-user\" aria-label=\"Profile\" data-testid=\"configurable-profile\" />", configurable, StringComparison.Ordinal);
             Assert.Contains("<AppBarSearchBox", configurable, StringComparison.Ordinal);
             Assert.Contains("e-notes", configurable, StringComparison.Ordinal);
             Assert.Contains("e-user", configurable, StringComparison.Ordinal);
             Assert.Contains("e-menu", configurable, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-menu\" aria-label=\"Menu\" data-testid=\"prominent-menu\" />", prominent, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit\" IconCss=\"sb-icons e-notes\" aria-label=\"Notifications\" data-testid=\"prominent-notifications\" />", prominent, StringComparison.Ordinal);
+            Assert.Contains("<SfButton CssClass=\"e-inherit showcase-profile\" IconCss=\"sb-icons e-user\" aria-label=\"Profile\" data-testid=\"prominent-profile\" />", prominent, StringComparison.Ordinal);
             Assert.Contains("Refresh position demo", position, StringComparison.Ordinal);
             Assert.Contains("View position demo activity", position, StringComparison.Ordinal);
             Assert.Contains("Home", navigation, StringComparison.Ordinal);
@@ -512,6 +518,38 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             string wrapRule = css.Substring(wrapRuleStart).Split('}')[0];
 
             Assert.Contains("padding-block-end: 8px;", wrapRule, StringComparison.Ordinal);
+        }
+
+        [Fact(DisplayName = "A-APPBAR-RESP-016 Workspace theme cleanup is skipped before observer registration")]
+        public void WorkspaceShowcase_DisposesThemeReferenceWithoutCallingJavaScriptBeforeObserverRegistration()
+        {
+            string source = File.ReadAllText(RepoFile(
+                "samples",
+                "Blazor.Toolkit.Samples.Client",
+                "Pages",
+                "Demos",
+                "Navigations",
+                "AppBar",
+                "WorkspaceShowcaseDemo.razor"));
+            int observerCall = source.IndexOf(
+                "await JS.InvokeVoidAsync(\"mainLayout.observeTheme\", _themeReference);",
+                StringComparison.Ordinal);
+            int observerRegistered = source.IndexOf("_themeObserverInitialized = true;", observerCall, StringComparison.Ordinal);
+            int disposeStart = source.IndexOf("public async ValueTask DisposeAsync()", StringComparison.Ordinal);
+            int disposeEnd = source.IndexOf("private void AddComponent", disposeStart, StringComparison.Ordinal);
+            string disposeMethod = source.Substring(disposeStart, disposeEnd - disposeStart);
+            int cleanupGuard = disposeMethod.IndexOf("if (_themeObserverInitialized)", StringComparison.Ordinal);
+            int cleanupCall = disposeMethod.IndexOf(
+                "await JS.InvokeVoidAsync(\"mainLayout.disposeThemeObserver\");",
+                StringComparison.Ordinal);
+            int finallyBlock = disposeMethod.IndexOf("finally", StringComparison.Ordinal);
+            int referenceDispose = disposeMethod.IndexOf("_themeReference?.Dispose();", StringComparison.Ordinal);
+
+            Assert.True(observerCall >= 0);
+            Assert.True(observerRegistered > observerCall);
+            Assert.True(cleanupGuard >= 0 && cleanupGuard < cleanupCall);
+            Assert.True(cleanupCall >= 0 && finallyBlock > cleanupCall);
+            Assert.True(referenceDispose > finallyBlock);
         }
 
         private static string RepoFile(params string[] segments)
