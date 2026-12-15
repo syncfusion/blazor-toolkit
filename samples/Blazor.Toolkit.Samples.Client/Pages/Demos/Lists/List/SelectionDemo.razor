@@ -27,7 +27,7 @@
             SelectedValues="@selectedContacts"
             SelectedValuesChanged="OnSelectedValuesChanged"
             SelectionChanged="OnSelectionChanged"
-            AriaLabel="Chat contacts">
+            AriaLabel="Team contacts">
         <HeaderTemplate>
             <strong>Team contacts</strong>
         </HeaderTemplate>
@@ -41,7 +41,7 @@
             </div>
         </ItemTemplate>
         <FooterTemplate>
-            <span class="selection-count" role="status">@selectedCount contacts selected</span>
+            <span class="selection-count" role="status">@SelectionSummary</span>
         </FooterTemplate>
     </SfList>
 </div>
@@ -52,6 +52,7 @@
     private Contact? selectedContact;
     private IEnumerable<Contact> selectedContacts = Array.Empty<Contact>();
     private int selectedCount;
+    private string SelectionSummary => $"{selectedCount} contact{(selectedCount == 1 ? string.Empty : "s")} selected";
     private readonly Contact[] contacts =
     [
         new("c1", "Maya Patel", "Product designer", "avatar-peach"),

@@ -1,6 +1,7 @@
 <div class="checklist-demo">
     <SfList TItem="string"
             CheckMode="ListCheckMode.Multiple"
+            SelectionMode="ListSelectionMode.None"
             DataSource="_items"
             TextSelector="item => item"
             @bind-CheckedValues="_checkedItems"

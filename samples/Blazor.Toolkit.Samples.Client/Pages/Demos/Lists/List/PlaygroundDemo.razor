@@ -88,7 +88,10 @@
                             <span>Loading sample items…</span>
                         </LoadingTemplate>
                         <ErrorTemplate>
-                            <span>Sample items could not be loaded.</span>
+                            <div class="playground-error">
+                                <span>Sample items could not be loaded.</span>
+                                <SfButton OnClick="ShowLoadedState">Retry</SfButton>
+                            </div>
                         </ErrorTemplate>
                         <EmptyTemplate>
                             <span>No preview items. Add a sample or restore the data.</span>

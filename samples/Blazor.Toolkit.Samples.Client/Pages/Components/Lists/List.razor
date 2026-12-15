@@ -331,6 +331,17 @@
         background: var(--sf-surface, #fff);
     }
 
+    .external-drag-demo .workflow-board-help,
+    .external-drag-demo .workflow-board-status {
+        margin: 0;
+        color: var(--sf-text-2, #4b5563);
+        font-size: 0.875rem;
+    }
+
+    .external-drag-demo .workflow-board-status {
+        min-height: 1.25rem;
+    }
+
     .external-drag-demo .workflow-board-eyebrow {
         margin: 0 0 0.375rem;
         color: var(--sf-text-2, #4b5563);
@@ -545,6 +556,15 @@
     .playground-demo .playground-preview {
         flex: 1 1 auto;
         min-width: 0;
+        font-size: 1rem;
+    }
+
+    .playground-demo .playground-error {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
     }
 
     .playground-demo #list-playground-properties.e-sidebar {

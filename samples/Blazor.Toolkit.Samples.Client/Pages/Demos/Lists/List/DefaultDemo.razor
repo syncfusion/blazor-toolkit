@@ -3,6 +3,7 @@
             DataSource="@folders"
             TextSelector="folder => folder.Name"
             DisabledField="Disabled"
+            SelectionMode="ListSelectionMode.None"
             AriaLabel="Mailbox">
         <HeaderTemplate>
             <span>Mailbox</span>
@@ -32,7 +33,9 @@
     ];
 
     private static string GetCountDescription(MailFolder folder) =>
-        folder.Name == "Inbox" ? $"{folder.Count} unread messages" : $"{folder.Count} items";
+        folder.Name == "Inbox"
+            ? $"{folder.Count} unread messages"
+            : folder.Count == 1 ? "1 item" : $"{folder.Count} items";
 
     private sealed record MailFolder(string Name, string Icon, int? Count, bool Disabled = false);
 }

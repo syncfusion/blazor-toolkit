@@ -22,6 +22,7 @@
             TextSelector="product => product.Name"
             ItemKey="product => product.Sku"
             AllowFiltering="true"
+            SelectionMode="ListSelectionMode.None"
             @bind-Query="query"
             FilterBarPlaceholder="Search inventory"
             SortOrder="@sortOrder"
