@@ -19,8 +19,7 @@ test.describe('AppBar visual and behavior checks @appbar', () => {
       await openRoute(page, shot.route);
       const target = page.locator(shot.selector).first();
       await expect(target).toBeVisible();
-      const platformSuffix = process.platform === 'win32' ? '' : '-chromium-linux';
-      await expect(target).toHaveScreenshot(`${shot.id}${platformSuffix}.png`, {
+      await expect(target).toHaveScreenshot(`${shot.id}.png`, {
         animations: 'disabled',
         caret: 'hide',
       });

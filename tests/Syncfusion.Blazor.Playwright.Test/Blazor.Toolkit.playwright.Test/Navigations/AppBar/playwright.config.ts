@@ -15,7 +15,6 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   reporter: [['list']],
-  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{ext}',
   use: { headless: true, trace: 'off' },
   projects: [{
     name: 'chromium',

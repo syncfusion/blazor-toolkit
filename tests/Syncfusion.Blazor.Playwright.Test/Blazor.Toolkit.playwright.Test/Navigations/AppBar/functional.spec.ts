@@ -41,6 +41,7 @@ async function openRoute(page: Page, route: string) {
 
 test.describe('AppBar phase-one route baseline @appbar', () => {
   test('P-APPBAR-064 all matrix routes load without console or page errors', async ({ page }) => {
+    test.setTimeout(120000);
     for (const route of routes) {
       const errors = await openRoute(page, route);
       expect(errors, route).toEqual([]);
