@@ -1,0 +1,57 @@
+@page "/appbar/fixed-sticky"
+@page "/appbar/fixed"
+@page "/appbar/sticky"
+@page "/appbar/bottom"
+@page "/appbar/scroll-states"
+@page "/appbar/scroll"
+@layout MainLayout
+@inject NavigationManager Navigation
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<div id="scroll-region" @ref="_scrollTarget" style="height:240px;overflow:auto;">
+    @if (_scroll)
+    {
+        <SfAppBar Title="Scroll"
+                  Placement="AppBarPlacement.Sticky"
+                  HideOnScroll="true"
+                  LiftOnScroll="true"
+                  Elevation="0"
+                  ScrollTarget="_scrollTarget"
+                  aria-label="Scroll bar">
+            <SfButton CssClass="e-inherit" Content="Share" />
+        </SfAppBar>
+    }
+    <SfAppBar Title="Fixed" Placement="AppBarPlacement.Fixed" aria-label="Fixed bar">
+        <SfButton Content="Pin" />
+    </SfAppBar>
+    <SfAppBar Title="Sticky" Placement="AppBarPlacement.Sticky" aria-label="Sticky bar">
+        <SfButton Content="Keep" />
+    </SfAppBar>
+    <SfAppBar Title="Bottom" Position="AppBarPosition.Bottom" aria-label="Bottom bar">
+        <SfButton Content="Done" />
+    </SfAppBar>
+    <div style="height:2000px;">Scroll content</div>
+</div>
+
+@code {
+    private bool _ready;
+    private bool _scroll;
+    private ElementReference _scrollTarget;
+
+    protected override void OnInitialized()
+    {
+        string path = Navigation.ToBaseRelativePath(Navigation.Uri);
+        _scroll = path is "appbar/scroll" or "appbar/scroll-states";
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

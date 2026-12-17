@@ -1,0 +1,30 @@
+@page "/appbar/default"
+@page "/appbar/basic"
+@page "/appbar/drawer"
+@page "/appbar/nested"
+@layout MainLayout
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<p id="save-count">@_saveCount</p>
+<SfAppBar Title="Toolkit" Color="AppBarColor.Primary" aria-label="Dashboard actions">
+    <SfButton Content="Menu" />
+    <AppBarSpacer />
+    <SfButton Content="Save" IsPrimary="true" OnClick="@(() => _saveCount++)" />
+    <SfButton Content="Share" CssClass="e-outline" />
+</SfAppBar>
+
+@code {
+    private bool _ready;
+    private int _saveCount;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

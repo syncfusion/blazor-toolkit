@@ -1,0 +1,74 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="appbar-search-box @(_isExpanded ? "appbar-search-box-expanded" : "appbar-search-box-collapsed")"
+     style="@(_isExpanded ? $"width:{Width}" : "width:40px")"
+     @onkeydown="HandleKeyDown">
+    <button @ref="_toggle"
+            class="appbar-search-toggle"
+            type="button"
+            aria-label="@(_isExpanded ? $"Close {AriaLabel}" : AriaLabel)"
+            aria-expanded="@(_isExpanded ? "true" : "false")"
+            aria-controls="@_inputId"
+            data-testid="appbar-search-toggle"
+            @onclick="ToggleSearch">
+        <span class="sb-icons e-search appbar-search-toggle-icon" aria-hidden="true"></span>
+    </button>
+    @if (_isExpanded)
+    {
+        <SfTextBox @ref="_textBox"
+                   ID="@_inputId"
+                   Placeholder="@Placeholder"
+                   AriaLabel="@AriaLabel"
+                   Width="100%"
+                   @bind-Value="_value" />
+    }
+</div>
+
+@code {
+    private readonly string _inputId = "appbar-search-" + Guid.NewGuid().ToString("N");
+    private string _value = string.Empty;
+    private bool _isExpanded;
+    private bool _focusInputAfterRender;
+    private bool _focusToggleAfterRender;
+    private SfTextBox? _textBox;
+    private ElementReference _toggle;
+
+    [Parameter]
+    public string AriaLabel { get; set; } = "Search";
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Search";
+
+    [Parameter]
+    public string Width { get; set; } = "170px";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusInputAfterRender && _textBox is not null)
+        {
+            _focusInputAfterRender = false;
+            await _textBox.FocusAsync();
+        }
+        else if (_focusToggleAfterRender)
+        {
+            _focusToggleAfterRender = false;
+            await _toggle.FocusAsync();
+        }
+    }
+
+    private void ToggleSearch()
+    {
+        _isExpanded = !_isExpanded;
+        _focusInputAfterRender = _isExpanded;
+        _focusToggleAfterRender = !_isExpanded;
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (_isExpanded && args.Key == "Escape")
+        {
+            _isExpanded = false;
+            _focusToggleAfterRender = true;
+        }
+    }
+}

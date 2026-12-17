@@ -1,0 +1,27 @@
+<div class="appbar-showcase-demo">
+    <div class="showcase-control-row">
+        <label for="showcase-color">Color</label>
+        <select id="showcase-color" @bind="_selectedColor">
+            @foreach (AppBarColor color in Enum.GetValues<AppBarColor>())
+            {
+                <option value="@color">@color</option>
+            }
+        </select>
+    </div>
+    <SfAppBar Color="_selectedColor" Title="@($"{_selectedColor} AppBar")">
+        <LeadingContent>
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open sample navigation" />
+        </LeadingContent>
+        <ChildContent>
+            <AppBarSpacer />
+            <AppBarSearchBox Placeholder="Search" AriaLabel="Search sample" />
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-settings" aria-label="Open sample settings" />
+        </ChildContent>
+    </SfAppBar>
+</div>
+
+
+
+@code {
+    private AppBarColor _selectedColor = AppBarColor.Primary;
+}

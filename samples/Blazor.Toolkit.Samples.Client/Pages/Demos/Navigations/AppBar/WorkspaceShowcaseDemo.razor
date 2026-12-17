@@ -1,0 +1,253 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="workspace-showcase-demo" data-testid="workspace-root" data-theme="@(_isDarkTheme ? "dark" : "light")" data-ready="@(_isReady ? "true" : "false")" @onkeydown="HandleKeyDown">
+    <div data-testid="workspace-appbar">
+        <SfAppBar Color="AppBarColor.Primary" Mode="AppBarMode.Dense" CssClass="workspace-toolbar">
+        <LeadingContent>
+            <div class="workspace-brand">
+                <SfButton IconCss="sb-icons e-menu" CssClass="workspace-action-button icon-button menu-button" aria-label="Toggle navigation" aria-expanded="@(_isNavigationOpen ? "true" : "false")" aria-controls="workspace-navigation" OnClick="@ToggleNavigation" />
+                <strong>Project Workspace</strong>
+            </div>
+        </LeadingContent>
+        <ChildContent>
+            <div class="toolbar-actions">
+                <AppBarSearchBox Placeholder="Search components" AriaLabel="Search workspace" Width="170px" @bind-Value="_searchText" />
+                <SfButton Content="New" IconCss="sb-icons e-plus" CssClass="workspace-action-button action-button new-button" aria-label="New component" OnClick="@AddComponent" />
+                <SfButton Content="Activity Center" IconCss="sb-icons e-clock" CssClass="workspace-action-button action-button activities-button" aria-expanded="@(_isActivitiesOpen ? "true" : "false")" aria-controls="workspace-activities" OnClick="@ToggleActivities" />
+                <div class="notification-control">
+                    <SfButton id="workspace-notifications-button" CssClass="workspace-action-button icon-button notification-button" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="@(_isNotificationsOpen ? "true" : "false")" aria-controls="workspace-notifications" OnClick="@ToggleNotifications">
+                        <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
+                        <span class="notification-count" data-testid="notification-count">@UnreadCount</span>
+                    </SfButton>
+                    <div class="notification-popup" id="workspace-notifications" role="dialog" aria-label="Notifications" aria-modal="false" hidden="@(!_isNotificationsOpen)">
+                        <div class="notification-popup-header">
+                            <h2 class="notification-popup-title">Notifications</h2>
+                            <button class="notification-popup-close" type="button" aria-label="Close notifications" @onclick="CloseNotifications">×</button>
+                        </div>
+                        @if (UnreadActivities.Any())
+                        {
+                            <ul class="notification-list">
+                                @foreach (var activity in UnreadActivities)
+                                {
+                                    <li class="notification-item" data-testid="notification-item">
+                                        <span class="activity-mark" aria-hidden="true">@activity.Icon</span>
+                                        <span><strong>@activity.Title</strong><small>@activity.Description · @activity.Time</small></span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="notification-empty" role="status">No new notifications.</p>
+                        }
+                    </div>
+                </div>
+                <SfButton CssClass="workspace-action-button icon-button theme-button" title="@(_isDarkTheme ? "Switch to light theme" : "Switch to dark theme")" aria-label="Toggle theme" aria-pressed="@_isDarkTheme" OnClick="@ToggleTheme">
+                    @if (_isDarkTheme)
+                    {
+                        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                        </svg>
+                    }
+                    else
+                    {
+                        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                        </svg>
+                    }
+                </SfButton>
+                <span class="avatar" aria-hidden="true">YM</span>
+            </div>
+        </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="workspace-layout">
+        <SfSidebar Id="workspace-navigation"
+                   Mode="SidebarMode.Overlay"
+                   @bind-IsOpen="_isNavigationOpen"
+                   Fixed="false"
+                   Width="220px"
+                   AriaLabel="Workspace navigation">
+            <ChildContent>
+                <div class="navigation-rail">
+                    <span class="rail-label">Workspace</span>
+                    <ul class="navigation-items" aria-label="Workspace sections">
+                        <li class="navigation-item">Home</li>
+                        <li class="navigation-item">Help</li>
+                        <li class="navigation-item">Support</li>
+                    </ul>
+                </div>
+            </ChildContent>
+            <TargetContent>
+                <div class="workspace-target" data-testid="workspace-target">
+                    <main class="component-area" id="workspace-components">
+                        <div class="section-heading"><div><p>TOOLKIT LIBRARY</p><h1>Components</h1></div><span>@FilteredComponents.Count() items</span></div>
+                        <ul class="component-list" aria-label="Components">
+                            @foreach (var component in FilteredComponents)
+                            {
+                                <li class="component-row" data-testid="component-row">
+                                    <span class="component-icon" aria-hidden="true">@component.Icon</span>
+                                    <span class="component-name">@component.Name</span>
+                                    <span class="component-description">@component.Description</span>
+                                    <span class="component-status">Ready</span>
+                                </li>
+                            }
+                            @if (!FilteredComponents.Any())
+                            {
+                                <li class="empty-state" role="status">No components match your search.</li>
+                            }
+                        </ul>
+                    </main>
+                    <aside class="activities-panel" id="workspace-activities" aria-label="Activity Center" hidden="@(!_isActivitiesOpen)">
+                        <div class="panel-heading"><div><h2><span class="sb-icons e-clock" aria-hidden="true"></span>Activity Center</h2><p>Recent activity and notifications</p></div><button class="panel-close" type="button" aria-label="Close activities" @onclick="ToggleActivities">×</button></div>
+                        <div class="activity-tabs" role="tablist" aria-label="Activity type">
+                            @foreach (var tab in ActivityTabs)
+                            {
+                                <button type="button" role="tab" aria-selected="@(_activeTab == tab)" class="@(_activeTab == tab ? "is-selected" : null)" @onclick="() => _activeTab = tab">@tab</button>
+                            }
+                        </div>
+                        <ul class="activity-list">
+                            @foreach (var activity in FilteredActivities)
+                            {
+                                <li class="activity-item @(activity.IsUnread ? "is-unread" : null)" data-testid="activity-item">
+                                    <span class="activity-mark" aria-hidden="true">@activity.Icon</span>
+                                    <span><strong>@activity.Title</strong><small>@activity.Description · @activity.Time</small></span>
+                                </li>
+                            }
+                        </ul>
+                    </aside>
+                </div>
+            </TargetContent>
+        </SfSidebar>
+    </div>
+</div>
+
+@code {
+    private readonly List<ComponentItem> _components =
+    [
+        new("Navigation bar", "Responsive workspace navigation", "N"),
+        new("Sidebar navigation", "Collapsible side panel", "S"),
+        new("Button", "Accessible action button", "B"),
+        new("Text Box", "Single-line text input", "T"),
+        new("Date picker", "Calendar date selection", "D"),
+    ];
+    private readonly List<ActivityItem> _activities =
+    [
+        new("Builds", "Build completed", "AppBar sample", "2 min ago", "✓", true),
+        new("Reviews", "Review requested", "Navigation update", "18 min ago", "↗", true),
+        new("Builds", "Build queued", "Toolkit preview", "1 hour ago", "↻", true),
+        new("Reviews", "Review approved", "Button showcase", "3 hours ago", "✓", false),
+    ];
+    private static readonly string[] ActivityTabs = ["All", "Builds", "Reviews"];
+    private string _searchText = string.Empty;
+    private string _activeTab = "All";
+    private bool _isDarkTheme;
+    private bool _isActivitiesOpen = true;
+    private bool _isNotificationsOpen;
+    private bool _isNavigationOpen;
+    private bool _isReady;
+    private bool _restoreNotificationFocus;
+    private bool _themeObserverInitialized;
+    private DotNetObjectReference<WorkspaceShowcaseDemo>? _themeReference;
+
+    private IEnumerable<ComponentItem> FilteredComponents => _components.Where(item =>
+        string.IsNullOrWhiteSpace(_searchText) ||
+        item.Name.Contains(_searchText, StringComparison.OrdinalIgnoreCase) ||
+        item.Description.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+    private IEnumerable<ActivityItem> FilteredActivities => _activities.Where(item => _activeTab == "All" || item.Category == _activeTab);
+    private IEnumerable<ActivityItem> UnreadActivities => _activities.Where(item => item.IsUnread);
+    private int UnreadCount => _activities.Count(item => item.IsUnread);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var currentTheme = await JS.InvokeAsync<string>("mainLayout.initTheme");
+            _isDarkTheme = string.Equals(currentTheme, "dark", StringComparison.OrdinalIgnoreCase);
+            _themeReference = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("mainLayout.observeTheme", _themeReference);
+            _themeObserverInitialized = true;
+            _isReady = true;
+            StateHasChanged();
+        }
+
+        if (_restoreNotificationFocus)
+        {
+            _restoreNotificationFocus = false;
+            await JS.InvokeVoidAsync("mainLayout.focusElement", "workspace-notifications-button");
+        }
+    }
+
+    [JSInvokable]
+    public Task NotifyThemeChanged(string theme)
+    {
+        var isDarkTheme = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase);
+        if (_isDarkTheme == isDarkTheme)
+        {
+            return Task.CompletedTask;
+        }
+
+        return InvokeAsync(() =>
+        {
+            _isDarkTheme = isDarkTheme;
+            StateHasChanged();
+        });
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_themeObserverInitialized)
+            {
+                await JS.InvokeVoidAsync("mainLayout.disposeThemeObserver");
+            }
+        }
+        finally
+        {
+            _themeReference?.Dispose();
+        }
+    }
+
+    private void AddComponent(MouseEventArgs _)
+    {
+        _components.Add(new("New component", "Added to this local demo", "＋"));
+        _searchText = string.Empty;
+    }
+
+    private void ToggleActivities(MouseEventArgs _) => _isActivitiesOpen = !_isActivitiesOpen;
+    private void ToggleNotifications(MouseEventArgs _) => _isNotificationsOpen = !_isNotificationsOpen;
+    private void ToggleNavigation(MouseEventArgs _) => _isNavigationOpen = !_isNavigationOpen;
+    private void ToggleTheme(MouseEventArgs _) => _isDarkTheme = !_isDarkTheme;
+    private void CloseNotifications()
+    {
+        _isNotificationsOpen = false;
+        _restoreNotificationFocus = true;
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape" && _isNotificationsOpen)
+        {
+            CloseNotifications();
+        }
+    }
+
+    private sealed record ComponentItem(string Name, string Description, string Icon);
+
+    private sealed class ActivityItem(string category, string title, string description, string time, string icon, bool isUnread)
+    {
+        public string Category { get; } = category;
+        public string Title { get; } = title;
+        public string Description { get; } = description;
+        public string Time { get; } = time;
+        public string Icon { get; } = icon;
+        public bool IsUnread { get; } = isUnread;
+    }
+}
