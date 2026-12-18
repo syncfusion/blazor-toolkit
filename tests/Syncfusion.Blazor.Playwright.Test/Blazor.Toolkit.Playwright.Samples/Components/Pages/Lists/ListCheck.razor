@@ -1,0 +1,9 @@
+@page "/list/check"
+@rendermode InteractiveServer
+
+<SfList TItem="string" Id="list-check" SelectionMode="ListSelectionMode.Multiple" CheckMode="ListCheckMode.Multiple" DataSource="_items" AriaLabel="Checkable list" />
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta", "Gamma"];
+}
