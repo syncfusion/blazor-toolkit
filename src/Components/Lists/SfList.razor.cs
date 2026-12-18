@@ -63,6 +63,7 @@ namespace Syncfusion.Blazor.Toolkit
         private IJSObjectReference? _listJsModule;
         private IJSInProcessObjectReference? _listJsInProcessModule;
         private bool _spaceScrollPreventionInitialized;
+        private bool _touchDragInitialized;
         private IReadOnlyList<TItem> _window = [];
         /// <summary>Gets or sets the item source.</summary>
         [Parameter]

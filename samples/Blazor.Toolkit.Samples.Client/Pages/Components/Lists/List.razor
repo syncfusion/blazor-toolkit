@@ -320,35 +320,11 @@
     }
 
     .external-drag-demo .workflow-board-header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 1rem;
+        display: block;
         padding: 1.25rem;
         border: 1px solid var(--sf-border, #d1d5db);
         border-radius: 0.5rem;
         background: var(--sf-surface, #fff);
-    }
-
-    .external-drag-demo .workflow-board-help,
-    .external-drag-demo .workflow-board-status {
-        margin: 0;
-        color: var(--sf-text-2, #4b5563);
-        font-size: 0.875rem;
-    }
-
-    .external-drag-demo .workflow-board-status {
-        min-height: 1.25rem;
-    }
-
-    .external-drag-demo .workflow-board-eyebrow {
-        margin: 0 0 0.375rem;
-        color: var(--sf-text-2, #4b5563);
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
     }
 
     .external-drag-demo .workflow-board-title {
@@ -357,12 +333,9 @@
     }
 
     .external-drag-demo .workflow-board-intro {
-        flex: 1 1 18rem;
-        max-width: 24rem;
-        margin: 0;
+        margin: 0.5rem 0 0;
         color: var(--sf-text-2, #4b5563);
         font-size: 0.875rem;
-        text-align: right;
     }
 
     .external-drag-demo .workflow-board {
@@ -482,6 +455,18 @@
         color: var(--sf-text-primary, #1f2937);
         font-size: 0.6875rem;
         font-weight: 600;
+    }
+
+    .dark .external-drag-demo {
+        color: var(--text-color, #e5e7eb);
+        --sf-border: var(--topbar-border, rgba(255, 255, 255, 0.08));
+        --sf-surface: var(--bg-color, #0b1020);
+        --sf-surface-subtle: var(--panel-bg, #0f172a);
+        --sf-text-2: var(--text-color-secondary, #9ca3af);
+        --sf-text-primary: var(--text-color, #e5e7eb);
+        --e-list-theme-hover-bg: var(--topbar-search-bg-hover, #131c2f);
+        --e-list-theme-selected-bg: var(--accent-50, rgba(43, 53, 124, 0.2));
+        --e-list-theme-selected-color: var(--text-color, #e5e7eb);
     }
 
     .playground-demo .playground-toolbar {

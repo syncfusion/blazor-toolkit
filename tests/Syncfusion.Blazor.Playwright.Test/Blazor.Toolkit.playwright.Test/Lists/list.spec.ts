@@ -275,6 +275,473 @@ test.describe('List external drag @list', () => {
     await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
   });
 
+  test('X-008 touch long-press moves Foo item to Bar and clears drag feedback', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      await openList(page, '/list/external-drag');
+      const source = page.locator(row('list-foo', 'F1'));
+      const target = page.locator(row('list-bar', 'B1'));
+      const sourceBox = await source.boundingBox();
+      const targetBox = await target.boundingBox();
+      if (sourceBox === null || targetBox === null) {
+        throw new Error('SfList touch drag rows have no bounding boxes.');
+      }
+
+      const sourceX = sourceBox.x + sourceBox.width / 2;
+      const sourceY = sourceBox.y + sourceBox.height / 2;
+      const targetX = targetBox.x + targetBox.width / 2;
+      const targetY = targetBox.y + targetBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+      await page.evaluate(() => {
+        (window as typeof window & { __listTouchPointerEvents?: string[] }).__listTouchPointerEvents = [];
+        document.addEventListener('pointerdown', event => {
+          if (event.pointerType === 'touch') {
+            const item = (event.target as Element).closest('[data-testid="list-item"]');
+            (window as typeof window & { __listTouchPointerEvents?: string[] }).__listTouchPointerEvents
+              ?.push(`down:${item?.textContent?.trim()}`);
+          }
+        }, true);
+      });
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x: sourceX, y: sourceY }]
+      });
+      await page.waitForTimeout(700);
+
+      const steps = 12;
+      for (let step = 1; step <= steps; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{
+            id: 1,
+            x: sourceX + ((targetX - sourceX) * step / steps),
+            y: sourceY + ((targetY - sourceY) * step / steps)
+          }]
+        });
+      }
+
+      await page.waitForTimeout(300);
+      const previewPosition = await page.locator('[data-testid="list-drag-preview"]').evaluate(element => ({
+        left: Number.parseFloat((element as HTMLElement).style.left)
+      }));
+      expect(previewPosition.left).toBeCloseTo(targetX + 12, 0);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect.poll(() => texts(page, 'list-bar')).toEqual(['B1', 'F1', 'B2']);
+
+      const touchPointerEvents = await page.evaluate(
+        () => (window as typeof window & { __listTouchPointerEvents?: string[] }).__listTouchPointerEvents ?? []
+      );
+      expect(touchPointerEvents).toContain('down:F1');
+      expect.soft(await texts(page, 'list-foo')).toEqual(['F2', 'F3', 'F4']);
+      expect.soft(await texts(page, 'list-bar')).toEqual(['B1', 'F1', 'B2']);
+      await expect.soft(page.locator('.e-list-item-drop-target')).toHaveCount(0);
+      await expect.soft(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-009 touch long-press reorders within the same list', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      await openList(page, '/list/external-drag');
+      const source = page.locator(row('list-foo', 'F1'));
+      const target = page.locator(row('list-foo', 'F2'));
+      const sourceBox = await source.boundingBox();
+      const targetBox = await target.boundingBox();
+      if (sourceBox === null || targetBox === null) {
+        throw new Error('SfList touch drag rows have no bounding boxes.');
+      }
+
+      const sourceX = sourceBox.x + sourceBox.width / 2;
+      const sourceY = sourceBox.y + sourceBox.height / 2;
+      const targetX = targetBox.x + targetBox.width / 2;
+      const targetY = targetBox.y + targetBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x: sourceX, y: sourceY }]
+      });
+      await page.waitForTimeout(700);
+
+      const steps = 12;
+      for (let step = 1; step <= steps; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{
+            id: 1,
+            x: sourceX + ((targetX - sourceX) * step / steps),
+            y: sourceY + ((targetY - sourceY) * step / steps)
+          }]
+        });
+      }
+
+      await page.waitForTimeout(300);
+      await expect(target).toHaveClass(/e-list-item-drop-target/);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+      expect(await texts(page, 'list-foo')).toEqual(['F2', 'F1', 'F3', 'F4']);
+      await expect(page.locator('.e-list-item-drop-target')).toHaveCount(0);
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-010 touch movement before long-press retains native scrolling', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      const ignoredPreventDefaultWarnings: string[] = [];
+      page.on('console', message => {
+        if (message.text().includes('Ignored attempt to cancel a touchmove event with cancelable=false')) {
+          ignoredPreventDefaultWarnings.push(message.text());
+        }
+      });
+      await openList(page, '/list/external-drag');
+      await page.evaluate(() => {
+        document.documentElement.style.height = '3000px';
+        document.body.style.height = '3000px';
+        window.scrollTo(0, 0);
+      });
+
+      const source = page.locator(row('list-foo', 'F1'));
+      const sourceBox = await source.boundingBox();
+      if (sourceBox === null) {
+        throw new Error('SfList touch drag row has no bounding box.');
+      }
+
+      const x = sourceBox.x + sourceBox.width / 2;
+      const y = sourceBox.y + sourceBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x, y }]
+      });
+      for (let step = 1; step <= 6; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ id: 1, x, y: y - (step * 20) }]
+        });
+        await page.waitForTimeout(20);
+      }
+      await page.waitForTimeout(400);
+      for (let step = 1; step <= 4; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ id: 1, x, y: y - 120 - (step * 20) }]
+        });
+        await page.waitForTimeout(20);
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+      expect(ignoredPreventDefaultWarnings).toEqual([]);
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+      expect(await texts(page, 'list-foo')).toEqual(['F1', 'F2', 'F3', 'F4']);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-012 touch movement bridge has no move or leave .NET callbacks', async ({ page }) => {
+    await openList(page, '/list/external-drag');
+    const script = await page.evaluate(async () => {
+      const response = await fetch('/_content/Syncfusion.Blazor.Toolkit/scripts/list.js');
+      return await response.text();
+    });
+
+    expect(script).not.toContain("invokeMethodAsync('OnTouchDragMoveAsync'");
+    expect(script).not.toContain("invokeMethodAsync('OnTouchDragLeaveAsync'");
+  });
+
+  test('X-011 stationary long-press does not start drag or leave feedback', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      await openList(page, '/list/external-drag');
+      const source = page.locator(row('list-foo', 'F1'));
+      const sourceBox = await source.boundingBox();
+      if (sourceBox === null) {
+        throw new Error('SfList touch drag row has no bounding box.');
+      }
+
+      const x = sourceBox.x + sourceBox.width / 2;
+      const y = sourceBox.y + sourceBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x, y }]
+      });
+      await page.waitForTimeout(700);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+      await expect(page.locator('.e-list-item-drop-target')).toHaveCount(0);
+      expect(await texts(page, 'list-foo')).toEqual(['F1', 'F2', 'F3', 'F4']);
+      expect(await texts(page, 'list-bar')).toEqual(['B1', 'B2']);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-013 mobile touch preview uses the Razor template inside its themed list', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      await openList(page, '/list/touch-preview');
+      const list = page.locator('[data-testid="list-root"]');
+      const source = list.locator('[data-key="w1"]');
+      const sourceBox = await source.boundingBox();
+      if (sourceBox === null) {
+        throw new Error('SfList custom-template touch row has no bounding box.');
+      }
+
+      const x = sourceBox.x + sourceBox.width / 2;
+      const y = sourceBox.y + sourceBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x, y }]
+      });
+      await page.waitForTimeout(700);
+      for (let step = 1; step <= 12; step++) {
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ id: 1, x: x + (step * 2), y }]
+        });
+      }
+
+      const preview = page.locator('[data-testid="list-drag-preview"]');
+      await expect(preview).toBeVisible();
+      const previewStyles = await preview.evaluate(element => {
+        const template = element.querySelector('.touch-widget-row');
+        const details = template?.querySelector('.touch-widget-details');
+        const list = document.querySelector('[data-testid="list-root"]');
+        return {
+          insideList: element.parentElement === list,
+          title: template?.querySelector('strong')?.textContent,
+          description: template?.querySelector('.touch-widget-details > span')?.textContent,
+          layout: template ? getComputedStyle(template).display : '',
+          detailsLayout: details ? getComputedStyle(details).display : '',
+          detailsDirection: details ? getComputedStyle(details).flexDirection : '',
+          previewColor: getComputedStyle(element).color,
+          listColor: list ? getComputedStyle(list).color : '',
+          previewBackground: getComputedStyle(element).backgroundColor,
+          listBackground: list ? getComputedStyle(list).backgroundColor : '',
+          inlineThemeSurface: (element as HTMLElement).style.getPropertyValue('--e-list-theme-surface'),
+          opacity: getComputedStyle(element).opacity
+        };
+      });
+
+      expect(previewStyles.insideList).toBe(true);
+      expect(previewStyles.title).toBe('Weekly activity');
+      expect(previewStyles.description).toBe('Team progress at a glance');
+      expect(previewStyles.layout).toBe('grid');
+      expect(previewStyles.detailsLayout).toBe('flex');
+      expect(previewStyles.detailsDirection).toBe('column');
+      expect(previewStyles.previewColor).toBe(previewStyles.listColor);
+      expect(previewStyles.previewBackground).toBe(previewStyles.listBackground);
+      expect(previewStyles.inlineThemeSurface).toBe('');
+      expect(previewStyles.opacity).toBe('0.96');
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await expect(preview).toHaveCount(0);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-014 touch cancellation clears pending and active drag state without dropping', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      await openList(page, '/list/external-drag');
+      const source = page.locator(row('list-foo', 'F1'));
+      const target = page.locator(row('list-bar', 'B1'));
+      const sourceBox = await source.boundingBox();
+      const targetBox = await target.boundingBox();
+      if (sourceBox === null || targetBox === null) {
+        throw new Error('SfList touch drag rows have no bounding boxes.');
+      }
+
+      const sourceX = sourceBox.x + sourceBox.width / 2;
+      const sourceY = sourceBox.y + sourceBox.height / 2;
+      const targetX = targetBox.x + targetBox.width / 2;
+      const targetY = targetBox.y + targetBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x: sourceX, y: sourceY }]
+      });
+      await page.waitForTimeout(100);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+      await page.waitForTimeout(400);
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 2, x: sourceX, y: sourceY }]
+      });
+      await page.waitForTimeout(700);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ id: 2, x: targetX, y: targetY }]
+      });
+      await expect(target).toHaveClass(/e-list-item-drop-target/);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+      await expect(page.locator('.e-list-item-drop-target')).toHaveCount(0);
+      await expect(source).not.toHaveClass(/e-list-item-dragging/);
+      expect(await texts(page, 'list-foo')).toEqual(['F1', 'F2', 'F3', 'F4']);
+      expect(await texts(page, 'list-bar')).toEqual(['B1', 'B2']);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-015 touch drag-start callback errors are reported and cleaned up', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      const callbackErrors: string[] = [];
+      page.on('console', message => {
+        if (message.type() === 'error') {
+          callbackErrors.push(message.text());
+        }
+      });
+      await openList(page, '/list/external-drag?throwStart=true');
+      const source = page.locator(row('list-foo', 'F1'));
+      const sourceBox = await source.boundingBox();
+      if (sourceBox === null) {
+        throw new Error('SfList touch drag row has no bounding box.');
+      }
+
+      const x = sourceBox.x + sourceBox.width / 2;
+      const y = sourceBox.y + sourceBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x, y }]
+      });
+      await page.waitForTimeout(700);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ id: 1, x: x + 20, y }]
+      });
+
+      await expect.poll(() => callbackErrors.some(message =>
+        message.includes('SfList touch drag start failed.'))).toBe(true);
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+      await expect(source).not.toHaveClass(/e-list-item-dragging/);
+      expect(await texts(page, 'list-foo')).toEqual(['F1', 'F2', 'F3', 'F4']);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('X-016 touch drop callback errors are reported and cleaned up', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 1
+    });
+
+    try {
+      const page = await context.newPage();
+      const callbackErrors: string[] = [];
+      page.on('console', message => {
+        if (message.type() === 'error') {
+          callbackErrors.push(message.text());
+        }
+      });
+      await openList(page, '/list/external-drag?throwDrop=true');
+      const source = page.locator(row('list-foo', 'F1'));
+      const target = page.locator(row('list-bar', 'B1'));
+      const sourceBox = await source.boundingBox();
+      const targetBox = await target.boundingBox();
+      if (sourceBox === null || targetBox === null) {
+        throw new Error('SfList touch drag rows have no bounding boxes.');
+      }
+
+      const sourceX = sourceBox.x + sourceBox.width / 2;
+      const sourceY = sourceBox.y + sourceBox.height / 2;
+      const targetX = targetBox.x + targetBox.width / 2;
+      const targetY = targetBox.y + targetBox.height / 2;
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [{ id: 1, x: sourceX, y: sourceY }]
+      });
+      await page.waitForTimeout(700);
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ id: 1, x: targetX, y: targetY }]
+      });
+      await expect(target).toHaveClass(/e-list-item-drop-target/);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+      await expect.poll(() => callbackErrors.some(message =>
+        message.includes('SfList touch drag end failed.'))).toBe(true);
+      await expect(page.locator('[data-testid="list-drag-preview"]')).toHaveCount(0);
+      await expect(page.locator('.e-list-item-drop-target')).toHaveCount(0);
+      expect(await texts(page, 'list-foo')).toEqual(['F1', 'F2', 'F3', 'F4']);
+      expect(await texts(page, 'list-bar')).toEqual(['B1', 'B2']);
+    } finally {
+      await context.close();
+    }
+  });
+
   test('X-002 batch shows a count badge and moves in display order', async ({ page }) => {
     await openList(page, '/list/external-drag');
     await page.locator(row('list-foo', 'F3')).click();

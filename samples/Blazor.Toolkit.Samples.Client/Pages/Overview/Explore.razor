@@ -231,7 +231,8 @@
         ["ci-tooltip"] = "Tooltip.svg",
         ["ci-card"] = "Card.svg",
         ["ci-sidebar"] = "Sidebar.svg",
-        ["ci-toolbar"] = "Toolbar.svg"
+        ["ci-toolbar"] = "Toolbar.svg",
+        ["ci-list"] = "List.svg",
     };
 
     private int TotalComponents => Categories.Sum(c => c.Components.Count(x => x.Available));
@@ -815,4 +816,5 @@
 .e-toolkit-icons.e-release-notes::before     { content: "\e72b"; }
 .e-toolkit-icons.e-chevron-left::before      { content: "\e702"; }
 .e-toolkit-icons.e-navigation::before        { content: "\e732"; }
+.e-toolkit-icons.e-list-view::before        { font-family: "e-toolkit-list-icon"; content: "\e800"; }
 </style>

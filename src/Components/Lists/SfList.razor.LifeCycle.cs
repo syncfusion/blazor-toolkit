@@ -25,7 +25,7 @@ namespace Syncfusion.Blazor.Toolkit
         }
 
         /// <inheritdoc />
-        protected override ValueTask DisposeAsyncCore()
+        protected override async ValueTask DisposeAsyncCore()
         {
             DragCoordinator.Changed -= OnCoordinatorChanged;
             if (DragCoordinator.Current is { } session && ReferenceEquals(session.Source, this))
@@ -33,7 +33,13 @@ namespace Syncfusion.Blazor.Toolkit
                 DragCoordinator.End();
             }
 
-            return base.DisposeAsyncCore();
+            if (_touchDragInitialized)
+            {
+                _ = await InvokeListAsync("unwatchTouchDrag", RootId).ConfigureAwait(false);
+                _touchDragInitialized = false;
+            }
+
+            await base.DisposeAsyncCore().ConfigureAwait(false);
         }
 
         /// <inheritdoc />
@@ -69,6 +75,18 @@ namespace Syncfusion.Blazor.Toolkit
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             await base.OnAfterRenderAsync(firstRender).ConfigureAwait(false);
+            if (DragEnabled && DotnetObjectReference is not null && !IsStaticServerRendering() && !_touchDragInitialized)
+            {
+                _touchDragInitialized =
+                    await InvokeListAsync("watchTouchDrag", RootId, DotnetObjectReference).ConfigureAwait(false);
+            }
+            else if (_touchDragInitialized
+                && (!DragEnabled || DotnetObjectReference is null || IsStaticServerRendering()))
+            {
+                _ = await InvokeListAsync("unwatchTouchDrag", RootId).ConfigureAwait(false);
+                _touchDragInitialized = false;
+            }
+
             if (CheckMode != ListCheckMode.None && !_spaceScrollPreventionInitialized)
             {
                 _spaceScrollPreventionInitialized =

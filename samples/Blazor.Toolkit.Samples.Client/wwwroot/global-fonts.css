@@ -11,6 +11,14 @@
 /* Font Family - Inter with system fallbacks */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+@font-face {
+    font-family: "e-toolkit-list-icon";
+    src: url("/fonts/ListViewIcon.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
 :root {
     /* Font Family Stack */
     --font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;

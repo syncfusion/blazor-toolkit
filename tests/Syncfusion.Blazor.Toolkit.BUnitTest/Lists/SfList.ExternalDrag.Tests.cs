@@ -1,8 +1,10 @@
 using AngleSharp.Dom;
 using Bunit;
+using System.Reflection;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.JSInterop;
 using Xunit;
 
 namespace Syncfusion.Blazor.Toolkit.Tests.Lists
@@ -10,6 +12,40 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
     public class SfListExternalDragTests : BunitTestContext
     {
         const string ItemSelector = "[data-testid='list-item']";
+
+        [Fact]
+        public void TouchDragInterop_OnlyExposesStartAndDropCallbacks()
+        {
+            string[] touchCallbacks = [.. typeof(SfList<Row>)
+                .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
+                .Where(method => method.IsDefined(typeof(JSInvokableAttribute), inherit: false))
+                .Select(method => method.Name)
+                .Where(name => name.StartsWith("OnTouchDrag", StringComparison.Ordinal))
+                .OrderBy(name => name, StringComparer.Ordinal)];
+
+            Assert.Equal(new[] { "OnTouchDragEndAsync", "OnTouchDragStartAsync" }, touchCallbacks);
+        }
+
+        [Fact]
+        public async Task TouchDragStart_RendersTheRazorPreviewOnce()
+        {
+            var cut = RenderComponent<SfList<string>>(p => p
+                .Add(l => l.DataSource, new[] { "A", "B" })
+                .Add(l => l.AllowDragAndDrop, true)
+                .Add(l => l.ItemTemplate, item => builder =>
+                {
+                    builder.OpenElement(0, "strong");
+                    builder.AddAttribute(1, "data-testid", "touch-template");
+                    builder.AddContent(2, item);
+                    builder.CloseElement();
+                }));
+            int renderCount = cut.RenderCount;
+
+            await cut.Instance.OnTouchDragStartAsync("A", 10, 10);
+
+            Assert.Equal(renderCount + 1, cut.RenderCount);
+            Assert.Equal("A", cut.Find("[data-testid='list-drag-preview'] [data-testid='touch-template']").TextContent);
+        }
 
         public sealed record Row(string Id, string? Group = null);
 

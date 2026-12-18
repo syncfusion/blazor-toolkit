@@ -274,6 +274,12 @@ namespace Syncfusion.Blazor.Toolkit
 
         private void OnPointerDown(ListRow<TItem> row, PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                ClearPendingDrag();
+                return;
+            }
+
             if (!DragEnabled || !CanActivate(row) || args.Button != 0)
             {
                 ClearPendingDrag();
@@ -291,6 +297,11 @@ namespace Syncfusion.Blazor.Toolkit
 
         private async Task UpdateDragPointerPositionAsync(PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             await TryActivatePendingDragAsync(args.ClientX, args.ClientY).ConfigureAwait(false);
             DragCoordinator.UpdatePointer(args.ClientX, args.ClientY);
             if (_dragSourceKey is null)
@@ -305,6 +316,11 @@ namespace Syncfusion.Blazor.Toolkit
         private void OnCoordinatorChanged()
         {
             if (IsDisposed)
+            {
+                return;
+            }
+
+            if (DragCoordinator.Current is { IsTouch: true })
             {
                 return;
             }
@@ -378,6 +394,17 @@ namespace Syncfusion.Blazor.Toolkit
 
             object? sourceKey = _dragPendingKey;
             ListRow<TItem> source = _dragPendingRow;
+            _ = await ActivatePendingDragAsync(source, sourceKey, clientX, clientY, watchDocumentEnd: true).ConfigureAwait(false);
+        }
+
+        private async Task<bool> ActivatePendingDragAsync(
+            ListRow<TItem> source,
+            object? sourceKey,
+            double clientX,
+            double clientY,
+            bool watchDocumentEnd,
+            bool isTouch = false)
+        {
             List<TItem> batch = BuildDragBatch(source);
             _dragSourceKey = sourceKey;
             _dragPreviewRow = source;
@@ -401,13 +428,104 @@ namespace Syncfusion.Blazor.Toolkit
                 if (start.Cancel)
                 {
                     ClearDragFeedback();
-                    return;
+                    return false;
                 }
             }
 
             List<object?> keys = [.. batch.Select(_identity.Key)];
-            DragCoordinator.Begin<TItem>(this, batch, keys, Math.Max(0, batch.IndexOf(source.Item)), clientX, clientY);
-            await WatchDragEndAsync().ConfigureAwait(false);
+            DragCoordinator.Begin(this, batch, keys, Math.Max(0, batch.IndexOf(source.Item)), clientX, clientY, isTouch);
+            if (watchDocumentEnd)
+            {
+                await WatchDragEndAsync().ConfigureAwait(false);
+            }
+            else if (isTouch)
+            {
+                StateHasChanged();
+            }
+
+            return true;
+        }
+
+        /// <exclude />
+        [JSInvokable]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public async Task<bool> OnTouchDragStartAsync(string key, double clientX, double clientY)
+        {
+            if (!DragEnabled)
+            {
+                return false;
+            }
+
+            ListRow<TItem>? source = _rows.FirstOrDefault(candidate =>
+                string.Equals(RowKey(candidate), key, StringComparison.Ordinal));
+            if (source is null || !CanActivate(source))
+            {
+                return false;
+            }
+
+            bool started = false;
+            await InvokeAsync(async () =>
+            {
+                started = await ActivatePendingDragAsync(
+                source,
+                source.Key,
+                clientX,
+                clientY,
+                watchDocumentEnd: false,
+                isTouch: true).ConfigureAwait(false);
+            }).ConfigureAwait(false);
+            return started;
+        }
+
+        /// <exclude />
+        [JSInvokable]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public async Task OnTouchDragEndAsync(string? key, double clientX, double clientY)
+        {
+            await InvokeAsync(async () =>
+            {
+                DragCoordinator.UpdatePointer(clientX, clientY, notify: false);
+                if (_dragSourceKey is not null)
+                {
+                    ListRow<TItem>? source = _rows.FirstOrDefault(candidate =>
+                        _identity.KeysEqual(candidate.Key, _dragSourceKey));
+                    ListRow<TItem>? targetRow = string.IsNullOrEmpty(key)
+                        ? null
+                        : _rows.FirstOrDefault(candidate =>
+                            string.Equals(RowKey(candidate), key, StringComparison.Ordinal));
+
+                    if (source is not null)
+                    {
+                        if (targetRow is not null)
+                        {
+                            await ReorderBatchAsync(source, targetRow).ConfigureAwait(false);
+                        }
+                        else
+                        {
+                            ClearDragFeedback();
+                        }
+                    }
+                    else
+                    {
+                        ClearDragFeedback();
+                    }
+
+                    return;
+                }
+
+                ListDragSession? session = ExternalSession();
+                if (session is null)
+                {
+                    ClearDragFeedback();
+                    return;
+                }
+
+                ListRow<TItem>? target = string.IsNullOrEmpty(key)
+                    ? null
+                    : _rows.FirstOrDefault(candidate =>
+                        string.Equals(RowKey(candidate), key, StringComparison.Ordinal));
+                await ExternalDropAsync(session, target).ConfigureAwait(false);
+            }).ConfigureAwait(false);
         }
 
         /// <exclude />
@@ -460,6 +578,11 @@ namespace Syncfusion.Blazor.Toolkit
 
         private async Task OnPointerMoveAsync(ListRow<TItem> row, PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             await TryActivatePendingDragAsync(args.ClientX, args.ClientY).ConfigureAwait(false);
             if (_dragSourceKey is null)
             {
@@ -502,7 +625,7 @@ namespace Syncfusion.Blazor.Toolkit
             _dragTargetKey = null;
         }
 
-        private void ClearDragFeedback()
+        private void ClearDragFeedback(bool render = true)
         {
             bool hadActiveFeedback = _dragSourceKey is not null || _dragTargetKey is not null || _dragPreviewRow is not null || _emptyDropTarget;
             if (DragCoordinator.Current is { } session && ReferenceEquals(session.Source, this))
@@ -523,7 +646,7 @@ namespace Syncfusion.Blazor.Toolkit
             _dragPreviewRow = null;
             _dragPointerX = 0;
             _dragPointerY = 0;
-            if (hadActiveFeedback)
+            if (hadActiveFeedback && render)
             {
                 StateHasChanged();
             }
@@ -531,6 +654,11 @@ namespace Syncfusion.Blazor.Toolkit
 
         private async Task OnPointerUpAsync(ListRow<TItem> row, PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             object? sourceKey = _dragSourceKey;
             if (sourceKey is null)
             {
@@ -538,7 +666,7 @@ namespace Syncfusion.Blazor.Toolkit
                 if (session is null)
                 {
                     DragCoordinator.End();
-                    ClearDragFeedback();
+                    ClearDragFeedback(render: false);
                     return;
                 }
 
@@ -571,8 +699,13 @@ namespace Syncfusion.Blazor.Toolkit
             ClearDragFeedback();
         }
 
-        private void OnRootPointerUp()
+        private void OnRootPointerUp(PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             if (_dragSourceKey is not null || DragCoordinator.Current is not null)
             {
                 DragCoordinator.End();
@@ -603,10 +736,15 @@ namespace Syncfusion.Blazor.Toolkit
 
         private async Task OnEmptyPointerUpAsync(PointerEventArgs args)
         {
+            if (string.Equals(args.PointerType, "touch", StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
             ListDragSession? session = args.Button == 0 && BuildVisible().Count == 0 ? ExternalSession() : null;
             if (session is null)
             {
-                OnRootPointerUp();
+                OnRootPointerUp(args);
                 return;
             }
 
@@ -782,7 +920,7 @@ namespace Syncfusion.Blazor.Toolkit
 
                 _displayOrder.Clear();
                 _displayOrder.AddRange(keys);
-                ClearDragFeedback();
+                ClearDragFeedback(render: false);
                 RebuildWindow(reorderCommitted: true);
                 if (announcement is not null)
                 {
@@ -862,7 +1000,7 @@ namespace Syncfusion.Blazor.Toolkit
             _ = await InvokeListAsync("scrollIntoView", RootId, key).ConfigureAwait(false);
         }
 
-        private async ValueTask<bool> InvokeListAsync(string identifier, string rootId, string key)
+        private async ValueTask<bool> InvokeListAsync(string identifier, params object?[] args)
         {
             if (JSRuntime is null)
             {
@@ -875,13 +1013,13 @@ namespace Syncfusion.Blazor.Toolkit
 
                 if (_listJsInProcessModule is not null)
                 {
-                    _listJsInProcessModule.InvokeVoid(identifier, rootId, key);
+                    _listJsInProcessModule.InvokeVoid(identifier, args);
                     return true;
                 }
 
                 if (_listJsModule is not null)
                 {
-                    await _listJsModule.InvokeVoidAsync(identifier, rootId, key).ConfigureAwait(false);
+                    await _listJsModule.InvokeVoidAsync(identifier, args).ConfigureAwait(false);
                     return true;
                 }
             }

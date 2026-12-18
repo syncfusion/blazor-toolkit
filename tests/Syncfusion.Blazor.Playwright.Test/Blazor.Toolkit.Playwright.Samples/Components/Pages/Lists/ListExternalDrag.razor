@@ -6,17 +6,17 @@
     <div style="width:220px">
         <SfList TItem="Entry" Id="list-foo" DataSource="_foo" TextSelector="e => e.Name" ItemKey="e => e.Name"
                 GroupSelector="e => e.Group" SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
-                AriaLabel="Foo" Dropped="args => Move(args, 0)" />
+                AriaLabel="Foo" DragStart="HandleDragStart" OnDrop="HandleDrop" Dropped="args => Move(args, 0)" />
     </div>
     <div style="width:220px">
         <SfList TItem="Entry" Id="list-bar" DataSource="_bar" TextSelector="e => e.Name" ItemKey="e => e.Name"
                 GroupSelector="e => e.Group" SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
-                AriaLabel="Bar" Dropped="args => Move(args, 1)" />
+                AriaLabel="Bar" DragStart="HandleDragStart" OnDrop="HandleDrop" Dropped="args => Move(args, 1)" />
     </div>
     <div style="width:220px">
         <SfList TItem="Entry" Id="list-empty" DataSource="_empty" TextSelector="e => e.Name" ItemKey="e => e.Name"
                 SelectionMode="ListSelectionMode.Multiple" AllowDragAndDrop="true"
-                AriaLabel="Empty" Dropped="args => Move(args, 2)" />
+                AriaLabel="Empty" DragStart="HandleDragStart" OnDrop="HandleDrop" Dropped="args => Move(args, 2)" />
     </div>
     <div style="width:220px">
         <SfList TItem="Entry" Id="list-field" DataSource="_field" TextSelector="e => e.Name" ItemKey="e => e.Name"
@@ -30,11 +30,33 @@
 <ListTestReady />
 
 @code {
+    [SupplyParameterFromQuery(Name = "throwStart")]
+    public bool ThrowOnStart { get; set; }
+
+    [SupplyParameterFromQuery(Name = "throwDrop")]
+    public bool ThrowOnDrop { get; set; }
+
     private List<Entry> _foo = [new("F1", "G"), new("F2", "G"), new("F3", "H"), new("F4", "H")];
     private List<Entry> _bar = [new("B1", "G"), new("B2", "H")];
     private List<Entry> _empty = [];
     private readonly List<Entry> _field = [new("P1", null, []), new("P2", null, null)];
     private readonly List<Entry> _selector = [new("S1", null, []), new("S2", null, null)];
+
+    private void HandleDragStart(ListDragStartEventArgs<Entry> args)
+    {
+        if (ThrowOnStart)
+        {
+            throw new InvalidOperationException("test drag start callback failure");
+        }
+    }
+
+    private void HandleDrop(ListDropEventArgs<Entry> args)
+    {
+        if (ThrowOnDrop)
+        {
+            throw new InvalidOperationException("test drop callback failure");
+        }
+    }
 
     private void Move(ListDroppedEventArgs<Entry> args, int destination)
     {
