@@ -371,6 +371,7 @@
   </data>
   <data name="List_ItemMoved" xml:space="preserve">
     <value>{0} moved to position {1} of {2}</value>
+  </data>
   <data name="AppBar_Back" xml:space="preserve">
     <value>Back</value>
   </data>
