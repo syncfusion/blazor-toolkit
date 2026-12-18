@@ -1,0 +1,4 @@
+node_modules/
+.wrangler/
+container/app/
+worker-configuration.d.ts

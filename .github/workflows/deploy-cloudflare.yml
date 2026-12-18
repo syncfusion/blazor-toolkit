@@ -1,0 +1,117 @@
+# Deploys the sample browser (samples/Blazor.Toolkit.Samples) to Cloudflare Containers.
+# Spec: docs/CLOUDFLARE-DEPLOYMENT.md
+#
+# Runs when a GitHub Release is published (alongside release.yml), or by hand for a re-deploy.
+# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy samples to Cloudflare
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag or branch to deploy (defaults to the selected branch)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DEPLOY_DIR: deploy/cloudflare
+
+jobs:
+  deploy:
+    name: Publish → Build image → Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: cloudflare
+      url: ${{ steps.deploy.outputs.url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Verify Cloudflare secrets exist
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ] || [ -z "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository (or 'cloudflare' environment) secrets."
+            exit 1
+          fi
+
+      # Framework-dependent linux-x64 publish; the image only copies this output (no restore inside Docker).
+      - name: Publish sample browser
+        run: |
+          dotnet publish samples/Blazor.Toolkit.Samples/Blazor.Toolkit.Samples.csproj \
+            -c Release -r linux-x64 --self-contained false \
+            -p:ContinuousIntegrationBuild=true \
+            -o "$DEPLOY_DIR/container/app"
+
+      # Versions are pinned exactly in package.json (the repo doesn't commit lock files).
+      - name: Install pinned Wrangler
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: npm install --no-fund --no-audit
+
+      - name: Type-check Worker
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: |
+          npm run types
+          npm run check
+
+      # Wrangler builds the image with the runner's Docker Engine and pushes it to
+      # registry.cloudflare.com. DOCKER_CONFIG keeps that registry login out of the runner's home.
+      - name: Deploy
+        id: deploy
+        working-directory: ${{ env.DEPLOY_DIR }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-config"
+          mkdir -p "$DOCKER_CONFIG"
+
+          npx wrangler deploy --message "${{ github.event.release.tag_name || github.sha }}" | tee "$RUNNER_TEMP/deploy.log"
+
+          host="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1 || true)"
+          if [ -n "$host" ]; then
+            echo "url=$host/blazor-toolkit/" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The first request after a deploy starts a container, so allow time for the cold start.
+      - name: Smoke test
+        if: steps.deploy.outputs.url != ''
+        run: |
+          url="${{ steps.deploy.outputs.url }}"
+          for i in $(seq 1 18); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$url" || true)"
+            echo "Attempt $i: $url → $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::$url did not return 200 after deploy"
+          exit 1
