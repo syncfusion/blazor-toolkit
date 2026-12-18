@@ -38,6 +38,22 @@ namespace Blazor.Toolkit.Samples.Client.Layout
             new("ButtonGroup Icons", "buttons/button-group#icons"),
             new("Button Group States", "buttons/button-group#states"),
 
+            new("Chip Set", "buttons/chip-set"),
+            new("Chip Set Filters", "buttons/chip-set#filters"),
+            new("Chip Set Removable Chips", "buttons/chip-set#removable-chips"),
+            new("Chip Set Responsive Layout", "buttons/chip-set#responsive-layout"),
+            new("Chip Set Forms", "buttons/chip-set#forms"),
+            new("Chip Set Selected, Selectable, and Disabled", "buttons/chip-set#selected-selectable-disabled"),
+            new("Chip Set Customization", "buttons/chip-set#customization"),
+
+            new("Chip", "buttons/chip"),
+            new("Chip Closable Chips", "buttons/chip#closable-chips"),
+            new("Chip Actions and Navigations", "buttons/chip#actions"),
+            new("Chip Templates", "buttons/chip#templates"),
+            new("Chip Customization", "buttons/chip#customization"),
+            new("Chip Sizes and Disabled State", "buttons/chip#sizes-disabled"),
+            new("Chip Playground", "buttons/chip#playground"),
+
             new("CheckBox", "inputs/checkbox"),
             new("CheckBox Types", "inputs/checkbox#types"),
             new("CheckBox Binding Value", "inputs/checkbox#binding-value"),

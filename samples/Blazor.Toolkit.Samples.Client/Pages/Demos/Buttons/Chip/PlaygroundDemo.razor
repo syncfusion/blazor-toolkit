@@ -3,7 +3,7 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager Navigation
 
-<section class="chip-demo-shell chip-demo-panel chip-demo-playground" aria-labelledby="chip-playground-title">
+<section class="chip-demo-shell chip-demo-panel" aria-labelledby="chip-playground-title">
     <header class="chip-demo-section-heading">
         <div>
             <div id="chip-playground-title" class="chip-demo-panel-title" role="heading" aria-level="3">Configure a chip</div>
@@ -74,45 +74,32 @@
                 </select>
             </div>
 
-            @if (IsSelectable)
-            {
-                <label class="chip-demo-checkbox" for="playground-selected">
-                    <input id="playground-selected" type="checkbox" @bind="selected" />
-                    Selected
-                </label>
-            }
-            @if (chipType == ChipType.Input)
-            {
-                <label class="chip-demo-checkbox" for="playground-removable">
-                    <input id="playground-removable" type="checkbox" @bind="removable" />
-                    Removable
-                </label>
-            }
-            @if (IsInteractive)
-            {
-                <label class="chip-demo-checkbox" for="playground-disabled">
-                    <input id="playground-disabled" type="checkbox" @bind="disabled" />
-                    Disabled
-                </label>
-            }
-            @if (IsReadOnlyApplicable)
-            {
-                <label class="chip-demo-checkbox" for="playground-readonly">
-                    <input id="playground-readonly" type="checkbox" @bind="readOnly" />
-                    Read only
-                </label>
-            }
-            @if (IsErrorApplicable)
-            {
-                <label class="chip-demo-checkbox" for="playground-error">
-                    <input id="playground-error" type="checkbox" @bind="hasError" />
-                    Has error
-                </label>
-            }
+            <div class="chip-demo-checkboxes" role="group" aria-label="Chip state options">
+                @if (IsSelectable)
+                {
+                    <SfCheckBox TChecked="bool" @bind-Checked="selected" Label="Selected" />
+                }
+                @if (chipType == ChipType.Input)
+                {
+                    <SfCheckBox TChecked="bool" @bind-Checked="removable" Label="Removable" />
+                }
+                @if (IsInteractive)
+                {
+                    <SfCheckBox TChecked="bool" @bind-Checked="disabled" Label="Disabled" />
+                }
+                @if (IsReadOnlyApplicable)
+                {
+                    <SfCheckBox TChecked="bool" @bind-Checked="readOnly" Label="Read only" />
+                }
+                @if (IsErrorApplicable)
+                {
+                    <SfCheckBox TChecked="bool" @bind-Checked="hasError" Label="Has error" />
+                }
+            </div>
 
             @if (chipType == ChipType.Navigation)
             {
-                <div class="chip-demo-control chip-demo-control-wide">
+                <div class="chip-demo-control">
                     <label for="playground-href">Href</label>
                     <input id="playground-href" type="text" @bind="href" @bind:event="oninput" />
                 </div>

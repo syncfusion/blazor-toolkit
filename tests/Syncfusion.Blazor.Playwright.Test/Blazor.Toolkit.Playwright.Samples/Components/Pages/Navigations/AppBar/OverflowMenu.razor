@@ -1,0 +1,36 @@
+@page "/appbar/overflow-menu"
+@layout MainLayout
+
+@* Test fixture for the built-in overflow menu: one line (no WrapContent), so trailing commands overflow at narrow widths. *@
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<SfAppBar Id="overflow-bar" Title="Overflow" aria-label="Overflow bar">
+    <LeadingContent>
+        <SfButton CssClass="e-inherit" Content="Menu" OnClick="@(() => _last = "Menu")" />
+    </LeadingContent>
+    <ChildContent>
+        <SfButton CssClass="e-inherit" Content="Home" OnClick="@(() => _last = "Home")" />
+        <SfButton CssClass="e-inherit" Content="Documents" OnClick="@(() => _last = "Documents")" />
+        <SfButton CssClass="e-inherit" Content="Samples" OnClick="@(() => _last = "Samples")" />
+        <AppBarSpacer />
+        <SfButton CssClass="e-inherit" Content="Archive" Disabled="true" />
+        <SfButton CssClass="e-inherit" Content="Settings" OnClick="@(() => _last = "Settings")" />
+        <SfButton CssClass="e-inherit" Content="Account" OnClick="@(() => _last = "Account")" />
+    </ChildContent>
+</SfAppBar>
+<output id="last-action">@_last</output>
+
+@code {
+    private bool _ready;
+    private string _last = string.Empty;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

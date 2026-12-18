@@ -26,6 +26,11 @@ namespace Syncfusion.Blazor.Toolkit
     /// </example>
     public partial class SfNumericTextBox<TValue> : SfInputBase<TValue>, IAsyncDisposable
     {
+        [GeneratedRegex(@"^-$", RegexOptions.CultureInvariant)]
+        private static partial Regex LoneMinusRegex();
+
+        [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant)]
+        private static partial Regex WhitespaceRegex();
         private const string INVALID = "invalid";
         private const string MODIFIED_INVALID = "modified invalid";
         private const string MODIFIED_VALID = "modified valid";
@@ -1497,7 +1502,7 @@ namespace Syncfusion.Blazor.Toolkit
                 string? inputTextValue = !string.IsNullOrEmpty(currentInputValue) ? currentInputValue : FormatValueAsString(InputTextValue);
                 inputTextValue = IsNumberCulture ? RemoveCultureDigits(inputTextValue) : inputTextValue;
                 TValue? inputValue;
-                if (string.IsNullOrEmpty(inputTextValue) || Regex.IsMatch(inputTextValue, @"^-$"))
+                if (string.IsNullOrEmpty(inputTextValue) || LoneMinusRegex().IsMatch(inputTextValue))
                 {
                     inputValue = default;
                 }
@@ -1917,7 +1922,7 @@ namespace Syncfusion.Blazor.Toolkit
                 ContainerClass = !string.IsNullOrEmpty(ValidClass) ? SfBaseUtils.RemoveClass(ContainerClass, ValidClass + " ") : ContainerClass;
                 ValidClass = InputEditContext.FieldCssClass(fieldIdentifier);
                 ContainerClass = !string.IsNullOrEmpty(ValidClass) ? SfBaseUtils.AddClass(ContainerClass, ValidClass) : ContainerClass;
-                ContainerClass = Regex.Replace(ContainerClass, @"\s+", " ");
+                ContainerClass = WhitespaceRegex().Replace(ContainerClass, " ");
                 string validClass = ValidClass;
                 if (validClass is not null && (ValidClass == INVALID || ValidClass == MODIFIED_INVALID))
                 {

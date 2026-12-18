@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Globalization;
@@ -15,8 +15,10 @@ namespace Syncfusion.Blazor.Toolkit
     /// </summary>
     [RequiresUnreferencedCode("The Syncfusion data query engine builds LINQ expressions and reflects over the queried model type at runtime; members it depends on may be removed by the trimmer.")]
     [RequiresDynamicCode("The Syncfusion data query engine constructs generic methods and compiles expression trees at runtime, which is not supported by Native AOT.")]
-    public static class DataUtil
+    public static partial class DataUtil
     {
+        [GeneratedRegex(@"(Z|[+-]\d{2}:\d{2})$", RegexOptions.CultureInvariant)]
+        private static partial Regex ODataTimeZoneRegex();
         /// <summary>
         /// Tracks which fields should be ignored during operations.
         /// </summary>
@@ -705,7 +707,7 @@ namespace Syncfusion.Blazor.Toolkit
                 }
                 else if (ModelType != typeof(string) && DateTime.TryParse((string)keyVal, out DateTime _))
                 {
-                    if (keyVal is string keyStr && Regex.IsMatch(keyStr, @"(Z|[+-]\d{2}:\d{2})$"))
+                    if (keyVal is string keyStr && ODataTimeZoneRegex().IsMatch(keyStr))
                     {
                         keyVal = DateTimeOffset.Parse(keyStr, CultureInfo.InvariantCulture);
                         return $"({((DateTimeOffset)keyVal).ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture)})";

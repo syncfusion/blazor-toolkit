@@ -1,26 +1,47 @@
 @using Syncfusion.Blazor.Toolkit
 
-<div class="chip-demo-shell chip-demo-default" role="group" aria-label="Informational chip examples">
-    <div class="chip-demo-row">
-        <SfChip Text="Default" ChipType="ChipType.Informational" />
-        <SfChip Text="Primary" ChipType="ChipType.Informational" CssClass="e-primary" />
-        <SfChip Text="Info" ChipType="ChipType.Informational" CssClass="e-info" />
-        <SfChip Text="Success" ChipType="ChipType.Informational" CssClass="e-success" />
-        <SfChip Text="Warning" ChipType="ChipType.Informational" CssClass="e-warning" />
-        <SfChip Text="Danger" ChipType="ChipType.Informational" CssClass="e-danger" />
+<div class="chip-example-default" role="group" aria-label="Email labels: five filled, three outlined, and one default">
+    <div class="chip-example-row">
+        <SfChip Text="Inbox" ChipType="ChipType.Informational" Variant="ChipVariant.Filled" CssClass="e-primary" />
+        <SfChip Text="Important" ChipType="ChipType.Informational" Variant="ChipVariant.Filled" CssClass="e-info" />
+        <SfChip Text="Work" ChipType="ChipType.Informational" Variant="ChipVariant.Filled" CssClass="e-success" />
+        <SfChip Text="Personal" ChipType="ChipType.Informational" Variant="ChipVariant.Filled" CssClass="e-warning" />
+        <SfChip Text="Personal" ChipType="ChipType.Informational" Variant="ChipVariant.Filled" CssClass="e-danger" />
     </div>
-
-    <div class="chip-demo-row">
-        <SfChip Text="Soft primary" ChipType="ChipType.Informational" CssClass="e-chip-soft e-primary" />
-        <SfChip Text="Soft success" ChipType="ChipType.Informational" CssClass="e-chip-soft e-success" />
-        <SfChip Text="Outlined warning" ChipType="ChipType.Informational" CssClass="e-warning" Variant="ChipVariant.Outlined" />
+    <div class="chip-example-row">
+        @foreach (OutlinedLabel label in outlinedLabels)
+        {
+            <SfChip @key="label.Text"
+                    Text="@label.Text"
+                    ChipType="ChipType.Informational"
+                    Variant="ChipVariant.Outlined"
+                    CssClass="@label.CssClass"
+                    Removable="true"
+                    AriaLabel="@label.Text"
+                    Removed="@(_ => RemoveOutlinedLabel(label.Text))">
+                <RemoveTemplate>
+                    <span class="e-toolkit-icons e-close" aria-hidden="true"></span>
+                </RemoveTemplate>
+            </SfChip>
+        }
     </div>
-
-    <div class="chip-demo-row">
-        <SfChip Text="Alex Kim" ChipType="ChipType.Informational" Removable="true">
-            <LeadingTemplate>
-                <span class="chip-avatar" aria-hidden="true">AK</span>
-            </LeadingTemplate>
-        </SfChip>
+    <div class="chip-example-row">
+        <SfChip Text="All Mail" ChipType="ChipType.Informational" />
     </div>
 </div>
+
+@code {
+    private sealed record OutlinedLabel(string Text, string CssClass);
+
+    private readonly List<OutlinedLabel> outlinedLabels =
+    [
+        new("Today", "e-danger"),
+        new("This Week", "e-primary"),
+        new("Starred", "e-info")
+    ];
+
+    private void RemoveOutlinedLabel(string text)
+    {
+        outlinedLabels.RemoveAll(label => label.Text == text);
+    }
+}

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 using Syncfusion.Blazor.Toolkit.Internal;
 using System.Globalization;
@@ -112,8 +112,11 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
     /// <summary>
     /// Renderer responsible for axis layout and drawing.
     /// </summary>
-    internal class ChartAxisRenderer : ChartRenderer, IChartElementRenderer
+    internal partial class ChartAxisRenderer : ChartRenderer, IChartElementRenderer
     {
+        [GeneratedRegex("(?<=[\\.])[0-9]+", RegexOptions.CultureInvariant)]
+        private static partial Regex FractionDigitsRegex();
+
         #region Constants
         private const double DEFAULT_LABEL_HEIGHT = 15.96;
         #endregion
@@ -1575,8 +1578,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
         internal string FormatValue(double tempInterval, bool isCustomlabel = true, int fractionCount = 10)
         {
             string labelFormat = isCustomlabel ? GetFormat() : string.Empty;
-            Regex regex = new("(?<=[\\.])[0-9]+");
-            bool isFraction = regex.Match(Convert.ToString(tempInterval, CultureInfo.InvariantCulture)).Value.Length > 2,
+            bool isFraction = FractionDigitsRegex().Match(Convert.ToString(tempInterval, CultureInfo.InvariantCulture)).Value.Length > 2,
             isCustom = labelFormat.Contains("{value}", StringComparison.InvariantCulture),
             isNumericFormat = labelFormat.Contains('n', StringComparison.InvariantCulture) || labelFormat.Contains('p', StringComparison.InvariantCulture) || labelFormat.Contains('c', StringComparison.InvariantCulture);
 

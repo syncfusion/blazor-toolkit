@@ -2,18 +2,22 @@
 @inherits TocPublishingComponentBase
 @using Blazor.Toolkit.Samples.Client.Pages.Demos.Buttons.Chip
 
-<PageTitle>Blazor Chips Demo | Syncfusion Toolkit</PageTitle>
+<PageTitle>Blazor Chip Demo | Syncfusion Toolkit</PageTitle>
 
 <Description>
     <Header>
-        <h1 id="blazor-toolkit-chips-component">Blazor Toolkit Chips Component</h1>
+        <h1 id="blazor-toolkit-chip-component">Blazor Toolkit Chip Component</h1>
     </Header>
     <Content>
-        The <code>SfChip</code> component renders compact tokens for labels, actions, selection, and input.
-        The Default sample shows informational chips with <code>ChipType.Informational</code>,
-        <code>Variant</code> (<code>ChipVariant.Filled</code> / <code>ChipVariant.Outlined</code>),
-        <code>CssClass</code> theme presets, <code>Removable</code>, and a custom <code>LeadingTemplate</code>. 
-        Informational chips display content without performing actions; choose an interactive chip type when users need to act.
+        Explore a single <code>SfChip</code> at a time. The opening email-label preview shows five
+        <code>Variant="ChipVariant.Filled"</code> labels, three outlined informational labels with
+        <code>Removable</code>, then one chip with the default <code>Variant</code>. Different theme classes demonstrate
+        color customization across the labels; the preview has no headings inside. <code>Removable</code> can be used
+        independently of chip type and variant; <code>Disabled</code> or <code>ReadOnly</code> disables its remove control.
+        Later examples cover custom remove icons, actions and navigation, live New York and India clocks,
+        <code>Size</code>, <code>Disabled</code>, <code>ReadOnly</code>, and a live property playground.
+        Informational chips display content without performing actions. Choose an interactive <code>ChipType</code> when users need to act.
+        Looking for data binding, coordinated selection, or overflow? Visit the <a href="buttons/chip-set">ChipSet demos</a>.
     </Content>
 </Description>
 
@@ -21,11 +25,27 @@
 
 <Description>
     <Header>
+        <h2 id="closable-chips">Closable Chips</h2>
+    </Header>
+    <Content>
+        Remove filled <code>ChipType.Input</code> product filters with <code>Removable</code>. Each filter uses a
+        different theme color and <code>RemoveTemplate</code> icon. The Restore button brings back all removed filter chips to their original state.
+    </Content>
+</Description>
+
+<div class="chip-closable-preview">
+    <CodePreview PreviewComponent="typeof(ClosableDemo)"
+                 SourceFile="/Pages/Demos/Buttons/Chip/ClosableDemo.razor"
+                 IsFullWidth="true" />
+</div>
+
+<Description>
+    <Header>
         <h2 id="actions">Actions &amp; Navigations</h2>
     </Header>
     <Content>
-        Explore a Sales overview panel with local refresh, export, and share feedback. Uses <code>ChipType.Action</code> with <code>OnClick</code> and <code>IconCss</code>.
-        Clicking an action chip immediately shows corresponding feedback below the chips.
+        Use <code>ChipType.Action</code> with <code>OnClick</code> to run an operation, or
+        <code>ChipType.Navigation</code> with <code>Href</code> to navigate. The Sales overview actions show local feedback.
     </Content>
 </Description>
 
@@ -33,61 +53,37 @@
 
 <Description>
     <Header>
-        <h2 id="filters">Filters</h2>
+        <h2 id="templates">Templates</h2>
     </Header>
     <Content>
-        <code>SfChipSet</code> with <code>ChipType.Filter</code> and <code>SelectionMode="ChipSelectionMode.Multiple"</code> supports selecting skills for a profile or remove a selected token to deselect it.
-        The selected and total counts update as you make changes.
+        Compose each office clock with <code>LeadingTemplate</code> and <code>ChildContent</code>. Colored US and
+        India location badges accompany the current local times, which update every second without showing a date or
+        UTC offset.
     </Content>
 </Description>
 
-<CodePreview PreviewComponent="typeof(FiltersDemo)" SourceFile="/Pages/Demos/Buttons/Chip/FiltersDemo.razor" />
+<CodePreview PreviewComponent="typeof(TemplateDemo)" SourceFile="/Pages/Demos/Buttons/Chip/TemplateDemo.razor" />
 
 <Description>
     <Header>
-        <h2 id="removable-chips">Removable chips</h2>
+        <h2 id="sizes-disabled">Sizes and Disabled States</h2>
     </Header>
     <Content>
-        Add and remove email recipient chips are rendered by <code>SfChipSet</code> with <code>ChipType.Input</code>,
-        <code>Removable="true"</code>, <code>DataSource</code>. Input chips represent removable values, and their chip body is not an activation button.
+        Compare normal <code>ChipSize.Small</code>, <code>ChipSize.Medium</code>, and <code>ChipSize.Large</code>
+        chips with two <code>ChipSize.Medium</code> examples using <code>ReadOnly</code> and <code>Disabled</code>.
+        Each thumbnail is a constrained circular image sized for its chip.
     </Content>
 </Description>
 
-<CodePreview PreviewComponent="typeof(RemovableChipsDemo)" SourceFile="/Pages/Demos/Buttons/Chip/RemovableChipsDemo.razor" />
+<CodePreview PreviewComponent="typeof(SizeDemo)" SourceFile="/Pages/Demos/Buttons/Chip/SizeDemo.razor" />
 
 <Description>
     <Header>
-        <h2 id="responsive">Responsive</h2>
+        <h2 id="playground">Chip Playground</h2>
     </Header>
     <Content>
-        Control overflow of an <code>SfChipSet</code> with <code>OverflowMode</code> (<code>ChipOverflowMode.Wrap</code>, <code>ChipOverflowMode.Scroll</code>, or
-        <code>ChipOverflowMode.Collapse</code>). Collapse mode uses <code>CollapsedVisibleCount</code> while preserving multi-select via
-        <code>ChipType.Filter</code>, <code>SelectionMode="ChipSelectionMode.Multiple"</code>.
-    </Content>
-</Description>
-
-<CodePreview PreviewComponent="typeof(ResponsiveDemo)" SourceFile="/Pages/Demos/Buttons/Chip/ResponsiveDemo.razor" />
-
-<Description>
-    <Header>
-        <h2 id="forms">Forms</h2>
-    </Header>
-    <Content>
-        Bind an <code>SfChipSet</code> of filter chips to an <code>EditForm</code> model through <code>SelectedValues</code> / <code>SelectedValuesChanged</code>.
-        The sample uses <code>ChipType.Filter</code>, <code>SelectionMode="ChipSelectionMode.Multiple"</code>,
-        <code>Variant="ChipVariant.Outlined"</code>, and data annotations so at least one topic must be selected before a valid local submit.
-    </Content>
-</Description>
-
-<CodePreview PreviewComponent="typeof(FormsDemo)" SourceFile="/Pages/Demos/Buttons/Chip/FormsDemo.razor" />
-
-<Description>
-    <Header>
-        <h2 id="playground">Chip playground</h2>
-    </Header>
-    <Content>
-        Adjust supported chip properties, state, and leading content to preview the result and copy matching Razor.
-        Controls are limited to properties applicable to the selected type.
+        Adjust supported standalone chip properties and content with toolkit checkboxes for applicable states,
+        preview the result, and copy the matching Razor markup.
     </Content>
 </Description>
 
@@ -96,12 +92,11 @@
 @code {
     private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList =
     [
+        new("closable-chips", "Closable Chips"),
         new("actions", "Actions & Navigations"),
-        new("filters", "Filters"),
-        new("removable-chips", "Removable chips"),
-        new("responsive", "Responsive"),
-        new("forms", "Forms"),
-        new("playground", "Chip playground"),
+        new("templates", "Templates"),
+        new("sizes-disabled", "Sizes and Disabled States"),
+        new("playground", "Chip Playground"),
     ];
 
     protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
@@ -117,18 +112,6 @@
         width: 100%;
     }
 
-    .chip-demo-row {
-        align-items: center;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .chip-demo-row > * {
-        max-width: 100%;
-    }
-
     .chip-demo-panel {
         align-items: stretch;
         border: 1px solid var(--color-sf-border, #d0d5dd);
@@ -136,40 +119,18 @@
         padding: 24px;
     }
 
-    .chip-demo-shell.chip-demo-recipient-panel {
-        box-sizing: border-box;
-        max-width: 960px;
-    }
-
-    .chip-demo-recipient-panel .e-chipset {
-        box-sizing: border-box;
-        min-width: 0;
-        width: 100%;
-    }
-
-    .chip-demo-intro,
     .chip-demo-note,
     .chip-demo-live,
-    .chip-demo-empty,
-    .chip-demo-section-heading p,
-    .chip-demo-panel-heading p {
+    .chip-demo-empty {
         margin: 0;
         max-width: 70ch;
     }
 
-    .chip-demo-field,
-    .chip-demo-suggestions,
-    .chip-demo-playground-preview {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-width: 0;
-        width: 100%;
+    .chip-demo-section-heading p {
+        margin: 4px 0 0;
+        max-width: 70ch;
     }
 
-    .chip-demo-group h3,
-    .chip-demo-section-heading h3,
-    .chip-demo-panel-heading h3,
     .chip-demo-playground-preview h4,
     .chip-demo-code-heading h4 {
         font-size: 1rem;
@@ -184,35 +145,6 @@
         line-height: 1.3;
     }
 
-    .chip-demo-subheading {
-        color: var(--text-color, inherit);
-        font-size: 1rem;
-        font-weight: 600;
-        line-height: 1.3;
-    }
-
-    .chip-demo-default {
-        gap: 22px;
-    }
-
-    .chip-demo-default .chip-demo-row {
-        justify-content: center;
-    }
-
-    .chip-demo-avatar,
-    .chip-avatar {
-        align-items: center;
-        background: color-mix(in srgb, var(--color-sf-content-text-color, #212529) 14%, var(--color-sf-content-bg-color, #fff));
-        border-radius: 50%;
-        color: var(--color-sf-content-text-color, #212529);
-        display: inline-flex;
-        font-size: 0.75rem;
-        font-weight: 600;
-        height: 1.6rem;
-        justify-content: center;
-        width: 1.6rem;
-    }
-
     .chip-demo-panel-heading,
     .chip-demo-section-heading,
     .chip-demo-code-heading {
@@ -222,19 +154,6 @@
         gap: 12px;
         justify-content: space-between;
         width: 100%;
-    }
-
-    .chip-demo-filter-count-row {
-        align-items: center;
-    }
-
-    .chip-demo-responsive-heading {
-        align-items: center;
-    }
-
-    .chip-demo-section-heading p,
-    .chip-demo-panel-heading p {
-        margin: 4px 0 0;
     }
 
     .chip-demo-metrics {
@@ -270,131 +189,8 @@
         overflow-wrap: anywhere;
     }
 
-    .chip-demo-field label,
-    .chip-demo-field-label,
-    .chip-demo-token-input label,
     .chip-demo-control label {
         font-weight: 600;
-    }
-
-    .chip-demo-field .e-control-wrapper,
-    .chip-demo-field .e-input-group {
-        max-width: 34rem;
-        width: 100%;
-    }
-
-    .chip-demo-count {
-        font-weight: 600;
-    }
-
-    .chip-demo-selected-row {
-        min-height: 2rem;
-    }
-
-    .chip-demo-form {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .chip-demo-form-actions {
-        justify-content: flex-start;
-    }
-
-    .chip-demo-narrow {
-        border: 1px solid var(--color-sf-border, #d0d5dd);
-        border-radius: 8px;
-        margin-inline: auto;
-        max-width: 520px;
-        min-width: 0;
-        padding: 14px;
-        width: 100%;
-    }
-
-    .chip-demo-narrow .e-chipset-collapse {
-        max-block-size: calc(var(--e-chip-height, 2rem) + 1rem + 2px);
-    }
-
-    .chip-demo-mode-controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .chip-demo-mode-controls button {
-        background: transparent;
-        border: 1px solid var(--color-sf-border, #d0d5dd);
-        border-radius: 6px;
-        color: inherit;
-        cursor: pointer;
-        font: inherit;
-        min-height: 2.5rem;
-        padding: 7px 14px;
-    }
-
-    .chip-demo-mode-controls button.is-selected {
-        border-color: var(--color-sf-primary, #635bff);
-        box-shadow: inset 0 0 0 1px var(--color-sf-primary, #635bff);
-        font-weight: 600;
-    }
-
-    .chip-demo-mode-controls button:focus-visible {
-        outline: 2px solid var(--color-sf-primary, #635bff);
-        outline-offset: 2px;
-    }
-
-    .chip-demo-token-form {
-        width: 100%;
-    }
-
-    .chip-demo-token-row {
-        align-items: flex-end;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .chip-demo-token-input {
-        flex: 1 1 20rem;
-        min-width: min(100%, 14rem);
-    }
-
-    .chip-demo-token-input .e-control-wrapper,
-    .chip-demo-token-input .e-input-group {
-        width: 100%;
-    }
-
-    .chip-demo-preferences {
-        border: 0;
-        margin: 0;
-        min-width: 0;
-        padding: 0;
-        width: 100%;
-    }
-
-    .chip-demo-preferences legend {
-        font-weight: 600;
-        margin-bottom: 12px;
-    }
-
-    .chip-demo-validation {
-        width: 100%;
-    }
-
-    .chip-demo-token-feedback {
-        overflow-wrap: anywhere;
-    }
-
-    .chip-demo-success {
-        background: var(--sf-success-bg, #ecfdf3);
-        border: 1px solid var(--sf-success-border, #abefc6);
-        border-radius: 6px;
-        color: var(--sf-success-text, #067647);
-        margin: 0;
-        overflow-wrap: anywhere;
-        padding: 10px 12px;
-        width: 100%;
     }
 
     .chip-demo-playground-layout {
@@ -416,10 +212,6 @@
         flex-direction: column;
         gap: 5px;
         min-width: 0;
-    }
-
-    .chip-demo-control-wide {
-        grid-column: 1 / -1;
     }
 
     .chip-demo-control input,
@@ -454,20 +246,27 @@
         outline-offset: 2px;
     }
 
-    .chip-demo-checkbox {
+    .chip-demo-checkboxes {
         align-items: center;
-        display: flex;
-        gap: 8px;
-        min-height: 2rem;
+        display: grid;
+        gap: 12px 24px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-width: 0;
+        width: 100%;
     }
 
     .chip-demo-playground-preview {
         align-items: flex-start;
         border: 1px solid var(--color-sf-border, #d0d5dd);
         border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
         justify-content: flex-start;
         min-height: 10rem;
+        min-width: 0;
         padding: 16px;
+        width: 100%;
     }
 
     .chip-demo-playground-preview .e-chip-leading img {
@@ -498,40 +297,6 @@
         font-size: 0.875rem;
     }
 
-    @@media (forced-colors: active) {
-
-        /* Chips that are in loading / disabled / busy state */
-        .e-chip[aria-disabled="true"],
-        .e-chip:disabled,
-        .e-chip.e-chip-disabled,
-        .e-chip.e-loading,                     /* if the sample uses a loading class */
-        .e-chip.e-busy,
-        .e-chip[aria-busy="true"] {
-            background: Canvas !important;
-            border: 1px solid GrayText !important;
-            color: GrayText !important;
-            opacity: 1 !important;             /* prevent extra fading */
-            forced-color-adjust: none;
-        }
-
-        /* Keep the remove icon (if any) readable */
-        .e-chip[aria-disabled="true"] ::deep .e-chip-remove,
-        .e-chip:disabled ::deep .e-chip-remove,
-        .e-chip.e-chip-disabled ::deep .e-chip-remove {
-            color: GrayText !important;
-            border-color: GrayText !important;
-            background: transparent !important;
-        }
-
-        /* Optional: if the sample shows a spinner inside the chip */
-        .e-chip .e-spinner-pane,
-        .e-chip .e-spin-material,
-        .e-chip .e-spin-bootstrap5 {
-            color: GrayText !important;
-            forced-color-adjust: none;
-        }
-    }
-
     @@media (max-width: 720px) {
         .chip-demo-panel {
             padding: 16px;
@@ -546,13 +311,171 @@
         }
     }
 
-    @@media (max-width: 440px) {
-        .chip-demo-controls {
-            grid-template-columns: minmax(0, 1fr);
+    .chip-example-row {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .chip-example-default {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .chip-example-default .chip-example-row {
+        justify-content: center;
+    }
+
+    .chip-closable-demo,
+    .chip-example-size-demo {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-inline: auto;
+        max-width: 860px;
+        width: 100%;
+    }
+
+    .chip-closable-heading {
+        align-items: center;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 8.75rem;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .chip-closable-heading #closable-filters-title {
+        margin: 10px 0 10px 0;
+        min-width: 0;
+    }
+
+    .chip-closable-heading .chip-example-text-button {
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+        min-width: 0;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .chip-closable-preview .code-preview-wrapper .preview-section {
+        padding-block: 8px;
+    }
+
+    .chip-closable-row,
+    .chip-example-size-row {
+        justify-content: center;
+    }
+
+    .chip-example-size-row {
+        flex-wrap: wrap;
+        padding-block: 4px;
+    }
+
+    .chip-example-size-row .e-chip-leading img {
+        border-radius: 50%;
+        flex: 0 0 auto;
+        object-fit: cover;
+    }
+
+    .chip-example-size-row .e-chip-sm .e-chip-leading img {
+        height: 1rem;
+        width: 1rem;
+    }
+
+    .chip-example-size-row .e-chip-md .e-chip-leading img {
+        height: 1.25rem;
+        width: 1.25rem;
+    }
+
+    .chip-example-size-row .e-chip-lg .e-chip-leading img {
+        height: 1.5rem;
+        width: 1.5rem;
+    }
+
+    .chip-example-text-button {
+        background: transparent;
+        border: 1px solid var(--color-sf-border, #d0d5dd);
+        border-radius: 6px;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        min-height: 2.5rem;
+        padding: 7px 12px;
+    }
+
+    .chip-example-text-button:focus-visible {
+        outline: 2px solid var(--color-sf-primary, #635bff);
+        outline-offset: 2px;
+    }
+
+    .chip-office-clock-grid {
+        align-items: center;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px;
+        justify-content: center;
+    }
+
+    .chip-office-clock .e-chip-text {
+        display: inline-flex;
+        white-space: nowrap;
+    }
+
+    .chip-office-clock-copy {
+        align-items: flex-start;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 2px;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .chip-office-clock-copy time {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .chip-office-clock-mark {
+        align-items: center;
+        background: var(--color-sf-primary-bg-color, #e8f0fe);
+        border: 1px solid var(--color-sf-primary-border-color, #0d6efd);
+        border-radius: 50%;
+        color: var(--color-sf-primary-text-color, #0d6efd);
+        display: inline-flex;
+        flex: 0 0 2rem;
+        font-size: 0.65rem;
+        font-weight: 700;
+        height: 2rem;
+        justify-content: center;
+        width: 2rem;
+    }
+
+    .chip-office-clock.e-info .chip-office-clock-mark {
+        background: var(--color-sf-info-bg-color, #e0f7fa);
+        border-color: var(--color-sf-info-border-color, #06b6d4);
+        color: var(--color-sf-info-text, #155e75);
+    }
+
+    #closable-filters-title
+
+    @@media (max-width: 720px) {
+        .chip-office-clock-grid {
+            flex-wrap: wrap;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .chip-closable-heading {
+            gap: 8px;
+            grid-template-columns: minmax(0, 1fr) 7.5rem;
         }
 
-        .chip-demo-control-wide {
-            grid-column: auto;
+        .chip-demo-checkboxes {
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 }

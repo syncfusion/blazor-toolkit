@@ -39,7 +39,7 @@
 @code {
     private string draft = string.Empty;
     private readonly List<string> recipients = ["maya.chen@example.com", "leo.martin@example.com"];
-    private string statusMessage = string.Empty;
+    private string statusMessage = "Enter an email address before adding a recipient.";
     private SfTextBox? RecipientInput;
 
     private async Task AddRecipientAsync()

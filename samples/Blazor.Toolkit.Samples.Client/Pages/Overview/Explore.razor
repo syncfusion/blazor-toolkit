@@ -153,10 +153,11 @@
         },
         CountLabel: "20+ types"),
 
-        new("Buttons",    "Regular, icon, and FAB buttons plus chips", "e-button-field",           "e-button",      new List<ComponentItem>
+        new("Buttons",    "Buttons, standalone chips, and chip sets",  "e-button-field",           "e-button",      new List<ComponentItem>
         {
             new("Button",       "buttons/button",       "ci-button",       "e-button"),
             new("Button Group", "buttons/button-group", "ci-buttongroup",  "e-button"),
+            new("Chip Set",     "buttons/chip-set",     "ci-chipset",      "e-button"),
             new("Chip",         "buttons/chip",         "ci-chip",         "e-button"),
         }),
 
@@ -186,6 +187,7 @@
 
         new("Navigations", "Side panels and command toolbars", "e-navigation", "e-navigation", new List<ComponentItem>
         {
+            new("AppBar", "navigations/appbar", "ci-appbar", "e-navigation"),
             new("Sidebar", "navigations/sidebar", "ci-sidebar", "e-right-left"),
             new("Toolbar", "navigations/toolbar", "ci-toolbar", "e-button"),
         }),
@@ -208,6 +210,7 @@
         ["ci-button"] = "Button.svg",
         ["ci-buttongroup"] = "Button Group.svg",
         ["ci-chip"] = "Chip.svg",
+        ["ci-chipset"] = "Chip Set.svg",
         ["ci-calendar"] = "Calendar.svg",
         ["ci-datepicker"] = "Date Picker.svg",
         ["ci-datetime"] = "DateTime Picker.svg",
@@ -220,6 +223,7 @@
         ["ci-textbox"] = "Textbox.svg",
         ["ci-radio"] = "Radio Button.svg",
         ["ci-switch"] = "Switch.svg",
+        ["ci-appbar"] = "AppBar.svg",
         ["ci-dialog"] = "Dialog.svg",
         ["ci-tooltip"] = "Tooltip.svg",
         ["ci-card"] = "Card.svg",

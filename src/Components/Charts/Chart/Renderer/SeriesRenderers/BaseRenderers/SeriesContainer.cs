@@ -8,8 +8,10 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
     /// <summary>
     /// Container responsible for series renderers lifecycle, data processing and stacking calculations.
     /// </summary>
-    internal class ChartSeriesRendererContainer : ChartRendererContainer
+    internal partial class ChartSeriesRendererContainer : ChartRendererContainer
     {
+        [GeneratedRegex(@"[-.:,]", RegexOptions.CultureInvariant)]
+        private static partial Regex DateSeparatorRegex();
         #region Constants
         /// <summary>
         /// Separator characters used to split date/time format strings.
@@ -553,8 +555,8 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
                     string datePart = formatPart.Length == 1 ? date.ToString("%" + formatPart, defaultCulture) : date.ToString(formatPart, defaultCulture);
                     if (!double.TryParse(datePart, out double result) || double.IsNaN(result))
                     {
-                        string defaultText = Regex.Replace(date.ToString(formatPart, defaultCulture), @"[-.:,]", string.Empty);
-                        string cultureText = Regex.Replace(date.ToString(formatPart, currentCulture), @"[-.:,]", string.Empty);
+                        string defaultText = DateSeparatorRegex().Replace(date.ToString(formatPart, defaultCulture), string.Empty);
+                        string cultureText = DateSeparatorRegex().Replace(date.ToString(formatPart, currentCulture), string.Empty);
                         _ = _dateValuePairs.TryAdd(defaultText, cultureText);
                     }
                 }
