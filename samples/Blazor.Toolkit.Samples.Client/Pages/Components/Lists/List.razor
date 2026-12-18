@@ -642,7 +642,7 @@
         <h1 id="blazor-toolkit-list-component">Blazor Toolkit List Component</h1>
     </Header>
     <Content>
-        Present mail folders with unread counts using <code>DataSource</code> and <code>ItemTemplate</code>. Use <code>DisabledField</code> to disable Drafts while keeping each count aligned with its folder.
+        Use <code>SfList</code> to display mailbox folders and unread counts with <code>DataSource</code>, <code>TextSelector</code>, and <code>ItemTemplate</code>; <code>DisabledField</code> disables Drafts.
     </Content>
 </Description>
 
@@ -653,7 +653,7 @@
         <h2 id="selection">Selection</h2>
     </Header>
     <Content>
-        Choose one or multiple contacts with <code>SelectionMode</code> and bound <code>SelectedValue</code> or <code>SelectedValues</code>. Use <code>ClearSelection</code> or <code>SelectAll</code> to manage the selection programmatically.
+        Switch contact selection between single and multiple modes with <code>SelectionMode</code>, <code>SelectedValue</code>, and <code>SelectedValues</code>; <code>SelectedValueChanged</code>, <code>SelectedValuesChanged</code>, and <code>SelectionChanged</code> report updates. The buttons call <code>ClearSelection</code> and <code>SelectAll</code>.
     </Content>
 </Description>
 
@@ -664,7 +664,7 @@
         <h2 id="checklist">Checklist</h2>
     </Header>
     <Content>
-        Create a travel checklist from a data source. Bind <code>CheckedValues</code> and enable independent checks with <code>CheckMode.Multiple</code>.
+        Track travel checklist items with <code>CheckMode="ListCheckMode.Multiple"</code> and bound <code>CheckedValues</code>, independently of selection.
     </Content>
 </Description>
 
@@ -675,7 +675,7 @@
         <h2 id="nested">Nested Lists</h2>
     </Header>
     <Content>
-        Represent a project file hierarchy with data-bound nested items using <code>ChildItemsSelector</code>.
+        Show project files in nested folders by mapping child nodes with <code>ChildItemsSelector</code>; <code>TextSelector</code> and <code>IconSelector</code> provide labels and icons.
     </Content>
 </Description>
 
@@ -686,7 +686,7 @@
         <h2 id="grouped">Grouped List</h2>
     </Header>
     <Content>
-        Group chat contacts with <code>GroupSelector</code> and <code>GroupTemplate</code>, then use an <code>ItemTemplate</code> to show each contact's avatar and availability.
+        Organize chat contacts by category with <code>GroupSelector</code> and <code>GroupTemplate</code>; <code>ItemTemplate</code> displays each contact's avatar and availability.
     </Content>
 </Description>
 
@@ -697,7 +697,7 @@
         <h2 id="virtualization">Virtualization</h2>
     </Header>
     <Content>
-        Browse 500 support tickets with <code>EnableVirtualization</code>. Each row presents the ticket ID, issue details, and priority.
+        Browse 500 support tickets in a fixed-height list with <code>EnableVirtualization</code>; <code>ItemTemplate</code> shows ticket IDs, details, and priority.
     </Content>
 </Description>
 
@@ -708,7 +708,7 @@
         <h2 id="filtering">Search and Sort List</h2>
     </Header>
     <Content>
-        Search inventory by name or category, then sort products by name. This example combines the filter bar, <code>Query</code>, a custom <code>Filtering</code> callback, and <code>SortOrder</code>.
+        Search inventory by product name or category and sort by name. <code>AllowFiltering</code>, <code>FilterBarPlaceholder</code> provide search; <code>Filtering</code> supplies matches and <code>SortOrder</code> controls ordering.
     </Content>
 </Description>
 
@@ -719,7 +719,7 @@
         <h2 id="drag-reordering">Drag and Drop</h2>
     </Header>
     <Content>
-        Reorder dashboard widgets within the List by enabling <code>AllowDragAndDrop</code>. An <code>ItemTemplate</code> presents each widget's icon and supporting details.
+        Reorder dashboard widgets by dragging items with <code>AllowDragAndDrop</code>; <code>ItemTemplate</code> displays each widget's icon and details.
     </Content>
 </Description>
 
@@ -730,7 +730,7 @@
         <h2 id="drag-between-lists">Drag and Drop Between Lists</h2>
     </Header>
     <Content>
-        Move one item or a selected batch between flat lists of the same item type. The page updates both collections in the <code>Dropped</code> handler, because the List never changes the bound data of another list.
+        Move one or more sprint tasks between workflow stages with <code>SelectionMode="ListSelectionMode.Multiple"</code> and <code>AllowDragAndDrop</code>. Each list's <code>Dropped</code> callback updates the source and destination collections.
     </Content>
 </Description>
 
@@ -741,7 +741,7 @@
         <h2 id="templates">Customization</h2>
     </Header>
     <Content>
-        Customize accommodation rows with <code>ItemTemplate</code> and add context with <code>HeaderTemplate</code> and <code>FooterTemplate</code>. The layout organizes photos, details, ratings, and prices within each item.
+        Present accommodation listings as cards with <code>ItemTemplate</code> for photos, details, ratings, and prices, and <code>HeaderTemplate</code> and <code>FooterTemplate</code> for list context.
     </Content>
 </Description>
 
@@ -752,7 +752,7 @@
         <h2 id="playground">List Playground</h2>
     </Header>
     <Content>
-        Explore List settings interactively, including data updates, checkbox mode, density, disabled state, and loaded, loading, error, and empty previews.
+        Update sample data and explore checkbox mode, density, disabled state, and loaded, loading, error, and empty previews. The list binds <code>CheckMode</code>, <code>CheckedValues</code>, <code>Density</code>, <code>Disabled</code>, <code>IsLoading</code>, and <code>HasError</code>, with loading, error, and empty templates.
     </Content>
 </Description>
 
