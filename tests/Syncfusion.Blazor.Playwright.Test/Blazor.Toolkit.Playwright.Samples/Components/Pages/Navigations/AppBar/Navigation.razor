@@ -1,0 +1,56 @@
+@page "/appbar/navigation"
+@page "/appbar/toolbar"
+@page "/appbar/back-title"
+@layout MainLayout
+@inject NavigationManager Nav
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<p id="nav-status">@_status</p>
+<SfAppBar Title="Navigate"
+          Subtitle="@( _backTitle ? "Placed 12 November" : null)"
+          TitleLevel="@(_backTitle ? 1 : null)"
+          ShowBack="_backTitle"
+          BackLabel="@(_backTitle ? "Back to orders" : null)"
+          OnBack="@(() => _status = "back")"
+          aria-label="Navigation">
+    @if (_toolbar)
+    {
+        <SfToolbar AriaLabel="Format">
+            <ToolbarItem Text="Bold" />
+            <ToolbarItem Text="Italic" />
+            <ToolbarItem Text="Underline" />
+        </SfToolbar>
+        <AppBarSpacer />
+    }
+    else
+    {
+        <SfButton Content="Menu" OnClick="@(() => _status = "menu")" />
+        <SfButton Content="Docs" OnClick="@(() => _status = "docs")" />
+        <AppBarSpacer />
+        <SfButton Content="Account" OnClick="@(() => _status = "account")" />
+    }
+</SfAppBar>
+
+@code {
+    private bool _ready;
+    private string _status = "none";
+    private bool _backTitle;
+    private bool _toolbar;
+
+    protected override void OnInitialized()
+    {
+        _backTitle = Nav.Uri.EndsWith("/appbar/back-title", StringComparison.Ordinal);
+        _toolbar = Nav.Uri.EndsWith("/appbar/toolbar", StringComparison.Ordinal);
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

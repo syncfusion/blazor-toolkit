@@ -47,6 +47,7 @@ namespace Syncfusion.Blazor.Toolkit
             });
             _ = services.AddScoped<SyncfusionBlazorToolkitService>();
             _ = services.AddScoped<ListDragCoordinator>();
+            _ = services.AddScoped<AppBarContextualRegistry>();
             if (configure is not null)
             {
                 _ = services.Configure(configure);

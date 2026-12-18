@@ -1,0 +1,53 @@
+@page "/appbar/states"
+@page "/appbar/dense"
+@page "/appbar/rtl"
+@page "/appbar/high-contrast"
+@page "/appbar/modes"
+@page "/appbar/colors"
+@page "/appbar/colors-dark"
+@layout MainLayout
+@inject NavigationManager Navigation
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<div id="states-host"
+     class="@(_darkTheme ? "e-dark-mode" : null)"
+     dir="@(_rtl ? "rtl" : "ltr")"
+     style="@(_darkTheme ? "background:#1b1b1b;color:#fff;padding:12px" : "padding:12px")">
+    <SfAppBar Title="@_title"
+              Mode="@(_dense ? AppBarMode.Dense : AppBarMode.Regular)"
+              Color="@(_darkTheme ? AppBarColor.Inherit : AppBarColor.Default)"
+              aria-label="@_title">
+        <SfButton Content="First" />
+        <AppBarSpacer />
+        <SfButton Content="Last" />
+    </SfAppBar>
+</div>
+
+@code {
+    private bool _ready;
+    private bool _darkTheme;
+    private bool _dense;
+    private bool _rtl;
+    private string _title = "States";
+
+    protected override void OnInitialized()
+    {
+        var uri = new Uri(Navigation.Uri);
+        string path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0];
+        _rtl = path == "appbar/rtl";
+        _dense = path is "appbar/dense" or "appbar/modes";
+        _darkTheme = path == "appbar/colors-dark" || uri.Query.Contains("theme=dark", StringComparison.OrdinalIgnoreCase);
+        _title = _rtl ? "RTL" : _dense ? "Dense" : _darkTheme ? "Dark theme" : "States";
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

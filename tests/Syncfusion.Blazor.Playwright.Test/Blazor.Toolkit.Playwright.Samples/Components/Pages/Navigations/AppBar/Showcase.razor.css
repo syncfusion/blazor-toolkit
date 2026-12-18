@@ -1,0 +1,817 @@
+.appbar-showcase-fixture {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+}
+
+.appbar-showcase-fixture ::deep .showcase-static-icon {
+    display: inline-grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 36px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-static-activity {
+    margin-inline: 2px;
+}
+
+.appbar-showcase-fixture ::deep .appbar-showcase-demo {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-appbar {
+    isolation: isolate;
+    background:
+        linear-gradient(110deg, rgba(25, 63, 196, .92) 0%, rgba(64, 59, 194, .88) 54%, rgba(171, 103, 207, .82) 100%),
+        linear-gradient(145deg, #7a79e8 0%, #3529b8 72%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(34, 43, 125, .2);
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-appbar .e-appbar-content {
+    position: relative;
+    z-index: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-appbar .e-appbar-leading {
+    min-block-size: var(--e-appbar-height-regular);
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-brand {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: .9rem;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-calendar {
+    display: inline-flex;
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-notification {
+    position: relative;
+    display: inline-flex;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-unread {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #ffcf66;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-divider {
+    width: 1px;
+    height: 28px;
+    margin-inline: 4px;
+    background: rgba(255, 255, 255, .32);
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-appbar .e-btn.showcase-prominent-profile {
+    display: inline-flex;
+    box-sizing: border-box;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f3d9cd;
+    color: #373147;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-toolbar-rule {
+    flex: 1 0 100%;
+    order: 1;
+    height: 1px;
+    margin: -12px 0 0;
+    background: rgba(255, 255, 255, .22);
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-overview {
+    display: grid;
+    flex: 1 0 100%;
+    order: 2;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+    padding: 14px 24px 12px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-copy {
+    min-width: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-copy h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.15;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-copy p {
+    max-width: 620px;
+    margin: 6px 0 0;
+    font-size: .88rem;
+    opacity: .86;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-copy h2,
+.appbar-showcase-fixture ::deep .showcase-prominent-copy p {
+    color: #fff !important;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-report {
+    min-height: 34px;
+    margin-block-start: 10px;
+    padding-inline: 10px;
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 5px;
+    color: inherit;
+    white-space: nowrap;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics {
+    position: relative;
+    z-index: 101;
+    display: grid;
+    flex: 1 0 100%;
+    order: 3;
+    box-sizing: border-box;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: calc(100% - 48px);
+    max-width: 1380px;
+    margin: 0 auto 16px;
+    border: 1px solid #eceef5;
+    border-radius: 10px;
+    background: #fff;
+    color: #18172d;
+    box-shadow: 0 10px 28px rgba(29, 35, 91, .14);
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics article {
+    display: flex;
+    min-width: 0;
+    min-height: 84px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-inline-end: 1px solid #e8eaf2;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics article:last-child {
+    border-inline-end: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics article > div {
+    display: grid;
+    min-width: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metric-icon {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef0ff;
+    color: #4b51bd;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metric-label {
+    margin-bottom: 3px;
+    color: #74778a;
+    font-size: .75rem;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics strong {
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics small {
+    margin-top: 5px;
+    color: #7a7c8d;
+    font-size: .72rem;
+}
+
+.appbar-showcase-fixture ::deep .showcase-prominent-metrics .status-up {
+    color: #16835a;
+}
+.appbar-showcase-fixture ::deep .showcase-prominent-feedback {
+    position: absolute;
+    z-index: 102;
+    inset-inline-end: 24px;
+    inset-block-start: 54px;
+    max-width: calc(100% - 48px);
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 6px;
+    background: #fff;
+    color: #202124;
+    box-shadow: 0 4px 12px rgba(24, 23, 45, .18);
+    font-size: .75rem;
+}
+.appbar-showcase-fixture ::deep .showcase-appbar-sidebar {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-dashboard,
+.appbar-showcase-fixture ::deep .showcase-prominent-dashboard {
+    gap: 8px;
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar.e-sidebar-open {
+    isolation: isolate;
+    background:
+        linear-gradient(110deg, rgba(25, 63, 196, .92) 0%, rgba(64, 59, 194, .88) 54%, rgba(171, 103, 207, .82) 100%),
+        linear-gradient(145deg, #7a79e8 0%, #3529b8 72%);
+    color: #fff;
+    border: none;
+    box-shadow: 8px 0 24px rgba(31, 41, 55, .18);
+}
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar.e-sidebar-open {
+    background: var(--color-sf-primary);
+    color: #fff;
+    border: none;
+    box-shadow: 8px 0 24px rgba(31, 41, 55, .18);
+}
+.appbar-showcase-fixture ::deep .showcase-prominent-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding-bottom: 8px;
+}
+.appbar-showcase-fixture ::deep .e-btn.e-flat.showcase-prominent-sidebar-close {
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-style: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    transition: background-color 120ms ease-in-out;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding-bottom: 8px;
+}
+.appbar-showcase-fixture ::deep .e-btn.e-flat.showcase-configurable-sidebar-close {
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-style: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    transition: background-color 120ms ease-in-out;
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .e-btn.e-flat.showcase-prominent-sidebar-close:hover,
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .e-btn.e-flat.showcase-configurable-sidebar-close:hover {
+    background: rgba(255, 255, 255, .2);
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .e-btn.e-flat.showcase-prominent-sidebar-close:focus-visible,
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .e-btn.e-flat.showcase-configurable-sidebar-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn {
+    min-height: 42px;
+    border-block-end: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 0;
+    color: #fff;
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:last-child,
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:last-child {
+    border-block-end: 0;
+}
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn {
+    min-height: 42px;
+    border-block-end: 1px solid rgba(255, 255, 255, .38);
+    border-radius: 0;
+    color: #fff;
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:hover,
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .showcase-appbar-sidebar .e-btn:focus-visible,
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:hover,
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .showcase-appbar-sidebar .e-btn:focus-visible {
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+}
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar.e-sidebar-open,
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar.e-sidebar-open {
+    min-width: 270px;
+    min-height: 220px;
+}
+.appbar-showcase-fixture ::deep .showcase-appbar-sidebar strong {
+    margin-bottom: 4px;
+}
+.appbar-showcase-fixture ::deep .showcase-appbar-sidebar .e-btn {
+    justify-content: start;
+}
+.appbar-showcase-fixture ::deep .showcase-appbar-sidebar .showcase-sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: start;
+}
+.appbar-showcase-fixture ::deep .showcase-appbar-sidebar .showcase-sidebar-nav-icon {
+    display: inline-grid;
+    flex: 0 0 20px;
+    width: 20px;
+    place-items: center;
+    font-size: 18px;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-body {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-height: 144px;
+    padding: 20px;
+    background: var(--color-sf-content-bg-color, #fff);
+    color: var(--color-sf-text-color, #202124);
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-menu-open .showcase-configurable-workspace-body {
+    min-height: 220px;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-body h2,
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-body p {
+    margin: 0;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-body h2 {
+    font-size: 1.25rem;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--color-sf-text-color-secondary, #5f6368);
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-summary > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-icon {
+    font-size: 16px;
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-workspace-summary strong {
+    color: var(--color-sf-text-color, #202124);
+}
+.appbar-showcase-fixture ::deep #prominent-appbar-sidebar .showcase-sidebar-nav-item[aria-current="page"],
+.appbar-showcase-fixture ::deep #configurable-appbar-sidebar .showcase-sidebar-nav-item[aria-current="page"] {
+    background: rgba(0, 0, 0, .22);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 rgba(255, 255, 255, .9);
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-action-panel {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-sf-border, #d6d9df);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color, #fff);
+}
+.appbar-showcase-fixture ::deep .showcase-configurable-action-panel [data-testid="configurable-activity"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-control-row,
+.appbar-showcase-fixture ::deep .showcase-position-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-control-row label,
+.appbar-showcase-fixture ::deep .showcase-position-controls label {
+    font-weight: 600;
+}
+
+.appbar-showcase-fixture ::deep .showcase-control-row select,
+.appbar-showcase-fixture ::deep .showcase-position-controls select {
+    max-width: 100%;
+    min-height: 38px;
+    padding: 6px 28px 6px 8px;
+    border: 1px solid var(--color-sf-border, #aeb4bd);
+    border-radius: 6px;
+    background: var(--color-sf-content-bg-color, #fff);
+    color: inherit;
+    font: inherit;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation-leading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation-heading {
+    font-weight: 600;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation--horizontal {
+    flex-wrap: wrap;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation--vertical {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation .navigation-item {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: flex-start;
+    column-gap: 8px;
+    padding: 8px 12px;
+    line-height: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-navigation .navigation-item .e-btn-icon {
+    display: inline-grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    margin-inline: 0;
+    line-height: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 340px;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    border: 1px solid var(--color-sf-border, #d6d9df);
+    border-radius: 12px;
+    background: var(--color-sf-content-bg-color, #fff);
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .1);
+    transform: translateZ(0);
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-fixed-spacer {
+    flex: 0 0 56px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-content {
+    display: grid;
+    order: 0;
+    gap: 14px;
+    padding: 16px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-frame-fixed .showcase-position-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-frame > footer {
+    order: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-frame-fixed.showcase-position-frame-bottom .showcase-position-fixed-spacer {
+    order: 2;
+}
+
+.appbar-showcase-fixture ::deep .appbar-search-toggle-icon {
+    display: inline-block;
+    width: 18px;
+    height: 38px;
+    font-size: 18px;
+    line-height: 38px;
+    text-align: center;
+}
+
+.appbar-showcase-fixture ::deep .appbar-search-toggle-icon::before {
+    content: "⌕";
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-hero {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    height: 144px;
+    min-height: 144px;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 16px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(105deg, #5657d9 0%, #a362e8 64%, #cb8be8 100%);
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-eyebrow,
+.appbar-showcase-fixture ::deep .showcase-position-hero h3,
+.appbar-showcase-fixture ::deep .showcase-position-hero p {
+    position: relative;
+    z-index: 1;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-eyebrow {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    opacity: .8;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-hero h3,
+.appbar-showcase-fixture ::deep .showcase-position-hero p {
+    margin: 3px 0 0;
+    color: #fff;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-hero h3 {
+    font-size: 1.25rem;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-hero p {
+    font-size: .85rem;
+    opacity: .88;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-grid article {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(86, 87, 217, .18);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(86, 87, 217, .16), rgba(203, 139, 232, .22));
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-grid article > div {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-card-icon {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 10px;
+    background: #dcdcff;
+    color: #5045d8;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-grid h4,
+.appbar-showcase-fixture ::deep .showcase-position-grid p {
+    margin: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-position-grid p {
+    margin-top: 4px;
+    color: var(--color-sf-text-color-secondary, #5f6368);
+    font-size: .85rem;
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-area {
+    position: relative;
+    height: 480px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid var(--color-sf-border, #d6d9df);
+    border-radius: 12px;
+    background: var(--color-sf-content-bg-color, #fff);
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-content {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-hero {
+    display: flex;
+    min-height: 156px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(105deg, #5657d9 0%, #a362e8 64%, #cb8be8 100%);
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-hero h3,
+.appbar-showcase-fixture ::deep .showcase-scroll-hero p {
+    margin: 0;
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-hero p {
+    margin-top: 6px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-row {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--color-sf-border, #d6d9df);
+    border-radius: 8px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-scroll-line {
+    height: 12px;
+    background: #e9ebf2;
+}
+
+.appbar-showcase-fixture ::deep .content-row {
+    position: relative;
+    min-height: 50px;
+}
+
+.appbar-showcase-fixture ::deep .showcase-loader-host {
+    position: relative;
+    min-height: 50px;
+}
+
+.appbar-showcase-fixture ::deep .overlay {
+    display: none;
+}
+
+.appbar-showcase-fixture ::deep .loader-class .overlay {
+    position: absolute;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    inset: 0;
+    background: rgba(255, 255, 255, 1);
+}
+
+.appbar-showcase-fixture ::deep .brand-loader {
+    position: relative;
+    z-index: 201;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #0b57d0;
+}
+
+.appbar-showcase-fixture ::deep .e-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.appbar-showcase-fixture ::deep .e-appbar-ripple {
+    position: absolute;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .28;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: appbar-test-ripple 1000ms ease-out forwards;
+}
+
+@keyframes appbar-test-ripple {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(8);
+    }
+}
+
+@media (max-width: 768px) {
+    .appbar-showcase-fixture ::deep .showcase-prominent-overview {
+        padding: 12px 16px 10px;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metrics {
+        width: calc(100% - 32px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metrics article:nth-child(2) {
+        border-inline-end: 0;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metrics article:nth-child(-n+2) {
+        border-block-end: 1px solid #e8eaf2;
+    }
+}
+
+@media (max-width: 640px) {
+    .appbar-showcase-fixture ::deep .showcase-prominent-brand strong {
+        display: none;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-overview {
+        padding: 10px 12px 8px;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-copy h2 {
+        font-size: 1.15rem;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-copy p {
+        max-width: none;
+        font-size: .78rem;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metrics {
+        width: calc(100% - 24px);
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metrics article {
+        min-height: 96px;
+        padding: 12px 8px;
+        gap: 7px;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-prominent-metric-icon {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-position-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-position-hero {
+        padding: 12px;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-position-hero h3 {
+        font-size: 1.1rem;
+    }
+
+    .appbar-showcase-fixture ::deep .showcase-position-hero p {
+        font-size: .75rem;
+    }
+}

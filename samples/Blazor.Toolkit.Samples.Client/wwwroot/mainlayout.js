@@ -30,6 +30,13 @@
         }
     };
 
+    window.mainLayout.focusElement = function(elementId){
+        var element = document.getElementById(elementId);
+        if (element && typeof element.focus === 'function') {
+            element.focus();
+        }
+    };
+
     // Theme init: returns 'dark' or 'light'
     window.mainLayout.initTheme = function(){
         try{

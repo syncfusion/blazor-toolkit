@@ -1,0 +1,41 @@
+<div class="appbar-showcase-demo">
+    <div class="showcase-control-row">
+        <label for="showcase-layout">Layout</label>
+        <select id="showcase-layout" @bind="_navigationLayout">
+            <option value="horizontal">Horizontal</option>
+            <option value="vertical">Vertical</option>
+        </select>
+    </div>
+    <SfAppBar CssClass="@(_navigationLayout == "vertical" ? "showcase-navigation-appbar--vertical" : null)"
+              Mode="AppBarMode.Regular"
+              WrapContent="@(_navigationLayout == "vertical")"
+              Color="AppBarColor.Primary"
+              Title="@(_navigationLayout == "vertical" ? null : "Workspace")">
+        <LeadingContent>
+            <div class="showcase-navigation-leading">
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open navigation" />
+                @if (_navigationLayout == "vertical")
+                {
+                    <span class="showcase-navigation-heading">Workspace</span>
+                }
+            </div>
+        </LeadingContent>
+        <ChildContent>
+            @if (_navigationLayout == "horizontal")
+            {
+                <AppBarSpacer />
+            }
+            <nav class="showcase-navigation showcase-navigation--@_navigationLayout" aria-label="Sample workspace navigation">
+                <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-home" aria-label="Home" aria-current="page">Home</SfButton>
+                <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-chart-2d-clustered-column" aria-label="Dashboard">Dashboard</SfButton>
+                <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-settings" aria-label="Settings">Settings</SfButton>
+            </nav>
+        </ChildContent>
+    </SfAppBar>
+</div>
+
+
+
+@code {
+    private string _navigationLayout = "horizontal";
+}

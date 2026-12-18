@@ -1,0 +1,88 @@
+@inject NavigationManager Navigation
+
+<div class="appbar-showcase-demo showcase-scroll-demo">
+    <aside class="showcase-scroll-config" aria-labelledby="scroll-config-title">
+        <h3 id="scroll-config-title">Scroll Behavior Configuration</h3>
+        <div class="showcase-scroll-config-controls" role="group" aria-label="Scroll behavior options">
+            <label><input type="checkbox" @bind="_hideOnScroll" /> Hide</label>
+            <label><input type="checkbox" @bind="_liftOnScroll" /> Lift</label>
+        </div>
+    </aside>
+    <div class="showcase-scroll-layout">
+        <div class="showcase-scroll-area" @ref="_scrollTarget">
+            <div id="showcase-scroll-top" class="showcase-scroll-top-anchor" aria-hidden="true"></div>
+            @if (_scrollTargetReady)
+            {
+                <SfAppBar Placement="AppBarPlacement.Sticky"
+                          ScrollTarget="_scrollTarget"
+                          Color="AppBarColor.Primary"
+                          HideOnScroll="_hideOnScroll"
+                          LiftOnScroll="_liftOnScroll"
+                          Title="Syncfusion">
+                    <LeadingContent>
+                        <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open dashboard navigation" />
+                    </LeadingContent>
+                    <ChildContent>
+                        <AppBarSpacer />
+                        <AppBarSearchBox Placeholder="Search" AriaLabel="Search dashboard" />
+                        <SfButton CssClass="e-inherit" IconCss="sb-icons e-notes" aria-label="View notifications" />
+                        <SfButton CssClass="e-inherit" IconCss="sb-icons e-user" aria-label="Open user profile" />
+                    </ChildContent>
+                </SfAppBar>
+            }
+            <div class="showcase-scroll-content">
+                <section class="showcase-scroll-hero">
+                    <h3>AI Dashboard Workspace</h3>
+                    <p>Monitor analytics, projects, and team activity.</p>
+                </section>
+                <div class="showcase-scroll-cards">
+                    <article class="showcase-scroll-card">
+                        <span class="showcase-scroll-card-icon sb-icons e-chart-2d-clustered-column" aria-hidden="true"></span>
+                        <div><h4>Analytics</h4><p>Workspace performance</p></div>
+                    </article>
+                    <article class="showcase-scroll-card">
+                        <span class="showcase-scroll-card-icon sb-icons e-home" aria-hidden="true"></span>
+                        <div><h4>Projects</h4><p>Recent team activity</p></div>
+                    </article>
+                </div>
+                @for (int index = 1; index <= 8; index++)
+                {
+                    <article class="showcase-scroll-row">
+                        <span class="showcase-scroll-image" aria-hidden="true"></span>
+                        <div>
+                            <strong>Workspace update @index.ToString("00")</strong>
+                            <span class="showcase-scroll-line"></span>
+                            <span class="showcase-scroll-line short"></span>
+                        </div>
+                    </article>
+                }
+                <SfButton CssClass="showcase-scroll-back-top"
+                          IconCss="sb-icons e-chevron-up"
+                          OnClick="@NavigateToScrollTop"
+                          title="Back to top"
+                          aria-label="Back to top" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@code {
+    private bool _hideOnScroll = true;
+    private bool _liftOnScroll;
+    private ElementReference _scrollTarget;
+    private bool _scrollTargetReady;
+
+    private void NavigateToScrollTop(MouseEventArgs _) =>
+        Navigation.NavigateTo("/navigations/appbar#showcase-scroll-top");
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _scrollTargetReady = true;
+            StateHasChanged();
+        }
+    }
+}
