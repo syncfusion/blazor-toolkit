@@ -1,0 +1,12 @@
+@page "/list/keyboard"
+@rendermode InteractiveServer
+
+<div dir="@_dir">
+    <SfList TItem="string" Id="list-keyboard" SelectionMode="ListSelectionMode.Single" DataSource="_items" AriaLabel="Keyboard list" />
+</div>
+<ListTestReady data-dir="@_dir" />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"];
+    private string _dir = "ltr";
+}

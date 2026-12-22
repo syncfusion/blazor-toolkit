@@ -1,0 +1,30 @@
+@page "/list/opt-in"
+@rendermode InteractiveServer
+
+<SfList TItem="string"
+        Id="list-opt-in"
+        SelectionMode="ListSelectionMode.Single"
+        DataSource="_items"
+        AllowFiltering="_filter"
+        SortOrder="_sort"
+        AllowDragAndDrop="_drag"
+        EnablePersistence="_persist"
+        AriaLabel="Opt-in list" />
+<label><input type="checkbox" id="enable-filter" @bind="_filter" /> Filter</label>
+<label><input type="checkbox" id="enable-drag" @bind="_drag" /> Drag</label>
+<label><input type="checkbox" id="enable-persist" @bind="_persist" /> Persist</label>
+<label><input type="checkbox" id="enable-sort" @onchange="OnSort" /> Sort</label>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Beta", "Alpha", "Gamma"];
+    private bool _filter;
+    private bool _drag;
+    private bool _persist;
+    private ListSortOrder _sort = ListSortOrder.None;
+
+    private void OnSort(ChangeEventArgs args)
+    {
+        _sort = args.Value is true ? ListSortOrder.Ascending : ListSortOrder.None;
+    }
+}
