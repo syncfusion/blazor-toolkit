@@ -1,0 +1,32 @@
+<div class="appbar-showcase-demo showcase-configurable-dashboard">
+    <div class="showcase-control-row" role="group" aria-label="Configurable AppBar actions">
+        <label><input type="checkbox" @bind="_showMenu" /> Show menu</label>
+        <label><input type="checkbox" @bind="_showTitle" /> Show title</label>
+        <label><input type="checkbox" @bind="_showSearch" /> Show search</label>
+    </div>
+    <SfAppBar Color="AppBarColor.Primary" Title="@(_showTitle ? "Toolkit components" : null)">
+        <LeadingContent>
+            @if (_showMenu)
+            {
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Menu" data-testid="configurable-menu" />
+            }
+        </LeadingContent>
+        <ChildContent>
+            <AppBarSpacer />
+             @if (_showSearch)
+            {
+                <AppBarSearchBox Placeholder="Search" AriaLabel="Search components" />
+            }
+            <SfButton CssClass="e-inherit" IconCss="sb-icons e-notes" aria-label="Notifications" data-testid="configurable-notifications" />
+            <SfButton CssClass="e-inherit showcase-profile" IconCss="sb-icons e-user" aria-label="Profile" data-testid="configurable-profile" />
+        </ChildContent>
+    </SfAppBar>
+</div>
+
+
+
+@code {
+    private bool _showMenu = true;
+    private bool _showTitle = true;
+    private bool _showSearch = true;
+}

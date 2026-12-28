@@ -1,0 +1,16 @@
+{
+  "name": "blazor-toolkit-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "types": "wrangler types",
+    "check": "tsc",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/containers": "0.3.7",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  }
+}

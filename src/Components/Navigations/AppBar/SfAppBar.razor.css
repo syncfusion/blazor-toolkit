@@ -1,0 +1,694 @@
+/*
+ * SfAppBar styles.
+ *
+ * The host and its layout elements use Razor markup so CSS isolation applies its generated scope attribute.
+ * Spacer, separator and contextual companions are separate components: rules that target them use ::deep.
+ * Class names follow the tokens SfAppBar.BuildClass emits (e-primary, not e-appbar-primary).
+ * Safe area is the default and has no class. e-appbar-no-safe-area opts out.
+ * Colours come from SfThemeRoot tokens. Shadows follow --color-sf-shadow-color, including dark theme.
+ */
+
+.e-appbar {
+    border-radius: 4px;
+    --e-appbar-height-regular: 56px;
+    --e-appbar-height-prominent: 112px;
+    --e-appbar-height-dense: 48px;
+    --e-appbar-height: var(--e-appbar-height-regular);
+    --e-appbar-gutter: 16px;
+    --e-appbar-bg: var(--color-sf-content-bg-color, #fafafa);
+    --e-appbar-color: var(--color-sf-content-text-color, #242424);
+    --e-appbar-z-index: 100;
+    --e-appbar-offset: var(--e-appbar-height);
+    --e-appbar-inset-start: 0px;
+    --e-appbar-inset-end: 0px;
+    --e-appbar-transition-duration: 200ms;
+    --e-appbar-shadow-0: none;
+    --e-appbar-shadow-1: 0 1px 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+    --e-appbar-shadow-2: 0 2px 4px color-mix(in srgb, var(--color-sf-shadow-color, #000) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+    --e-appbar-shadow-3: 0 4px 8px color-mix(in srgb, var(--color-sf-shadow-color, #000) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+    --e-appbar-shadow-4: 0 8px 16px color-mix(in srgb, var(--color-sf-shadow-color, #000) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+    --e-appbar-shadow-5: 0 16px 32px color-mix(in srgb, var(--color-sf-shadow-color, #000) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+    --e-appbar-shadow: var(--e-appbar-shadow-2);
+
+    position: relative;
+    z-index: var(--e-appbar-z-index);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--e-appbar-height);
+    padding-block: 0;
+    padding-inline: var(--e-appbar-gutter);
+    color: var(--e-appbar-color);
+    background: var(--e-appbar-bg);
+    box-shadow: var(--e-appbar-shadow);
+    margin-inline-start: max(0px, var(--e-appbar-inset-start));
+    margin-inline-end: max(0px, var(--e-appbar-inset-end));
+    overflow: visible;
+    transition:
+        margin-inline-start var(--e-appbar-transition-duration) ease,
+        margin-inline-end var(--e-appbar-transition-duration) ease,
+        inset-inline-start var(--e-appbar-transition-duration) ease,
+        inset-inline-end var(--e-appbar-transition-duration) ease,
+        background-color var(--e-appbar-transition-duration) ease,
+        color var(--e-appbar-transition-duration) ease,
+        box-shadow var(--e-appbar-transition-duration) ease,
+        min-block-size var(--e-appbar-transition-duration) ease,
+        transform var(--e-appbar-transition-duration) ease;
+}
+
+.e-appbar-content,
+::deep .e-appbar-contextual-content {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: var(--e-appbar-height-regular);
+    gap: 8px;
+}
+
+.e-appbar-content {
+    flex-wrap: nowrap;
+    overflow: visible;
+}
+
+.e-appbar-content > ::deep .e-btn {
+    flex: 0 0 auto;
+}
+
+.e-appbar-overflow-toggle[hidden],
+.e-appbar-overflow-menu[hidden] {
+    display: none;
+}
+
+.e-appbar-overflow-toggle {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 50%;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
+    display: inline-flex;
+    inline-size: 40px;
+    block-size: 40px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.e-appbar-overflow-toggle:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.e-appbar-overflow-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.e-appbar-prominent .e-appbar-overflow-toggle {
+    inset-block-start: 28px;
+    transform: none;
+}
+
+.e-appbar-overflow-icon {
+    font-size: 18px;
+}
+
+.e-appbar-overflow-layer {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+}
+
+.e-appbar-overflow-menu {
+    position: absolute;
+    z-index: 2147483647;
+    inset-block-start: 100%;
+    inset-inline-end: calc(var(--e-appbar-gutter) + var(--e-appbar-overflow-search-width, 0px));
+    display: grid;
+    gap: 2px;
+    inline-size: max-content;
+    min-inline-size: 0;
+    max-inline-size: min(320px, calc(100vw - 32px));
+    padding: 6px;
+    border: 1px solid var(--color-sf-border, #d6d9df);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color, #fff);
+    color: var(--color-sf-content-text-color, #242424);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    pointer-events: auto;
+}
+
+.e-appbar-bottom .e-appbar-overflow-menu {
+    inset-block-start: auto;
+    inset-block-end: 100%;
+}
+
+.e-appbar-overflow-menuitem {
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: start;
+}
+
+.e-appbar-overflow-menuitem:focus-visible {
+    outline: 2px solid var(--color-sf-primary, currentColor);
+    outline-offset: 1px;
+}
+
+.e-appbar-overflow-wrap {
+    padding-block-end: 8px;
+}
+
+.e-appbar-overflow-wrap .e-appbar-content {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    align-content: center;
+}
+
+.e-appbar-overflow-wrap.e-appbar-prominent {
+    align-items: center;
+}
+
+.e-appbar-contextual .e-appbar-content[hidden] {
+    display: none;
+}
+
+::deep .e-appbar-contextual-content {
+    flex-wrap: inherit;
+}
+
+.e-appbar-wrap .e-appbar-content,
+.e-appbar-wrap ::deep .e-appbar-contextual-content {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    align-content: center;
+}
+
+.e-appbar-dense .e-appbar-content,
+.e-appbar-dense ::deep .e-appbar-contextual-content {
+    min-block-size: var(--e-appbar-height-dense);
+}
+
+.e-appbar-prominent {
+    align-items: flex-start;
+}
+
+.e-appbar-prominent.e-appbar-wrap {
+    align-items: center;
+}
+
+.e-appbar-prominent.e-appbar-wrap .e-appbar-content > .e-appbar-leading {
+    min-block-size: var(--e-appbar-height-regular);
+}
+
+::deep .e-appbar-spacer {
+    flex: 1 1 auto;
+    min-inline-size: 8px;
+}
+
+::deep .e-appbar-separator {
+    flex: 0 0 auto;
+    inline-size: 1px;
+    block-size: 24px;
+    margin-block: 4px;
+    background: var(--color-sf-border, currentColor);
+}
+
+.e-appbar-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    inline-size: 40px;
+    block-size: 40px;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.e-appbar-back:hover,
+.e-appbar-back:focus-visible {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.e-appbar-back:focus-visible {
+    outline: 2px solid var(--color-sf-primary, currentColor);
+    outline-offset: 1px;
+}
+
+.e-appbar-back-icon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    font-family: "e-toolkit-icons", sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    speak: never;
+}
+
+.e-appbar-back-icon::before {
+    content: "\e702";
+}
+
+.e-rtl .e-appbar-back-icon {
+    transform: scaleX(-1);
+}
+
+.e-appbar-leading,
+.e-appbar-title-area {
+    display: flex;
+    min-inline-size: 0;
+}
+
+.e-appbar-leading {
+    flex: 0 0 auto;
+}
+
+.e-appbar-title-area {
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 1 auto;
+    max-inline-size: 100%;
+    min-inline-size: 48px;
+}
+
+.e-appbar-overflow-active .e-appbar-title-area {
+    flex: 1 1 48px;
+    min-inline-size: 48px;
+}
+
+.e-appbar-overflow-active .e-appbar-content {
+    padding-inline-end: 48px;
+}
+
+.e-appbar-title,
+.e-appbar-subtitle {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-inline-size: 100%;
+}
+
+.e-appbar .e-appbar-title {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.e-appbar-subtitle {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    opacity: 0.8;
+}
+
+.e-appbar-prominent {
+    --e-appbar-height: var(--e-appbar-height-prominent);
+}
+
+.e-appbar-dense {
+    --e-appbar-height: var(--e-appbar-height-dense);
+}
+
+.e-appbar-no-gutters {
+    --e-appbar-gutter: 0px;
+}
+
+.e-appbar-bottom.e-appbar-sticky {
+    top: auto;
+    bottom: 0;
+}
+
+.e-appbar-sticky {
+    position: sticky;
+    top: 0;
+    inset-inline: auto;
+}
+
+.e-appbar-fixed {
+    position: fixed;
+    inset-inline-start: max(0px, var(--e-appbar-inset-start));
+    inset-inline-end: max(0px, var(--e-appbar-inset-end));
+    margin-inline: 0;
+}
+
+.e-appbar-bottom.e-appbar-fixed {
+    top: auto;
+    bottom: 0;
+}
+
+.e-appbar-fixed:not(.e-appbar-bottom) {
+    top: 0;
+}
+
+.e-appbar.e-primary {
+    --e-appbar-bg: var(--color-sf-primary, #0f6cbd);
+    --e-appbar-color: var(--color-sf-primary-text-color, #fff);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-secondary {
+    --e-appbar-bg: var(--color-sf-content-bg-color-alt2, #f5f5f5);
+    --e-appbar-color: var(--color-sf-content-text-color, #242424);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-success {
+    --e-appbar-bg: var(--color-sf-success, #0e700e);
+    --e-appbar-color: var(--color-sf-primary-text-color, #fff);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-info {
+    --e-appbar-bg: var(--color-sf-info-bg-color-pressed, #00748f);
+    --e-appbar-color: var(--color-sf-primary-text-color, #fff);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-warning {
+    --e-appbar-bg: var(--color-sf-warning, #bc4b09);
+    --e-appbar-color: var(--color-sf-primary-text-color, #fff);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-danger {
+    --e-appbar-bg: var(--color-sf-danger, #d13438);
+    --e-appbar-color: var(--color-sf-primary-text-color, #fff);
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+}
+
+.e-appbar.e-inherit,
+.e-appbar.e-transparent {
+    --e-appbar-shadow: var(--e-appbar-shadow-0);
+    box-shadow: none;
+    border: 0;
+}
+
+.e-appbar.e-inherit {
+    --e-appbar-bg: transparent;
+    --e-appbar-color: inherit;
+    background: transparent;
+    color: inherit;
+}
+
+.e-appbar.e-transparent {
+    --e-appbar-bg: transparent;
+    --e-appbar-color: var(--color-sf-content-text-color, #242424);
+    background: transparent;
+}
+
+.e-appbar[data-elevation="0"] { --e-appbar-shadow: var(--e-appbar-shadow-0); }
+.e-appbar[data-elevation="1"] { --e-appbar-shadow: var(--e-appbar-shadow-1); }
+.e-appbar[data-elevation="2"] { --e-appbar-shadow: var(--e-appbar-shadow-2); }
+.e-appbar[data-elevation="3"] { --e-appbar-shadow: var(--e-appbar-shadow-3); }
+.e-appbar[data-elevation="4"] { --e-appbar-shadow: var(--e-appbar-shadow-4); }
+.e-appbar[data-elevation="5"] { --e-appbar-shadow: var(--e-appbar-shadow-5); }
+
+.e-appbar-lifted {
+    --e-appbar-shadow:
+        0 8px 16px color-mix(in srgb, var(--color-sf-shadow-color, #000) 22%, transparent),
+        0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+}
+
+.e-appbar.e-appbar-lifted.e-primary,
+.e-appbar.e-appbar-lifted.e-secondary,
+.e-appbar.e-appbar-lifted.e-success,
+.e-appbar.e-appbar-lifted.e-info,
+.e-appbar.e-appbar-lifted.e-warning,
+.e-appbar.e-appbar-lifted.e-danger {
+    --e-appbar-shadow:
+        0 8px 16px color-mix(in srgb, var(--color-sf-shadow-color, #000) 22%, transparent),
+        0 0 2px color-mix(in srgb, var(--color-sf-shadow-color, #000) 12%, transparent);
+}
+
+.e-appbar-hidden {
+    pointer-events: none;
+}
+
+.e-appbar-hidden:not(.e-appbar-bottom) {
+    transform: translateY(-100%);
+}
+
+.e-appbar-hidden.e-appbar-bottom {
+    transform: translateY(100%);
+}
+
+.e-appbar:not(.e-appbar-bottom) {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+.e-appbar-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.e-appbar:dir(ltr) {
+    padding-inline-start: calc(var(--e-appbar-gutter) + env(safe-area-inset-left, 0px));
+    padding-inline-end: calc(var(--e-appbar-gutter) + env(safe-area-inset-right, 0px));
+}
+
+.e-appbar:dir(rtl) {
+    padding-inline-start: calc(var(--e-appbar-gutter) + env(safe-area-inset-right, 0px));
+    padding-inline-end: calc(var(--e-appbar-gutter) + env(safe-area-inset-left, 0px));
+}
+
+.e-appbar-no-safe-area {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-inline: var(--e-appbar-gutter);
+}
+
+@media (min-width: 600px) {
+    .e-appbar {
+        --e-appbar-gutter: 24px;
+    }
+
+    .e-appbar-no-gutters {
+        --e-appbar-gutter: 0px;
+    }
+}
+
+@media (forced-colors: active) {
+    .e-appbar {
+        background: Canvas;
+        color: CanvasText;
+        border: 1px solid CanvasText;
+        box-shadow: none;
+        forced-color-adjust: none;
+    }
+
+    .e-appbar-back:focus-visible,
+    .e-appbar :focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+    .e-appbar-overflow-menu {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    ::deep .e-appbar-separator {
+        background: CanvasText;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .e-appbar {
+        --e-appbar-transition-duration: 0ms;
+        transition-duration: 0s;
+    }
+}
+
+.e-appbar ::deep .e-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.e-appbar ::deep .e-btn-icon,
+.e-appbar ::deep .sb-icons {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.e-appbar ::deep .e-appbar-ripple {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    border-radius: 999px;
+    background: var(--color-sf-content-text-color, currentColor);
+    opacity: 0.32;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: e-appbar-ripple-animation 1000ms ease-out forwards;
+}
+
+@keyframes e-appbar-ripple-animation {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(18);
+    }
+}
+
+.e-appbar ::deep .appbar-search-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    min-inline-size: 40px;
+    transition: width 400ms ease, min-inline-size 400ms ease, border-color 150ms ease;
+}
+
+.e-appbar ::deep .appbar-search-box:focus-within {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.e-appbar ::deep .appbar-search-toggle {
+    display: inline-flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    inline-size: 38px;
+    block-size: 38px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.e-appbar ::deep .appbar-search-toggle:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.e-appbar ::deep .appbar-search-toggle:focus-visible {
+    outline: none;
+}
+
+.e-appbar ::deep .appbar-search-toggle-icon {
+    font-size: 18px;
+    line-height: 38px;
+}
+
+.e-appbar ::deep .appbar-search-box-collapsed {
+    flex: 0 0 40px;
+    width: 40px;
+}
+
+.e-appbar ::deep .appbar-search-box-expanded {
+    flex: 0 1 auto;
+    min-inline-size: min(112px, 100%);
+}
+
+.e-appbar ::deep .appbar-search-box-expanded .e-input-group {
+    flex: 1 1 auto;
+    inline-size: auto !important;
+    min-inline-size: 0;
+}
+
+.e-appbar ::deep .appbar-search-box .appbar-search-icon {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: inherit;
+    pointer-events: none;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-group {
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-group,
+.e-appbar ::deep .appbar-search-box .e-input-base-wrapper {
+    color: inherit !important;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-base-wrapper input.e-input,
+.e-appbar ::deep .appbar-search-box .e-input-base-wrapper input.e-input:focus {
+    padding-inline-start: 12px !important;
+    padding-inline-end: 12px;
+    text-indent: 0 !important;
+    color: inherit !important;
+    background: transparent;
+    block-size: 38px;
+    line-height: 38px;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-base-wrapper input.e-input:focus-visible {
+    outline: none;
+    border-radius: 6px;
+}
+
+.e-appbar ::deep .appbar-search-box input.e-input::placeholder {
+    color: inherit !important;
+    opacity: 1;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-group.e-input-focus::before,
+.e-appbar ::deep .appbar-search-box .e-input-group.e-input-focus::after {
+    width: 0 !important;
+    transform: none !important;
+}
+
+.e-appbar ::deep .appbar-search-box .e-input-group,
+.e-appbar ::deep .appbar-search-box .e-input-group.e-input-focus,
+.e-appbar ::deep .appbar-search-box .e-input-base-wrapper {
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .e-appbar ::deep .e-appbar-ripple {
+        animation: none;
+        opacity: 0;
+    }
+
+    .e-appbar ::deep .appbar-search-box {
+        transition-duration: 0ms;
+    }
+}

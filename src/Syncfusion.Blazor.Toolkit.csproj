@@ -80,7 +80,7 @@
 	<PropertyGroup>
 		<ComponentsPackageVersion Condition="'$(TargetFramework)'=='net8.0'">8.0.23</ComponentsPackageVersion>
 		<ComponentsPackageVersion Condition="'$(TargetFramework)'=='net9.0'">9.0.12</ComponentsPackageVersion>
-		<ComponentsPackageVersion Condition="'$(TargetFramework)'=='net10.0'">10.0.2</ComponentsPackageVersion>
+		<ComponentsPackageVersion Condition="'$(TargetFramework)'=='net10.0'">10.0.16</ComponentsPackageVersion>
 	</PropertyGroup>
 
 	<ItemGroup>

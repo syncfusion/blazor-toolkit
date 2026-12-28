@@ -1,0 +1,54 @@
+<div class="appbar-showcase-demo">
+    <div class="showcase-position-controls">
+        <label for="showcase-position">Position</label>
+        <select id="showcase-position" @bind="_selectedPosition">
+            <option value="@AppBarPosition.Top">Top</option>
+            <option value="@AppBarPosition.Bottom">Bottom</option>
+        </select>
+        <label for="showcase-placement">Placement</label>
+        <select id="showcase-placement" @bind="_selectedPlacement">
+            <option value="@AppBarPlacement.Static">Static</option>
+            <option value="@AppBarPlacement.Sticky">Sticky</option>
+            <option value="@AppBarPlacement.Fixed">Fixed</option>
+        </select>
+    </div>
+    <div class="showcase-position-frame @(_selectedPlacement == AppBarPlacement.Fixed ? "showcase-position-frame-fixed" : null) @(_selectedPosition == AppBarPosition.Bottom ? "showcase-position-frame-bottom" : null)">
+        <SfAppBar Position="_selectedPosition"
+                  Placement="_selectedPlacement"
+                  Color="AppBarColor.Primary"
+                  Title="@($"{_selectedPosition} AppBar")">
+            <LeadingContent>
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open navigation" />
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-refresh" aria-label="Refresh position demo" />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-notes" aria-label="View position demo activity" />
+            </ChildContent>
+        </SfAppBar>
+        @if (_selectedPlacement == AppBarPlacement.Fixed)
+        {
+            <div class="showcase-position-fixed-spacer" aria-hidden="true"></div>
+        }
+        <div class="showcase-position-content">
+            <header class="showcase-position-hero">
+                <span class="showcase-position-eyebrow">POSITION PREVIEW</span>
+                <h3>Workspace at a glance</h3>
+                <p>Scroll within this preview to compare the selected placement.</p>
+            </header>
+            <div class="showcase-position-grid">
+                <article><span class="showcase-position-card-icon sb-icons e-chart-2d-clustered-column" aria-hidden="true"></span><div><h4>Dashboard</h4><p>Overview of your workspace</p></div></article>
+                <article><span class="showcase-position-card-icon sb-icons e-notes" aria-hidden="true"></span><div><h4>Reports</h4><p>Recent project activity</p></div></article>
+                <article><span class="showcase-position-card-icon sb-icons e-folder-open" aria-hidden="true"></span><div><h4>Projects</h4><p>Team work in progress</p></div></article>
+                <article><span class="showcase-position-card-icon sb-icons e-settings" aria-hidden="true"></span><div><h4>Settings</h4><p>Manage your preferences</p></div></article>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@code {
+    private AppBarPosition _selectedPosition = AppBarPosition.Top;
+    private AppBarPlacement _selectedPlacement = AppBarPlacement.Static;
+}

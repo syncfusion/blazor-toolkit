@@ -1,0 +1,73 @@
+@page "/appbar/templates"
+@page "/appbar/contextual"
+@page "/appbar/contextual-active"
+@layout MainLayout
+@inject NavigationManager Navigation
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+@if (_contextual)
+{
+    <SfAppBar Contextual="true" Title="Photos" aria-label="Photos">
+        <AppBarSpacer />
+        <SfButton CssClass="e-inherit" Content="Search" />
+        <SfButton CssClass="e-inherit" Content="Select all" OnClick="SelectAll" />
+    </SfAppBar>
+    <SfAppBarContextual Visible="@(_contextualActive || selectedCount > 0)">
+        <button id="contextual-clear" type="button" class="e-btn e-inherit" @onclick="ClearSelection">Clear selection</button>
+        <AppBarSpacer />
+        <button type="button" class="e-btn e-inherit">Share</button>
+        <button type="button" class="e-btn e-inherit">Delete</button>
+    </SfAppBarContextual>
+    <div id="contextual-status" role="status">@(selectedCount > 0 ? $"{selectedCount} selected" : "")</div>
+    <button id="contextual-checkbox" type="button" @onclick="() => selectedCount++">Select photo</button>
+}
+else
+{
+    <SfAppBar aria-label="Templated header">
+        <TitleContent>
+            <span>Templated</span>
+        </TitleContent>
+        <LeadingContent>
+            <SfButton Content="Brand" />
+        </LeadingContent>
+        <ChildContent>
+            <AppBarSpacer />
+            <SfButton Content="Action" />
+        </ChildContent>
+    </SfAppBar>
+}
+
+@code {
+    private bool _ready;
+    private bool _contextual;
+    private bool _contextualActive;
+    private int selectedCount;
+
+    protected override void OnInitialized()
+    {
+        string path = Navigation.ToBaseRelativePath(Navigation.Uri);
+        _contextual = path.StartsWith("appbar/contextual", StringComparison.Ordinal);
+        _contextualActive = path == "appbar/contextual-active";
+    }
+
+    private void SelectAll()
+    {
+        selectedCount = 4;
+    }
+
+    private void ClearSelection()
+    {
+        selectedCount = 0;
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
