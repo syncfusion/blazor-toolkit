@@ -1,0 +1,150 @@
+@* Each dashboard panel is created on first selection and kept alive by its parent tab. *@
+<div class="panel" data-testid="dashboard-panel">
+    @if (!_isLoaded)
+    {
+        <div class="loading" role="status">
+            <SfSpinner Visible="true" />
+            <span>Loading @Section.Title…</span>
+        </div>
+    }
+    else
+    {
+        @if (Section.Id == "summary")
+        {
+            <div class="cards" data-testid="summary-cards" aria-label="Project summary metrics">
+                @foreach ((string label, string value) in Section.Metrics)
+                {
+                    <SfCard Variant="CardVariant.Outlined" CssClass="metric-card" Width="100%">
+                        <SfCardHeader>
+                            <SfCardTitle>@label</SfCardTitle>
+                        </SfCardHeader>
+                        <SfCardContent>
+                            <strong>@value</strong>
+                        </SfCardContent>
+                    </SfCard>
+                }
+            </div>
+        }
+        else if (Section.Id == "issues")
+        {
+            <div class="issues" data-testid="issues-list">
+                <div class="issue-heading" aria-hidden="true">
+                    <span>ID</span>
+                    <span>Title</span>
+                    <span>Priority</span>
+                    <span>Status</span>
+                </div>
+                <SfList TItem="Issue"
+                        DataSource="@Issues"
+                        TextSelector="issue => issue.Title"
+                        SelectionMode="ListSelectionMode.None"
+                        AriaLabel="Issue details">
+                    <ItemTemplate>
+                        <div class="issue-row">
+                            <span class="issue-id">@context.Id</span>
+                            <strong class="issue-title">@context.Title</strong>
+                            <span class="issue-priority">
+                                <span class="field-label">Priority</span>
+                                <span class="issue-pill">@context.Priority</span>
+                            </span>
+                            <span class="issue-status">
+                                <span class="field-label">Status</span>
+                                <span class="issue-pill">@context.Status</span>
+                            </span>
+                        </div>
+                    </ItemTemplate>
+                </SfList>
+            </div>
+        }
+        else if (Section.Id == "releases")
+        {
+            <div class="release-controls" data-testid="releases-calendar">
+                <div class="release-picker release-date-picker">
+                    <label for="release-date-calendar">Release date</label>
+                    <SfCalendar TValue="DateOnly?"
+                                Id="release-date-calendar"
+                                AriaLabel="Release date"
+                                @bind-Value="@_releaseDate" />
+                </div>
+                <div class="release-schedule">
+                    <div class="release-picker">
+                        <label for="release-time-picker">Release time</label>
+                        <SfTimePicker TValue="DateTime?"
+                                      Id="release-time-picker"
+                                      AriaLabel="Release time"
+                                      @bind-Value="@_releaseTime"
+                                      Format="HH:mm"
+                                      Placeholder="Select release time"
+                                      Width="100%" />
+                    </div>
+                    <p class="schedule-summary" data-testid="release-schedule-summary" aria-live="polite">
+                        <span>Scheduled for</span>
+                        <strong>@ReleaseSchedule</strong>
+                    </p>
+                </div>
+            </div>
+        }
+        else if (Section.Id == "team")
+        {
+            <div class="team-list" data-testid="team-list">
+                <SfList TItem="TeamMember"
+                        DataSource="@Teams"
+                        TextSelector="team => team.Name"
+                        SelectionMode="ListSelectionMode.None"
+                        AriaLabel="Team details">
+                    <ItemTemplate>
+                            <div class="team-row">
+                            <div class="team-primary">
+                                <strong>@context.Name</strong>
+                                <span>@context.Role</span>
+                            </div>
+                            <span class="assigned-tasks">@context.AssignedTasks assigned tasks</span>
+                        </div>
+                    </ItemTemplate>
+                </SfList>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    /// <summary>The dashboard section this panel shows.</summary>
+    [Parameter, EditorRequired]
+    public DashboardSection Section { get; set; } = default!;
+
+    private bool _isLoaded;
+    private DateOnly? _releaseDate = new(2026, 7, 18);
+    private DateTime? _releaseTime = new(2026, 7, 18, 9, 30, 0);
+
+    private string ReleaseSchedule =>
+        $"{_releaseDate?.ToString("ddd, dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "Select a date"} at " +
+        $"{_releaseTime?.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture) ?? "Select a time"}";
+
+    private static readonly Issue[] Issues =
+    [
+        new("SF-418", "Navigation regression", "High", "In progress"),
+        new("SF-423", "Fix tab focus order", "Medium", "Ready for review"),
+        new("SF-431", "Update RTL examples", "Low", "Planned")
+    ];
+
+    private static readonly TeamMember[] Teams =
+    [
+        new("Priya Shah", "Product Designer", 2),
+        new("Miguel Santos", "Accessibility Engineer", 4),
+        new("Jordan Lee", "Tab Component Engineer", 3)
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Simulates fetching the section's data.
+        await Task.Delay(800);
+        _isLoaded = true;
+    }
+
+    /// <summary>A section of the project dashboard.</summary>
+    public sealed record DashboardSection(string Id, string Title, int Alerts, (string Label, string Value)[] Metrics);
+
+    private sealed record Issue(string Id, string Title, string Priority, string Status);
+
+    private sealed record TeamMember(string Name, string Role, int AssignedTasks);
+}

@@ -2,7 +2,7 @@
 
 This roadmap lists the components and capabilities planned for the Syncfusion Blazor Toolkit, with target delivery dates from November 2026 to February 2027.
 
-**Last updated:** November 2026
+**Last updated:** December 2026
 
 > **Note:** This roadmap reflects current plans. Target dates are estimates, not commitments, and may change based on quality, community feedback, and product strategy.
 
@@ -27,7 +27,7 @@ The Toolkit focuses on expanding application-building capabilities while staying
 - Popup (shared prerequisite for dropdown-based components)
 - Sidebar
 - Card
-- Tabs
+- Tabs — Implemented: `SfTab<TItem>` is available with declarative and data-bound items, controlled selection, close/pin/reorder actions, overflow, lazy panels, URL binding, persistence, and accessibility support.
 - List
 - AutoComplete
 - Menu

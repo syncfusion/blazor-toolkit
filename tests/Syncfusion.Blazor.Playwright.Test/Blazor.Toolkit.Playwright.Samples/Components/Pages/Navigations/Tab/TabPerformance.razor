@@ -1,0 +1,35 @@
+@page "/tab/performance"
+@using Syncfusion.Blazor.Toolkit
+
+<PageTitle>Tab performance</PageTitle>
+
+@* Mounts N lightweight headers on demand so the browser test times one mount, not page load. *@
+<h1>Tab performance</h1>
+<TabReady />
+<button id="mount" type="button" @onclick="Mount">Mount</button>
+<button id="unmount" type="button" @onclick="@(() => _mounted = false)">Unmount</button>
+<output id="mounted">@(_mounted ? "yes" : "no")</output>
+
+@if (_mounted)
+{
+    <SfTab TItem="int"
+           AriaLabel="Many headers"
+           Items="_items"
+           ItemKey="@(i => "h" + i.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+           HeaderSelector="@(i => "Header " + i.ToString(System.Globalization.CultureInfo.InvariantCulture))"
+           ContentSelector="@(i => b => b.AddContent(0, "Panel " + i.ToString(System.Globalization.CultureInfo.InvariantCulture)))"
+           OverflowMode="TabOverflowMode.Scroll" />
+}
+
+@code {
+    [SupplyParameterFromQuery] public int? Count { get; set; }
+
+    private List<int> _items = [];
+    private bool _mounted;
+
+    private void Mount()
+    {
+        _items = [.. Enumerable.Range(0, Count ?? 100)];
+        _mounted = true;
+    }
+}

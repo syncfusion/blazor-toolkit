@@ -189,7 +189,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
 
             IElement popup = cut.Find(OverflowPopup);
             Assert.Equal("menu", popup.GetAttribute("role"));
-            Assert.Equal(cut.Find(Root), popup.Closest("[data-testid='toolbar-overflow-layer']")!.ParentElement);
+            Assert.Equal(cut.Find(Root), popup.Closest("[data-testid='popup-root']")!.ParentElement);
             IReadOnlyList<IElement> entries = cut.FindAll(OverflowItem);
             Assert.Equal(2, entries.Count);
             Assert.Equal(2, cut.FindComponents<SfButton>().Count(b => b.Find("button").GetAttribute("data-testid") == "toolbar-overflow-item"));
@@ -424,8 +424,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             await cut.Find(OverflowButton).ClickAsync(new MouseEventArgs());
             cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowPopup)));
 
-            await cut.Find("[data-testid='toolbar-overflow-backdrop']")
-                .ClickAsync(new MouseEventArgs());
+            // An outside press is reported by the SfPopup engine.
+            await cut.InvokeAsync(() => PopupCallbacks().OnDismissRequested("OutsideClick"));
 
             cut.WaitForAssertion(() =>
             {
@@ -461,8 +461,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
             Assert.Equal(1, ObserveCalls());
 
-            cut.SetParametersAndRender(p => p.Add(t => t.CssClass, "extra"));
-            cut.SetParametersAndRender(p => p.Add(t => t.AriaLabel, "Again"));
+            cut.Render(p => p.Add(t => t.CssClass, "extra"));
+            cut.Render(p => p.Add(t => t.AriaLabel, "Again"));
 
             Assert.Equal(1, ObserveCalls());
         }
@@ -514,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
+            cut.Render(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -523,10 +523,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         public void Trigger_OverflowMode()
         {
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -541,11 +541,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             string[] popupVisibleItems = BarTexts(cut);
             Assert.Equal(new[] { "A", "B", "C" }, popupVisibleItems);
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, intermediateMode));
+            cut.Render(p => p.Add(t => t.OverflowMode, intermediateMode));
             Assert.Equal(new[] { "A", "B", "C", "D", "E" }, BarTexts(cut));
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
 
             Assert.Equal(popupVisibleItems, BarTexts(cut));
             Assert.Equal(2, cut.Instance.GetOverflowItems().Count);
@@ -561,7 +561,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
-            cut.FindComponent<ToolbarItem>().SetParametersAndRender(p => p.Add(i => i.Priority, 5));
+            cut.FindComponent<ToolbarItem>().Render(p => p.Add(i => i.Priority, 5));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -574,7 +574,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
-            cut.FindComponent<ToolbarItem>().SetParametersAndRender(p => p.Add(i => i.Visible, false));
+            cut.FindComponent<ToolbarItem>().Render(p => p.Add(i => i.Visible, false));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -592,12 +592,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                     builder.AddContent(1, Item("B", ("Id", "b")));
                 }
             };
-            IRenderedComponent<SfToolbar> cut = RenderComponent<SfToolbar>(p => p.AddChildContent(Content()));
+            IRenderedComponent<SfToolbar> cut = Render<SfToolbar>(p => p.AddChildContent(Content()));
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
             second = true;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -623,6 +623,77 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             Thread.Sleep(60);
 
             Assert.Empty(cut.FindAll(OverflowButton));
+        }
+
+        // ------------------------------------------------------------------ SfPopup integration (FEAT-0003 R2, R4)
+
+        [Fact(DisplayName = "FEAT-0003 R2.1 The overflow menu is hosted by SfPopup anchored to the overflow control")]
+        public void Popup_IsHostedBySfPopup()
+        {
+            IRenderedComponent<SfToolbar> cut = RenderMeasured(200);
+            cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowButton)));
+            IRenderedComponent<SfPopup> popup = cut.FindComponent<SfPopup>();
+            Assert.False(popup.Instance.Visible);
+            Assert.Empty(cut.FindAll(OverflowPopup));
+
+            cut.Find(OverflowButton).Click();
+
+            cut.WaitForAssertion(() => Assert.True(cut.FindComponent<SfPopup>().Instance.Visible));
+            SfPopup instance = cut.FindComponent<SfPopup>().Instance;
+            Assert.Equal(PopupAnchorKind.Element, instance.Anchor!.Kind);
+            Assert.Equal(PopupPlacement.BottomEnd, instance.Placement);
+            Assert.Equal(PopupCollision.FlipFit, instance.Collision);
+            Assert.Equal(PopupRenderMode.Inline, instance.RenderMode);
+            Assert.True(instance.DismissOnOutsideClick);
+            Assert.False(instance.CloseOnEscape);
+            Assert.False(instance.ShowBackdrop);
+            Assert.Single(cut.FindAll(OverflowPopup));
+            Assert.Contains("e-toolbar-popup-open", cut.Find(Root).ClassList);
+            Assert.Empty(cut.FindAll("[data-testid='toolbar-overflow-backdrop']"));
+            Assert.Equal(0, JSInterop.Invocations.Count(i => i.Identifier is "placeOverflowPopup" or "trackPopup"));
+        }
+
+        [Fact(DisplayName = "FEAT-0003 R2.3 An outside press closes the menu without moving focus back to the overflow control")]
+        public async Task OutsidePress_ClosesWithoutRefocus()
+        {
+            IRenderedComponent<SfToolbar> cut = RenderMeasured(200);
+            cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowButton)));
+            await cut.Find(OverflowButton).ClickAsync(new MouseEventArgs());
+            cut.WaitForAssertion(() => Assert.Equal(1, FocusCalls()));
+
+            await cut.InvokeAsync(() => PopupCallbacks().OnDismissRequested("OutsideClick"));
+
+            cut.WaitForAssertion(() => Assert.Empty(cut.FindAll(OverflowPopup)));
+            Assert.Equal(1, FocusCalls());
+            Assert.DoesNotContain("e-toolbar-popup-open", cut.Find(Root).ClassList);
+            Assert.Equal("false", cut.Find(OverflowButton).GetAttribute("aria-expanded"));
+        }
+
+        [Fact(DisplayName = "FEAT-0003 R4.1 A resolved placement above the control marks the menu as opening above")]
+        public async Task PositionChanged_Above_MarksTop()
+        {
+            IRenderedComponent<SfToolbar> cut = RenderMeasured(200);
+            cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowButton)));
+            await cut.Find(OverflowButton).ClickAsync(new MouseEventArgs());
+            cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowPopup)));
+            Assert.DoesNotContain("e-toolbar-overflow-popup-top", cut.Find(OverflowPopup).ClassList);
+
+            await cut.InvokeAsync(() => PopupCallbacks().OnPlacementChanged("TopEnd", 5));
+
+            cut.WaitForAssertion(() => Assert.Contains("e-toolbar-overflow-popup-top", cut.Find(OverflowPopup).ClassList));
+        }
+
+        [Fact(DisplayName = "FEAT-0003 R4.2 Disposing the toolbar with the menu open detaches the popup engine")]
+        public async Task Dispose_DetachesPopup()
+        {
+            IRenderedComponent<SfToolbar> cut = RenderMeasured(200);
+            cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowButton)));
+            await cut.Find(OverflowButton).ClickAsync(new MouseEventArgs());
+            cut.WaitForAssertion(() => Assert.NotEmpty(PopupModule.Invocations["attach"]));
+
+            await DisposeComponentsAsync();
+
+            Assert.NotEmpty(PopupModule.Invocations["detach"]);
         }
 
         private int FocusCalls()

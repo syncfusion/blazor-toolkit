@@ -146,23 +146,18 @@
     flex-wrap: nowrap;
 }
 
-/* Static SSR has no measurement pass. Keep a visual affordance at the logical end and reserve
-   the same inline extent from the item row. overflow:hidden clips the last item at the boundary. */
+/* Static SSR has no measurement pass. Keep the overflow affordance in the row and clip items
+   at the content boundary until interactive overflow measurement is available. */
 .e-toolbar.e-toolbar-horizontal.e-toolbar-ssr-popup-overflow {
     overflow: hidden;
 }
 
 .e-toolbar.e-toolbar-horizontal.e-toolbar-ssr-popup-overflow .e-toolbar-content {
     overflow: hidden;
-    padding-inline-end: calc(var(--e-toolbar-target) + var(--e-toolbar-gap));
 }
 
 .e-toolbar.e-toolbar-horizontal.e-toolbar-ssr-popup-overflow .e-toolbar-overflow {
-    inset-block-start: 50%;
-    inset-inline-end: var(--e-toolbar-padding-inline);
-    margin: 0;
-    position: absolute;
-    transform: translateY(-50%);
+    position: static;
 }
 
 .e-toolbar:dir(rtl) ::deep .e-toolbar-scroll-btn .e-btn-icon {
@@ -546,31 +541,22 @@
 }
 
 /*
- * The open menu is the last child of the toolbar root (ADR-006). position:fixed is taken against
- * the viewport, so an ancestor with overflow:auto or overflow:hidden cannot clip it. The toolbar's
- * own overflow:hidden does not clip a fixed descendant either.
- * JavaScript applies coordinates through CSSOM after measurement; the layer stays hidden until
- * Blazor marks it positioned, so the menu does not flash at the viewport origin or require inline markup styles.
+ * The open menu is hosted by SfPopup, the last child of the toolbar root (ADR-006). Its root is
+ * position:fixed and placed by popup.js, so an ancestor with overflow:auto or overflow:hidden cannot
+ * clip it, and it stays hidden until it is positioned. SfPopup is a separate component, so its
+ * elements need ::deep. The toolbar menu keeps its own surface, so the popup surface is neutral.
  */
-.e-toolbar-overflow-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    pointer-events: none;
-}
-
-.e-toolbar-overflow-layer:not(.e-toolbar-overflow-layer-positioned) {
-    visibility: hidden;
-}
-
-.e-toolbar-overflow-backdrop {
+.e-toolbar ::deep .e-popup.e-toolbar-overflow-layer {
     background: transparent;
-    inset: 0;
-    pointer-events: auto;
-    position: fixed;
-    /* Below the toolbar root (z-index 1000) so a second click on the overflow button
-       reaches the button and toggles the menu closed, instead of hitting this layer. */
-    z-index: 999;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 1000;
+}
+
+.e-toolbar ::deep .e-popup.e-toolbar-overflow-layer > .e-popup-content {
+    overflow: visible;
+    padding: 0;
 }
 
 .e-toolbar-overflow-popup {
@@ -587,9 +573,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-block: 4px;
-    pointer-events: auto;
-    position: fixed;
-    z-index: 1000;
 }
 
 /* The popup entries are rendered by SfButton, a separate component, so they need ::deep. */

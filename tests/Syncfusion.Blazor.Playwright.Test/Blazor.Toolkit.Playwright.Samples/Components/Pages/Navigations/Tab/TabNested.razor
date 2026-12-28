@@ -1,0 +1,54 @@
+@page "/tab/nested"
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@using Syncfusion.Blazor.Toolkit
+
+<PageTitle>Tab nested content</PageTitle>
+
+<h1>Tab nested content</h1>
+<TabReady />
+<a id="back-to-tab" href="tab">Back to the fixture</a>
+
+<SfTab TItem="object" AriaLabel="Nested content" KeepAlive="true">
+    <SfTabItem Id="form" Header="Form">
+        <EditForm Model="_model" OnValidSubmit="@(() => _status = "valid " + _model.Name)" OnInvalidSubmit="@(() => _status = "invalid")">
+            <DataAnnotationsValidator />
+            <label for="nested-name">Name</label>
+            <InputText id="nested-name" @bind-Value="_model.Name" />
+            <ValidationMessage For="@(() => _model.Name)" />
+            <button id="nested-submit" type="submit">Submit</button>
+        </EditForm>
+        <output id="form-status">@_status</output>
+    </SfTabItem>
+    <SfTabItem Id="tools" Header="Tools">
+        <SfToolbar Items="_tools" OnItemClick="@(a => _toolStatus = a.ItemId)" AriaLabel="Panel tools" />
+        <SfButton id="nested-button" OnClick="@(() => _clicks++)">Count</SfButton>
+        <output id="tool-status">@_toolStatus @_clicks</output>
+    </SfTabItem>
+    <SfTabItem Id="dialog" Header="Dialog">
+        <SfButton id="open-dialog" OnClick="@(() => _dialog = true)">Open dialog</SfButton>
+        <SfDialog ID="nested-dialog" @bind-Visible="_dialog" Header="Panel dialog" IsModal="true" ShowCloseIcon="true">
+            <p>Dialog inside a tab panel.</p>
+            <SfButton id="close-dialog" OnClick="@(() => _dialog = false)">Done</SfButton>
+        </SfDialog>
+    </SfTabItem>
+    <SfTabItem Id="state" Header="State">
+        <label for="kept">Kept value</label>
+        <input id="kept" />
+    </SfTabItem>
+</SfTab>
+
+@code {
+    private sealed class Model
+    {
+        [Required]
+        public string? Name { get; set; }
+    }
+
+    private readonly Model _model = new();
+    private readonly List<ToolbarItemModel> _tools = [new() { Id = "save", Text = "Save" }, new() { Id = "share", Text = "Share" }];
+    private string _status = string.Empty;
+    private string? _toolStatus;
+    private int _clicks;
+    private bool _dialog;
+}

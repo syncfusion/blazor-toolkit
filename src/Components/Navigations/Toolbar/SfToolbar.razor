@@ -82,19 +82,31 @@
                       HtmlAttributes="@OverflowButtonAttributes" />
         </div>
     }
-    @* Fixed layer, last child of the toolbar root. position:fixed escapes overflow:auto and overflow:hidden
-       ancestors. Blazor renders and removes it; script only writes coordinates. See ADR-006. *@
-    @if (ShowOverflowPopup)
+    @* The shared SfPopup is the fixed surface, last child of the toolbar root. It anchors to the overflow
+       control, flips above when there is no room below, follows scroll and resize, and reports outside presses.
+       The toolbar keeps the menu markup, its keyboard handling and the focus moves. *@
+    @* Static SSR cannot open the menu, so it renders no popup and the markup stays as before. *@
+    @if (ShowOverflowButton && IsPopupMode && !IsStaticServerRendering())
     {
-    <div class="@(_popupPositioned ? "e-toolbar-overflow-layer e-toolbar-overflow-layer-positioned" : "e-toolbar-overflow-layer")" data-testid="toolbar-overflow-layer" data-toolbar-popup-host="@_popupId" @onkeydown="HandlePopupKeyDownAsync">
-        <div class="e-toolbar-overflow-backdrop" data-testid="toolbar-overflow-backdrop" @onclick="ClosePopupFromBackdropAsync"></div>
+    <SfPopup @ref="_overflowPopup"
+             Visible="@ShowOverflowPopup"
+             VisibleChanged="@_overflowPopupVisibleChanged"
+             Anchor="@PopupAnchor.FromElement(_overflowContainer)"
+             Placement="PopupPlacement.BottomEnd"
+             Collision="PopupCollision.FlipFit"
+             DismissOnOutsideClick="true"
+             CssClass="e-toolbar-overflow-layer"
+             Opened="@_overflowPopupOpened"
+             PositionChanged="@_overflowPopupPositionChanged">
+        @if (ShowOverflowPopup)
+        {
+        <div class="e-toolbar-overflow-menu" data-testid="toolbar-overflow-layer" @onkeydown="HandlePopupKeyDownAsync">
         <div id="@_popupId"
              class="@PopupClass"
              role="menu"
              aria-orientation="vertical"
              aria-label="@OverflowLabel"
-             data-testid="toolbar-overflow-popup"
-             @ref="_popupElement">
+             data-testid="toolbar-overflow-popup">
             @foreach (OverflowEntry entry in _entries)
             {
                 <SfButton @key="entry.Id"
@@ -107,6 +119,8 @@
                           HtmlAttributes="@entry.Attributes" />
             }
         </div>
-    </div>
+        </div>
+        }
+    </SfPopup>
     }
 </div>

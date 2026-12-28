@@ -1,0 +1,61 @@
+<div class="demo" data-testid="tab-pin-reorder-demo">
+    <SfTab TItem="SourceFile"
+           Items="_files"
+           AriaLabel="Open files"
+           ItemKey="@(f => f.Id)"
+           HeaderSelector="@(f => f.Name)"
+           PinnedSelector="@(f => f.Pinned)"
+           AllowPin="true"
+           AllowReorder="true"
+           KeepAlive="true"
+           @bind-SelectedItem="_current"
+           Reordered="OnReordered">
+        <ContentTemplate Context="file">
+            <div class="editor">
+                <pre class="code"><code>@file.Source</code></pre>
+            </div>
+        </ContentTemplate>
+    </SfTab>
+</div>
+
+@code {
+    private sealed record SourceFile(string Id, string Name, string Language, string Source, bool Pinned = false);
+
+    private List<SourceFile> _files =
+    [
+        new("program", "Program.cs", "C#", """
+            var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+
+            var app = builder.Build();
+            app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+            app.Run();
+            """, true),
+        new("app", "App.razor", "Razor", """
+            <Router AppAssembly="typeof(Program).Assembly">
+                <Found Context="route">
+                    <RouteView RouteData="route" DefaultLayout="typeof(MainLayout)" />
+                </Found>
+            </Router>
+            """),
+        new("site", "site.css", "CSS", """
+            body {
+                margin: 0;
+                font-family: "Segoe UI", system-ui, sans-serif;
+            }
+            """),
+        new("readme", "README.md", "Markdown", """
+            # Contoso Portal
+
+            Run `dotnet run` and open the URL shown in the console.
+            """),
+    ];
+
+    private SourceFile? _current;
+
+    private void OnReordered(TabReorderedEventArgs args)
+    {
+        // The tab never changes the caller's list: apply the new order to the model here.
+        _files = [.. args.OrderedItemIds.Select(id => _files.First(f => f.Id == id))];
+    }
+}

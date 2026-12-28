@@ -1,0 +1,204 @@
+@namespace Syncfusion.Blazor.Toolkit
+@inherits SfBaseComponent
+@typeparam TItem
+
+@{ EnsureModel(); }
+@* Shared theme emitter: render-time sibling placed BEFORE the root element (never inside it). *@
+<SfThemeRoot />
+<div @ref="_rootElement"
+     id="@ScopeId"
+     class="@RootClass"
+     style="@RootStyle"
+     data-testid="tab-root"
+     data-overflow-mode="@(_effectiveMode?.ToString() ?? "None")"
+     @attributes="AdditionalAttributes">
+    @if (ChildContent is not null)
+    {
+        <CascadingValue Value="(ITabHost)this" IsFixed="true">@ChildContent</CascadingValue>
+    }
+    <div class="e-tab-header" @ref="_headerElement">
+        @if (ShowScrollButtons)
+        {
+            <SfButton CssClass="e-tab-scroll-left e-tab-control"
+                      Disabled="@(!_canScrollStart)"
+                      OnClick="@(() => ScrollPageAsync(-1))"
+                      HtmlAttributes="@ControlAttributes(GetString("Tab_ScrollPrevious", "Scroll tabs backward"), "tab-scroll-left")">
+                <span class="e-tab-chevron e-tab-chevron-start" aria-hidden="true"></span>
+            </SfButton>
+        }
+        @* The strip is the scroll and focus container. The tablist and the action group use
+           display: contents, so each tab and its actions sit side by side (CSS order) while the
+           close and pin buttons stay outside the tablist in the accessibility tree. *@
+        <div @ref="_listElement" class="e-tab-strip" style="@StripStyle" tabindex="-1">
+        <div id="@ListId"
+             class="e-tab-list"
+             role="tablist"
+             aria-orientation="@(IsVertical ? "vertical" : "horizontal")"
+             aria-label="@AriaLabel"
+             aria-labelledby="@AriaLabelledBy"
+             data-testid="tab-list">
+            @{ string? roving = RovingKey; }
+            @for (int position = 0; position < View.Count; position++)
+            {
+                TabEntry entry = View[position];
+                string key = entry.Key;
+                bool selected = key == _selectedKey;
+                bool disabled = entry.Disabled || Disabled;
+                <div @key="key"
+                     class="@ItemWrapClass(entry, selected)"
+                     role="presentation"
+                     style="@OrderStyle(position, 0)"
+                     data-key="@key"
+                     draggable="@(AllowReorder && !disabled ? "true" : null)"
+                     @ondragstart="@(() => OnDragStart(key))"
+                     @ondragenter="@(() => OnDragEnter(key))"
+                     @ondragover:preventDefault="AllowReorder"
+                     @ondrop="@(() => OnDropAsync(key))"
+                     @ondragend="OnDragEnd">
+                    <button @ref="_tabRefs[key]"
+                            type="button"
+                            role="tab"
+                            id="@TabId(entry)"
+                            class="@TabClass(entry, selected)"
+                            aria-selected="@(selected ? "true" : "false")"
+                            aria-controls="@PanelId(entry)"
+                            aria-disabled="@(disabled ? "true" : null)"
+                            tabindex="@(key == roving && !disabled ? "0" : "-1")"
+                            data-testid="tab"
+                            @onclick="@(() => OnTabClickAsync(key))"
+                            @onfocus="@(() => OnTabFocus(key))"
+                            @onkeydown="@(args => OnTabKeyDownAsync(args, key))">
+                        <span class="e-tab-text">@entry.Header</span>
+                        @* The pin button already shows the pinned state; the marker is only for pinned tabs without one. *@
+                        @if (IsPinned(entry) && !(AllowPin && !disabled))
+                        {
+                            <span class="e-tab-pinned-marker e-toolkit-icons e-pin" aria-hidden="true"></span>
+                        }
+                    </button>
+                </div>
+            }
+        </div>
+        <div class="e-tab-actions">
+            @for (int position = 0; position < View.Count; position++)
+            {
+                TabEntry entry = View[position];
+                string key = entry.Key;
+                bool disabled = entry.Disabled || Disabled;
+                bool hasPin = AllowPin && !disabled;
+                bool hasClose = IsClosable(entry);
+                if (!hasPin && !hasClose)
+                {
+                    continue;
+                }
+                <div @key="key"
+                     class="@ActionWrapClass(entry, key == _selectedKey)"
+                     style="@OrderStyle(position, 1)"
+                     data-key="@key">
+                    @if (hasPin)
+                    {
+                        bool pinned = IsPinned(entry);
+                        <SfButton CssClass="@(pinned ? "e-tab-pin e-tab-pinned e-tab-control" : "e-tab-pin e-tab-control")"
+                                  OnClick="@(() => RequestPinAsync(entry, !pinned))"
+                                  HtmlAttributes="@PinAttributes(entry, pinned)">
+                            <span class="@(pinned ? "e-tab-pin-icon e-toolkit-icons e-unpin" : "e-tab-pin-icon e-toolkit-icons e-pin")" aria-hidden="true"></span>
+                        </SfButton>
+                    }
+                    @if (hasClose)
+                    {
+                        <SfButton CssClass="e-tab-close e-tab-control"
+                                  OnClick="@(() => RequestCloseAsync(key, true))"
+                                  HtmlAttributes="@TabActionAttributes(entry, Format("Tab_Close", "Close {0}", entry.HeaderText), "tab-close")">
+                            <span class="e-tab-close-icon" aria-hidden="true"></span>
+                        </SfButton>
+                    }
+                </div>
+            }
+        </div>
+        </div>
+        @* Rendered outside the scrolling strip so the menu is never clipped. *@
+        @if (_menuKind == MenuKind.Actions && FindView(_menuTabKey) is TabEntry menuTab)
+        {
+            <div class="e-tab-actions-menu" data-anchor="@TabId(menuTab)">
+                @RenderMenu(Format("Tab_Actions", "Tab actions for {0}", menuTab.HeaderText), "tab-actions-menu")
+            </div>
+        }
+        @if (ShowScrollButtons)
+        {
+            <SfButton CssClass="e-tab-scroll-right e-tab-control"
+                      Disabled="@(!_canScrollEnd)"
+                      OnClick="@(() => ScrollPageAsync(1))"
+                      HtmlAttributes="@ControlAttributes(GetString("Tab_ScrollNext", "Scroll tabs forward"), "tab-scroll-right")">
+                <span class="e-tab-chevron e-tab-chevron-end" aria-hidden="true"></span>
+            </SfButton>
+        }
+        @if (ShowOverflowTrigger)
+        {
+            <div class="e-tab-overflow" @ref="_overflowHost">
+                <SfButton @ref="_overflowButton"
+                          CssClass="e-tab-overflow-button e-tab-control"
+                          OnClick="ToggleOverflowMenu"
+                          HtmlAttributes="@OverflowTriggerAttributes()">
+                    @* The same overflow glyph as SfToolbar and SfAppBar. *@
+                    <span class="e-tab-more-icon e-toolkit-icons e-more-horizontal-1" aria-hidden="true"></span>
+                </SfButton>
+                @* The shared SfPopup places the "More tabs" menu against the trigger and reports outside presses.
+                   The tab keeps the menu markup, its keys and the focus moves. *@
+                <SfPopup Visible="@(_menuKind == MenuKind.Overflow)"
+                         VisibleChanged="@_overflowPopupVisibleChanged"
+                         Anchor="@PopupAnchor.FromElement(_overflowHost)"
+                         Placement="@OverflowPlacement"
+                         Collision="PopupCollision.FlipFit"
+                         DismissOnOutsideClick="true"
+                         CssClass="e-tab-overflow-popup"
+                         Opened="@_overflowPopupOpened">
+                    @if (_menuKind == MenuKind.Overflow)
+                    {
+                        @RenderMenu(GetString("Tab_MoreTabs", "More tabs"), "tab-overflow-menu")
+                    }
+                </SfPopup>
+            </div>
+        }
+    </div>
+    <div class="e-tab-content-wrap" @ref="_contentElement">
+        @foreach (TabEntry entry in View)
+        {
+            bool selected = entry.Key == _selectedKey;
+            <div @key="entry.Key"
+                 id="@PanelId(entry)"
+                 class="@(selected ? "e-tab-content e-tab-content-active" : "e-tab-content")"
+                 role="tabpanel"
+                 aria-labelledby="@TabId(entry)"
+                 tabindex="@(selected ? "0" : null)"
+                 hidden="@(!selected)"
+                 data-testid="tab-panel">
+                @if (IsPanelMounted(entry))
+                {
+                    @entry.Content
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private RenderFragment RenderMenu(string label, string testId) => __builder =>
+    {
+        List<MenuEntry> entries = MenuEntries();
+        <div id="@MenuId" class="e-tab-overflow-menu" role="menu" aria-label="@label" data-testid="@testId">
+            @for (int i = 0; i < entries.Count; i++)
+            {
+                int index = i;
+                MenuEntry entry = entries[index];
+                <button @ref="_menuRefs[index]"
+                        type="button"
+                        role="menuitem"
+                        class="e-tab-overflow-item"
+                        tabindex="@(index == MenuFocusIndex ? "0" : "-1")"
+                        @onclick="@(() => InvokeMenuAsync(index))"
+                        @onkeydown="@(args => OnMenuKeyDown(args, index))">
+                    @entry.Label
+                </button>
+            }
+        </div>
+    };
+}

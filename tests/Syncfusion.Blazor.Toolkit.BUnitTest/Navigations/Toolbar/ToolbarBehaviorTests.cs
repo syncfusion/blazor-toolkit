@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Compose(Item("A"), Item("B")));
             Assert.Equal(2, cut.Instance.GetVisibleItems().Count);
 
-            cut.SetParametersAndRender(p => p.AddChildContent(Item("A")));
+            cut.Render(p => p.AddChildContent(Item("A")));
 
             Assert.Single(cut.Instance.GetVisibleItems());
         }
@@ -575,7 +575,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(BuildItems(names));
 
             names.Add("B");
-            cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+            cut.Render(p => p.AddChildContent(BuildItems(names)));
 
             Assert.Equal(new[] { "A", "B" }, Names(cut));
             Assert.Equal(2, cut.Instance.GetVisibleItems().Count);
@@ -588,16 +588,16 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(BuildItems(names));
 
             names.Remove("B");
-            cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+            cut.Render(p => p.AddChildContent(BuildItems(names)));
             Assert.Equal(new[] { "A", "C" }, Names(cut));
 
             names.Clear();
-            cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+            cut.Render(p => p.AddChildContent(BuildItems(names)));
             Assert.Empty(Names(cut));
             Assert.Empty(cut.Instance.GetVisibleItems());
 
             names.AddRange(["X", "Y"]);
-            cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+            cut.Render(p => p.AddChildContent(BuildItems(names)));
             Assert.Equal(new[] { "X", "Y" }, Names(cut));
         }
 
@@ -608,7 +608,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(BuildItems(names));
 
             names.Insert(0, "Z");
-            cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+            cut.Render(p => p.AddChildContent(BuildItems(names)));
 
             Assert.Equal(1, TabIndexes(cut).Count(t => t == 0));
         }
@@ -622,13 +622,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             Assert.Equal(new int?[] { 0, -1 }, TabIndexes(cut));
 
             enabled = false;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
 
             Assert.True(ButtonOf(cut, "A").HasAttribute("disabled"));
             Assert.Equal(new int?[] { -1, 0 }, TabIndexes(cut));
 
             enabled = true;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
             Assert.False(ButtonOf(cut, "A").HasAttribute("disabled"));
             Assert.Equal(1, TabIndexes(cut).Count(t => t == 0));
         }
@@ -642,11 +642,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             Assert.Equal(new[] { "A" }, Names(cut));
 
             visible = true;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
             Assert.Equal(new[] { "A", "B" }, Names(cut));
 
             visible = false;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
             Assert.Equal(new[] { "A" }, Names(cut));
         }
 
@@ -655,7 +655,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         {
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Item("A"));
 
-            cut.SetParametersAndRender(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
+            cut.Render(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
 
             IElement root = cut.Find(Root);
             Assert.Contains("e-toolbar-vertical", root.ClassList);
@@ -701,7 +701,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Compose(Item("A"), Item("B")));
             Assert.Contains("e-toolbar-popup", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
 
             IElement root = cut.Find(Root);
             Assert.Contains("e-toolbar-scrollable", root.ClassList);
@@ -736,7 +736,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                     {
                         names.RemoveAt(1);
                     }
-                    cut.SetParametersAndRender(p => p.AddChildContent(BuildItems(names)));
+                    cut.Render(p => p.AddChildContent(BuildItems(names)));
                 });
             }
 

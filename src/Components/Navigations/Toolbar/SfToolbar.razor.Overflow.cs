@@ -47,8 +47,10 @@ namespace Syncfusion.Blazor.Toolkit
         private readonly List<OverflowEntry> _entries = [];
         private readonly HashSet<string> _lastPopupOverflowedIds = [];
         private ElementReference _contentElement;
-        private ElementReference _popupElement;
         private ElementReference _overflowContainer;
+        private SfPopup? _overflowPopup;
+        private EventCallback<bool> _overflowPopupVisibleChanged;
+        private EventCallback<PopupPositionChangedEventArgs> _overflowPopupPositionChanged;
         private SfButton? _overflowButton;
         private EventCallback<MouseEventArgs> _overflowToggleCallback;
         private bool _overflowToggleBound;
@@ -74,7 +76,9 @@ namespace Syncfusion.Blazor.Toolkit
 #endif
         private bool _initialMeasurementComplete;
         private bool _popupOpen;
-        private bool _popupPositioned;
+        private bool _repositionPopupAfterRender;
+        private bool _popupShown;
+        private EventCallback<PopupOpenedEventArgs> _overflowPopupOpened;
 
         /// <summary>
         /// Whether the overflow control currently holds the single tab stop of the toolbar.
@@ -500,7 +504,6 @@ namespace Syncfusion.Blazor.Toolkit
             await StopVerticalWrappedSizeObservingAsync().ConfigureAwait(true);
             await StopScrollObservingAsync().ConfigureAwait(true);
             await StopObservingAsync().ConfigureAwait(true);
-            await StopPopupTrackingAsync().ConfigureAwait(true);
             if (_toolbarModule is not null)
             {
                 await GuardedAsync(async () => await _toolbarModule.DisposeAsync().ConfigureAwait(true)).ConfigureAwait(true);
@@ -668,6 +671,8 @@ namespace Syncfusion.Blazor.Toolkit
                     return;
                 }
                 ApplyMeasurement(measurement);
+                // The overflow control may have moved, so the open menu follows it after the next render.
+                _repositionPopupAfterRender = _popupOpen;
             }
             finally
             {
@@ -1006,7 +1011,6 @@ namespace Syncfusion.Blazor.Toolkit
             else
             {
                 _popupOpen = true;
-                _popupPositioned = false;
                 _popupFocusIndex = 0;
                 _focusPopupOnRender = true;
                 if (_entries.Count == 0)
@@ -1063,9 +1067,35 @@ namespace Syncfusion.Blazor.Toolkit
             }
         }
 
-        private Task ClosePopupFromBackdropAsync(MouseEventArgs _)
+        /// <summary>
+        /// Handles a close requested by the shared popup. Only outside presses reach here: the toolbar
+        /// handles Escape itself, so the press keeps focus where the user put it.
+        /// </summary>
+        private Task HandleOverflowPopupVisibleChangedAsync(bool visible)
         {
-            return ClosePopupAsync(restoreFocus: false);
+            return visible ? Task.CompletedTask : ClosePopupAsync(restoreFocus: false);
+        }
+
+        /// <summary>
+        /// Records whether the shared popup opened above the overflow control, so the stylesheet can anchor its corners.
+        /// </summary>
+        private void HandleOverflowPopupOpened(PopupOpenedEventArgs _)
+        {
+            if (_popupOpen)
+            {
+                _popupShown = true;
+                StateHasChanged();
+            }
+        }
+
+        private void HandleOverflowPopupPositionChanged(PopupPositionChangedEventArgs args)
+        {
+            bool above = args.ResolvedPlacement is PopupPlacement.Top or PopupPlacement.TopStart or PopupPlacement.TopEnd;
+            if (above != _popupAbove)
+            {
+                _popupAbove = above;
+                StateHasChanged();
+            }
         }
 
         private async Task ClosePopupAsync(bool restoreFocus)
@@ -1075,9 +1105,8 @@ namespace Syncfusion.Blazor.Toolkit
                 return;
             }
             _popupOpen = false;
-            _popupPositioned = false;
+            _popupShown = false;
             _focusButtonOnRender = restoreFocus;
-            await StopPopupTrackingAsync().ConfigureAwait(true);
             await RaiseOverflowCloseAsync().ConfigureAwait(true);
             StateHasChanged();
         }
@@ -1277,7 +1306,8 @@ namespace Syncfusion.Blazor.Toolkit
 
         private async Task ApplyPendingFocusAsync()
         {
-            if (_focusPopupOnRender)
+            // The popup surface is hidden and inert until SfPopup has positioned it, so focus waits for Opened.
+            if (_focusPopupOnRender && (_popupShown || !_popupOpen))
             {
                 // The entry buttons are bound after the popup renders. If one is not bound yet, keep the request and try
                 // again after the next render. The attempts are bounded so a popup that never renders cannot loop.
@@ -1302,99 +1332,32 @@ namespace Syncfusion.Blazor.Toolkit
             }
         }
 
-        /// <summary>
-        /// Positions the overflow menu against the overflow button in viewport coordinates.
-        /// </summary>
-        /// <remarks>
-        /// The menu is a <c>position: fixed</c> layer inside the toolbar root (ADR-006), so an ancestor
-        /// with <c>overflow: auto</c> or <c>overflow: hidden</c> does not clip it. The placement
-        /// module reports and applies coordinates through CSSOM, avoiding a dynamic inline style
-        /// attribute. This method tracks the reported side and reveals the layer after placement.
-        /// The module is not available in Static SSR, so the menu remains unpositioned there (TB-LIF-020).
-        /// An ancestor with <c>transform</c>, <c>filter</c> or <c>contain</c> still contains a fixed
-        /// element. Escaping that requires moving the node, which this component does not do.
-        /// </remarks>
-        private async Task ApplyPopupPlacementAsync()
+        private async Task RepositionPopupAfterMeasurementAsync()
         {
-            if (!_popupOpen || IsDisposed || !IsPopupMode || (_toolbarModule is null && _toolbarInProcessModule is null))
+            if (!_repositionPopupAfterRender)
             {
                 return;
             }
-
-            ToolbarPopupPlacement? placement = null;
-            await GuardedAsync(async () =>
-            {
-                // The first open measures a zero-height box if placement runs in the same turn as the
-                // render that created the popup. Wait one frame so the entries have a real height.
-                // Re-check after the yield: a click that closed the menu must not measure a removed node
-                // and must not write a style that renders the menu again.
-                await Task.Yield();
-                if (!_popupOpen || IsDisposed)
-                {
-                    return;
-                }
-                placement = await InvokeAsync<ToolbarPopupPlacement>(_toolbarModule!, _toolbarInProcessModule!, "placeOverflowPopup", _popupElement, _overflowContainer).ConfigureAwait(true);
-            }).ConfigureAwait(true);
-
-            if (placement is null || IsDisposed || !_popupOpen)
-            {
-                return;
-            }
-
-            bool firstPlacement = !_popupPositioned;
-            bool above = !placement.Below;
-            bool stateChanged = firstPlacement || above != _popupAbove;
-            if (firstPlacement)
-            {
-                _popupPositioned = true;
-                await StartPopupTrackingAsync().ConfigureAwait(true);
-            }
-
-            // The flag records that the popup opens above, so it is the opposite of the reported placement.
-            if (above != _popupAbove)
-            {
-                _popupAbove = above;
-            }
-            if (stateChanged)
-            {
-                StateHasChanged();
-            }
+            _repositionPopupAfterRender = false;
+            await OnPopupAnchorMovedAsync().ConfigureAwait(true);
         }
 
         /// <summary>
-        /// Called by the browser when the page or an ancestor scrolls, or when the viewport resizes,
-        /// while the overflow menu is open. The menu is repositioned against the overflow button.
+        /// Repositions the open overflow menu against the overflow button.
         /// </summary>
-        /// <returns>A task that completes when the reposition has been scheduled.</returns>
+        /// <returns>A task that completes when the reposition has been requested.</returns>
+        /// <remarks>
+        /// The menu is hosted by <see cref="SfPopup"/>, which already follows scroll and resize. The toolbar
+        /// calls this after it measures the overflow again, because the button may have moved.
+        /// </remarks>
         /// <exclude />
         [JSInvokable]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         public Task OnPopupAnchorMovedAsync()
         {
-            return IsDisposed || !_popupOpen ? Task.CompletedTask : InvokeAsync(ApplyPopupPlacementAsync);
-        }
-
-        private async Task StartPopupTrackingAsync()
-        {
-            if (IsDisposed || (_toolbarModule is null && _toolbarInProcessModule is null))
-            {
-                return;
-            }
-
-            _selfReference ??= DotNetObjectReference.Create(this);
-            await GuardedAsync(() => InvokeVoidAsync(_toolbarModule, _toolbarInProcessModule, "trackPopup", _overflowContainer, _selfReference)).ConfigureAwait(true);
-        }
-
-        private async Task StopPopupTrackingAsync()
-        {
-            if (_toolbarModule is null && _toolbarInProcessModule is null)
-            {
-                return;
-            }
-
-            // The anchor may already be gone when the toolbar disposes. The script treats a missing
-            // anchor as a no-op, so disposal still clears the listener table.
-            await GuardedAsync(() => InvokeVoidAsync(_toolbarModule, _toolbarInProcessModule, "untrackPopup", _overflowContainer)).ConfigureAwait(true);
+            return IsDisposed || !_popupOpen || _overflowPopup is null
+                ? Task.CompletedTask
+                : InvokeAsync(async () => await _overflowPopup.UpdatePositionAsync().ConfigureAwait(true));
         }
 
         /// <summary>

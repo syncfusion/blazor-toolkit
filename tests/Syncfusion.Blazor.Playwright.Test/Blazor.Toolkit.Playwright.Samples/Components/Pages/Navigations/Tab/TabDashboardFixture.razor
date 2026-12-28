@@ -1,0 +1,67 @@
+@page "/navigations/tab"
+
+<PageTitle>Tab dashboard fixture</PageTitle>
+
+<TabReady />
+
+<div class="tab-dashboard-fixture">
+    <button type="button"
+            aria-label="Toggle theme"
+            onclick="document.body.classList.toggle('e-dark-mode')">
+        Toggle theme
+    </button>
+
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <TemplatesLazyDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <StylesDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <OverflowDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <OrientationDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <DisabledDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <ClosableDemo />
+            </div>
+        </div>
+    </div>
+    <div class="code-preview-wrapper">
+        <div class="preview-section">
+            <div class="preview-host">
+                <PlaygroundDemo />
+            </div>
+        </div>
+    </div>
+
+    <div class="playground-note">
+        <span role="note">Swipe gestures are horizontal, including with Left and Right orientations.</span>
+    </div>
+</div>

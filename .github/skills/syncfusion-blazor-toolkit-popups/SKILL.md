@@ -36,6 +36,7 @@ read the link below.
 | Keyboard-shortcut hint ("Ctrl+S") | `SfTooltip` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
 | Brief status / validation copy on hover | `SfTooltip` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
 | HTML / rich content shown on hover | `SfTooltip` + `ContentTemplate` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
+| Overflow menu of `SfToolbar`, `SfTab` ("More tabs") or `SfAppBar` | Built in: each hosts its overflow menu in `SfPopup`; no extra popup needed | [syncfusion-blazor-toolkit-navigations](../syncfusion-blazor-toolkit-navigations/SKILL.md) |
 
 ## Cross-Component Decision Matrix
 

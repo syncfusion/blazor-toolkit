@@ -259,6 +259,11 @@
                                     <span>Sidebar</span>
                                 </NavLink>
                             </li>
+                            <li class="sf-nav-item sf-sub-item @(IsActive("navigations/tab") ? "is-active" : "")">
+                                <NavLink class="sf-nav-link" href="navigations/tab" Match="NavLinkMatch.All">
+                                    <span>Tab</span>
+                                </NavLink>
+                            </li>
                             <li class="sf-nav-item sf-sub-item @(IsActive("navigations/toolbar") ? "is-active" : "")">
                                 <NavLink class="sf-nav-link" href="navigations/toolbar" Match="NavLinkMatch.All">
                                     <span>Toolbar</span>

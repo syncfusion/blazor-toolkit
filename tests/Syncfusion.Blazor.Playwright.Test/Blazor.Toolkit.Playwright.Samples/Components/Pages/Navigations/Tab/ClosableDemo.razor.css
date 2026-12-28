@@ -1,0 +1,195 @@
+.demo {
+    display: grid;
+    gap: 12px;
+    min-inline-size: 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.tab-demo-controls {
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.controls fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.worksheet-options {
+    flex: 0 1 220px;
+    justify-content: flex-start;
+}
+
+.worksheet-close-control {
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.worksheet-close-control ::deep .e-switch-wrapper {
+    align-self: center;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.worksheet-close-control label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font: inherit;
+    min-block-size: 44px;
+}
+
+.demo ::deep .worksheet-tabs {
+    min-inline-size: 0;
+}
+
+.worksheet-add-sheet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-inline-start: auto;
+    gap: 6px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 4px;
+    background: var(--color-sf-content-bg-color);
+    color: var(--color-sf-content-text-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.worksheet-add-sheet:hover {
+    background: var(--color-sf-content-bg-color-hover);
+}
+
+.worksheet-add-sheet:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: 2px;
+}
+
+.worksheet-panel {
+    display: grid;
+    gap: 12px;
+    padding: 4px;
+}
+
+.worksheet-panel h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+}
+
+.worksheet-grid-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+.worksheet-grid {
+    inline-size: min(100%, 680px);
+    border-collapse: collapse;
+    color: var(--color-sf-content-text-color);
+    font-size: 0.9375rem;
+    text-align: start;
+}
+
+.worksheet-grid th,
+.worksheet-grid td {
+    padding-block: 8px;
+    padding-inline: 12px;
+    border: 1px solid var(--color-sf-border);
+}
+
+.worksheet-grid thead th {
+    background: var(--color-sf-content-bg-color-hover);
+    font-weight: 600;
+    text-align: center;
+}
+
+.worksheet-grid tbody th {
+    inline-size: 36px;
+    background: var(--color-sf-content-bg-color-hover);
+    color: var(--color-sf-content-text-color-alt1);
+    font-weight: 400;
+    text-align: center;
+}
+
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 480px) {
+    .worksheet-grid th,
+    .worksheet-grid td {
+        padding-inline: 8px;
+    }
+}
+
+@media (forced-colors: active) {
+    .demo {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .tab-demo-controls {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .controls fieldset {
+        border-color: CanvasText;
+    }
+
+    .worksheet-add-sheet {
+        border-color: ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+    }
+
+    .worksheet-add-sheet:hover {
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .worksheet-add-sheet:focus-visible {
+        outline-color: Highlight;
+    }
+
+    .worksheet-grid th,
+    .worksheet-grid td {
+        border-color: CanvasText;
+    }
+}

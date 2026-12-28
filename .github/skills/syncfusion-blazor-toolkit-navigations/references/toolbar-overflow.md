@@ -56,10 +56,13 @@ then declaration order. Visible items retain their original declaration order.
 The control appears only when there are overflowed items. If no item has been
 measured yet, it is not prematurely moved out of the bar.
 
-The Popup is rendered as a menu and positioned against the overflow control.
-It can open above or below the anchor based on available viewport space. A
-backdrop click closes it; Escape closes it and restores focus to the control.
-`CloseOnSelect` governs whether item activation closes it.
+The overflow menu is hosted in an `SfPopup` anchored to the overflow control
+(inline, fixed position, `Collision="FlipFit"`). It opens below the toolbar and
+flips above when there is no room; the `e-toolbar-popup-open` root class and the
+`toolbar-overflow-popup` test id are kept. There is no backdrop: a press outside
+the menu closes it, and Escape closes it and restores focus to the control.
+`CloseOnSelect` governs whether item activation closes it. Nested item menus are
+not SfPopups.
 
 ## Scrollable Orientation
 

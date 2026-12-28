@@ -1,0 +1,253 @@
+.panel {
+    padding: 12px 0 4px;
+    min-block-size: 140px;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 120px;
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cards ::deep .metric-card {
+    min-block-size: 92px;
+    block-size: 100%;
+    border-inline-start: 4px solid var(--color-sf-primary);
+}
+
+.cards ::deep .metric-card:nth-child(1) {
+    border-inline-start-color: color-mix(in srgb, var(--color-sf-danger) 75%, var(--color-sf-content-text-color));
+}
+
+.cards ::deep .metric-card:nth-child(2) {
+    border-inline-start-color: color-mix(in srgb, var(--color-sf-success) 75%, var(--color-sf-content-text-color));
+}
+
+.cards ::deep .metric-card:nth-child(3) {
+    border-inline-start-color: color-mix(in srgb, var(--color-sf-primary) 75%, var(--color-sf-content-text-color));
+}
+
+.cards ::deep .metric-card strong {
+    font-size: 1.25rem;
+}
+
+.issue-heading,
+.issue-row {
+    display: grid;
+    grid-template-columns: minmax(4rem, 0.6fr) minmax(0, 2.5fr) minmax(7rem, 0.8fr) minmax(10rem, 1.1fr);
+    align-items: center;
+    gap: 12px;
+    inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+}
+
+.issue-heading {
+    padding: 8px 12px;
+    background: var(--color-sf-content-bg-color-hover);
+    font-weight: 600;
+}
+
+.issue-row {
+    padding: 10px 12px;
+    border-block-end: 1px solid var(--color-sf-border);
+}
+
+.issues ::deep [data-testid="list-root"] {
+    inline-size: 100%;
+}
+
+.issues ::deep .e-list-item {
+    inline-size: 100%;
+    padding: 0;
+    padding-inline-start: 0;
+    box-sizing: border-box;
+}
+
+.issues ::deep .e-list-template,
+.team-list ::deep .e-list-template {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.team-list ::deep [data-testid="list-root"],
+.team-list ::deep .e-list-item {
+    inline-size: 100%;
+    box-sizing: border-box;
+}
+
+.team-list ::deep .e-list-item {
+    padding: 0;
+    padding-inline-start: 0;
+}
+
+.issue-title {
+    overflow-wrap: anywhere;
+}
+
+.issue-priority,
+.issue-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+}
+
+.team-primary {
+    display: grid;
+    gap: 2px;
+    min-inline-size: 0;
+}
+
+.team-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);
+    align-items: center;
+    gap: 12px;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-block-end: 1px solid var(--color-sf-border);
+}
+
+.team-primary > span,
+.assigned-tasks {
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.assigned-tasks {
+    text-align: end;
+}
+
+.field-label {
+    display: none;
+    font-size: 0.8125rem;
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.issue-pill {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+    padding-inline: 8px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 999px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+}
+
+.release-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 260px);
+    align-items: start;
+    justify-content: center;
+    inline-size: 100%;
+    gap: 24px;
+}
+
+.release-schedule {
+    display: grid;
+    gap: 16px;
+    min-inline-size: 0;
+}
+
+.release-picker {
+    display: grid;
+    gap: 8px;
+}
+
+.release-schedule ::deep .e-input-base-wrapper .e-time-wrapper {
+    max-inline-size: 100%;
+    box-sizing: border-box;
+}
+
+.release-picker label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.schedule-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-inline-start: 3px solid var(--color-sf-primary);
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+}
+
+.schedule-summary span {
+    color: var(--color-sf-content-text-color-alt1);
+    font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .release-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .release-picker,
+    .release-schedule {
+        min-inline-size: 0;
+    }
+
+    .release-date-picker {
+        overflow-x: auto;
+    }
+
+    .issue-heading {
+        display: none;
+    }
+
+    .issue-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field-label {
+        display: inline;
+    }
+
+    .team-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .assigned-tasks {
+        text-align: start;
+    }
+}
+
+@media (forced-colors: active) {
+    .issue-heading,
+    .issue-pill,
+    .schedule-summary {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .cards ::deep .metric-card {
+        border-color: CanvasText;
+    }
+
+    .issue-row,
+    .team-row {
+        border-color: CanvasText;
+    }
+}

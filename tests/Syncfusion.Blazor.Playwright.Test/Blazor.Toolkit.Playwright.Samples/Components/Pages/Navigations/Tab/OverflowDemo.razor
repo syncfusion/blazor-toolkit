@@ -1,0 +1,52 @@
+<div class="demo" data-testid="tab-overflow-demo">
+    <div class="controls tab-demo-controls">
+        <fieldset class="setting-group">
+            <legend>Overflow mode</legend>
+            <select id="tab-overflow-mode" aria-label="Overflow mode" @bind="_mode">
+                <option value="@TabOverflowMode.Auto">Auto (default)</option>
+                <option value="@TabOverflowMode.Scroll">Scroll</option>
+                <option value="@TabOverflowMode.Popup">Popup</option>
+            </select>
+        </fieldset>
+        <fieldset class="setting-group">
+            <legend>Report width</legend>
+            <select id="tab-overflow-width" aria-label="Report width" @bind="_width">
+                <option value="100%">Full width</option>
+                <option value="480px">480 px</option>
+                <option value="240px">240 px (below the 256 px Auto threshold)</option>
+            </select>
+        </fieldset>
+    </div>
+    <div class="frame" style="inline-size: @_width;">
+        <SfTab Items="Months"
+               AriaLabel="2024 financial report by month"
+               ItemKey="@(m => m.Id)"
+               HeaderSelector="@(m => m.Name)"
+               OverflowMode="_mode">
+            <ContentTemplate Context="month">
+                <div class="report">
+                    <h3>@month.Name 2024</h3>
+                    <div class="metrics">
+                        <div class="metric"><span>Revenue</span><strong>@month.Revenue.ToString("C0", Culture)</strong></div>
+                        <div class="metric"><span>Expenses</span><strong>@month.Expenses.ToString("C0", Culture)</strong></div>
+                        <div class="metric"><span>Net profit</span><strong>@((month.Revenue - month.Expenses).ToString("C0", Culture))</strong></div>
+                        <div class="metric"><span>Margin</span><strong>@(((month.Revenue - month.Expenses) / month.Revenue).ToString("P1", Culture))</strong></div>
+                    </div>
+                </div>
+            </ContentTemplate>
+        </SfTab>
+    </div>
+</div>
+
+@code {
+    private sealed record Month(string Id, string Name, decimal Revenue, decimal Expenses);
+
+    private static readonly System.Globalization.CultureInfo Culture = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+
+    private static readonly Month[] Months = [.. Culture.DateTimeFormat.MonthNames
+        .Where(name => name.Length > 0)
+        .Select((name, i) => new Month(name.ToLowerInvariant(), name, 182_000m + (i * 7_350m) + ((i % 3) * 4_100m), 121_500m + (i * 4_200m)))];
+
+    private TabOverflowMode _mode = TabOverflowMode.Auto;
+    private string _width = "480px";
+}

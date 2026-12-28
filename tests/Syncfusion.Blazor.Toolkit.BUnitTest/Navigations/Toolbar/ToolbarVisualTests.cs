@@ -42,7 +42,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 Right = 16,
                 Available = 200
             };
-            ScriptModule().Setup<ToolbarPopupPlacement>("placeOverflowPopup", _ => true).SetResult(placement);
+            // The overflow menu is placed by the shared SfPopup engine; nested menus still use placePopup.
+            PopupModule.Setup<string>("position", _ => true).SetResult(PopupPosition(below ? "BottomEnd" : "TopEnd"));
             ScriptModule().Setup<ToolbarPopupPlacement>("placePopup", _ => true).SetResult(placement);
         }
 
@@ -271,10 +272,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             cut.WaitForAssertion(() => Assert.Single(cut.FindAll(OverflowButton)));
             cut.Find(OverflowButton).Click();
 
-            cut.WaitForAssertion(() => Assert.Contains("e-toolbar-overflow-layer-positioned", cut.Find("[data-testid='toolbar-overflow-layer']").ClassList));
+            // The SfPopup root is the fixed surface: shown once positioned, and the last child of the toolbar root.
+            cut.WaitForAssertion(() => Assert.False(cut.Find("[data-testid='toolbar-overflow-layer']").Closest("[data-testid='popup-root']")!.HasAttribute("hidden")));
             IElement popup = cut.Find(OverflowPopup);
-            IElement layer = cut.Find("[data-testid='toolbar-overflow-layer']");
-            Assert.Equal(cut.Find(Root), layer.ParentElement);
+            IElement surface = cut.Find("[data-testid='toolbar-overflow-layer']").Closest("[data-testid='popup-root']")!;
+            Assert.Contains("e-toolbar-overflow-layer", surface.ClassList);
+            Assert.Equal(cut.Find(Root), surface.ParentElement);
+            Assert.Equal(cut.Find(Root).LastElementChild, surface);
             Assert.Equal("menu", popup.GetAttribute("role"));
             Assert.Null(popup.GetAttribute("style"));
         }
@@ -295,8 +299,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             cut.WaitForAssertion(() =>
                 Assert.Single(cut.FindAll("[data-testid='toolbar-overflow-layer']")));
 
-            await cut.Find("[data-testid='toolbar-overflow-backdrop']")
-                .ClickAsync(new MouseEventArgs());
+            // An outside press is reported by the SfPopup engine.
+            await cut.InvokeAsync(() => PopupCallbacks().OnDismissRequested("OutsideClick"));
 
             cut.WaitForAssertion(() =>
             {
@@ -318,14 +322,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 builder.AddAttribute(1, "ChildContent", Compose(Item("A", ("Id", "a")), Item("B", ("Id", "b"))));
                 builder.CloseComponent();
             };
-            IRenderedComponent<ConditionalToolbarHost> host = RenderComponent<ConditionalToolbarHost>(p => p
+            IRenderedComponent<ConditionalToolbarHost> host = Render<ConditionalToolbarHost>(p => p
                 .Add(h => h.Visible, true)
                 .AddChildContent(toolbar));
             host.WaitForAssertion(() => Assert.Single(host.FindAll(OverflowButton)));
             host.Find(OverflowButton).Click();
             host.WaitForAssertion(() => Assert.Single(host.FindAll("[data-testid='toolbar-overflow-layer']")));
 
-            host.SetParametersAndRender(p => p
+            host.Render(p => p
                 .Add(h => h.Visible, false)
                 .AddChildContent(toolbar));
 
@@ -468,7 +472,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             cut.Find(ExpandButton).Click();
             Assert.Contains("e-toolbar-expanded", cut.Find("[data-testid='toolbar-root']").ClassName);
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.MultiRow));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.MultiRow));
 
             Assert.DoesNotContain("e-toolbar-expanded", cut.Find("[data-testid='toolbar-root']").ClassName);
         }
@@ -483,7 +487,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Five());
             int before = module.Invocations.Count(x => x.Identifier == "scrollState");
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
 
             cut.WaitForAssertion(() =>
             {
@@ -510,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             cut.WaitForAssertion(() => Assert.Contains(module.Invocations, x => x.Identifier == "observeScroll"));
             int before = module.Invocations.Count(x => x.Identifier == "scrollState");
 
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable)
                 .Add(t => t.HtmlAttributes, new Dictionary<string, object> { ["style"] = "width: 160px" }));
 

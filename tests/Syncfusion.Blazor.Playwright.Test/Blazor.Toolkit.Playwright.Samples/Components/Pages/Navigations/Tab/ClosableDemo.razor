@@ -1,0 +1,121 @@
+<div class="demo" data-testid="tab-closable-demo">
+    <div class="controls tab-demo-controls worksheet-toolbar">
+        <fieldset class="worksheet-options">
+            <legend>Worksheet settings</legend>
+            <div class="worksheet-close-control">
+                <label for="worksheet-show-close">Show Close Buttons</label>
+                <SfSwitch id="worksheet-show-close" @bind-Checked="_showCloseButtons" />
+            </div>
+        </fieldset>
+        <button class="worksheet-add-sheet"
+                type="button"
+                aria-label="Add worksheet"
+                title="Add worksheet"
+                @onclick="AddWorksheet">
+            <span aria-hidden="true">+</span>
+            <span>Add tab</span>
+        </button>
+    </div>
+    <SfTab TItem="Worksheet"
+           CssClass="worksheet-tabs"
+           Items="_worksheets"
+           AriaLabel="Worksheets"
+           ItemKey="@(worksheet => worksheet.Id)"
+           HeaderSelector="@(worksheet => worksheet.Name)"
+           ClosableSelector="@(_ => _showCloseButtons && _worksheets.Count > 1)"
+           AllowClose="@_showCloseButtons"
+           @bind-SelectedItem="_selectedWorksheet"
+           Closed="OnWorksheetClosed">
+        <ContentTemplate Context="worksheet">
+            <section class="worksheet-panel" aria-labelledby="@($"{worksheet.Id}-heading")">
+                <h2 id="@($"{worksheet.Id}-heading")">@worksheet.Name</h2>
+                <div class="worksheet-grid-scroll">
+                    <table class="worksheet-grid">
+                        <caption class="visually-hidden">@worksheet.Name worksheet data</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-label="Row number"></th>
+                                <th scope="col">A</th>
+                                <th scope="col">B</th>
+                                <th scope="col">C</th>
+                                <th scope="col">D</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int rowNumber = 1;
+                            }
+                            @foreach (WorksheetRow row in worksheet.Rows)
+                            {
+                                <tr>
+                                    <th scope="row">@rowNumber</th>
+                                    <td>@row.A</td>
+                                    <td>@row.B</td>
+                                    <td>@row.C</td>
+                                    <td>@row.D</td>
+                                </tr>
+                                rowNumber++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </ContentTemplate>
+    </SfTab>
+</div>
+
+@code {
+    private sealed record Worksheet(string Id, string Name, IReadOnlyList<WorksheetRow> Rows);
+
+    private sealed record WorksheetRow(string A, string B, string C, string D);
+
+    private readonly List<Worksheet> _worksheets =
+    [
+        new("worksheet-1", "Sheet1",
+        [
+            new("Coffee beans", "24 bags", "$8.50", "$204.00"),
+            new("Green tea", "18 boxes", "$6.25", "$112.50"),
+            new("Ceramic mugs", "12 sets", "$14.00", "$168.00"),
+        ]),
+        new("worksheet-2", "Sheet2",
+        [
+            new("Q1", "$42,500", "$28,700", "$13,800"),
+            new("Q2", "$48,200", "$31,100", "$17,100"),
+            new("Q3", "$45,750", "$29,400", "$16,350"),
+        ]),
+        new("worksheet-3", "Sheet3",
+        [
+            new("North", "1,240", "32", "8.4%"),
+            new("Central", "980", "21", "6.1%"),
+            new("South", "1,510", "44", "9.2%"),
+        ]),
+    ];
+
+    private Worksheet? _selectedWorksheet;
+    private int _nextWorksheetNumber = 4;
+    private bool _showCloseButtons = true;
+
+    private void AddWorksheet()
+    {
+        int number = _nextWorksheetNumber++;
+        string name = $"Sheet{number}";
+        Worksheet worksheet = new(
+            $"worksheet-{number}",
+            name,
+            [
+                new($"Project {number}", "Planning", "In progress", "Team Alpha"),
+                new($"Task {number * 10 + 1}", "Review estimates", "2 days", "High"),
+                new($"Task {number * 10 + 2}", "Prepare summary", "1 day", "Normal"),
+            ]);
+        _worksheets.Add(worksheet);
+        _selectedWorksheet = worksheet;
+    }
+
+    private void OnWorksheetClosed(TabClosedEventArgs<Worksheet> args)
+    {
+        if (_worksheets.Count > 1 && args.ClosedItem is Worksheet closedWorksheet)
+        {
+            _ = _worksheets.RemoveAll(worksheet => worksheet.Id == closedWorksheet.Id);
+        }
+    }
+}

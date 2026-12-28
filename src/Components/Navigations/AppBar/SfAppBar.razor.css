@@ -113,6 +113,11 @@
     outline-offset: -3px;
 }
 
+.e-appbar ::deep .e-btn:focus-visible {
+    outline: 2px solid var(--e-appbar-color, var(--color-sf-content-text-color, currentColor));
+    outline-offset: 2px;
+}
+
 .e-appbar-prominent .e-appbar-overflow-toggle {
     inset-block-start: 28px;
     transform: none;
@@ -151,6 +156,26 @@
 .e-appbar-bottom .e-appbar-overflow-menu {
     inset-block-start: auto;
     inset-block-end: 100%;
+}
+
+/* In an interactive render the menu is hosted by SfPopup, whose fixed root popup.js places beside the toggle.
+   SfPopup is a separate component, so its elements need ::deep. The menu keeps its own surface. */
+.e-appbar ::deep .e-popup.e-appbar-overflow-popup {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 2147483647;
+}
+
+.e-appbar ::deep .e-appbar-overflow-popup > .e-popup-content {
+    overflow: visible;
+    padding: 0;
+}
+
+.e-appbar ::deep .e-appbar-overflow-popup .e-appbar-overflow-menu {
+    position: static;
+    inset: auto;
 }
 
 .e-appbar-overflow-menuitem {
@@ -504,6 +529,15 @@
     .e-appbar-back:focus-visible,
     .e-appbar :focus-visible {
         outline: 2px solid Highlight;
+    }
+
+    .e-appbar ::deep .e-btn:focus-visible {
+        outline: 2px solid Highlight;
+        forced-color-adjust: auto !important;
+    }
+
+    .e-appbar ::deep .e-btn.e-control:focus-visible {
+        outline-color: Highlight !important;
     }
 
     .e-appbar-overflow-menu {

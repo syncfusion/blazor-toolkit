@@ -42,6 +42,26 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             Assert.DoesNotContain("toolbar-overflow-button", html, StringComparison.Ordinal);
         }
 
+        [Fact(DisplayName = "I-TB-013 Static SSR overflow affordance uses the normal-flow layout marker")]
+        public async Task StaticSsrOverflowAffordanceUsesFlowLayoutMarker()
+        {
+            string html = await RenderToolbarAsync(enableRtl: false, showOverflowButton: true);
+
+            Assert.Contains("e-toolbar-ssr-flow-overflow", html, StringComparison.Ordinal);
+            Assert.Contains("data-testid=\"toolbar-overflow\"", html, StringComparison.Ordinal);
+            Assert.Contains("e-toolbar-overflow-btn", html, StringComparison.Ordinal);
+        }
+
+        [Fact(DisplayName = "FEAT-0003 R5.1 Static SSR renders no SfPopup for the overflow menu")]
+        public async Task StaticSsrRendersNoPopup()
+        {
+            string html = await RenderToolbarAsync(enableRtl: false, showOverflowButton: true);
+
+            Assert.DoesNotContain("popup-root", html, StringComparison.Ordinal);
+            Assert.DoesNotContain("class=\"e-popup", html, StringComparison.Ordinal);
+            Assert.DoesNotContain("e-toolbar-overflow-layer", html, StringComparison.Ordinal);
+        }
+
         private static async Task<string> RenderToolbarAsync(bool enableRtl, bool showOverflowButton)
         {
             ServiceCollection services = new();

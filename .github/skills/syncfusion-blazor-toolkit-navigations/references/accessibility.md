@@ -22,6 +22,23 @@
 - In Popup mode, the overflow button uses menu semantics; in Extended mode it
   is an expand/collapse control instead. Do not describe the latter as a menu.
 
+## Tab
+
+- The tab list sets `aria-orientation="horizontal"` for `Top` and `Bottom` and
+  `"vertical"` for `Left` and `Right`. Horizontal lists move focus with
+  Left/Right (mirrored in RTL); vertical lists use Up/Down. Enter or Space
+  selects (manual activation).
+- The More tabs menu (an `SfPopup`) keeps `role="menu"` items with a roving tab
+  stop. Escape or an outside press closes it and returns focus to the More tabs
+  button; SfPopup itself never moves focus.
+
+## AppBar
+
+- The overflow toggle keeps `aria-haspopup="menu"`, `aria-expanded` and
+  `aria-controls`. In interactive modes the menu is hosted in `SfPopup`; focus
+  moves into it after it opens and returns to the toggle on Escape or an
+  outside press.
+
 ## Sidebar
 
 - Supply `AriaLabel` or `AriaLabelledBy`. `AriaLabelledBy` takes precedence;

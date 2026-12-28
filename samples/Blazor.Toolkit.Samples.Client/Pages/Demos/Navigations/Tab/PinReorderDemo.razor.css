@@ -1,0 +1,20 @@
+.demo {
+    display: grid;
+    gap: 12px;
+}
+
+.editor {
+    display: grid;
+    padding: 12px 0;
+}
+
+.code {
+    margin: 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border-radius: 6px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+    font: 0.8125rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+

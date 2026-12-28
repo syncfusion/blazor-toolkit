@@ -15,6 +15,12 @@ In Popup mode it appears only when items overflow and
 expand/collapse control. Scrollable mode instead shows navigation chevrons only
 when the content can scroll.
 
+### The overflow menu does not close on a backdrop click
+
+There is no backdrop: the overflow menu is an `SfPopup` that closes on a press
+outside it or on Escape. Do not look for `e-toolbar-overflow-layer` or
+`e-toolbar-overflow-backdrop`; query `toolbar-overflow-popup` instead.
+
 ### Keyboard focus skips a custom item
 
 `ToolbarItem.Template` content manages its own focus and is not included as a
@@ -70,6 +76,24 @@ focus request and use `FocusAsync()` only after render.
 `Width` and `MiniWidth` accept safe CSS length syntax. Quotes, declaration
 separators, comments, `url()` and `expression()` are rejected. Use values such
 as `280px`, `24rem`, or a safe `calc()` expression.
+
+## Tab
+
+### A Left or Right tab does not overflow
+
+A vertical tab measures its block size. Give the tab or its container a fixed
+height; with an auto height the strip grows and nothing overflows.
+
+### Left/Right arrows do nothing
+
+In `Left` and `Right` orientations the tab list is vertical: use Up and Down.
+
+## AppBar
+
+### The overflow menu is not an SfPopup in static SSR
+
+That is by design. Static SSR and the first render use the script-only menu from
+`appbar.js`; after the first interactive render the menu is hosted in `SfPopup`.
 
 ## General Integration Checks
 

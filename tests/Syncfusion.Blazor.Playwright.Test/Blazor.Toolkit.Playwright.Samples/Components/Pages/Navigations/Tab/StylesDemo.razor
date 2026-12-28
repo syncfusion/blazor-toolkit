@@ -1,0 +1,105 @@
+<div class="demo" data-testid="tab-styles-demo">
+    <div class="controls tab-demo-controls">
+        <fieldset>
+            <legend>Header style</legend>
+            <div class="style-options">
+                @foreach (TabHeaderStyle style in Enum.GetValues<TabHeaderStyle>())
+                {
+                    <label>
+                        <input type="radio" name="tab-styles-header" checked="@(_style == style)" @onchange="@(() => _style = style)" />
+                        @style
+                    </label>
+                }
+            </div>
+        </fieldset>
+        <fieldset class="accent-colour-group">
+            <legend>Accent colour</legend>
+            <div class="style-options accent-options">
+                @foreach (Accent accent in Accents)
+                {
+                    <label>
+                        <input type="radio" name="tab-styles-accent" checked="@(_accent == accent)" @onchange="@(() => _accent = accent)" />
+                        <span class="swatch" style="background: @accent.Color;" aria-hidden="true"></span>
+                        @accent.Name
+                    </label>
+                }
+            </div>
+        </fieldset>
+    </div>
+
+    <SfTab TItem="object"
+           AriaLabel="Trip booking"
+           HeaderStyle="_style"
+           style="@AccentStyle">
+        <SfTabItem Id="flights" Header="Flights">
+            <div class="booking">
+                <div class="route">
+                    <div><strong>SEA</strong><span>Seattle · 08:15</span></div>
+                    <span class="leg" aria-hidden="true">→</span>
+                    <div><strong>LHR</strong><span>London · 07:05 +1</span></div>
+                </div>
+                <dl class="facts">
+                    <div class="fact"><dt>Duration</dt><dd>9 h 50 min, non-stop</dd></div>
+                    <div class="fact"><dt>Cabin</dt><dd>Premium economy</dd></div>
+                    <div class="fact"><dt>Fare</dt><dd>$1,240 per traveller</dd></div>
+                </dl>
+            </div>
+        </SfTabItem>
+        <SfTabItem Id="hotels" Header="Hotels">
+            <div class="booking">
+                <h3>The Riverside, London</h3>
+                <dl class="facts">
+                    <div class="fact"><dt>Check-in</dt><dd>Thu, 12 Sep</dd></div>
+                    <div class="fact"><dt>Check-out</dt><dd>Mon, 16 Sep (4 nights)</dd></div>
+                    <div class="fact"><dt>Room</dt><dd>Deluxe king, breakfast included</dd></div>
+                    <div class="fact"><dt>Total</dt><dd>$1,096</dd></div>
+                </dl>
+            </div>
+        </SfTabItem>
+        <SfTabItem Id="cars" Header="Car rental">
+            <div class="booking">
+                <h3>Compact electric · GreenWay</h3>
+                <dl class="facts">
+                    <div class="fact"><dt>Pickup</dt><dd>Heathrow Terminal 5 · Thu 12 Sep, 09:30</dd></div>
+                    <div class="fact"><dt>Return</dt><dd>London City · Mon 16 Sep, 18:00</dd></div>
+                    <div class="fact"><dt>Duration</dt><dd>4 days 8 hours</dd></div>
+                    <div class="fact"><dt>Estimated cost</dt><dd>$286</dd></div>
+                </dl>
+            </div>
+        </SfTabItem>
+        <SfTabItem Id="travellers" Header="Travellers">
+            <div class="booking">
+                <ul class="people">
+                    <li><strong>Jordan Lee</strong><span>Adult · Passport on file</span></li>
+                    <li><strong>Sam Lee</strong><span>Adult · Passport on file</span></li>
+                </ul>
+                <dl class="facts">
+                    <div class="fact"><dt>Booking</dt><dd>JT-104728</dd></div>
+                    <div class="fact"><dt>Preferences</dt><dd>Window seats · Vegetarian meal</dd></div>
+                </dl>
+            </div>
+        </SfTabItem>
+    </SfTab>
+</div>
+
+@code {
+    // Each accent keeps 3:1 against the light (#fafafa) and dark (#1f1f1f) tab backgrounds and
+    // 4.5:1 with white Fill text. Windows High Contrast ignores author colours, so it is unaffected.
+    private sealed record Accent(string Name, string Color);
+
+    private static readonly Accent[] Accents =
+    [
+        new("Blue", "#2b72c4"),
+        new("Teal", "#0e7a7a"),
+        new("Crimson", "#c4314b"),
+        new("Amber", "#a85d00"),
+    ];
+
+    private TabHeaderStyle _style = TabHeaderStyle.Default;
+    private Accent _accent = Accents[0];
+
+    // The tab reads these tokens from its own root, so an inline style overrides them in light and dark.
+    private string AccentStyle =>
+        $"--e-tab-indicator-color:{_accent.Color};--e-tab-active-fill:{_accent.Color};--e-tab-active-fill-text:#ffffff;" +
+        $"--e-tab-focus-ring:{_accent.Color};--e-tab-active-bg:color-mix(in srgb, {_accent.Color} 14%, transparent);";
+}

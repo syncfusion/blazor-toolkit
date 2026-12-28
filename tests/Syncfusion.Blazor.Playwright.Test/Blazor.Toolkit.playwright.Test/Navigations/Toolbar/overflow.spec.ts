@@ -299,7 +299,8 @@ test.describe('Toolbar overflow @toolbar', () => {
       const popupBounds = popup.getBoundingClientRect();
       const anchorBounds = anchor.getBoundingClientRect();
       return {
-        position: getComputedStyle(popup).position,
+        // The SfPopup root that hosts the menu is the fixed surface.
+        position: getComputedStyle(popup.closest('[data-testid="popup-root"]')!).position,
         left: popupBounds.left,
         top: popupBounds.top,
         bottom: popupBounds.bottom,
@@ -346,7 +347,8 @@ test.describe('Toolbar overflow @toolbar', () => {
       const host = document.getElementById('clip-hidden')!.getBoundingClientRect();
       const popup = document.querySelector('[data-testid="toolbar-overflow-popup"]')!.getBoundingClientRect();
       const inside = popup.top >= host.top - 1 && popup.bottom <= host.bottom + 1 && popup.left >= host.left - 1 && popup.right <= host.right + 1;
-      const position = getComputedStyle(document.querySelector('[data-testid="toolbar-overflow-popup"]')!).position;
+      // The SfPopup root that hosts the menu is the fixed surface.
+      const position = getComputedStyle(document.querySelector('[data-testid="toolbar-overflow-popup"]')!.closest('[data-testid="popup-root"]')!).position;
       return { inside, position, popupHeight: popup.height, hostHeight: host.height };
     });
     expect(clipped.position).toBe('fixed');

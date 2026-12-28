@@ -8,6 +8,14 @@ namespace Syncfusion.Blazor.Toolkit
         #region LifeCycle Methods
 
         /// <exclude />
+        protected override void OnInitialized()
+        {
+            base.OnInitialized();
+            _overflowPopupVisibleChanged = EventCallback.Factory.Create<bool>(this, HandleOverflowPopupVisibleChangedAsync);
+            _overflowPopupOpened = EventCallback.Factory.Create<PopupOpenedEventArgs>(this, HandleOverflowPopupOpenedAsync);
+        }
+
+        /// <exclude />
         protected override async Task OnParametersSetAsync()
         {
             if (IsDisposed)
@@ -51,6 +59,18 @@ namespace Syncfusion.Blazor.Toolkit
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             await base.OnAfterRenderAsync(firstRender).ConfigureAwait(false);
+
+            // After-render runs only interactively. The first render matches the prerendered markup; the next one
+            // moves the overflow menu into SfPopup.
+            if (_overflowHosted)
+            {
+                _overflowHostRendered = true;
+            }
+            else if (!IsDisposed)
+            {
+                _overflowHosted = true;
+                await InvokeAsync(StateHasChanged).ConfigureAwait(false);
+            }
 
             // After-render runs only in an interactive render mode, so a prerendered or static page never registers
             // a contextual host and never shows contextual content.
@@ -119,6 +139,8 @@ namespace Syncfusion.Blazor.Toolkit
 
             _dotNetRef?.Dispose();
             _dotNetRef = null;
+            _overflowInteropRef?.Dispose();
+            _overflowInteropRef = null;
             if (_module is not null)
             {
                 try

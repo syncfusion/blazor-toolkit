@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
                 builder.CloseComponent();
             };
 
-            IRenderedFragment cut = Render(page);
+            var cut = Render(page);
             IReadOnlyList<AngleSharp.Dom.IElement> roots = cut.FindAll(Root);
 
             Assert.Equal(2, roots.Count);
@@ -42,7 +42,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-003 Toolbar composition keeps toolbar semantics")]
         public void I_APPBAR_003_Toolbar_ComposesWithoutBarSemantics()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder =>
                 {
                     builder.OpenComponent<SfToolbar>(0);
@@ -71,7 +71,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-004 Button inherit class is unchanged")]
         public void I_APPBAR_004_InheritButton_UnchangedInsideAppBar()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Color, AppBarColor.Primary)
                 .Add(bar => bar.ChildContent, builder =>
                 {
@@ -89,12 +89,12 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-005 Sidebar open state controls drawer inset")]
         public void I_APPBAR_005_SidebarInset_FollowsOpenState()
         {
-            IRenderedComponent<SfAppBar> openCut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> openCut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, "280px"));
             string openStyle = openCut.Find(Root).GetAttribute("style") ?? string.Empty;
             Assert.Contains("280px", openStyle);
 
-            IRenderedComponent<SfAppBar> closedCut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> closedCut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, null));
             Assert.DoesNotContain("280px", closedCut.Find(Root).GetAttribute("style") ?? string.Empty);
         }
@@ -102,7 +102,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-009 Position change recreates stateful text box")]
         public void I_APPBAR_009_PositionChange_RecreatesTextBox()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Top)
                 .Add(bar => bar.ChildContent, builder =>
                 {
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             int textboxCount = cut.FindComponents<SfTextBox>().Count;
             Assert.True(textboxCount >= 1);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Bottom)
                 .Add(bar => bar.ChildContent, builder =>
                 {
@@ -131,7 +131,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void I_APPBAR_010_CultureAndRtl_ApplyTogether()
         {
             Services.GetRequiredService<SyncfusionBlazorToolkitService>().EnableRtl(true);
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true));
 
             AngleSharp.Dom.IElement root = cut.Find(Root);

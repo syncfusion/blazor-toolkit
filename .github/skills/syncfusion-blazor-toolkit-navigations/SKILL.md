@@ -2,13 +2,15 @@
 license: MIT
 name: syncfusion-blazor-toolkit-navigations
 description: >
-  Implement Syncfusion Blazor Toolkit navigation components — SfToolbar and
-  SfSidebar. USE FOR: responsive command bars, toolbar items and groups,
-  priority-based overflow, keyboard navigation, collapsible side panels,
-  overlay/push/shrink layouts, mini rails, responsive breakpoints, and
-  navigation state/events. DO NOT USE FOR: application route menus or menu
-  trees (use a dedicated menu component when available), tab navigation,
-  dialogs unrelated to a navigation panel, or chart zoom toolbars.
+  Implement Syncfusion Blazor Toolkit navigation components — SfToolbar,
+  SfSidebar and SfTab. USE FOR: responsive command bars, toolbar items and
+  groups, priority-based overflow, keyboard navigation, collapsible side panels,
+  overlay/push/shrink layouts, mini rails, responsive breakpoints, tabbed
+  content panels (declarative or data-bound tabs, close/pin/reorder, tab
+  overflow, lazy panels, deep links), and navigation state/events. DO NOT USE
+  FOR: application route menus or menu trees (use a dedicated menu component
+  when available), dialogs unrelated to a navigation panel, or chart zoom
+  toolbars.
 compatibility: ".NET 8+, render-modes: Static SSR, Server, WebAssembly, Auto"
 metadata:
   author: "Syncfusion Inc"
@@ -21,7 +23,10 @@ metadata:
 > render modes enable item events, keyboard handling, scrolling, popup placement,
 > and Popup-mode overflow measurement. `SfSidebar` also renders from parameters
 > in Static SSR; viewport detection, media-query watching, modal focus behavior,
-> and interactive state changes require an interactive render mode.
+> and interactive state changes require an interactive render mode. `SfTab`
+> renders static tab markup in Static SSR; browser measurement, URL/state
+> interop, overflow measurement, and interactive action handling require an
+> interactive render mode.
 
 ## Core Rules
 
@@ -46,6 +51,21 @@ metadata:
 7. **Use trusted values for styling/attribute inputs.** Do not populate
    `CssClass`, toolbar `HtmlAttributes`, or Sidebar `HtmlAttributes` from
    untrusted data. Sidebar `Width` and `MiniWidth` are sanitized CSS lengths.
+8. **Give every tab list exactly one name and stable IDs.** `SfTab` throws
+   unless exactly one of `AriaLabel` or `AriaLabelledBy` is set. Use either
+   `SfTabItem` children or `Items`, never both; set `SfTabItem.Id` or `ItemKey`
+   when URL binding, persistence, pinning or reordering is on. Close, pin and
+   reorder never change your collection: apply `Closed` and `Reordered` to
+   your model. See [references/tab.md](references/tab.md).
+9. **Use `Orientation` for tab header placement.** `TabOrientation` is `Top`
+   (default), `Bottom`, `Left` or `Right`. Left and Right are vertical
+   (`aria-orientation="vertical"`, Up/Down keys) and need a fixed block size to
+   overflow; they mirror in RTL.
+10. **Overflow menus are SfPopups.** The Toolbar overflow menu, the Tab "More
+   tabs" menu and the interactive AppBar overflow menu are hosted in `SfPopup`
+   (anchored, `FlipFit`, outside press and Escape close, focus returned by the
+   owning component). Do not style or query the removed overflow layer or
+   backdrop; static SSR renders no popup.
 
 ## Don'ts
 
@@ -128,6 +148,30 @@ metadata:
 }
 ```
 
+### Tab
+
+```razor
+@using Syncfusion.Blazor.Toolkit
+
+<SfTab TItem="object"
+       AriaLabel="Project settings"
+       @bind-SelectedIndex="_selectedIndex"
+       AllowClose="true"
+       AllowPin="true"
+       AllowReorder="true">
+    <SfTabItem Id="general" Header="General">
+        General settings
+    </SfTabItem>
+    <SfTabItem Id="privacy" Header="Privacy">
+        Privacy settings
+    </SfTabItem>
+</SfTab>
+
+@code {
+    private int _selectedIndex;
+}
+```
+
 ## Documentation and Navigation Guide
 
 | Need | Read |
@@ -135,6 +179,7 @@ metadata:
 | Setup and render-mode behavior | [references/getting-started.md](references/getting-started.md) |
 | Toolbar basics, items, templates, groups | [references/toolbar.md](references/toolbar.md), [references/toolbar-items-and-groups.md](references/toolbar-items-and-groups.md) |
 | Toolbar overflow and orientation | [references/toolbar-overflow.md](references/toolbar-overflow.md) |
+| Tab items, selection, actions, overflow, appearance, panels, URL and persistence | [references/tab.md](references/tab.md) |
 | Sidebar basics, modes, and responsive behavior | [references/sidebar.md](references/sidebar.md), [references/sidebar-layout.md](references/sidebar-layout.md), [references/sidebar-responsive.md](references/sidebar-responsive.md) |
 | Events and state binding | [references/events-binding.md](references/events-binding.md) |
 | Keyboard, ARIA, focus, and styling | [references/accessibility.md](references/accessibility.md) |
@@ -152,3 +197,6 @@ metadata:
 **Toolbar demos:** `samples/Blazor.Toolkit.Samples.Client/Pages/Demos/Navigations/Toolbar/`
 
 **Sidebar demos:** `samples/Blazor.Toolkit.Samples.Client/Pages/Demos/Navigations/Sidebar/`
+
+**Tab demos:** `samples/Blazor.Toolkit.Samples.Client/Pages/Demos/Navigations/Tab/`
+(Default, Disabled, Closable, Pin and Reorder, Overflow, Templates/Lazy/Swipe, Styles)

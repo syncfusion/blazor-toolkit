@@ -1,0 +1,179 @@
+@page "/tab"
+@using Syncfusion.Blazor.Toolkit
+
+<PageTitle>Tab fixture</PageTitle>
+
+@* One configurable fixture for the browser tests; every option comes from the query string so
+   each test opens exactly the state it checks. URL binding uses the hash, never the query. *@
+<h1>Tab fixture</h1>
+<TabReady />
+
+<div dir="@(Rtl ? "rtl" : "ltr")" style="@(Width is null ? null : $"width:{Width}px")">
+    <SfTab TItem="TabFixtureItem"
+           Id="fx"
+           AriaLabel="Fixture sections"
+           Items="@(Empty ? new List<TabFixtureItem>() : _items)"
+           ItemKey="@(i => i.Key)"
+           HeaderSelector="@(i => i.Title)"
+           DisabledSelector="@(i => i.Disabled)"
+           PinnedSelector="@(i => i.Pinned)"
+           ContentSelector="@(Templates ? null : Content)"
+           HeaderTemplate="@(Templates ? HeaderTpl : null)"
+           ContentTemplate="@(Templates ? ContentTpl : null)"
+           SelectedIndex="_controlledIndex"
+           SelectedIndexChanged="@(Controlled ? EventCallback.Factory.Create<int>(this, v => _controlledIndex = v) : default)"
+           CssClass="@(Dark ? "e-dark-mode" : null)"
+           HeaderStyle="@Style"
+           OverflowMode="@Overflow"
+           Orientation="@_orientation"
+           Height="@(TabHeight is null ? null : $"{TabHeight}px")"
+           AllowClose="@Close"
+           AllowPin="@Pin"
+           AllowReorder="@Reorder"
+           KeepAlive="@KeepAlive"
+           UrlBinding="@(Hash ? TabUrlBindingMode.Hash : Query ? TabUrlBindingMode.Query : TabUrlBindingMode.None)"
+           UrlParameterName="tab"
+           UrlUpdateMode="@(Push ? TabUrlUpdateMode.Push : TabUrlUpdateMode.Replace)"
+           StatePersistence="@Persist"
+           PersistenceKey="fixture"
+           Selecting="OnSelecting"
+           Selected="OnSelected"
+           Reordering="OnReordering"
+           PersistenceFailed="@(a => _log.Add("persistence-failed " + a.Operation))" />
+</div>
+
+<p>
+    <label><input id="cancel-next" type="checkbox" @bind="_cancel" /> Cancel selection</label>
+    <button id="insert-first" type="button" @onclick="InsertFirst">Insert first</button>
+    <button id="remove-last" type="button" @onclick="RemoveLast">Remove last</button>
+</p>
+<output id="selected-index">@_selected</output>
+<output id="event-log">@string.Join("|", _log)</output>
+<button id="after-tabs" type="button">After tabs</button>
+@* Same-app links use enhanced navigation, so the tab is disposed and rendered again without a reload. *@
+<a id="leave-tab" href="tab/nested">Leave</a>
+@* Run-time orientation switch (FEAT-0003), after every other control so keyboard tests keep their tab stops. *@
+<p>
+    @foreach (TabOrientation value in Enum.GetValues<TabOrientation>())
+    {
+        <button id="@($"orientation-{value.ToString().ToLowerInvariant()}")" type="button" @onclick="@(() => _orientation = value)">@value</button>
+    }
+</p>
+
+@code {
+    [SupplyParameterFromQuery] public int? Count { get; set; }
+    [SupplyParameterFromQuery] public int? Width { get; set; }
+    [SupplyParameterFromQuery] public bool Rtl { get; set; }
+    [SupplyParameterFromQuery] public bool Dark { get; set; }
+    [SupplyParameterFromQuery] public bool Empty { get; set; }
+    [SupplyParameterFromQuery] public bool Close { get; set; }
+    [SupplyParameterFromQuery] public bool Pin { get; set; }
+    [SupplyParameterFromQuery] public bool Reorder { get; set; }
+    [SupplyParameterFromQuery] public bool KeepAlive { get; set; }
+    [SupplyParameterFromQuery] public bool Hash { get; set; }
+    [SupplyParameterFromQuery] public bool Query { get; set; }
+    [SupplyParameterFromQuery] public bool Push { get; set; }
+    [SupplyParameterFromQuery] public bool Controlled { get; set; }
+    [SupplyParameterFromQuery] public bool Templates { get; set; }
+    [SupplyParameterFromQuery(Name = "cancelreorder")] public bool CancelReorder { get; set; }
+    [SupplyParameterFromQuery(Name = "start")] public int? StartIndex { get; set; }
+    [SupplyParameterFromQuery(Name = "persist")] public string? PersistName { get; set; }
+    [SupplyParameterFromQuery(Name = "overflow")] public string? OverflowName { get; set; }
+    [SupplyParameterFromQuery(Name = "style")] public string? StyleName { get; set; }
+    [SupplyParameterFromQuery(Name = "disabled")] public int? DisabledIndex { get; set; }
+    [SupplyParameterFromQuery(Name = "orientation")] public string? OrientationName { get; set; }
+    [SupplyParameterFromQuery(Name = "height")] public int? TabHeight { get; set; }
+
+    private TabOrientation _orientation;
+
+    private List<TabFixtureItem> _items = [];
+    private readonly List<string> _log = [];
+    private int _selected;
+    private bool _cancel;
+    private int _inserted;
+    private int _controlledIndex;
+
+    private RenderFragment<TabFixtureItem> HeaderTpl => item => b =>
+    {
+        b.OpenElement(0, "span");
+        b.AddAttribute(1, "class", "fx-header-tpl");
+        b.AddContent(2, item.Title);
+        b.CloseElement();
+    };
+
+    private RenderFragment<TabFixtureItem> ContentTpl => item => b =>
+    {
+        b.OpenElement(0, "section");
+        b.AddAttribute(1, "class", "fx-content-tpl");
+        b.AddContent(2, "Template for " + item.Title);
+        b.CloseElement();
+    };
+
+    private TabOverflowMode Overflow => Enum.TryParse(OverflowName, true, out TabOverflowMode mode) ? mode : TabOverflowMode.Auto;
+    private TabHeaderStyle Style => Enum.TryParse(StyleName, true, out TabHeaderStyle style) ? style : TabHeaderStyle.Default;
+    private TabStatePersistence Persist => Enum.TryParse(PersistName, true, out TabStatePersistence persist) ? persist : TabStatePersistence.None;
+
+    protected override void OnInitialized()
+    {
+        string[] names = ["Overview", "Activity", "Settings", "Billing", "Members", "Security", "Integrations", "Audit log"];
+        int count = Count ?? 4;
+        _items = [.. Enumerable.Range(0, count).Select(i => new TabFixtureItem(
+            "t" + i,
+            i < names.Length ? names[i] : "Tab " + i,
+            Disabled: i == DisabledIndex,
+            Pinned: false))];
+        _controlledIndex = StartIndex ?? 0;
+        _orientation = Enum.TryParse(OrientationName, true, out TabOrientation orientation) ? orientation : TabOrientation.Top;
+    }
+
+    private RenderFragment Content(TabFixtureItem item) => builder =>
+    {
+        if (item.Key == "t1")
+        {
+            // A panel with focusable content: the panel itself must not be an extra tab stop.
+            builder.OpenElement(0, "label");
+            builder.AddContent(1, "Name ");
+            builder.OpenElement(2, "input");
+            builder.AddAttribute(3, "id", "panel-input");
+            builder.CloseElement();
+            builder.CloseElement();
+        }
+        else
+        {
+            builder.OpenElement(4, "p");
+            builder.AddContent(5, item.Title + " content");
+            builder.CloseElement();
+        }
+    };
+
+    private void OnSelecting(TabSelectingEventArgs<TabFixtureItem> args)
+    {
+        args.Cancel = _cancel;
+        _log.Add($"selecting {args.SelectingIndex}{(_cancel ? " cancelled" : string.Empty)}");
+    }
+
+    // Uncontrolled on purpose: a bound SelectedIndex is controlled mode, which never writes URL or storage.
+    private void OnSelected(TabSelectedEventArgs<TabFixtureItem> args)
+    {
+        _selected = args.SelectedIndex;
+        _log.Add($"selected {args.SelectedIndex}");
+    }
+
+    private void OnReordering(TabReorderingEventArgs args)
+    {
+        args.Cancel = CancelReorder;
+        _log.Add($"reordering {args.ItemId} {args.OldIndex}>{args.NewIndex}{(CancelReorder ? " cancelled" : string.Empty)}");
+    }
+
+    private void InsertFirst()
+    {
+        _items = [new TabFixtureItem("n" + _inserted, "New " + _inserted++, false, false), .. _items];
+    }
+
+    private void RemoveLast()
+    {
+        _items = [.. _items.Take(_items.Count - 1)];
+    }
+
+    public sealed record TabFixtureItem(string Key, string Title, bool Disabled, bool Pinned);
+}

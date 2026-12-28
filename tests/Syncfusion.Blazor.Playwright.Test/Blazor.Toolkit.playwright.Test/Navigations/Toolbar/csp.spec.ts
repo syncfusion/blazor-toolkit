@@ -38,7 +38,8 @@ test.describe('Toolbar under a strict CSP @toolbar', () => {
       }
       const anchorBounds = anchor.getBoundingClientRect();
       return {
-        position: getComputedStyle(element).position,
+        // The SfPopup root that hosts the menu is the fixed surface.
+        position: getComputedStyle(element.closest('[data-testid="popup-root"]')!).position,
         left: bounds.left,
         top: bounds.top,
         right: bounds.right,

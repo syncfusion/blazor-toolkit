@@ -250,7 +250,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             });
 
             int sizingCalls = module.Invocations.Count(invocation => invocation.Identifier == "sizeVerticalWrapped");
-            cut.SetParametersAndRender(p => p.Add(t => t.Orientation, ToolbarOrientation.Horizontal));
+            cut.Render(p => p.Add(t => t.Orientation, ToolbarOrientation.Horizontal));
 
             cut.WaitForAssertion(() =>
             {
@@ -277,7 +277,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 Assert.Contains("e-toolbar-vertical", cut.Find(Root).ClassList);
             });
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
 
             cut.WaitForAssertion(() =>
             {
@@ -326,14 +326,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 for (int i = 0; i < 25; i++)
                 {
                     int n = i;
-                    cut.SetParametersAndRender(p =>
+                    cut.Render(p =>
                     {
                         p.Add(t => t.Orientation, n % 2 == 0 ? ToolbarOrientation.Vertical : ToolbarOrientation.Horizontal);
                         p.Add(t => t.OverflowMode, n % 3 == 0 ? ToolbarOverflowMode.Scrollable : ToolbarOverflowMode.Popup);
                         p.Add(t => t.CssClass, "c" + n);
                     });
                 }
-                cut.SetParametersAndRender(p =>
+                cut.Render(p =>
                 {
                     p.Add(t => t.Orientation, ToolbarOrientation.Horizontal);
                     p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup);
@@ -360,7 +360,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             first.WaitForAssertion(() => Assert.Single(first.FindAll(OverflowButton)));
             first.Find(OverflowButton).Click();
 
-            Assert.Single(first.FindAll("[data-testid='toolbar-overflow-popup']"));
+            // The SfPopup host mounts the menu in its own render pass.
+            first.WaitForAssertion(() => Assert.Single(first.FindAll("[data-testid='toolbar-overflow-popup']")));
             Assert.Empty(second.FindAll("[data-testid='toolbar-overflow-popup']"));
             Assert.Equal("First", first.Find(Root).GetAttribute("aria-label"));
             Assert.Equal("Second", second.Find(Root).GetAttribute("aria-label"));
@@ -378,7 +379,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             for (int i = 0; i < 5; i++)
             {
                 int n = i;
-                cut.SetParametersAndRender(p => p.Add(t => t.AriaLabel, "Label " + n));
+                cut.Render(p => p.Add(t => t.AriaLabel, "Label " + n));
             }
 
             Assert.Equal("Label 4", cut.Find(Root).GetAttribute("aria-label"));
@@ -392,7 +393,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 p => p.Add(t => t.EnableRtl, false));
             Assert.DoesNotContain("e-rtl", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(p => p.Add(t => t.EnableRtl, true));
+            cut.Render(p => p.Add(t => t.EnableRtl, true));
 
             Assert.Contains("e-rtl", cut.Find(Root).ClassList);
             Assert.Equal("rtl", cut.Find(Root).GetAttribute("dir"));
@@ -405,7 +406,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         public void NestedInLayout_RendersAndClicks()
         {
             string? clicked = null;
-            IRenderedComponent<CascadingValue<string>> cut = RenderComponent<CascadingValue<string>>(p =>
+            IRenderedComponent<CascadingValue<string>> cut = Render<CascadingValue<string>>(p =>
             {
                 p.Add(c => c.Value, "theme");
                 p.AddChildContent<CascadingValue<int>>(inner =>

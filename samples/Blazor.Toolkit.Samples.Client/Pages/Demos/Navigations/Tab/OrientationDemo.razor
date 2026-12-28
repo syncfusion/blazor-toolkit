@@ -1,0 +1,80 @@
+<div class="demo" data-testid="tab-orientation-demo">
+    <div class="controls tab-demo-controls">
+        <fieldset class="segmented">
+            <legend>Orientation</legend>
+            <div class="segments">
+                @foreach (TabOrientation orientation in Orientations)
+                {
+                    <label class="segment">
+                        <input type="radio" name="tab-orientation" checked="@(_orientation == orientation)" @onchange="@(() => _orientation = orientation)" />
+                        <span class="@($"glyph glyph-{orientation.ToString().ToLowerInvariant()}")" aria-hidden="true"></span>
+                        @orientation
+                    </label>
+                }
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="stage">
+        <SfTab Items="Sections"
+               AriaLabel="Project workspace"
+               ItemKey="@(s => s.Id)"
+               HeaderSelector="@(s => s.Name)"
+               Orientation="_orientation"
+               @bind-SelectedIndex="_selectedIndex">
+            <ContentTemplate Context="section">
+                <div class="panel">
+                    <div class="art" aria-hidden="true">
+                        <div class="sheet">
+                            @for (int i = 0; i < 15; i++)
+                            {
+                                <span class="@(i == section.Highlight ? "cell on" : "cell")"></span>
+                            }
+                        </div>
+                    </div>
+                    <div class="summary">
+                        <h3>@section.Title</h3>
+                        <p>@section.Description</p>
+                        <dl class="stats">
+                            @foreach ((string label, int value) in section.Stats)
+                            {
+                                <div class="stat"><dt>@label</dt><dd>@value</dd></div>
+                            }
+                        </dl>
+                    </div>
+                </div>
+            </ContentTemplate>
+        </SfTab>
+    </div>
+</div>
+
+@code {
+    private sealed record Section(string Id, string Name, string Title, string Description, int Highlight, (string Label, int Value)[] Stats);
+
+    private static readonly TabOrientation[] Orientations =
+    [
+        TabOrientation.Top,
+        TabOrientation.Bottom,
+        TabOrientation.Left,
+        TabOrientation.Right,
+    ];
+
+    private static readonly Section[] Sections =
+    [
+        new("overview", "Overview", "Project Overview", "A quick look at your workspace.", 8, [("Tasks", 12), ("Milestones", 3)]),
+        new("activity", "Activity", "Recent Activity", "Updates from your project team.", 3, [("This week", 5), ("Overdue", 1)]),
+        new("schedule", "Schedule", "Schedule", "Upcoming deadlines for this sprint.", 11, [("Members", 6), ("Files", 24)]),
+        new("resources", "Resources", "Resources", "People and files assigned to the project.", 6, [("Published", 4), ("Drafts", 2)]),
+        new("reports", "Reports", "Reports", "Progress summaries shared with stakeholders.", 13, [("Integrations", 3), ("Admins", 2)]),
+        new("settings", "Settings", "Settings", "Notifications, access and integrations.", 8, [("Tasks", 12), ("Milestones", 3)]),
+        new("integrations", "Integrations", "Integrations", "Connected tools and services.", 3, [("This week", 5), ("Overdue", 1)]),
+        new("approvals", "Approvals", "Approvals", "Items waiting for review.", 11, [("Members", 6), ("Files", 24)]),
+        new("history", "History", "Project History", "Recent changes to this workspace.", 6, [("Published", 4), ("Drafts", 2)]),
+        new("documents", "Documents", "Documents", "Project plans and shared files.", 13, [("Integrations", 3), ("Admins", 2)]),
+        new("members", "Members", "Project Members", "People working on this project.", 8, [("Tasks", 12), ("Milestones", 3)]),
+        new("audit", "Audit log", "Audit Log", "A record of workspace activity.", 3, [("This week", 5), ("Overdue", 1)]),
+    ];
+
+    private TabOrientation _orientation = TabOrientation.Top;
+    private int _selectedIndex;
+}

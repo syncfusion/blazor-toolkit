@@ -35,12 +35,12 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBar>>(_ => logger);
 
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "static-bar")
                 .Add(p => p.Placement, AppBarPlacement.Static)
                 .Add(p => p.HideOnScroll, true));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Id, "static-bar")
                 .Add(p => p.Placement, AppBarPlacement.Static)
                 .Add(p => p.HideOnScroll, true));
@@ -58,13 +58,13 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBar>>(_ => logger);
 
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "static-bar")
                 .Add(p => p.Placement, AppBarPlacement.Static)
                 .Add(p => p.LiftOnScroll, true)
                 .Add(p => p.HideOnScroll, true));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Id, "static-bar")
                 .Add(p => p.Placement, AppBarPlacement.Static)
                 .Add(p => p.LiftOnScroll, true)
@@ -87,7 +87,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarContextualTestLogger contextualLogger = new();
             Services.AddScoped<ILogger<SfAppBarContextual>>(_ => contextualLogger);
 
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "production-bar")
                 .Add(p => p.Elevation, -1)
                 .Add(p => p.Title, "Inbox")
@@ -102,7 +102,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
 
             cut.Instance.OnScrollTargetMissing();
             cut.Instance.WarnMultipleContextualHosts();
-            RenderComponent<SfAppBarContextual>(parameters => parameters
+            Render<SfAppBarContextual>(parameters => parameters
                 .Add(p => p.Visible, true));
 
             Assert.Empty(logger.Messages);
@@ -115,7 +115,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBar>>(_ => logger);
 
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "development-bar"));
 
             cut.Instance.OnScrollTargetMissing();
@@ -139,10 +139,10 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarContextualTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBarContextual>>(_ => logger);
 
-            var cut = RenderComponent<SfAppBarContextual>(parameters => parameters
+            var cut = Render<SfAppBarContextual>(parameters => parameters
                 .Add(p => p.Visible, true));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Visible, true));
 
             Assert.Equal(
@@ -160,7 +160,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBar>>(_ => logger);
 
-            RenderComponent<SfAppBar>(parameters => parameters
+            Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "wasm-bar")
                 .Add(p => p.Placement, AppBarPlacement.Static)
                 .Add(p => p.HideOnScroll, true));
@@ -199,7 +199,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarTestLogger logger = new();
             Services.AddScoped<ILogger<SfAppBar>>(_ => logger);
 
-            RenderComponent<SfAppBar>(parameters => parameters
+            Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "warning-bar")
                 .Add(p => p.Elevation, -1)
                 .Add(p => p.Title, "SECRET-T")
@@ -223,7 +223,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Contains("SfAppBar: Color has an invalid value on app bar 'warning-bar'; the default is used.", logger.Messages);
             Assert.DoesNotContain(logger.Messages, message => message.Contains("SECRET", StringComparison.Ordinal));
 
-            RenderComponent<SfAppBar>(parameters => parameters
+            Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "silent-bar")
                 .Add(p => p.Elevation, 9)
                 .Add(p => p.TitleLevel, 9)
@@ -247,7 +247,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         {
             object? createdPayload = null;
             object? destroyedPayload = null;
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Created, EventCallback.Factory.Create<object>(this, payload => createdPayload = payload))
                 .Add(p => p.Destroyed, EventCallback.Factory.Create<object>(this, payload => destroyedPayload = payload))
                 .Add(p => p.ChildContent, builder => builder.AddContent(0, "Own")));
@@ -261,7 +261,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-050 Contextual swap preserves own content hidden and inert")]
         public void U_APPBAR_050_ContextualSwap_PreservesOwnContentHiddenAndInert()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Contextual, true)
                 .Add(p => p.Title, "Inbox")
                 .Add(p => p.ChildContent, builder =>
@@ -287,7 +287,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-110 Contextual visibility updates the host in both directions")]
         public async Task U_APPBAR_110_ContextualVisibility_UpdatesHostInBothDirections()
         {
-            var cut = RenderComponent<ContextualVisibilityHarness>();
+            var cut = Render<ContextualVisibilityHarness>();
             cut.WaitForAssertion(() =>
             {
                 Assert.True(cut.Find("[data-testid=appbar-content]").HasAttribute("hidden"));
@@ -319,7 +319,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-012 Generated id is appbar-n and stays stable across parameter changes")]
         public void U_APPBAR_012_GeneratedId_IsStableAppBarPrefix()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Title, "Inbox"));
 
             var root = cut.Find("[data-testid=appbar-root]");
@@ -328,7 +328,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Matches("^appbar-[0-9]+$", id!);
             Assert.DoesNotContain("-", id!.Substring(7));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Title, "Inbox")
                 .Add(p => p.CssClass, "again"));
 
@@ -339,7 +339,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-013 Id wins over HtmlAttributes id")]
         public void U_APPBAR_013_Id_WinsOverHtmlAttribute()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "host-id")
                 .Add(p => p.HtmlAttributes, new Dictionary<string, object>
                 {
@@ -356,7 +356,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-098 HtmlAttributes id is used when Id is empty")]
         public void U_APPBAR_098_HtmlAttributesId_UsedWhenIdEmpty()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Id, "   ")
                 .Add(p => p.HtmlAttributes, new Dictionary<string, object>
                 {
@@ -369,7 +369,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-019 Default elevation omits data-elevation")]
         public void U_APPBAR_019_DefaultElevation_OmitsAttribute()
         {
-            var cut = RenderComponent<SfAppBar>();
+            var cut = Render<SfAppBar>();
 
             Assert.Null(cut.Find("[data-testid=appbar-root]").GetAttribute("data-elevation"));
         }
@@ -377,8 +377,8 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-020 Elevation clamps below zero and above five")]
         public void U_APPBAR_020_Elevation_Clamps()
         {
-            var low = RenderComponent<SfAppBar>(parameters => parameters.Add(p => p.Elevation, -1));
-            var high = RenderComponent<SfAppBar>(parameters => parameters.Add(p => p.Elevation, 9));
+            var low = Render<SfAppBar>(parameters => parameters.Add(p => p.Elevation, -1));
+            var high = Render<SfAppBar>(parameters => parameters.Add(p => p.Elevation, 9));
 
             Assert.Equal("0", low.Find("[data-testid=appbar-root]").GetAttribute("data-elevation"));
             Assert.Equal("5", high.Find("[data-testid=appbar-root]").GetAttribute("data-elevation"));
@@ -387,9 +387,9 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-021 Inherit and Transparent null elevation resolve to zero")]
         public void U_APPBAR_021_InheritAndTransparent_ResolveElevationZero()
         {
-            var inherit = RenderComponent<SfAppBar>(parameters => parameters
+            var inherit = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Color, AppBarColor.Inherit));
-            var transparent = RenderComponent<SfAppBar>(parameters => parameters
+            var transparent = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Color, AppBarColor.Transparent));
 
             Assert.Equal("0", inherit.Find("[data-testid=appbar-root]").GetAttribute("data-elevation"));
@@ -399,7 +399,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-092 Lifted class does not change the elevation attribute")]
         public void U_APPBAR_092_Lifted_KeepsElevationAttribute()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Elevation, 1)
                 .Add(p => p.CssClass, "e-appbar-lifted"));
 
@@ -411,7 +411,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-032 Back icon uses e-icons e-appbar-back-icon")]
         public void U_APPBAR_032_BackIcon_UsesIconClasses()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.ShowBack, true)
                 .Add(p => p.OnBack, EventCallback.Factory.Create<MouseEventArgs>(this, () => { })));
 
@@ -423,7 +423,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-061 Companion CssClass and unmatched attributes land on the contextual wrapper")]
         public void U_APPBAR_061_CompanionAttributes_LandOnWrapper()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.Contextual, true)
                 .Add(p => p.Title, "Inbox")
                 .AddChildContent<SfAppBarContextual>(child => child
@@ -455,7 +455,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-099 Author color in unmatched style is preserved")]
         public void U_APPBAR_099_AuthorStyle_IsPreserved()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.HtmlAttributes, new Dictionary<string, object>
                 {
                     ["style"] = "color: red",
@@ -468,7 +468,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-032b Leading region exposes appbar-leading")]
         public void U_APPBAR_032b_LeadingRegion_ExposesTestId()
         {
-            var cut = RenderComponent<SfAppBar>(parameters => parameters
+            var cut = Render<SfAppBar>(parameters => parameters
                 .Add(p => p.ShowBack, true)
                 .Add(p => p.OnBack, EventCallback.Factory.Create<MouseEventArgs>(this, () => { })));
 

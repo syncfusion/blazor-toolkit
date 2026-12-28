@@ -249,6 +249,9 @@ namespace Blazor.Toolkit.Samples.Client.Layout
             new("Selection and Highlight Interactivity Charts", "charts/interactivity/selection-and-highlight"),
             new("Animation Interactivity Charts", "charts/interactivity/animation"),
 
+            new("Tab", "navigations/tab"),
+            new("Tab Data Binding", "navigations/tab#data-binding"),
+            new("Tab Overflow", "navigations/tab#overflow"),
             new("Toolbar", "navigations/toolbar"),
             new("Overflow & Priority", "navigations/toolbar#overflow"),
             new("Item Types", "navigations/toolbar#items"),

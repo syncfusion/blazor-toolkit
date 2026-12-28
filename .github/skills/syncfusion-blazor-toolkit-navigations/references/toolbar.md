@@ -51,8 +51,8 @@ semantically and visually; it is not a nested toolbar.
 
 The four overflow modes are:
 
-- `Popup` (default): items that do not fit move to a More menu. The browser
-  measures the available space after interactive render.
+- `Popup` (default): items that do not fit move to a More menu hosted in
+  `SfPopup`. The browser measures the available space after interactive render.
 - `Scrollable`: items remain on one line and the bar scrolls along its main
   axis. Start/end scroll controls appear only when needed.
 - `MultiRow`: items wrap onto additional rows.

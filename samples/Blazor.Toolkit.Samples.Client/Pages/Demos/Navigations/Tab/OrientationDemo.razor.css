@@ -1,0 +1,238 @@
+.demo {
+    display: grid;
+    gap: 12px;
+    min-inline-size: 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.tab-demo-controls {
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.controls fieldset {
+    display: flex;
+    flex: 1 1 220px;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.controls fieldset.segmented {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 4px 16px;
+}
+
+.segments {
+    display: flex;
+    inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.segment {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding-inline: 16px;
+    font: inherit;
+    cursor: pointer;
+    color: var(--color-sf-content-text-color);
+}
+
+.segment + .segment {
+    border-inline-start: 1px solid var(--color-sf-border);
+}
+
+/* The native radio stays in the accessibility tree and keyboard order; the label shows its state. */
+.segment input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.segment:hover {
+    background: var(--color-sf-content-bg-color-hover);
+}
+
+.segment:has(input:checked) {
+    background: var(--color-sf-primary);
+    color: var(--color-sf-primary-text-color);
+}
+
+.segment:has(input:focus-visible) {
+    outline: 2px solid var(--color-sf-primary);
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 4px var(--color-sf-content-bg-color);
+}
+
+/* A small frame with a bar on the header side. */
+.glyph {
+    inline-size: 18px;
+    block-size: 14px;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.glyph-top { border-block-start-width: 4px; }
+.glyph-bottom { border-block-end-width: 4px; }
+.glyph-left { border-inline-start-width: 5px; }
+.glyph-right { border-inline-end-width: 5px; }
+
+.stage {
+    inline-size: 100%;
+    block-size: 20rem;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    display: flex;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.stage ::deep .e-tab {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.stage ::deep .e-tab-content-wrap {
+    overflow: auto;
+    min-inline-size: 0;
+}
+
+.panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 40px;
+    padding: 20px;
+}
+
+.art {
+    display: grid;
+    place-items: center;
+    inline-size: 120px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-sf-primary) 10%, transparent);
+}
+
+.sheet {
+    display: grid;
+    grid-template-columns: repeat(5, 12px);
+    gap: 4px;
+    padding: 18px 10px 10px;
+    border-radius: 8px;
+    border-block-start: 8px solid var(--color-sf-primary);
+    background: var(--color-sf-content-bg-color);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-sf-content-text-color) 14%, transparent);
+}
+
+.cell {
+    block-size: 12px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-sf-primary) 22%, transparent);
+}
+
+.cell.on {
+    background: var(--color-sf-primary);
+}
+
+.summary {
+    display: grid;
+    gap: 6px;
+}
+
+.summary h3 {
+    margin: 0;
+    font-size: 1.375rem;
+}
+
+.summary p {
+    margin: 0;
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column-reverse;
+    min-inline-size: 104px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 8px;
+}
+
+.stat dt {
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.stat dd {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+@media (forced-colors: active) {
+    /* Without forced-color-adjust: none the browser paints a Canvas backplate behind the HighlightText label. */
+    .segment:has(input:checked) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    .segment:has(input:focus-visible) {
+        outline-color: Highlight;
+    }
+
+    .cell,
+    .cell.on,
+    .sheet {
+        forced-color-adjust: none;
+        background: Canvas;
+        border-color: CanvasText;
+        outline: 1px solid CanvasText;
+    }
+
+    .cell.on {
+        background: Highlight;
+    }
+
+    .tab-demo-controls {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .controls fieldset {
+        border-color: CanvasText;
+    }
+}
