@@ -18,9 +18,9 @@ namespace Syncfusion.Blazor.Toolkit
         /// <summary>The script opened or closed the overflow menu.</summary>
         /// <param name="open">Whether the menu is open.</param>
         [JSInvokable]
-        public void SetOverflowOpen(bool open)
+        public Task SetOverflowOpen(bool open)
         {
-            _owner.SetOverflowOpen(open);
+            return _owner.SetOverflowOpenAsync(open);
         }
 
         /// <summary>The script measured the overflow again while the menu is open.</summary>

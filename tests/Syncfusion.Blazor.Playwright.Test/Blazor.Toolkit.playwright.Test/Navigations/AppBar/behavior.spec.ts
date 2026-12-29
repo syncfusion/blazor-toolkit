@@ -133,7 +133,9 @@ test.describe('AppBar overflow menu @appbar', () => {
     await toggle(page).click();
     await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
     await expect(menu(page)).toBeVisible();
-    expect(await focusedText(page)).toBe('Home');
+    await expect.poll(() => focusedText(page)).toBe('Home');
+    await expect(items(page).filter({ hasText: 'Home' })).toHaveAttribute('tabindex', '0');
+    await expect(items(page).filter({ hasText: 'Documents' })).toHaveAttribute('tabindex', '-1');
     await page.keyboard.press('Escape');
     await expect(menu(page)).toBeHidden();
     await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
@@ -158,6 +160,8 @@ test.describe('AppBar overflow menu @appbar', () => {
     expect(await focusedText(page)).toBe('Home');
     await page.keyboard.press('End');
     expect(await focusedText(page)).toBe('Account');
+    await expect(items(page).filter({ hasText: 'Account' })).toHaveAttribute('tabindex', '0');
+    await expect(menu(page).locator('[role="menuitem"][tabindex="0"]')).toHaveCount(1);
   });
 
   test('P-APPBAR-084 activating a menu item runs the original command, closes the menu and returns focus', async ({ page }) => {
@@ -187,6 +191,63 @@ test.describe('AppBar overflow menu @appbar', () => {
 });
 
 test.describe('AppBar overflow menu in SfPopup (FEAT-0003) @appbar', () => {
+  test('R3.1 promoting an open script-only menu transfers visibility and focus to the popup host', async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 700 });
+    await page.goto(`${HOST}/appbar/overflow-menu-static`);
+    await expect(toggle(page)).toBeVisible();
+    await expect(items(page)).toHaveText(['Home', 'Documents', 'Samples', 'Archive', 'Settings', 'Account']);
+    await toggle(page).click();
+    await expect(menu(page)).toBeVisible();
+
+    const promotion = await page.evaluate(async (moduleUrl) => {
+      const appbar = await import(moduleUrl);
+      const root = document.querySelector('#overflow-bar');
+      const oldMenu = document.querySelector('#overflow-bar-overflow-menu');
+      const oldLayer = root?.querySelector('[data-appbar-overflow-layer]');
+      if (!root || !oldMenu || !oldLayer) {
+        throw new Error('Expected the script-only overflow menu to be mounted.');
+      }
+
+      const popupRoot = document.createElement('div');
+      popupRoot.className = 'e-popup e-appbar-overflow-popup';
+      popupRoot.dataset.testid = 'popup-root';
+      const content = document.createElement('div');
+      content.className = 'e-popup-content';
+      const menu = document.createElement('div');
+      menu.id = 'overflow-bar-overflow-menu';
+      menu.className = 'e-appbar-overflow-menu';
+      menu.setAttribute('data-appbar-overflow-menu', '');
+      menu.setAttribute('role', 'menu');
+      content.append(menu);
+      popupRoot.append(content);
+      oldLayer.replaceWith(popupRoot);
+
+      const hostCalls: Array<[string, ...unknown[]]> = [];
+      await appbar.initializeOverflow(root, {}, {
+        invokeMethodAsync: async (method: string, ...args: unknown[]) => {
+          hostCalls.push([method, ...args]);
+        },
+      });
+      appbar.focusOverflowMenu(root);
+
+      return {
+        hostCalls,
+        expanded: root.querySelector('[data-appbar-overflow-toggle]')?.getAttribute('aria-expanded'),
+        menuCount: root.querySelectorAll('#overflow-bar-overflow-menu').length,
+        oldMenuConnected: oldMenu.isConnected,
+        focusedItem: document.activeElement?.getAttribute('aria-label'),
+        eligibleTabStops: root.querySelectorAll('#overflow-bar-overflow-menu [role="menuitem"][tabindex="0"]').length,
+      };
+    }, `${HOST}/_content/Syncfusion.Blazor.Toolkit/scripts/appbar.js`);
+
+    expect(promotion.hostCalls).toContainEqual(['SetOverflowOpen', true]);
+    expect(promotion.expanded).toBe('true');
+    expect(promotion.menuCount).toBe(1);
+    expect(promotion.oldMenuConnected).toBe(false);
+    expect(promotion.focusedItem).toBe('Home');
+    expect(promotion.eligibleTabStops).toBe(1);
+  });
+  
   test('R3.1 interactive menu opens inside the SfPopup root, below the toggle', async ({ page }) => {
     await open(page, '/appbar/overflow-menu', 640);
     await toggle(page).click();

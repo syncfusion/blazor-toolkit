@@ -385,7 +385,7 @@ namespace Syncfusion.Blazor.Toolkit
         private PopupPlacement OverflowPlacement => Position == AppBarPosition.Bottom ? PopupPlacement.TopStart : PopupPlacement.BottomStart;
 
         /// <summary>Opens or closes the overflow popup at the script's request (toggle, item, Escape, Tab, focus leaving).</summary>
-        internal void SetOverflowOpen(bool open)
+        internal async Task SetOverflowOpenAsync(bool open)
         {
             if (IsDisposed || _overflowOpen == open)
             {
@@ -393,7 +393,7 @@ namespace Syncfusion.Blazor.Toolkit
             }
 
             _overflowOpen = open;
-            RequestRender();
+            await InvokeAsync(StateHasChanged).ConfigureAwait(false);
         }
 
         /// <summary>Places the open popup again after the script measured the overflow again.</summary>

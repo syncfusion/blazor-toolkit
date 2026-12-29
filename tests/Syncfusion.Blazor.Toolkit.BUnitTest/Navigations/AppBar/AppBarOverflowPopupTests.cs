@@ -110,7 +110,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             await cut.Instance.DisposeAsync();
 
             Assert.Single(_module.Invocations, i => i.Identifier == "detachOverflow");
-            host.SetOverflowOpen(true);
+            await host.SetOverflowOpen(true);
             await host.UpdateOverflowPosition();
         }
     }

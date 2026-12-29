@@ -87,7 +87,10 @@ function syncOverflowMenu(state, candidates) {
     if (state.open) {
         const replacement = [...state.menu.querySelectorAll("[role=\"menuitem\"]")]
             .find(item => item._appbarOriginalButton === focusedProxy);
-        const next = replacement || findEnabledMenuItem(state.menu);
+        const enabledItems = getEnabledMenuItems(state.menu);
+        const next = replacement
+            || (state.focusLast ? enabledItems[enabledItems.length - 1] || null : findEnabledMenuItem(state.menu));
+        setHostedMenuTabStop(state, next);
         next?.focus();
     }
 }
@@ -98,6 +101,15 @@ function findEnabledMenuItem(menu) {
 
 function getEnabledMenuItems(menu) {
     return [...menu.querySelectorAll("[role=\"menuitem\"]")].filter(item => !item.disabled);
+}
+
+function setHostedMenuTabStop(state, target) {
+    if (!state.host) {
+        return;
+    }
+
+    getEnabledMenuItems(state.menu).forEach(item => item.setAttribute("tabindex", "-1"));
+    target?.setAttribute("tabindex", "0");
 }
 
 function positionOverflowMenu(state) {
@@ -136,6 +148,7 @@ function openOverflowMenu(state, focusLast = false) {
         state.open = true;
         state.focusLast = focusLast;
         state.toggle.setAttribute("aria-expanded", "true");
+        setHostedMenuTabStop(state, focusLast ? items[items.length - 1] : items[0]);
         state.host.invokeMethodAsync("SetOverflowOpen", true);
         return;
     }
@@ -222,6 +235,7 @@ function onOverflowMenuKeyDown(state, event) {
     }
 
     event.preventDefault();
+    setHostedMenuTabStop(state, items[nextIndex]);
     items[nextIndex].focus();
 }
 
@@ -411,15 +425,24 @@ function measureOverflow(state) {
 }
 
 // host is the .NET callback object in an interactive render, where SfPopup hosts the menu. Static SSR has none.
-function initializeOverflow(root, options, host) {
+async function initializeOverflow(root, options, host) {
     if (!root) {
         return;
     }
 
     let existing = overflowStates.get(root);
+    let adoptOpen = false;
+    let adoptFocusLast = false;
     if (existing && host && !existing.host) {
-        // The page became interactive: start again with the SfPopup-hosted menu.
+        // The page became interactive. Transfer any open intent before replacing the script-only menu state.
+        adoptOpen = existing.open;
+        adoptFocusLast = existing.focusLast;
+        const popupMenu = root.querySelector("[data-appbar-overflow-menu]");
+        const detachedMenu = existing.menu !== popupMenu ? existing.menu : null;
         detachOverflow(root);
+        if (detachedMenu && !root.contains(detachedMenu)) {
+            detachedMenu.remove();
+        }
         existing = null;
     }
     if (existing) {
@@ -448,8 +471,8 @@ function initializeOverflow(root, options, host) {
         menu,
         menuHome: menu.parentElement,
         host: host || null,
-        focusLast: false,
-        open: false,
+        focusLast: adoptFocusLast,
+        open: adoptOpen,
         frame: 0,
         activeOriginalButton: null,
         fallbackLabel: options?.fallbackLabel || null,
@@ -481,6 +504,9 @@ function initializeOverflow(root, options, host) {
     state.onDocumentScroll = () => closeOverflowMenu(state);
     state.onFocusIn = event => {
         state.activeOriginalButton = event.target?._appbarOriginalButton || null;
+        if (state.host && event.target?.getAttribute("role") === "menuitem") {
+            setHostedMenuTabStop(state, event.target);
+        }
     };
     state.onResize = () => scheduleOverflowMeasure(state);
 
@@ -531,7 +557,11 @@ function initializeOverflow(root, options, host) {
     }
 
     overflowStates.set(root, state);
+    state.toggle.setAttribute("aria-expanded", state.open ? "true" : "false");
     measureOverflow(state);
+    if (state.open && state.host) {
+        await state.host.invokeMethodAsync("SetOverflowOpen", true);
+    }
 }
 
 // SfPopup reported that the menu is shown and positioned: focus the first item, or the last for ArrowUp.
@@ -542,7 +572,10 @@ function focusOverflowMenu(root) {
     }
 
     const items = getEnabledMenuItems(state.menu);
-    (state.focusLast ? items[items.length - 1] : items[0])?.focus();
+    const target = state.focusLast ? items[items.length - 1] : items[0];
+    setHostedMenuTabStop(state, target);
+    target?.focus();
+    state.focusLast = false;
 }
 
 // SfPopup closed the menu after an outside press. Focus returns to the toggle only if it was in the menu.
