@@ -1,0 +1,32 @@
+<div class="e-popup-sample e-popup-sample-default" data-testid="popup-sample-default">
+    <SfButton id="keyboard-shortcuts-trigger"
+              CssClass="e-popup-sample-trigger"
+              data-testid="sample-trigger"
+              aria-expanded="@(visible ? "true" : "false")"
+              aria-controls="@(visible ? "shortcuts-popup" : null)"
+              OnClick="@(() => visible = true)">
+        Keyboard shortcuts
+    </SfButton>
+</div>
+
+<SfPopup @bind-Visible="visible"
+         Id="shortcuts-popup"
+         CssClass="e-popup-sample-shortcuts"
+         Anchor="@PopupAnchor.FromSelector("#keyboard-shortcuts-trigger")"
+         Collision="PopupCollision.Flip"
+         AriaLabelledBy="shortcuts-popup-title">
+    <ChildContent>
+        <div class="e-popup-sample-shortcuts-content">
+            <h3 id="shortcuts-popup-title">Keyboard shortcuts</h3>
+            <div><kbd>Ctrl</kbd>+<kbd>B</kbd><span>Bold text</span></div>
+            <div><kbd>Ctrl</kbd>+<kbd>I</kbd><span>Italic text</span></div>
+            <div><kbd>Ctrl</kbd>+<kbd>U</kbd><span>Underline text</span></div>
+            <div><kbd>Ctrl</kbd>+<kbd>S</kbd><span>Save document</span></div>
+            <SfButton CssClass="e-popup-sample-close-action" OnClick="@(() => visible = false)">Close</SfButton>
+        </div>
+    </ChildContent>
+</SfPopup>
+
+@code {
+    private bool visible;
+}

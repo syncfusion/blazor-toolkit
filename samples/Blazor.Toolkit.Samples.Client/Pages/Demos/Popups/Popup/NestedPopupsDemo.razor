@@ -1,0 +1,75 @@
+<div class="e-popup-sample e-popup-sample-nested" data-testid="popup-sample-nested-popups">
+    <article class="e-popup-sample-product-card">
+        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&amp;fit=crop&amp;w=640&amp;q=85"
+             alt="White graphic T-shirt shown by itself" />
+        <div class="e-popup-sample-product-details">
+            <h3>Essential Crewneck</h3>
+            <p>Price: ₹1,499</p>
+            <SfButton id="size-picker-trigger"
+                      CssClass="e-popup-sample-trigger"
+                      data-testid="sample-trigger"
+                      aria-expanded="@(sizePickerVisible ? "true" : "false")"
+                      aria-controls="@(sizePickerVisible ? "size-picker-popup" : null)"
+                      OnClick="@(() => sizePickerVisible = true)">
+                Choose size
+            </SfButton>
+            <p class="e-popup-sample-bag-status" role="status" aria-live="polite" aria-atomic="true">@bagStatus</p>
+        </div>
+    </article>
+</div>
+
+<SfPopup @bind-Visible="sizePickerVisible"
+         Id="size-picker-popup"
+         Anchor="@PopupAnchor.FromSelector("#size-picker-trigger")"
+         AriaLabel="Choose a size for Essential Crewneck">
+    <ContentTemplate>
+        <h3>Choose your size</h3>
+        <div id="size-options" class="e-popup-sample-size-options" role="group" aria-label="T-shirt sizes">
+            @foreach (string size in sizes)
+            {
+                <SfButton aria-pressed="@(selectedSize == size ? "true" : "false")"
+                          aria-expanded="@(summaryVisible && selectedSize == size ? "true" : "false")"
+                          aria-controls="size-summary-popup"
+                          OnClick="@(() => SelectSize(size))">
+                    @size
+                </SfButton>
+            }
+        </div>
+        <SfPopup @bind-Visible="summaryVisible"
+                 Id="size-summary-popup"
+                 Anchor="@PopupAnchor.FromSelector("#size-options")"
+                 Placement="PopupPlacement.BottomEnd"
+                 RenderMode="PopupRenderMode.DocumentBody"
+                 AriaLabel="Selected size">
+            <ChildContent>
+                <p class="e-popup-sample-summary-title">Size @selectedSize selected</p>
+                <div class="e-popup-sample-actions">
+                    <SfButton OnClick="@(() => summaryVisible = false)">Change size</SfButton>
+                    <SfButton OnClick="@AddToBag">Add to bag</SfButton>
+                </div>
+            </ChildContent>
+        </SfPopup>
+    </ContentTemplate>
+</SfPopup>
+
+@code {
+    private static readonly string[] sizes = ["S", "M", "L"];
+
+    private bool sizePickerVisible;
+    private bool summaryVisible;
+    private string selectedSize = string.Empty;
+    private string bagStatus = string.Empty;
+
+    private void SelectSize(string size)
+    {
+        selectedSize = size;
+        summaryVisible = true;
+    }
+
+    private void AddToBag()
+    {
+        bagStatus = $"Size {selectedSize} added to bag";
+        summaryVisible = false;
+        sizePickerVisible = false;
+    }
+}

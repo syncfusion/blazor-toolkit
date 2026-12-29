@@ -1,0 +1,121 @@
+<div class="e-popup-sample e-popup-sample-render-modes" data-testid="popup-sample-render-modes">
+    <div class="e-popup-sample-controls">
+        <fieldset>
+            <legend>Popup destination</legend>
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(renderMode == PopupRenderMode.Inline)"
+                        SelectedChanged="@(selected => SetRenderMode(selected, PopupRenderMode.Inline))">Inline</Button>
+                <Button Selected="@(renderMode == PopupRenderMode.Host)"
+                        SelectedChanged="@(selected => SetRenderMode(selected, PopupRenderMode.Host))">Host</Button>
+                <Button Selected="@(renderMode == PopupRenderMode.DocumentBody)"
+                        SelectedChanged="@(selected => SetRenderMode(selected, PopupRenderMode.DocumentBody))">DocumentBody</Button>
+            </SfButtonGroup>
+        </fieldset>
+    </div>
+
+    <div class="e-popup-sample-document-workspace" data-testid="document-workspace">
+        <article class="e-popup-sample-content-section">
+            <h3>Quarterly operations plan</h3>
+            @foreach (Section section in sections)
+            {
+                <section>
+                    <div class="e-popup-sample-section-heading">
+                        <h4>@section.Title</h4>
+                        <SfButton id="@($"section-editor-trigger-{section.Key}")"
+                                  CssClass="e-popup-sample-edit-button"
+                                  aria-label="@($"Edit {section.Title.ToLowerInvariant()}")"
+                                  aria-expanded="@(IsEditing(section) ? "true" : "false")"
+                                  aria-controls="@(IsEditing(section) ? "section-editor-popup" : null)"
+                                  data-testid="@(section == sections[0] ? "sample-trigger" : null)"
+                                  OnClick="@(() => OpenEditor(section))">
+                            <span aria-hidden="true">✎</span>
+                        </SfButton>
+                    </div>
+                    <p data-testid="@($"section-{section.Key}")">@section.Text</p>
+                </section>
+            }
+            <SfPopup Visible="editorVisible"
+                     VisibleChanged="OnEditorVisibleChanged"
+                     Id="section-editor-popup"
+                     CssClass="e-popup-sample-section-editor"
+                     Anchor="@activeAnchor"
+                     Placement="PopupPlacement.LeftStart"
+                     RenderMode="@renderMode"
+                     HostId="SfPopupHost"
+                     AriaLabel="@EditorAccessibleName"
+                     Collision="PopupCollision.None">
+                <ChildContent>
+                    <label for="section-editor">@editing?.Title</label>
+                    <SfTextArea ID="section-editor" @bind-Value="sectionContent" RowCount="4" />
+                    <div class="e-popup-sample-actions">
+                        <SfButton OnClick="@SaveSection">Save changes</SfButton>
+                        <SfButton OnClick="@(() => editorVisible = false)">Close</SfButton>
+                    </div>
+                </ChildContent>
+            </SfPopup>
+        </article>
+        <SfPopupHost Id="SfPopupHost" CssClass="e-popup-sample-host" />
+    </div>
+
+</div>
+
+@code {
+    private sealed class Section(string key, string title, string text)
+    {
+        public string Key { get; } = key;
+
+        public string Title { get; } = title;
+
+        public string Text { get; set; } = text;
+
+    }
+
+    private readonly Section[] sections =
+    [
+        new("executive-summary", "Executive summary", "Improve delivery reliability and keep customers informed."),
+        new("delivery-milestones", "Delivery milestones", "Review milestones and team ownership for the next quarter."),
+    ];
+
+    private PopupRenderMode renderMode = PopupRenderMode.Inline;
+    private PopupAnchor? activeAnchor;
+    private Section? editing;
+    private string sectionContent = string.Empty;
+    private bool editorVisible;
+
+    private string EditorAccessibleName => editing is null ? "Edit document section" : $"Edit {editing.Title}";
+
+    private bool IsEditing(Section section) => editorVisible && editing == section;
+
+    private void SetRenderMode(bool selected, PopupRenderMode mode)
+    {
+        if (selected)
+        {
+            editorVisible = false;
+            renderMode = mode;
+        }
+    }
+
+    private void OpenEditor(Section section)
+    {
+        activeAnchor = PopupAnchor.FromSelector($"#section-editor-trigger-{section.Key}");
+        editing = section;
+        sectionContent = section.Text;
+        editorVisible = true;
+    }
+
+    // The editor only reports a close itself when it rolls an open back: its own buttons close it through Visible.
+    private void OnEditorVisibleChanged(bool visible)
+    {
+        editorVisible = visible;
+    }
+
+    private void SaveSection()
+    {
+        if (editing is not null)
+        {
+            editing.Text = sectionContent;
+        }
+
+        editorVisible = false;
+    }
+}

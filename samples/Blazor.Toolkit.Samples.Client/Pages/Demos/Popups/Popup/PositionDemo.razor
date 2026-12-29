@@ -1,0 +1,95 @@
+<div class="e-popup-sample e-popup-sample-position" data-testid="popup-sample-position">
+    <div class="e-popup-sample-placement-groups">
+        <SfButtonGroup CssClass="e-popup-sample-placement-top" Mode="SelectionMode.Single">
+            @foreach (PlacementOption option in topPlacements)
+            {
+                <Button @key="option.Value" Selected="@(requestedPlacement == option.Value)" SelectedChanged="@(selected => SetPlacement(selected, option.Value))">@option.Label</Button>
+            }
+        </SfButtonGroup>
+        <SfButtonGroup CssClass="e-popup-sample-placement-bottom" Mode="SelectionMode.Single">
+            @foreach (PlacementOption option in bottomPlacements)
+            {
+                <Button @key="option.Value" Selected="@(requestedPlacement == option.Value)" SelectedChanged="@(selected => SetPlacement(selected, option.Value))">@option.Label</Button>
+            }
+        </SfButtonGroup>
+        <SfButtonGroup CssClass="e-popup-sample-placement-left" Mode="SelectionMode.Single">
+            @foreach (PlacementOption option in leftPlacements)
+            {
+                <Button @key="option.Value" Selected="@(requestedPlacement == option.Value)" SelectedChanged="@(selected => SetPlacement(selected, option.Value))">@option.Label</Button>
+            }
+        </SfButtonGroup>
+        <SfButtonGroup CssClass="e-popup-sample-placement-right" Mode="SelectionMode.Single">
+            @foreach (PlacementOption option in rightPlacements)
+            {
+                <Button @key="option.Value" Selected="@(requestedPlacement == option.Value)" SelectedChanged="@(selected => SetPlacement(selected, option.Value))">@option.Label</Button>
+            }
+        </SfButtonGroup>
+        <SfButtonGroup CssClass="e-popup-sample-placement-center" Mode="SelectionMode.Single">
+            @foreach (PlacementOption option in centerPlacements)
+            {
+                <Button @key="option.Value" Selected="@(requestedPlacement == option.Value)" SelectedChanged="@(selected => SetPlacement(selected, option.Value))">@option.Label</Button>
+            }
+        </SfButtonGroup>
+    </div>
+
+    <div class="e-popup-sample-canvas">
+        <SfButton id="location-store-trigger"
+                  CssClass="e-popup-sample-trigger"
+                  data-testid="sample-trigger"
+                  aria-expanded="@(locationVisible ? "true" : "false")"
+                  aria-controls="@(locationVisible ? "location-access-popup" : null)"
+                  OnClick="@(() => locationVisible = true)">
+            Find store near me
+        </SfButton>
+    </div>
+
+</div>
+
+<SfPopup @bind-Visible="locationVisible"
+         Id="location-access-popup"
+         CssClass="e-popup-sample-location"
+         Anchor="@PopupAnchor.FromSelector("#location-store-trigger")"
+         Placement="@requestedPlacement"
+         Collision="PopupCollision.FlipFit"
+         DismissOnOutsideClick="false"
+         AriaLabelledBy="location-access-title">
+    <ChildContent>
+        <h3 id="location-access-title">Allow location access?</h3>
+        <p>Share your location to see the nearest store.</p>
+        <div class="e-popup-sample-actions">
+            <SfButton OnClick="@CloseLocation">Not now</SfButton>
+            <SfButton OnClick="@CloseLocation">Allow access</SfButton>
+        </div>
+    </ChildContent>
+</SfPopup>
+
+@code {
+    private sealed record PlacementOption(PopupPlacement Value, string Label);
+
+    private static readonly PlacementOption[] topPlacements =
+        [new(PopupPlacement.Top, "Top"), new(PopupPlacement.TopStart, "Top start"), new(PopupPlacement.TopEnd, "Top end")];
+    private static readonly PlacementOption[] bottomPlacements =
+        [new(PopupPlacement.Bottom, "Bottom"), new(PopupPlacement.BottomStart, "Bottom start"), new(PopupPlacement.BottomEnd, "Bottom end")];
+    private static readonly PlacementOption[] leftPlacements =
+        [new(PopupPlacement.Left, "Left"), new(PopupPlacement.LeftStart, "Left start"), new(PopupPlacement.LeftEnd, "Left end")];
+    private static readonly PlacementOption[] rightPlacements =
+        [new(PopupPlacement.Right, "Right"), new(PopupPlacement.RightStart, "Right start"), new(PopupPlacement.RightEnd, "Right end")];
+    private static readonly PlacementOption[] centerPlacements =
+        [new(PopupPlacement.Auto, "Auto"), new(PopupPlacement.Center, "Center")];
+
+    private bool locationVisible;
+    private PopupPlacement requestedPlacement = PopupPlacement.Bottom;
+
+    private void SetPlacement(bool selected, PopupPlacement placement)
+    {
+        if (selected)
+        {
+            requestedPlacement = placement;
+        }
+    }
+
+    private void CloseLocation()
+    {
+        locationVisible = false;
+    }
+}

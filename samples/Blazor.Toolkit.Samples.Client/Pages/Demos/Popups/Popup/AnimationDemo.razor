@@ -1,0 +1,87 @@
+<div class="e-popup-sample e-popup-sample-animation" data-testid="popup-sample-animation">
+    <fieldset class="e-popup-sample-controls">
+        <fieldset>
+            <legend>Entry effect</legend>
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(showEffect == PopupAnimationEffect.Fade)"
+                        SelectedChanged="@(selected => SetShowEffect(selected, PopupAnimationEffect.Fade))">Fade in</Button>
+                <Button Selected="@(showEffect == PopupAnimationEffect.FadeScale)"
+                        SelectedChanged="@(selected => SetShowEffect(selected, PopupAnimationEffect.FadeScale))">Scale in</Button>
+                <Button Selected="@(showEffect == PopupAnimationEffect.SlideTop)"
+                        SelectedChanged="@(selected => SetShowEffect(selected, PopupAnimationEffect.SlideTop))">Slide in</Button>
+            </SfButtonGroup>
+        </fieldset>
+        <fieldset>
+            <legend>Exit effect</legend>
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(hideEffect == PopupAnimationEffect.Fade)"
+                        SelectedChanged="@(selected => SetHideEffect(selected, PopupAnimationEffect.Fade))">Fade out</Button>
+                <Button Selected="@(hideEffect == PopupAnimationEffect.Scale)"
+                        SelectedChanged="@(selected => SetHideEffect(selected, PopupAnimationEffect.Scale))">Scale out</Button>
+                <Button Selected="@(hideEffect == PopupAnimationEffect.SlideBottom)"
+                        SelectedChanged="@(selected => SetHideEffect(selected, PopupAnimationEffect.SlideBottom))">Slide out</Button>
+            </SfButtonGroup>
+        </fieldset>
+    </fieldset>
+
+    <div class="e-popup-sample-record">
+        <h3>Customer profile</h3>
+        <div class="e-popup-sample-profile-form">
+            <label for="customer-name">Name</label>
+            <SfTextBox ID="customer-name" @bind-Value="customerName" Placeholder="Enter customer name" Width="100%" />
+            <label for="customer-email">Email</label>
+            <SfTextBox ID="customer-email" @bind-Value="customerEmail" Type="InputType.Email" Placeholder="Enter email address" Width="100%" />
+            <SfButton id="save-customer-trigger"
+                      CssClass="e-popup-sample-trigger"
+                      data-testid="sample-trigger"
+                      OnClick="@SaveCustomer">
+                Save
+            </SfButton>
+        </div>
+    </div>
+</div>
+
+<SfPopup @bind-Visible="statusVisible"
+         Id="save-status-popup"
+         CssClass="e-popup-sample-save-status"
+         ShowAnimation="@(new PopupAnimationSettings { Effect = showEffect, Duration = 380 })"
+         HideAnimation="@(new PopupAnimationSettings { Effect = hideEffect, Duration = 380 })"
+         Anchor="@PopupAnchor.FromSelector("#save-customer-trigger")"
+         Placement="PopupPlacement.BottomStart"
+         AriaLabel="Customer record save status"
+         AriaDescribedBy="save-status-message">
+    <ChildContent>
+        <p id="save-status-message">@($"{customerName}’s customer record has been updated successfully")</p>
+        <SfButton OnClick="@(() => statusVisible = false)">Dismiss</SfButton>
+    </ChildContent>
+</SfPopup>
+
+@code {
+    private bool statusVisible;
+    private string customerName = "Alex Morgan";
+    private string customerEmail = "alex.morgan@example.com";
+    private PopupAnimationEffect showEffect = PopupAnimationEffect.FadeScale;
+    private PopupAnimationEffect hideEffect = PopupAnimationEffect.Fade;
+
+    // Represents a completed save; the sample has no backend.
+    private void SaveCustomer()
+    {
+        statusVisible = true;
+    }
+
+    private void SetShowEffect(bool selected, PopupAnimationEffect effect)
+    {
+        if (selected)
+        {
+            showEffect = effect;
+        }
+    }
+
+    private void SetHideEffect(bool selected, PopupAnimationEffect effect)
+    {
+        if (selected)
+        {
+            hideEffect = effect;
+        }
+    }
+}

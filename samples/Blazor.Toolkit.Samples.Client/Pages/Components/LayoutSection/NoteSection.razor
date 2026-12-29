@@ -1,17 +1,17 @@
 ﻿@using Microsoft.AspNetCore.Components
 
 <section class="note-section" role="note" aria-label="@Heading">
-    <div class="note-section__header">
-        <span class="sb-icons e-circle-info" aria-hidden="true"></span>
-        <span class="note-section__heading">@Heading</span>
-    </div>
+    <span class="note-section__icon sb-icons e-circle-info" aria-hidden="true"></span>
+    <div class="note-section__body">
+        <div class="note-section__heading">@Heading</div>
 
-    @if (Content is not null)
-    {
-        <div class="note-section__content">
-            @Content
-        </div>
-    }
+        @if (Content is not null)
+        {
+            <div class="note-section__content">
+                @Content
+            </div>
+        }
+    </div>
 </section>
 
 @code {
@@ -24,37 +24,61 @@
 
 <style>
     .note-section {
-        border-radius: 10px;
-        padding: 15px 20px;
-        background: linear-gradient(180deg, #f3ddff 0%, #ecd0ff 100%);
-        color: #2f2434;
-    }
+        --sf-tip-bg: #EEF4FF;
+        --sf-tip-border: #C7D7FE;
+        --sf-tip-text: #1E40AF;
+        --sf-text: #111827;
+        --sf-radius-md: 10px;
 
-    .note-section__header {
         display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        padding-bottom: 10px;
-        font-size: 1.05rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        border-bottom: 1px solid #998a8a;
+        align-items: flex-start;
+        gap: 12px;
+        box-sizing: border-box;
+        border: 1px solid var(--sf-tip-border);
+        border-left: 3px solid var(--sf-tip-text);
+        border-radius: var(--sf-radius-md);
+        padding: 14px 16px;
+        background: var(--sf-tip-bg);
+        color: var(--sf-tip-text);
     }
 
-    .note-section .e-circle-info {
-        padding-top: 4px;
-        font-weight: 600;
+    .dark .note-section {
+        --sf-tip-bg: rgba(59, 130, 246, 0.10);
+        --sf-tip-border: rgba(59, 130, 246, 0.30);
+        --sf-tip-text: #93C5FD;
+        --sf-text: #F1F5F9;
+    }
+
+    .note-section__icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        padding-top: 2px;
+    }
+
+    .note-section__body {
+        min-width: 0;
+    }
+
+    .note-section__heading {
+        margin-bottom: 2px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--sf-tip-text);
     }
 
     .note-section__content {
-        font-size: 1.02rem;
-        line-height: 1.7;
-        color: #3c3240;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--sf-text);
     }
 
-    .page-rtl .note-section__header {
+    .note-section__content code {
+        color: var(--sf-tip-text);
+    }
+
+    .page-rtl .note-section {
         direction: rtl;
     }
 </style>
