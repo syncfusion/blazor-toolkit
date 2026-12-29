@@ -21,7 +21,10 @@ component or copy the component's CSS into application styles.
 | Toolbar structure, labels, item content | Renders | Renders |
 | Toolbar item click and toggle state | No event delivery | Available |
 | Toolbar roving keyboard focus | No event delivery | Available |
-| Toolbar Popup overflow measurement and popup placement | Not measured | Available |
+| Toolbar Popup overflow measurement and popup placement (SfPopup) | Not measured | Available |
+| Tab More tabs menu (SfPopup) and strip measurement | All headers render, no overflow control | Available |
+| Tab `Orientation` classes and `aria-orientation` | Renders | Renders |
+| AppBar overflow menu | Script-only menu from `appbar.js` | Hosted in SfPopup after the first interactive render |
 | Toolbar Scrollable controls and scroll state | Not measured | Available |
 | Sidebar initial markup from parameters | Renders | Renders |
 | Sidebar responsive viewport/media-query observation | Not observed | Available |

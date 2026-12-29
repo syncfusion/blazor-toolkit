@@ -1,0 +1,40 @@
+.demo {
+    display: grid;
+    gap: 12px;
+}
+
+.header {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* A fixed box keeps every label at the same offset, whatever each emoji's width. */
+.emoji {
+    display: inline-block;
+    inline-size: 1.25em;
+    font-size: 1.125rem;
+    line-height: 1;
+    text-align: center;
+}
+
+/* The count uses the text colour for its border so it stays visible in every theme. */
+.count {
+    min-inline-size: 20px;
+    padding: 0 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 18px;
+    text-align: center;
+}
+
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+

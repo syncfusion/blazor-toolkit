@@ -181,6 +181,7 @@ For full details on commit style, PR requirements, and review criteria, see the 
 | Inputs | TextArea | Multi-line text input with auto-resize, character counter, and floating label support. |
 | Layout | Card | Composable content surface for presenting information and actions with header, media, body, action, footer, loading, clickable, and accessible layouts. |
 | Navigations | Sidebar | Collapsible navigation or utility panel with Overlay, Push, and Shrink modes, responsive breakpoints, an optional mini rail, and keyboard/touch controls. |
+| Navigations | Tab | Accessible related-content panels with declarative or data-bound items, controlled selection, close/pin/reorder actions, overflow modes, lazy or retained panels, URL binding, and persisted selection. |
 | Navigations | Toolbar | Accessible command bar with horizontal or vertical layout, keyboard navigation, grouped or data-bound items, templates, and four overflow modes. |
 | Popups | Dialog | Modal/popup window for alerts, forms, or confirmations with drag, resize, and animation support. |
 | Popups | Tooltip | Lightweight popup that displays contextual information when users hover over, focus on, or interact with a target element, with customizable positioning and animation support. |

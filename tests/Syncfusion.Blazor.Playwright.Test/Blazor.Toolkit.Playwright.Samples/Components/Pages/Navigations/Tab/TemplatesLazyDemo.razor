@@ -1,0 +1,46 @@
+<div class="demo" data-testid="tab-templates-demo">
+    <SfTab TItem="DashboardPanel.DashboardSection"
+           Items="Sections"
+           AriaLabel="Project dashboard"
+           ItemKey="@(s => s.Id)"
+           HeaderSelector="@(s => s.Title)"
+           LoadOnDemand="true"
+           KeepAlive="true"
+           EnableSwipe="true"
+           @bind-SelectedIndex="_selected">
+        <HeaderTemplate Context="section">
+            <span class="header">
+                @* Decorative: the accessible name stays the section title. *@
+                <span class="emoji" aria-hidden="true">@Emoji[section.Id]</span>
+                <span>@section.Title</span>
+                @if (section.Alerts > 0)
+                {
+                    <span class="count">@section.Alerts<span class="visually-hidden"> alerts</span></span>
+                }
+            </span>
+        </HeaderTemplate>
+        <ContentTemplate Context="section">
+            <DashboardPanel Section="section" />
+        </ContentTemplate>
+    </SfTab>
+</div>
+
+@code {
+    private static readonly DashboardPanel.DashboardSection[] Sections =
+    [
+        new("summary", "Summary", 0, [("Open Issues", "38"), ("Completed Tasks", "21"), ("Sprint Progress", "64%")]),
+        new("issues", "Issues", 3, []),
+        new("releases", "Releases", 0, []),
+        new("team", "Team", 3, []),
+    ];
+
+    private static readonly Dictionary<string, string> Emoji = new()
+    {
+        ["summary"] = "📊",
+        ["issues"] = "🪲",
+        ["releases"] = "🚀",
+        ["team"] = "👥",
+    };
+
+    private int _selected;
+}

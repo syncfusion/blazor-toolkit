@@ -1,0 +1,44 @@
+.tab-dashboard-fixture {
+    display: grid;
+    gap: 24px;
+    min-inline-size: 0;
+}
+
+.code-preview-wrapper {
+    min-inline-size: 0;
+    border: 1px solid var(--preview-border-light, var(--color-sf-border-light));
+    border-radius: 10px;
+    background: var(--panel-bg, var(--color-sf-content-bg-color));
+}
+
+.preview-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-inline-size: 0;
+    padding: 20px;
+    overflow: auto;
+}
+
+.preview-host {
+    position: relative;
+    display: inline-block;
+    inline-size: 100%;
+    min-inline-size: 80px;
+    min-block-size: 80px;
+}
+
+.playground-note {
+    padding: 12px;
+    border-inline-start: 3px solid var(--color-sf-primary);
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+@media (forced-colors: active) {
+    .playground-note {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+}

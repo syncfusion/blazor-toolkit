@@ -99,16 +99,42 @@
 				aria-haspopup="menu"
 				aria-expanded="false"
 				aria-controls="@($"{_resolvedId}-overflow-menu")"
-				hidden>
+				hidden
+				@ref="_overflowToggle">
 			<span class="e-toolkit-icons e-more-horizontal-1 e-appbar-overflow-icon" aria-hidden="true"></span>
 		</button>
-		<div class="e-appbar-overflow-layer" data-appbar-overflow-layer>
-			<div id="@($"{_resolvedId}-overflow-menu")"
-				 class="e-appbar-overflow-menu"
-				 data-appbar-overflow-menu
-				 role="menu"
-				 aria-label="@_overflowMenuLabel"
-				 hidden></div>
-		</div>
+		@if (!_overflowHosted)
+		{
+			@* Static SSR and the first (prerender-matching) render: appbar.js owns the whole menu, as before. *@
+			<div class="e-appbar-overflow-layer" data-appbar-overflow-layer>
+				<div id="@($"{_resolvedId}-overflow-menu")"
+					 class="e-appbar-overflow-menu"
+					 data-appbar-overflow-menu
+					 role="menu"
+					 aria-label="@_overflowMenuLabel"
+					 hidden></div>
+			</div>
+		}
+		else
+		{
+			@* Interactive (after the first render): the shared SfPopup owns the surface, its placement and outside presses. appbar.js only
+			   fills the children of the stable menu element and moves focus inside it. *@
+			<SfPopup @ref="_overflowPopup"
+					 Visible="@_overflowOpen"
+					 VisibleChanged="@_overflowPopupVisibleChanged"
+					 Anchor="@PopupAnchor.FromElement(_overflowToggle)"
+					 Placement="@OverflowPlacement"
+					 Collision="PopupCollision.FlipFit"
+					 DismissOnOutsideClick="true"
+					 ContentMode="PopupContentMode.KeepMounted"
+					 CssClass="e-appbar-overflow-popup"
+					 Opened="@_overflowPopupOpened">
+				<div id="@($"{_resolvedId}-overflow-menu")"
+					 class="e-appbar-overflow-menu"
+					 data-appbar-overflow-menu
+					 role="menu"
+					 aria-label="@_overflowMenuLabel"></div>
+			</SfPopup>
+		}
 			}
 }

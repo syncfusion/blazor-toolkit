@@ -103,7 +103,7 @@ namespace Syncfusion.Blazor.Toolkit
                 Settings.ShowOverflowButton &&
                 IsStaticServerRendering())
             {
-                _ = css.Append(Space).Append("e-toolbar-ssr-popup-overflow");
+                _ = css.Append(Space).Append("e-toolbar-ssr-popup-overflow e-toolbar-ssr-flow-overflow");
             }
             if (_rtl)
             {

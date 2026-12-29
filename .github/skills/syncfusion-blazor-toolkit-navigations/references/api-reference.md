@@ -1,7 +1,7 @@
 # Navigation API Reference
 
 This reference summarizes the public component surface for `SfToolbar` and
-`SfSidebar`, including common defaults and interactions.
+`SfSidebar` and `SfTab`, including common defaults and interactions.
 
 ## SfToolbar
 
@@ -158,3 +158,74 @@ active backdrop is exposed as a modal dialog, manages focus containment and
 restoration, and marks target content inert. The external toggle is
 application-owned and should reference the panel through `aria-controls` and
 expose its state through `aria-expanded`.
+
+## SfTab<TItem>
+
+### Root parameters
+
+| Parameter | Type | Default |
+|---|---|---|
+| `ChildContent` | `RenderFragment?` | `null` |
+| `Items` | `IEnumerable<TItem>?` | `null` |
+| `SelectedIndex`, `SelectedIndexChanged` | `int`, `EventCallback<int>` | `0`, — |
+| `SelectedItem`, `SelectedItemChanged` | `TItem?`, `EventCallback<TItem?>` | `null`, — |
+| `ItemKey` | `Func<TItem, string>?` | `null` |
+| `HeaderField`, `HeaderSelector` | `string?`, `Func<TItem, string>?` | `null`, `null` |
+| `ContentField`, `ContentSelector` | `string?`, `Func<TItem, RenderFragment>?` | `null`, `null` |
+| `DisabledField`, `DisabledSelector` | `string?`, `Func<TItem, bool>?` | `null`, `null` |
+| `VisibleField`, `VisibleSelector` | `string?`, `Func<TItem, bool>?` | `null`, `null` |
+| `ClosableField`, `ClosableSelector` | `string?`, `Func<TItem, bool>?` | `null`, `null` |
+| `PinnedField`, `PinnedSelector` | `string?`, `Func<TItem, bool>?` | `null`, `null` |
+| `HeaderTemplate`, `ContentTemplate` | `RenderFragment<TItem>?` | `null` |
+| `CssClass`, `Id` | `string?` | `null` |
+| `AriaLabel`, `AriaLabelledBy` | `string?` | `null` |
+| `Disabled` | `bool` | `false` |
+| `Width`, `Height` | `string?` | `null` |
+| `AllowClose`, `AllowPin`, `AllowReorder` | `bool` | `false` |
+| `OverflowMode` | `TabOverflowMode` | `Auto` |
+| `Orientation` | `TabOrientation` | `Top` |
+| `LoadOnDemand` | `bool` | `true` |
+| `KeepAlive` | `bool` | `false` |
+| `EnableSwipe` | `bool` | `true` |
+| `StatePersistence` | `TabStatePersistence` | `None` |
+| `PersistenceKey` | `string?` | `null` |
+| `UrlBinding` | `TabUrlBindingMode` | `None` |
+| `UrlParameterName` | `string?` | `null` |
+| `UrlUpdateMode` | `TabUrlUpdateMode` | `Replace` |
+| `HeaderStyle` | `TabHeaderStyle` | `Default` |
+| `AdditionalAttributes` | `Dictionary<string, object>?` | `null` |
+
+Use exactly one of `AriaLabel` or `AriaLabelledBy`. Use either `ChildContent`
+with `SfTabItem` children or `Items`, never both. Stable identity is required
+for URL binding, persistence, pinning, or reordering.
+
+### SfTabItem parameters
+
+| Parameter | Type | Default |
+|---|---|---|
+| `Id`, `Header`, `CssClass` | `string?` | `null` |
+| `ChildContent`, `HeaderTemplate`, `ContentTemplate` | `RenderFragment?` | `null` |
+| `Disabled`, `Visible`, `Pinned` | `bool` | `false`, `true`, `false` |
+| `Closable` | `bool` | `true` |
+
+### Events
+
+`Selecting` and `Selected` handle selection. `Closing` and `Closed` handle close
+actions. `PinChanging` and `PinnedChanged` handle pin state. `Reordering` and
+`Reordered` handle reorder operations. `PersistenceFailed` reports browser
+storage read/write failures.
+
+### Methods
+
+`SelectAsync(int)`, `FocusAsync()`, `CloseAsync(int)`,
+`CloseItemAsync(TItem)`, `ReopenAsync(string)`, `PinAsync(string, bool)`,
+`ReorderAsync(string, int)`, and `ScrollToAsync(string)`.
+
+### Enums
+
+- `TabOverflowMode`: `Auto`, `Scroll`, `Popup`. The Popup "More tabs" menu is hosted in `SfPopup`.
+- `TabOrientation`: `Top`, `Bottom`, `Left`, `Right`.
+- `TabStatePersistence`: `None`, `Session`, `Local`.
+- `TabUrlBindingMode`: `None`, `Hash`, `Query`.
+- `TabUrlUpdateMode`: `Replace`, `Push`.
+- `TabHeaderStyle`: `Default`, `Fill`, `Background`.

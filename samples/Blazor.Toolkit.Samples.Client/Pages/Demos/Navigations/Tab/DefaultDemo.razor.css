@@ -1,0 +1,100 @@
+.demo {
+    display: grid;
+    gap: 12px;
+}
+
+.selected-index {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-sf-primary-dark);
+}
+
+.selected-index output {
+    min-inline-size: 2ch;
+    padding: 2px 8px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 6px;
+    background: var(--color-sf-primary-lighter);
+    color: var(--color-sf-primary-dark);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel {
+    display: grid;
+    gap: 12px;
+    padding: 16px 4px;
+}
+
+.panel h2 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.panel p {
+    margin: 0;
+}
+
+.highlights {
+    margin: 0;
+    padding-inline-start: 20px;
+    display: grid;
+    gap: 4px;
+}
+
+.price {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.price span {
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 0;
+}
+
+.specs dt {
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.specs dd {
+    margin: 0;
+}
+
+.review {
+    border: 1px solid var(--color-sf-border);
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+}
+
+.review header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.review p {
+    margin: 0;
+}
+
+@media (forced-colors: active) {
+    .selected-index {
+        color: CanvasText;
+    }
+
+    .selected-index output {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+}

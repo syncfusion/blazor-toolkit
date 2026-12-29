@@ -1,0 +1,253 @@
+<div class="tab-playground-demo playground-demo" data-testid="tab-playground-demo">
+    <SfSidebar Id="tab-playground-properties"
+               @bind-IsOpen="_propertiesOpen"
+               Mode="SidebarMode.Shrink"
+               Position="SidebarPosition.End"
+               Responsive="true"
+               Fixed="false"
+               Width="min(360px, 50vw)"
+               AriaLabel="Tab properties">
+        <HeaderTemplate>
+            <h6 class="playground-properties-title">Tab properties</h6>
+        </HeaderTemplate>
+        <ChildContent>
+            <div class="playground-properties">
+                <fieldset class="playground-action-group">
+                    <legend id="tab-selected-index">Selected Index</legend>
+                    <div class="playground-action-row" role="group" aria-label="Selected tab index">
+                        <SfButton CssClass="@IndexButtonClass(0)" aria-pressed="@(_selectedIndex == 0 ? "true" : "false")" Disabled="@(!IndexAvailable(0))" OnClick="@(() => SelectIndex(0))">Index 0</SfButton>
+                        <SfButton CssClass="@IndexButtonClass(1)" aria-pressed="@(_selectedIndex == 1 ? "true" : "false")" Disabled="@(!IndexAvailable(1))" OnClick="@(() => SelectIndex(1))">Index 1</SfButton>
+                        <SfButton CssClass="@IndexButtonClass(2)" aria-pressed="@(_selectedIndex == 2 ? "true" : "false")" Disabled="@(!IndexAvailable(2))" OnClick="@(() => SelectIndex(2))">Index 2</SfButton>
+                    </div>
+                </fieldset>
+
+                <div class="playground-property-toggle">
+                    <label for="tab-playground-second">Show Second Tab</label>
+                    <SfSwitch TChecked="bool"
+                              id="tab-playground-second"
+                              AriaLabel="Show Second Tab"
+                              Checked="_showSecondTab"
+                              CheckedChanged="OnShowSecondTabChanged" />
+                </div>
+
+                <fieldset class="playground-action-group">
+                    <legend id="tab-header-display">Header Display Mode</legend>
+                    <div class="playground-action-row" role="group" aria-label="Header display mode">
+                        <SfButton CssClass="@HeaderButtonClass(HeaderMode.IconOnly)" aria-pressed="@(_headerMode == HeaderMode.IconOnly ? "true" : "false")" OnClick="@(() => SetHeaderMode(HeaderMode.IconOnly))">Icon Only</SfButton>
+                        <SfButton CssClass="@HeaderButtonClass(HeaderMode.TextOnly)" aria-pressed="@(_headerMode == HeaderMode.TextOnly ? "true" : "false")" OnClick="@(() => SetHeaderMode(HeaderMode.TextOnly))">Text Only</SfButton>
+                        <SfButton CssClass="@HeaderButtonClass(HeaderMode.IconAndText)" aria-pressed="@(_headerMode == HeaderMode.IconAndText ? "true" : "false")" OnClick="@(() => SetHeaderMode(HeaderMode.IconAndText))">Icon + Text</SfButton>
+                    </div>
+                </fieldset>
+
+                <fieldset class="playground-action-group">
+                    <legend id="tab-header-style">Header Style</legend>
+                    <div class="playground-action-row" role="group" aria-label="Tab header style">
+                        @foreach (TabHeaderStyle style in Enum.GetValues<TabHeaderStyle>())
+                        {
+                            <SfButton CssClass="@HeaderStyleButtonClass(style)" aria-pressed="@(_headerStyle == style ? "true" : "false")" OnClick="@(() => SetHeaderStyle(style))">@style</SfButton>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset class="playground-action-group">
+                    <legend id="tab-overflow-mode">Overflow Mode</legend>
+                    <div class="playground-action-row" role="group" aria-label="Tab overflow mode">
+                        @foreach (TabOverflowMode mode in Enum.GetValues<TabOverflowMode>())
+                        {
+                            <SfButton CssClass="@OverflowButtonClass(mode)" aria-pressed="@(_overflowMode == mode ? "true" : "false")" OnClick="@(() => SetOverflowMode(mode))">@mode</SfButton>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset class="playground-action-group">
+                    <legend id="tab-orientation">Orientation</legend>
+                    <div class="playground-action-row" role="group" aria-label="Tab orientation">
+                        @foreach (TabOrientation orientation in Enum.GetValues<TabOrientation>())
+                        {
+                            <SfButton CssClass="@OrientationButtonClass(orientation)" aria-pressed="@(_orientation == orientation ? "true" : "false")" OnClick="@(() => SetOrientation(orientation))">@orientation</SfButton>
+                        }
+                    </div>
+                </fieldset>
+
+                <div class="playground-property-toggle">
+                    <label for="tab-playground-swipe">Enable Swipe</label>
+                    <SfSwitch id="tab-playground-swipe"
+                              AriaLabel="Enable Swipe"
+                              @bind-Checked="_enableSwipe" />
+                </div>
+            </div>
+        </ChildContent>
+        <TargetContent>
+            <div class="playground-preview-pane">
+                <div class="playground-toolbar">
+                    <h6 class="playground-toolbar-title">Tab API playground</h6>
+                    <SfButton CssClass="e-flat playground-settings-button"
+                              IconCss="sb-icons e-settings"
+                              aria-label="@(_propertiesOpen ? "Hide Tab properties" : "Show Tab properties")"
+                              aria-controls="tab-playground-properties"
+                              aria-expanded="@(_propertiesOpen ? "true" : "false")"
+                              OnClick="TogglePropertiesPane" />
+                </div>
+
+                <div class="@(_orientation is TabOrientation.Left or TabOrientation.Right ? "playground-preview playground-preview-vertical" : "playground-preview")">
+                    <SfTab TItem="PlaygroundTab"
+                           Items="_tabs"
+                           AriaLabel="Tab playground preview"
+                           ItemKey="@(tab => tab.Id)"
+                           HeaderSelector="@(tab => tab.Title)"
+                           VisibleSelector="@(tab => tab.Id != "features" || _showSecondTab)"
+                           @bind-SelectedIndex="_selectedIndex"
+                           HeaderStyle="_headerStyle"
+                           OverflowMode="_overflowMode"
+                           Orientation="_orientation"
+                           EnableSwipe="_enableSwipe"
+                           HeaderTemplate="@HeaderTemplate">
+                        <ContentTemplate Context="tab">
+                            @if (tab.Id == "overview")
+                            {
+                                <section class="tab-preview-panel">
+                                    <h3>Overview</h3>
+                                    <p>The Tab Playground demonstrates selection, visibility, and header display settings with the existing SfTab APIs.</p>
+                                </section>
+                            }
+                            else if (tab.Id == "features")
+                            {
+                                <section class="tab-preview-panel">
+                                    <h3>Features</h3>
+                                    <ul>
+                                        <li>Stable tab identities</li>
+                                        <li>Keyboard and mouse selection</li>
+                                        <li>Lazy-safe, responsive content</li>
+                                    </ul>
+                                </section>
+                            }
+                            else
+                            {
+                                <section class="tab-preview-panel tab-gallery">
+                                    <img src="images/appbar/prominent-dashboard.svg"
+                                         alt="A sample dashboard layout shown in the gallery" />
+                                    <p>A lightweight local gallery asset demonstrates responsive image content.</p>
+                                </section>
+                            }
+                        </ContentTemplate>
+                    </SfTab>
+                </div>
+            </div>
+        </TargetContent>
+    </SfSidebar>
+</div>
+
+@code {
+    private sealed record PlaygroundTab(string Id, string Title, string IconCss);
+
+    private readonly PlaygroundTab[] _tabs =
+    [
+        new("overview", "Overview", "sb-icons e-chart-2d-clustered-column"),
+        new("features", "Features", "sb-icons e-star-filled"),
+        new("gallery", "Gallery", "sb-icons e-image"),
+        new("activity", "Activity", "sb-icons e-clock"),
+        new("schedule", "Schedule", "sb-icons e-calendar"),
+        new("team", "Team", "sb-icons e-users"),
+        new("reports", "Reports", "sb-icons e-chart-2d-clustered-column"),
+        new("settings", "Settings", "sb-icons e-settings"),
+        new("integrations", "Integrations", "sb-icons e-link"),
+        new("approvals", "Approvals", "sb-icons e-check"),
+        new("history", "History", "sb-icons e-clock"),
+        new("documents", "Documents", "sb-icons e-file")
+    ];
+
+    private bool _propertiesOpen = true;
+    private bool _showSecondTab = true;
+    private bool _enableSwipe = true;
+    private int _selectedIndex;
+    private HeaderMode _headerMode = HeaderMode.IconAndText;
+    private TabHeaderStyle _headerStyle = TabHeaderStyle.Default;
+    private TabOverflowMode _overflowMode = TabOverflowMode.Auto;
+    private TabOrientation _orientation = TabOrientation.Top;
+
+    private void TogglePropertiesPane() => _propertiesOpen = !_propertiesOpen;
+
+    private void SelectIndex(int index)
+    {
+        if (IndexAvailable(index))
+        {
+            _selectedIndex = index;
+        }
+    }
+
+    private void SetHeaderMode(HeaderMode mode) => _headerMode = mode;
+
+    private void SetHeaderStyle(TabHeaderStyle style) => _headerStyle = style;
+
+    private void SetOverflowMode(TabOverflowMode mode) => _overflowMode = mode;
+
+    // Only the orientation changes: SfTab keeps the bound selected tab across the switch.
+    private void SetOrientation(TabOrientation orientation) => _orientation = orientation;
+
+    private Task OnShowSecondTabChanged(bool showSecondTab)
+    {
+        if (_showSecondTab == showSecondTab)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (showSecondTab && _selectedIndex >= 1)
+        {
+            _selectedIndex++;
+        }
+        else if (!showSecondTab && _selectedIndex >= 1)
+        {
+            _selectedIndex--;
+        }
+
+        _showSecondTab = showSecondTab;
+        return Task.CompletedTask;
+    }
+
+    private bool IndexAvailable(int index)
+    {
+        if (!_showSecondTab)
+        {
+            return index >= 0 && index < 2;
+        }
+
+        return index >= 0 && index < 3;
+    }
+
+    private string IndexButtonClass(int index) =>
+        _selectedIndex == index ? "e-primary" : string.Empty;
+
+    private string HeaderButtonClass(HeaderMode mode) =>
+        _headerMode == mode ? "e-primary" : string.Empty;
+
+    private string HeaderStyleButtonClass(TabHeaderStyle style) =>
+        _headerStyle == style ? "e-primary" : string.Empty;
+
+    private string OverflowButtonClass(TabOverflowMode mode) =>
+        _overflowMode == mode ? "e-primary" : string.Empty;
+
+    private string OrientationButtonClass(TabOrientation orientation) =>
+        _orientation == orientation ? "e-primary" : string.Empty;
+
+    private enum HeaderMode
+    {
+        IconOnly,
+        TextOnly,
+        IconAndText,
+    }
+
+    private RenderFragment<PlaygroundTab> HeaderTemplate => tab => @<span class="tab-playground-header">
+        @if (_headerMode != HeaderMode.TextOnly)
+        {
+            <span class="@tab.IconCss" aria-hidden="true"></span>
+        }
+        @if (_headerMode != HeaderMode.IconOnly)
+        {
+            <span>@tab.Title</span>
+        }
+        @if (_headerMode == HeaderMode.IconOnly)
+        {
+            <span class="visually-hidden">@tab.Title</span>
+        }
+    </span>;
+}

@@ -1,0 +1,19 @@
+@page "/appbar/overflow-menu-static"
+@attribute [ExcludeFromInteractiveRouting]
+@layout MainLayout
+
+@* Static SSR fixture for FEAT-0003 R5.2: without interactivity appbar.js runs the whole overflow menu, with no SfPopup. *@
+<SfAppBar Id="overflow-bar" Title="Overflow" aria-label="Overflow bar">
+    <LeadingContent>
+        <SfButton CssClass="e-inherit" Content="Menu" />
+    </LeadingContent>
+    <ChildContent>
+        <SfButton CssClass="e-inherit" Content="Home" />
+        <SfButton CssClass="e-inherit" Content="Documents" />
+        <SfButton CssClass="e-inherit" Content="Samples" />
+        <AppBarSpacer />
+        <SfButton CssClass="e-inherit" Content="Archive" Disabled="true" />
+        <SfButton CssClass="e-inherit" Content="Settings" />
+        <SfButton CssClass="e-inherit" Content="Account" />
+    </ChildContent>
+</SfAppBar>

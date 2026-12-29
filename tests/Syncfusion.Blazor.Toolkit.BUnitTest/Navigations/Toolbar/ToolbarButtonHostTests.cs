@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "U-TB-057 SfButton passes role, tabindex and data-testid through HtmlAttributes")]
         public void SfButton_CarriesRoleTabIndexAndTestId()
         {
-            IRenderedComponent<SfButton> cut = RenderComponent<SfButton>(p => p
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p
                 .Add(b => b.Content, "Cut")
                 .AddUnmatched("role", "menuitem")
                 .AddUnmatched("tabindex", "-1")
@@ -30,24 +30,49 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [InlineData("false")]
         public void SfButton_RendersSuppliedAriaPressedWhenNotToggle(string value)
         {
-            IRenderedComponent<SfButton> cut = RenderComponent<SfButton>(p => p
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p
                 .Add(b => b.Content, "Bold")
                 .AddUnmatched("aria-pressed", value));
 
             Assert.Equal(value, cut.Find("button").GetAttribute("aria-pressed"));
         }
 
+        [Theory(DisplayName = "U-TB-057 SfButton normalizes host aria-pressed values")]
+        [InlineData(true, "true")]
+        [InlineData(false, "false")]
+        [InlineData("True", "true")]
+        [InlineData("False", "false")]
+        [InlineData("mixed", "mixed")]
+        public void SfButton_NormalizesHostAriaPressedValues(object value, string expected)
+        {
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p
+                .Add(b => b.Content, "Bold")
+                .AddUnmatched("aria-pressed", value));
+
+            Assert.Equal(expected, cut.Find("button").GetAttribute("aria-pressed"));
+        }
+
         [Fact(DisplayName = "U-TB-057 SfButton without aria-pressed renders none")]
         public void SfButton_NoAriaPressedByDefault()
         {
-            IRenderedComponent<SfButton> cut = RenderComponent<SfButton>(p => p.Add(b => b.Content, "Plain"));
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p.Add(b => b.Content, "Plain"));
+            Assert.False(cut.Find("button").HasAttribute("aria-pressed"));
+        }
+
+        [Fact(DisplayName = "U-TB-057 SfButton omits null host aria-pressed")]
+        public void SfButton_OmitsNullHostAriaPressed()
+        {
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p
+                .Add(b => b.Content, "Bold")
+                .AddUnmatched("aria-pressed", null!));
+
             Assert.False(cut.Find("button").HasAttribute("aria-pressed"));
         }
 
         [Fact(DisplayName = "U-TB-057 SfButton toggle keeps its own aria-pressed state")]
         public void SfButton_ToggleKeepsOwnState()
         {
-            IRenderedComponent<SfButton> cut = RenderComponent<SfButton>(p => p
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p
                 .Add(b => b.Content, "Bold")
                 .Add(b => b.IsToggle, true)
                 .AddUnmatched("aria-pressed", "true"));
@@ -60,7 +85,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "U-TB-061 SfButton moves focus to its button element")]
         public async Task SfButton_FocusElementAsync_FocusesButton()
         {
-            IRenderedComponent<SfButton> cut = RenderComponent<SfButton>(p => p.Add(b => b.Content, "Focus me"));
+            IRenderedComponent<SfButton> cut = Render<SfButton>(p => p.Add(b => b.Content, "Focus me"));
 
             await cut.InvokeAsync(() => cut.Instance.FocusElementAsync().AsTask());
 

@@ -1,0 +1,4 @@
+/*
+ * SfTabItem renders no markup of its own; SfTab renders its header and panel and owns all
+ * Tab styles (SfTab.razor.css). This companion file exists so every Tab .razor has isolated CSS.
+ */

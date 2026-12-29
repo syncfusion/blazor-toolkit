@@ -122,9 +122,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             Assert.Equal("true", cut.Find("[data-testid='toolbar-toggle']").GetAttribute("aria-pressed"));
         }
 
-        private IRenderedFragment Render(RenderFragment fragment)
+        private new IRenderedComponent<PassThrough> Render(RenderFragment fragment)
         {
-            return RenderComponent<PassThrough>(p => p.Add(c => c.ChildContent, fragment));
+            return Render<PassThrough>(p => p.Add(c => c.ChildContent, fragment));
         }
 
         private sealed class PassThrough : ComponentBase

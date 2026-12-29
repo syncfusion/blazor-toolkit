@@ -1,0 +1,126 @@
+@page "/navigations/tab"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Navigations.Tab
+
+<PageTitle>Blazor Tab Demo | Syncfusion Toolkit</PageTitle>
+
+<Description>
+    <Header>
+        <h1 id="blazor-toolkit-tab-component">Blazor Toolkit Tab Component</h1>
+    </Header>
+    <Content>
+        Use <code>SfTab</code> with <code>SfTabItem</code> children to split related content into panels. Arrow keys move focus between tabs, and Enter or Space selects the focused tab. <code>@@bind-SelectedIndex</code> keeps the selection in your model. Every demo works with a keyboard and a screen reader, and follows the light, dark and Windows High Contrast themes.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DefaultDemo)" SourceFile="/Pages/Demos/Navigations/Tab/DefaultDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="disabled">Disabled Tabs</h2>
+    </Header>
+    <Content>
+        Use <code>DisabledSelector</code> (or <code>Disabled</code> on an <code>SfTabItem</code>) to disable a tab. A disabled tab is announced as unavailable, cannot be selected by click, touch or keyboard, and arrow keys skip it. Use the checkboxes to enable or disable sections while the page runs.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DisabledDemo)" SourceFile="/Pages/Demos/Navigations/Tab/DisabledDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="closable">Closable Tabs</h2>
+    </Header>
+    <Content>
+        <code>AllowClose</code> adds a close button to each closable tab, and Delete closes the focused tab. Add a worksheet with the + button, or close a sheet with its close button; the last remaining worksheet stays open.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(ClosableDemo)" SourceFile="/Pages/Demos/Navigations/Tab/ClosableDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="pin-reorder">Pin and Reorder</h2>
+    </Header>
+    <Content>
+        <code>AllowPin</code> adds a pin button, and pinned tabs stay in front of unpinned tabs. <code>AllowReorder</code> lets users drag tabs or press Alt+Shift+Arrow; Shift+F10 opens the tab's actions menu. The tab never changes your collection, so apply <code>Reordered</code> to your model. <code>KeepAlive</code> keeps the notes you typed when you switch files.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(PinReorderDemo)" SourceFile="/Pages/Demos/Navigations/Tab/PinReorderDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="overflow">Overflow Modes</h2>
+    </Header>
+    <Content>
+        <code>OverflowMode</code> decides what happens when tabs do not fit. <code>Scroll</code> scrolls the strip, <code>Popup</code> moves hidden tabs to a "More tabs" menu, and <code>Auto</code>, the default, scrolls while the strip is at least 256 CSS pixels wide and uses the menu below that.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(OverflowDemo)" SourceFile="/Pages/Demos/Navigations/Tab/OverflowDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="templates">Templates, Lazy Loading and Swipe</h2>
+    </Header>
+    <Content>
+        <code>HeaderTemplate</code> renders custom headers, here with an icon and an alert count. Lazy loading creates each tab's content on first selection, while KeepAlive preserves it when switching tabs. <code>EnableSwipe</code> moves between tabs after a deliberate horizontal swipe on the panel.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(TemplatesLazyDemo)" SourceFile="/Pages/Demos/Navigations/Tab/TemplatesLazyDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="orientation">Orientation</h2>
+    </Header>
+    <Content>
+        <code>Orientation</code> places the tab headers at the <code>Top</code> (default), <code>Bottom</code>, <code>Left</code> or <code>Right</code> of the panels. Top and Bottom use Left and Right arrow keys; Left and Right make a vertical tab list that uses Up and Down. Limit the width or height to see tabs that do not fit move into the "More tabs" menu, which opens toward the panels. The selected tab is kept when the orientation changes.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(OrientationDemo)" SourceFile="/Pages/Demos/Navigations/Tab/OrientationDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="styles">Styles</h2>
+    </Header>
+    <Content>
+        <code>HeaderStyle</code> switches between the Default, Fill and Background looks. Colours come from the <code>--e-tab-*</code> tokens, so an inline style on the tab changes the accent colour in light and dark themes. Windows High Contrast uses system colours instead.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(StylesDemo)" SourceFile="/Pages/Demos/Navigations/Tab/StylesDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="playground">Tab Playground</h2>
+    </Header>
+    <Content>
+        Explore tab selection, visibility, and header display modes through a synchronized property panel and live preview. Swipe gestures remain horizontal with Left or Right orientations.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(PlaygroundDemo)" SourceFile="/Pages/Demos/Navigations/Tab/PlaygroundDemo.razor" IsFullWidth="true" />
+
+<div class="playground-note">
+    <NoteSection>
+        <Content>Swipe gestures are horizontal, including with Left and Right orientations.</Content>
+    </NoteSection>
+</div>
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList = new RightToc.TocItem[]
+    {
+        new("disabled", "Disabled Tabs"),
+        new("closable", "Closable Tabs"),
+        new("pin-reorder", "Pin and Reorder"),
+        new("overflow", "Overflow Modes"),
+        new("templates", "Templates, Lazy Loading and Swipe"),
+        new("orientation", "Orientation"),
+        new("styles", "Styles"),
+        new("playground", "Tab Playground"),
+    };
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}

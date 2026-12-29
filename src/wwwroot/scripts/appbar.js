@@ -87,7 +87,10 @@ function syncOverflowMenu(state, candidates) {
     if (state.open) {
         const replacement = [...state.menu.querySelectorAll("[role=\"menuitem\"]")]
             .find(item => item._appbarOriginalButton === focusedProxy);
-        const next = replacement || findEnabledMenuItem(state.menu);
+        const enabledItems = getEnabledMenuItems(state.menu);
+        const next = replacement
+            || (state.focusLast ? enabledItems[enabledItems.length - 1] || null : findEnabledMenuItem(state.menu));
+        setHostedMenuTabStop(state, next);
         next?.focus();
     }
 }
@@ -98,6 +101,15 @@ function findEnabledMenuItem(menu) {
 
 function getEnabledMenuItems(menu) {
     return [...menu.querySelectorAll("[role=\"menuitem\"]")].filter(item => !item.disabled);
+}
+
+function setHostedMenuTabStop(state, target) {
+    if (!state.host) {
+        return;
+    }
+
+    getEnabledMenuItems(state.menu).forEach(item => item.setAttribute("tabindex", "-1"));
+    target?.setAttribute("tabindex", "0");
 }
 
 function positionOverflowMenu(state) {
@@ -131,6 +143,16 @@ function openOverflowMenu(state, focusLast = false) {
         return;
     }
 
+    if (state.host) {
+        // Interactive render: SfPopup shows and places the menu; focus moves in once it reports Opened.
+        state.open = true;
+        state.focusLast = focusLast;
+        state.toggle.setAttribute("aria-expanded", "true");
+        setHostedMenuTabStop(state, focusLast ? items[items.length - 1] : items[0]);
+        state.host.invokeMethodAsync("SetOverflowOpen", true);
+        return;
+    }
+
     if (!state.menu.isConnected || state.menu.parentElement?.classList.contains("e-appbar-overflow-layer") !== true) {
         document.body.appendChild(state.menu);
     } else if (state.menu.parentElement) {
@@ -144,17 +166,29 @@ function openOverflowMenu(state, focusLast = false) {
     (focusLast ? items[items.length - 1] : items[0]).focus();
 }
 
-function closeOverflowMenu(state, returnFocus = false) {
+function closeOverflowMenu(state, returnFocus = false, notifyHost = true) {
     if (!state.open) {
+        return;
+    }
+
+    if (state.host) {
+        state.open = false;
+        state.toggle.setAttribute("aria-expanded", "false");
+        state.activeOriginalButton = null;
+        if (returnFocus && state.toggle.isConnected && !state.toggle.hidden) {
+            state.toggle.focus();
+        }
+        if (notifyHost) {
+            state.host.invokeMethodAsync("SetOverflowOpen", false);
+        }
         return;
     }
 
     document.removeEventListener("scroll", state.onDocumentScroll, true);
     state.open = false;
     state.menu.hidden = true;
-    const layer = state.root.querySelector(".e-appbar-overflow-layer");
-    if (layer && state.menu.parentElement === document.body) {
-        layer.appendChild(state.menu);
+    if (state.menuHome && state.menu.parentElement === document.body) {
+        state.menuHome.appendChild(state.menu);
     }
     state.menu.style.position = "";
     state.menu.style.left = "";
@@ -201,6 +235,7 @@ function onOverflowMenuKeyDown(state, event) {
     }
 
     event.preventDefault();
+    setHostedMenuTabStop(state, items[nextIndex]);
     items[nextIndex].focus();
 }
 
@@ -381,18 +416,35 @@ function measureOverflow(state) {
         state.menu.replaceChildren();
     } else {
         syncOverflowMenu(state, candidates);
-        if (state.open) {
+        if (state.open && state.host) {
+            state.host.invokeMethodAsync("UpdateOverflowPosition");
+        } else if (state.open) {
             positionOverflowMenu(state);
         }
     }
 }
 
-function initializeOverflow(root, options) {
+// host is the .NET callback object in an interactive render, where SfPopup hosts the menu. Static SSR has none.
+async function initializeOverflow(root, options, host) {
     if (!root) {
         return;
     }
 
-    const existing = overflowStates.get(root);
+    let existing = overflowStates.get(root);
+    let adoptOpen = false;
+    let adoptFocusLast = false;
+    if (existing && host && !existing.host) {
+        // The page became interactive. Transfer any open intent before replacing the script-only menu state.
+        adoptOpen = existing.open;
+        adoptFocusLast = existing.focusLast;
+        const popupMenu = root.querySelector("[data-appbar-overflow-menu]");
+        const detachedMenu = existing.menu !== popupMenu ? existing.menu : null;
+        detachOverflow(root);
+        if (detachedMenu && !root.contains(detachedMenu)) {
+            detachedMenu.remove();
+        }
+        existing = null;
+    }
     if (existing) {
         // The module may already have initialized this bar on first paint; apply the localized options now.
         if (options?.fallbackLabel && existing.fallbackLabel !== options.fallbackLabel) {
@@ -408,12 +460,19 @@ function initializeOverflow(root, options) {
     if (!toggle || !menu || !content) {
         return;
     }
+    if (!host && menu.closest(".e-appbar-overflow-popup")) {
+        // The SfPopup-hosted menu belongs to the .NET-driven path; SfAppBar initializes it with its host.
+        return;
+    }
 
     const state = {
         root,
         toggle,
         menu,
-        open: false,
+        menuHome: menu.parentElement,
+        host: host || null,
+        focusLast: adoptFocusLast,
+        open: adoptOpen,
         frame: 0,
         activeOriginalButton: null,
         fallbackLabel: options?.fallbackLabel || null,
@@ -434,6 +493,10 @@ function initializeOverflow(root, options) {
         });
     };
     state.onDocumentPointerDown = event => {
+        // SfPopup reports outside presses in an interactive render.
+        if (state.host) {
+            return;
+        }
         if (!root.contains(event.target) && !menu.contains(event.target)) {
             closeOverflowMenu(state);
         }
@@ -441,6 +504,9 @@ function initializeOverflow(root, options) {
     state.onDocumentScroll = () => closeOverflowMenu(state);
     state.onFocusIn = event => {
         state.activeOriginalButton = event.target?._appbarOriginalButton || null;
+        if (state.host && event.target?.getAttribute("role") === "menuitem") {
+            setHostedMenuTabStop(state, event.target);
+        }
     };
     state.onResize = () => scheduleOverflowMeasure(state);
 
@@ -491,11 +557,41 @@ function initializeOverflow(root, options) {
     }
 
     overflowStates.set(root, state);
+    state.toggle.setAttribute("aria-expanded", state.open ? "true" : "false");
     measureOverflow(state);
+    if (state.open && state.host) {
+        await state.host.invokeMethodAsync("SetOverflowOpen", true);
+    }
+}
+
+// SfPopup reported that the menu is shown and positioned: focus the first item, or the last for ArrowUp.
+function focusOverflowMenu(root) {
+    const state = overflowStates.get(root);
+    if (!state?.open) {
+        return;
+    }
+
+    const items = getEnabledMenuItems(state.menu);
+    const target = state.focusLast ? items[items.length - 1] : items[0];
+    setHostedMenuTabStop(state, target);
+    target?.focus();
+    state.focusLast = false;
+}
+
+// SfPopup closed the menu after an outside press. Focus returns to the toggle only if it was in the menu.
+function closeOverflowFromHost(root) {
+    const state = overflowStates.get(root);
+    if (!state) {
+        return;
+    }
+
+    const active = document.activeElement;
+    const focusLost = !active || active === document.body || state.menu.contains(active);
+    closeOverflowMenu(state, focusLost, false);
 }
 
 function initializeAll() {
-    document.querySelectorAll("[data-appbar-overflow-root]").forEach(initializeOverflow);
+    document.querySelectorAll("[data-appbar-overflow-root]").forEach(root => initializeOverflow(root));
 }
 
 function detachOverflow(root) {
@@ -530,7 +626,11 @@ function detachOverflow(root) {
     state.toggle.style.removeProperty("inset-inline-end");
     state.toggle.style.removeProperty("visibility");
     state.toggle.setAttribute("aria-expanded", "false");
-    state.menu.hidden = true;
+    // A menu inside SfPopup is Blazor's: its popup root owns visibility. A non-host state can hold that menu when it
+    // was initialized after the interactive render swapped the layer for SfPopup.
+    if (!state.host && !state.menu.closest(".e-appbar-overflow-popup")) {
+        state.menu.hidden = true;
+    }
     state.menu.replaceChildren();
     overflowStates.delete(root);
 }
@@ -691,11 +791,11 @@ function attach(element, target, liftOnScroll, hideOnScroll, dotNetRef) {
             element.classList.toggle("e-appbar-lifted", lifted);
 
             if (state.hideOnScroll && height > 0 && !element.contains(document.activeElement)) {
-                if (top - state.shownAtTop >= height) {
-                    state.hidden = true;
-                } else if (top < state.lastTop || top === 0) {
+                if (top < state.lastTop || top === 0) {
                     state.hidden = false;
                     state.shownAtTop = top;
+                } else if (top - state.shownAtTop >= height) {
+                    state.hidden = true;
                 }
             }
 
@@ -898,4 +998,6 @@ export {
     initializeAll,
     initializeOverflow,
     detachOverflow,
+    focusOverflowMenu,
+    closeOverflowFromHost,
 };

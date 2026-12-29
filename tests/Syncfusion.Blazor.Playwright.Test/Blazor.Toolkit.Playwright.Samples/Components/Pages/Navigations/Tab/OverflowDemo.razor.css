@@ -1,0 +1,99 @@
+.demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-inline-size: 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.tab-demo-controls {
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.controls fieldset {
+    display: flex;
+    flex: 0 1 240px;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.controls fieldset select {
+    flex: 1 1 200px;
+    min-block-size: 44px;
+    padding: 4px 8px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 4px;
+    background: var(--color-sf-content-bg-color);
+    color: var(--color-sf-content-text-color);
+    font: inherit;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.frame {
+    max-inline-size: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+
+.report {
+    display: grid;
+    gap: 12px;
+    padding: 12px 0 4px;
+}
+
+.report h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.metric {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 6px;
+}
+
+.metric span {
+    font-size: 0.8125rem;
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.metric strong {
+    font-size: 1.125rem;
+}
+
+@media (forced-colors: active) {
+    .tab-demo-controls {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .controls fieldset {
+        border-color: CanvasText;
+    }
+}

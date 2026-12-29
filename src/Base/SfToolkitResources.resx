@@ -318,6 +318,33 @@
   <data name="Toolbar_ScrollEnd" xml:space="preserve">
     <value>Scroll to end</value>
   </data>
+  <data name="Tab_Close" xml:space="preserve">
+    <value>Close {0}</value>
+  </data>
+  <data name="Tab_Pin" xml:space="preserve">
+    <value>Pin {0}</value>
+  </data>
+  <data name="Tab_Unpin" xml:space="preserve">
+    <value>Unpin {0}</value>
+  </data>
+  <data name="Tab_Actions" xml:space="preserve">
+    <value>Tab actions for {0}</value>
+  </data>
+  <data name="Tab_MoveBackward" xml:space="preserve">
+    <value>Move backward</value>
+  </data>
+  <data name="Tab_MoveForward" xml:space="preserve">
+    <value>Move forward</value>
+  </data>
+  <data name="Tab_MoreTabs" xml:space="preserve">
+    <value>More tabs</value>
+  </data>
+  <data name="Tab_ScrollPrevious" xml:space="preserve">
+    <value>Scroll tabs backward</value>
+  </data>
+  <data name="Tab_ScrollNext" xml:space="preserve">
+    <value>Scroll tabs forward</value>
+  </data>
   <data name="AppBar_More" xml:space="preserve">
     <value>More actions</value>
   </data>

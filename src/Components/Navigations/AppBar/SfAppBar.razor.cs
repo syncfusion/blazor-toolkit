@@ -231,6 +231,33 @@ namespace Syncfusion.Blazor.Toolkit
         /// <exclude />
         private bool _scrollHidden;
 
+        /// <exclude />
+        private ElementReference _overflowToggle;
+
+        /// <exclude />
+        private SfPopup? _overflowPopup;
+
+        /// <exclude />
+        private bool _overflowOpen;
+
+        /// <summary>Set after the first interactive render, so static SSR and prerendered markup keep the script-only menu.</summary>
+        private bool _overflowHosted;
+
+        /// <summary>Set once a render that includes the SfPopup-hosted menu has completed.</summary>
+        private bool _overflowHostRendered;
+
+        /// <exclude />
+        private ElementReference? _overflowElement;
+
+        /// <exclude />
+        private DotNetObjectReference<AppBarOverflowInterop>? _overflowInteropRef;
+
+        /// <exclude />
+        private EventCallback<bool> _overflowPopupVisibleChanged;
+
+        /// <exclude />
+        private EventCallback<PopupOpenedEventArgs> _overflowPopupOpened;
+
         #endregion
 
         /// <exclude />
@@ -321,12 +348,20 @@ namespace Syncfusion.Blazor.Toolkit
                 }
 
                 await _module.InvokeVoidAsync("attachInteractions", _element).ConfigureAwait(false);
+                _interactionsElement = _element;
+            }
+
+            // The overflow script starts once the SfPopup-hosted menu is in the DOM, and again for a new host element.
+            if (_overflowHostRendered && (_overflowElement is not ElementReference initialized || initialized.Id != _element.Id))
+            {
                 Dictionary<string, string> overflowOptions = new()
                 {
                     ["fallbackLabel"] = _overflowItemFallbackLabel
                 };
-                await _module.InvokeVoidAsync("initializeOverflow", _element, overflowOptions).ConfigureAwait(false);
-                _interactionsElement = _element;
+                // In an interactive render the menu lives in SfPopup, so the script hands open and close to .NET.
+                _overflowInteropRef ??= DotNetObjectReference.Create(new AppBarOverflowInterop(this));
+                await _module.InvokeVoidAsync("initializeOverflow", _element, overflowOptions, _overflowInteropRef).ConfigureAwait(false);
+                _overflowElement = _element;
             }
 
             bool hasScrollEffects = (LiftOnScroll || HideOnScroll)
@@ -344,6 +379,51 @@ namespace Syncfusion.Blazor.Toolkit
             ElementReference target = ScrollTarget ?? default;
             await _module.InvokeVoidAsync(_scrollAttached ? "update" : "attach", _element, target, LiftOnScroll, HideOnScroll, _dotNetRef).ConfigureAwait(false);
             _scrollAttached = true;
+        }
+
+        /// <summary>Gets where the overflow menu opens: below the toggle, or above it for a bottom bar. Start follows RTL.</summary>
+        private PopupPlacement OverflowPlacement => Position == AppBarPosition.Bottom ? PopupPlacement.TopStart : PopupPlacement.BottomStart;
+
+        /// <summary>Opens or closes the overflow popup at the script's request (toggle, item, Escape, Tab, focus leaving).</summary>
+        internal async Task SetOverflowOpenAsync(bool open)
+        {
+            if (IsDisposed || _overflowOpen == open)
+            {
+                return;
+            }
+
+            _overflowOpen = open;
+            await InvokeAsync(StateHasChanged).ConfigureAwait(false);
+        }
+
+        /// <summary>Places the open popup again after the script measured the overflow again.</summary>
+        internal async Task UpdateOverflowPositionAsync()
+        {
+            await InvokeAsync(async () =>
+            {
+                if (!IsDisposed && _overflowOpen && _overflowPopup is not null)
+                {
+                    await _overflowPopup.UpdatePositionAsync().ConfigureAwait(false);
+                }
+            }).ConfigureAwait(false);
+        }
+
+        /// <summary>Handles a close requested by SfPopup: an outside press. Escape is handled by the menu keys in the script.</summary>
+        private async Task HandleOverflowPopupVisibleChangedAsync(bool visible)
+        {
+            if (visible || !_overflowOpen)
+            {
+                return;
+            }
+
+            _overflowOpen = false;
+            await TryInvokeVoidAsync("closeOverflowFromHost", _element).ConfigureAwait(false);
+        }
+
+        /// <summary>The popup surface is hidden and inert until it is positioned, so menu focus waits for Opened.</summary>
+        private async Task HandleOverflowPopupOpenedAsync(PopupOpenedEventArgs _)
+        {
+            await TryInvokeVoidAsync("focusOverflowMenu", _element).ConfigureAwait(false);
         }
 
         /// <exclude />

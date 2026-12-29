@@ -1,0 +1,47 @@
+<div class="demo" data-testid="tab-default-demo">
+    <p class="selected-index">Selected index <output aria-live="polite">@_selected</output></p>
+    <SfTab TItem="object" AriaLabel="Product details" @bind-SelectedIndex="_selected">
+        <SfTabItem Id="overview" Header="Overview">
+            <div class="panel">
+                <p>Enjoy immersive music and clear calls with Contoso Noise-Cancelling Headphones, featuring adaptive noise cancellation, long-lasting battery life, and seamless Bluetooth connectivity. Soft, cushioned ear cups make long listening sessions comfortable, and intuitive on-ear controls put playback at your fingertips. Built-in microphones help keep calls clear at home or on the go.</p>
+            </div>
+        </SfTabItem>
+        <SfTabItem Id="specifications" Header="Specifications">
+            <div class="panel">
+                <dl class="specs">
+                    <dt>Driver</dt><dd>40 mm dynamic</dd>
+                    <dt>Frequency response</dt><dd>4 Hz – 40 kHz</dd>
+                    <dt>Battery</dt><dd>Up to 40 hours (ANC on)</dd>
+                    <dt>Connectivity</dt><dd>Bluetooth 5.3, USB-C audio</dd>
+                    <dt>Weight</dt><dd>254 g</dd>
+                </dl>
+            </div>
+        </SfTabItem>
+        <SfTabItem Id="reviews" Header="Reviews">
+            <div class="panel reviews">
+                @foreach (Review review in Reviews)
+                {
+                    <article class="review">
+                        <header>
+                            <strong>@review.Author</strong>
+                            <span class="rating" role="img" aria-label="@($"{review.Stars} out of 5 stars")">@(new string('★', review.Stars))@(new string('☆', 5 - review.Stars))</span>
+                        </header>
+                        <p>@review.Text</p>
+                    </article>
+                }
+            </div>
+        </SfTabItem>
+    </SfTab>
+</div>
+
+@code {
+    private sealed record Review(string Author, int Stars, string Text);
+
+    private static readonly Review[] Reviews =
+    [
+        new("Priya N.", 5, "The noise cancelling makes my commute silent, and the battery lasts all week."),
+        new("Marco D.", 4, "Very comfortable for long calls. The case could be smaller."),
+    ];
+
+    private int _selected;
+}

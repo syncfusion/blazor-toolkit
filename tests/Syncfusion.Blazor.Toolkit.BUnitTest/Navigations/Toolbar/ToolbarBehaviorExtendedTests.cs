@@ -132,7 +132,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             WaitUntilMeasured();
             outside.WaitForAssertion(() => Assert.Single(outside.FindAll(OverflowButton)));
             outside.Find(OverflowButton).Click();
-            outside.Find("[data-testid='toolbar-overflow-backdrop']").Click();
+            // An outside press is reported by the SfPopup engine.
+            outside.InvokeAsync(() => PopupCallbacks().OnDismissRequested("OutsideClick")).GetAwaiter().GetResult();
             outside.WaitForAssertion(() =>
             {
                 Assert.Empty(outside.FindAll("[data-testid='toolbar-overflow-layer']"));
@@ -305,13 +306,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 Comp<ToolbarItem>(Item("Option A"), ("Text", "More"), ("Type", ToolbarItemType.DropDown)));
 
             cut.Find("[data-testid='toolbar-dropdown']").Click();
-            Assert.Contains(JSInterop.Invocations.ToArray(), invocation => invocation.Identifier == "trackNestedMenus");
+            // Read the invocation log on the renderer thread: interop calls still running append to it.
+            Assert.Contains(await cut.InvokeAsync(() => JSInterop.Invocations.ToArray()), invocation => invocation.Identifier == "trackNestedMenus");
 
             await cut.InvokeAsync(() => cut.Instance.CloseNestedMenusFromOutsideAsync());
 
             Assert.Empty(cut.FindAll("[data-testid='toolbar-nested-popup']"));
             Assert.Equal("false", cut.Find("[data-testid='toolbar-dropdown']").GetAttribute("aria-expanded"));
-            Assert.Contains(JSInterop.Invocations.ToArray(), invocation => invocation.Identifier == "untrackNestedMenus");
+            Assert.Contains(await cut.InvokeAsync(() => JSInterop.Invocations.ToArray()), invocation => invocation.Identifier == "untrackNestedMenus");
         }
 
         [Fact(DisplayName = "U-TB-012 A Split primary click does not open; the chevron does")]
@@ -669,7 +671,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
 
             localizer.Value = "Plus";
             CultureInfo changed = new("fr-FR");
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowSettings, new ToolbarOverflowSettings()));
+            cut.Render(p => p.Add(t => t.OverflowSettings, new ToolbarOverflowSettings()));
 
             Assert.Equal("Plus", cut.Find(OverflowButton).GetAttribute("aria-label"));
             Assert.Same(cut.Instance, cut.Instance);
@@ -682,7 +684,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Item("A"));
             Assert.Null(cut.Find("[data-testid='toolbar-root']").GetAttribute("dir"));
 
-            cut.SetParametersAndRender(p => p.Add(t => t.EnableRtl, true));
+            cut.Render(p => p.Add(t => t.EnableRtl, true));
 
             Assert.Equal("rtl", cut.Find("[data-testid='toolbar-root']").GetAttribute("dir"));
         }
@@ -693,7 +695,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Item("A"));
             for (int i = 0; i < 20; i++)
             {
-                cut.SetParametersAndRender(p => p
+                cut.Render(p => p
                     .Add(t => t.OverflowMode, i % 2 == 0 ? ToolbarOverflowMode.MultiRow : ToolbarOverflowMode.Extended)
                     .Add(t => t.CssClass, "pass-" + i));
             }

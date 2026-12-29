@@ -18,6 +18,9 @@ namespace Syncfusion.Blazor.Toolkit
             if (!_overflowToggleBound)
             {
                 _overflowToggleCallback = EventCallback.Factory.Create<MouseEventArgs>(this, _ => HandleOverflowClickAsync());
+                _overflowPopupVisibleChanged = EventCallback.Factory.Create<bool>(this, HandleOverflowPopupVisibleChangedAsync);
+                _overflowPopupOpened = EventCallback.Factory.Create<PopupOpenedEventArgs>(this, HandleOverflowPopupOpened);
+                _overflowPopupPositionChanged = EventCallback.Factory.Create<PopupPositionChangedEventArgs>(this, HandleOverflowPopupPositionChanged);
                 _overflowToggleBound = true;
             }
             DetectLayoutParameterChange();
@@ -43,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit
             {
                 await UpdateScrollStateAsync().ConfigureAwait(true);
             }
-            await ApplyPopupPlacementAsync().ConfigureAwait(true);
+            await RepositionPopupAfterMeasurementAsync().ConfigureAwait(true);
             await ApplyPendingFocusAsync().ConfigureAwait(true);
         }
 

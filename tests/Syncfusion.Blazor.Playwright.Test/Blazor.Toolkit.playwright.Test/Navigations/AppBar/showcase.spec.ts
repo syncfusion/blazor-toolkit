@@ -531,7 +531,14 @@ test('Position Variations Fixed placement preserves AppBar height and layout spa
 
   for (const edge of ['Top', 'Bottom'] as const) {
     await position.selectOption({ label: edge });
+    if (edge === 'Bottom') {
+      await expect(bar).toHaveClass(/e-appbar-bottom/);
+    } else {
+      await expect(bar).not.toHaveClass(/e-appbar-bottom/);
+    }
+
     await placement.selectOption({ label: 'Sticky' });
+    await expect(bar).toHaveClass(/e-appbar-sticky/);
     const sticky = await frame.evaluate((root) => {
       const appBar = root.querySelector<HTMLElement>('.e-appbar');
       if (!appBar) {
@@ -544,6 +551,9 @@ test('Position Variations Fixed placement preserves AppBar height and layout spa
     });
 
     await placement.selectOption({ label: 'Fixed' });
+    await expect(bar).toHaveClass(/e-appbar-fixed/);
+    await expect(frame).toHaveClass(/showcase-position-frame-fixed/);
+    await expect(frame.locator('.showcase-position-fixed-spacer')).toBeAttached();
     const fixed = await frame.evaluate((root) => {
       const appBar = root.querySelector<HTMLElement>('.e-appbar');
       const content = root.querySelector<HTMLElement>('.showcase-position-content');
@@ -569,8 +579,6 @@ test('Position Variations Fixed placement preserves AppBar height and layout spa
     } else {
       expect(Math.abs(fixed.contentBottom - fixed.barTop)).toBeLessThanOrEqual(1);
     }
-
-    await expect(bar).toHaveClass(/e-appbar-fixed/);
   }
 });
 

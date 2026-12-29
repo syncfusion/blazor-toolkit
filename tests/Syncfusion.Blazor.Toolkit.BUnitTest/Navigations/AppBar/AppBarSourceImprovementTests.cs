@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
@@ -27,6 +29,65 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Contains("e-appbar-ripple-animation", css, StringComparison.Ordinal);
             Assert.Contains("appbar-search-box", css, StringComparison.Ordinal);
             Assert.Contains("focus-visible", css, StringComparison.Ordinal);
+        }
+
+        [Fact(DisplayName = "A-APPBAR-SOURCE-015 Projected buttons have a theme-aware focus outline and forced-colors system outline")]
+        public void AppBarCss_ProjectedButtonFocusIndicatorIsVisibleAndThemeAware()
+        {
+            string css = File.ReadAllText(RepoFile(
+                "src",
+                "Components",
+                "Navigations",
+                "AppBar",
+                "SfAppBar.razor.css"));
+            Match projectedButtonRule = Regex.Match(
+                css,
+                @"\.e-appbar\s+::deep\s+\.e-btn:focus-visible\s*\{(?<declarations>[^}]*)\}",
+                RegexOptions.Singleline);
+
+            Assert.True(projectedButtonRule.Success, "Projected SfButton descendants need a dedicated focus-visible rule.");
+
+            Match outline = Regex.Match(
+                projectedButtonRule.Groups["declarations"].Value,
+                @"\boutline\s*:\s*(?<width>\d+(?:\.\d+)?)px\s+(?<style>solid)\s+(?<color>[^;]+);");
+            Assert.True(outline.Success, "The projected-button focus rule must declare a solid outline with an explicit width and color.");
+            Assert.True(
+                double.TryParse(outline.Groups["width"].Value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double width) && width >= 2,
+                "The projected-button focus outline must be at least 2 CSS pixels wide.");
+            Assert.True(
+                outline.Groups["color"].Value.Contains("currentColor", StringComparison.Ordinal)
+                    || outline.Groups["color"].Value.Contains("var(--color-sf-", StringComparison.Ordinal),
+                "The projected-button focus outline color must adapt to the active theme.");
+
+            const string forcedColorsMedia = "@media (forced-colors: active)";
+            int mediaStart = css.IndexOf(forcedColorsMedia, StringComparison.Ordinal);
+            Assert.True(mediaStart >= 0, "AppBar must define forced-colors focus styling.");
+            int blockStart = css.IndexOf('{', mediaStart);
+            int depth = 0;
+            int blockEnd = -1;
+            for (int index = blockStart; index >= 0 && index < css.Length; index++)
+            {
+                if (css[index] == '{')
+                {
+                    depth++;
+                }
+                else if (css[index] == '}' && --depth == 0)
+                {
+                    blockEnd = index;
+                    break;
+                }
+            }
+
+            Assert.True(blockEnd > blockStart, "The AppBar forced-colors media block must be complete.");
+            string forcedColorsRule = css.Substring(blockStart + 1, blockEnd - blockStart - 1);
+            Match projectedButtonForcedOutline = Regex.Match(
+                forcedColorsRule,
+                @"\.e-appbar\s+::deep\s+\.e-btn:focus-visible\s*\{(?<declarations>[^}]*)\}",
+                RegexOptions.Singleline);
+            Assert.True(projectedButtonForcedOutline.Success, "Projected buttons need a specific forced-colors focus rule.");
+            Assert.Matches(
+                @"\boutline\s*:\s*2px\s+solid\s+Highlight;",
+                projectedButtonForcedOutline.Groups["declarations"].Value);
         }
 
         [Fact(DisplayName = "A-APPBAR-SOURCE-013 AppBar controls use one 18px icon size")]
@@ -238,13 +299,20 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.DoesNotContain("AppBarSearchBox", basic, StringComparison.Ordinal);
             Assert.DoesNotContain("Title=", basic, StringComparison.Ordinal);
 
-            int basicHeader = page.IndexOf("id=\"basic-appbar\"", StringComparison.Ordinal);
+            int basicHeader = page.IndexOf("id=\"appbar-showcase\"", StringComparison.Ordinal);
+            Assert.True(basicHeader >= 0, "The basic AppBar heading marker 'appbar-showcase' was not found.");
             int descriptionStart = page.LastIndexOf("<Description>", basicHeader, StringComparison.Ordinal);
             int descriptionEnd = page.IndexOf("</Description>", basicHeader, StringComparison.Ordinal);
+            Assert.True(descriptionStart >= 0, "The basic AppBar Description block was not found.");
+            Assert.True(descriptionEnd >= descriptionStart, "The basic AppBar Description block is not closed.");
+            Assert.True(descriptionStart < basicHeader && basicHeader < descriptionEnd,
+                "The appbar-showcase heading does not belong to the basic AppBar Description block.");
             string description = page.Substring(descriptionStart, descriptionEnd - descriptionStart);
-            Assert.Contains("AppBarSpacer", description, StringComparison.Ordinal);
-            Assert.Contains("profile", description, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("<code>SfAppBar</code>", description, StringComparison.Ordinal);
+            Assert.Contains("application header or footer", description, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("<code>Title</code>", description, StringComparison.Ordinal);
+            Assert.Contains("PreviewComponent=\"typeof(BasicShowcaseDemo)\"", page, StringComparison.Ordinal);
+            Assert.Contains("SourceFile=\"/Pages/Demos/Navigations/AppBar/BasicShowcaseDemo.razor\"", page, StringComparison.Ordinal);
         }
 
         [Fact(DisplayName = "A-APPBAR-SOURCE-008 Configurable demo renders static activities and an optional leading menu")]

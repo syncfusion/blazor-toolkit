@@ -1,0 +1,216 @@
+.tab-playground-demo {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+}
+
+.tab-playground-demo .playground-properties {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.tab-playground-demo ::deep .e-sidebar-container,
+.tab-playground-demo ::deep #tab-playground-properties.e-sidebar,
+.tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-header,
+.tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-body {
+    font: inherit;
+}
+
+.tab-playground-demo .playground-preview-pane {
+    min-height: 22rem;
+    margin-inline-end: 0.75rem;
+}
+
+/* Left and Right make a vertical tab list: a fixed block size gives it a height to lay out and overflow in. */
+.tab-playground-demo .playground-preview-vertical {
+    display: flex;
+    block-size: 18rem;
+}
+
+.tab-playground-demo .playground-preview-vertical ::deep .e-tab {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.tab-playground-demo .playground-toolbar-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.tab-playground-demo .playground-properties-title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.tab-playground-demo .playground-action-group {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.tab-playground-demo #tab-playground-properties.e-sidebar {
+    max-width: 90vw;
+}
+
+.tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-header,
+.tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-body {
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.tab-playground-demo .playground-property-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.tab-playground-demo .playground-property-toggle ::deep .e-switch-wrapper {
+    align-self: center;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.tab-playground-demo .playground-property-toggle label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font: inherit;
+    min-block-size: 44px;
+}
+
+.tab-playground-demo .playground-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.tab-playground-demo ::deep .playground-action-row > .e-btn {
+    flex: 0 1 auto;
+    min-width: 44px;
+    min-height: 44px;
+    max-inline-size: 100%;
+    padding-inline: 0.5rem;
+    font: inherit;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    text-align: center;
+}
+
+.tab-playground-demo ::deep .e-tab-item {
+    font-size: 0.9375rem;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-transform: none;
+}
+
+.tab-playground-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: inherit;
+    line-height: 1.4;
+}
+
+.tab-preview-panel {
+    display: grid;
+    gap: 12px;
+    padding: 16px 4px;
+}
+
+.tab-preview-panel h3,
+.tab-preview-panel p,
+.tab-preview-panel ul {
+    margin: 0;
+}
+
+.tab-preview-panel ul {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 20px;
+}
+
+.tab-gallery {
+    justify-items: start;
+}
+
+.tab-gallery img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 220px;
+    inline-size: auto;
+    block-size: auto;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 6px;
+}
+
+@media (max-width: 480px) {
+    .tab-playground-demo .playground-action-group,
+    .tab-playground-demo .playground-property-toggle {
+        padding-inline: 4px;
+    }
+
+    .tab-playground-demo ::deep .playground-action-row > .e-btn {
+        flex-basis: 100%;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .tab-playground-demo .playground-property-toggle label {
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+    .tab-playground-demo .playground-properties,
+    .tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-header,
+    .tab-playground-demo ::deep #tab-playground-properties.e-sidebar .e-sidebar-body {
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .tab-playground-demo .playground-properties {
+        border-color: CanvasText;
+    }
+
+    .tab-playground-demo .playground-action-group,
+    .tab-playground-demo .playground-property-toggle {
+        border-color: CanvasText;
+    }
+
+    .tab-gallery img {
+        border-color: CanvasText;
+    }
+}

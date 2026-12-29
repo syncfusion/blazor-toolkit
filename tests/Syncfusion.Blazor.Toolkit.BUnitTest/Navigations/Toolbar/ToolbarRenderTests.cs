@@ -425,8 +425,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 ("IconCss", payload), ("Tooltip", payload), ("Badge", payload), ("Id", payload)));
 
             Assert.Empty(cut.FindAll("img"));
-            Assert.Contains("&lt;img", cut.Markup, StringComparison.Ordinal);
-            Assert.DoesNotContain("<img", cut.Markup, StringComparison.Ordinal);
+            Assert.Equal(payload, cut.Find("[data-testid='toolbar-item-text']").TextContent);
+            Assert.Equal(payload, cut.Find(".e-toolbar-badge").TextContent);
+            Assert.Contains(payload, cut.Find("[data-testid='toolbar-item-icon']").GetAttribute("class"));
+            Assert.Equal(payload, cut.Find("[data-testid='toolbar-button']").GetAttribute("title"));
         }
 
         [Fact(DisplayName = "U-TB-052 Quotes and angle brackets in Id and Tooltip do not break attributes")]

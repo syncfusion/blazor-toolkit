@@ -1,0 +1,75 @@
+<div class="demo" data-testid="tab-disabled-demo">
+    <div class="controls tab-demo-controls">
+        <fieldset>
+            <legend>Available sections</legend>
+            @foreach (Section section in _sections)
+            {
+                <label>
+                    <input type="checkbox" checked="@(!section.Disabled)" @onchange="@(e => Toggle(section, e))" />
+                    @section.Title
+                </label>
+            }
+        </fieldset>
+    </div>
+
+    <SfTab TItem="Section"
+           Items="_sections"
+           AriaLabel="Account and subscription"
+           ItemKey="@(s => s.Id)"
+           HeaderSelector="@(s => s.Title)"
+           DisabledSelector="@(s => s.Disabled)"
+           @bind-SelectedIndex="_selected">
+        <ContentTemplate Context="section">
+            <div class="panel">
+                @switch (section.Id)
+                {
+                    case "general":
+                        <div class="field"><label for="acct-name">Account name</label><input id="acct-name" value="Northwind Traders" /></div>
+                        <div class="field"><label for="acct-email">Billing email</label><input id="acct-email" type="email" value="finance@northwind.example" /></div>
+                        break;
+                    case "security":
+                        <dl class="facts">
+                            <dt>Two-step verification</dt><dd>On (authenticator app)</dd>
+                            <dt>Last password change</dt><dd>12 March 2025</dd>
+                            <dt>Active sessions</dt><dd>3 devices</dd>
+                        </dl>
+                        break;
+                    case "billing":
+                        <dl class="facts">
+                            <dt>Plan</dt><dd>Business, annual</dd>
+                            <dt>Next invoice</dt><dd>$1,188.00 on 1 July 2025</dd>
+                            <dt>Payment method</dt><dd>Visa ending 4242</dd>
+                        </dl>
+                        break;
+                    default:
+                        <ul class="members">
+                            <li><strong>Ana Ruiz</strong> <span>Owner</span></li>
+                            <li><strong>Liam Chen</strong> <span>Admin</span></li>
+                            <li><strong>Sara Haddad</strong> <span>Member</span></li>
+                        </ul>
+                        break;
+                }
+            </div>
+        </ContentTemplate>
+    </SfTab>
+</div>
+
+@code {
+    private sealed record Section(string Id, string Title, bool Disabled = false);
+
+    private List<Section> _sections =
+    [
+        new("general", "General"),
+        new("security", "Security"),
+        new("billing", "Billing", true),
+        new("team", "Team"),
+    ];
+
+    private int _selected;
+
+    private void Toggle(Section section, ChangeEventArgs e)
+    {
+        bool enabled = e.Value is true;
+        _sections = [.. _sections.Select(s => s.Id == section.Id ? s with { Disabled = !enabled } : s)];
+    }
+}

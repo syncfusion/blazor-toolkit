@@ -10,6 +10,34 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
     {
         protected const string Root = "[data-testid='toolbar-root']";
 
+        /// <summary>The popup.js module of the shared SfPopup that hosts the overflow menu.</summary>
+        protected const string PopupModulePath = "./_content/Syncfusion.Blazor.Toolkit/scripts/popup.js";
+
+        protected ToolbarTestBase()
+        {
+            // The overflow menu is an SfPopup. A popup that cannot be positioned rolls its open back, so the
+            // mocked engine reports a successful placement below the overflow control.
+            PopupModule = JSInterop.SetupModule(PopupModulePath);
+            PopupModule.Mode = JSRuntimeMode.Loose;
+            PopupModule.Setup<string>("position", _ => true).SetResult(PopupPosition("BottomEnd"));
+        }
+
+        /// <summary>Gets the mocked popup.js module.</summary>
+        protected BunitJSModuleInterop PopupModule { get; }
+
+        /// <summary>A successful popup.js position result.</summary>
+        protected static string PopupPosition(string placement)
+        {
+            return "{\"status\":\"ok\",\"placement\":\"" + placement + "\",\"sequence\":0}";
+        }
+
+        /// <summary>Gets the callbacks the overflow SfPopup registered with popup.js.</summary>
+        internal PopupInterop PopupCallbacks()
+        {
+            object? reference = PopupModule.Invocations["attach"][^1].Arguments[2];
+            return Xunit.Assert.IsType<Microsoft.JSInterop.DotNetObjectReference<PopupInterop>>(reference).Value;
+        }
+
         /// <summary>Builds a child component fragment from parameter name and value pairs.</summary>
         protected static RenderFragment Comp<TComponent>(params (string Name, object? Value)[] parameters)
             where TComponent : IComponent
@@ -65,7 +93,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             RenderFragment? content = null,
             Action<ComponentParameterCollectionBuilder<SfToolbar>>? configure = null)
         {
-            return RenderComponent<SfToolbar>(p =>
+            return Render<SfToolbar>(p =>
             {
                 if (content is not null)
                 {

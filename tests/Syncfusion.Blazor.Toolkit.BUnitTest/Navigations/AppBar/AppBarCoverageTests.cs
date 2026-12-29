@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton<IStringLocalizer>(new CultureLocalizer());
             using CultureScope _ = new("fr-FR");
 
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.ShowBack, true));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.ShowBack, true));
 
             Assert.Equal("Retour", cut.Find("[data-testid='appbar-back']").GetAttribute("aria-label"));
         }
@@ -84,13 +84,13 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             IRenderedComponent<SfAppBar> cut;
             using (new CultureScope("en-US"))
             {
-                cut = RenderComponent<SfAppBar>(p => p.Add(x => x.ShowBack, true));
+                cut = Render<SfAppBar>(p => p.Add(x => x.ShowBack, true));
                 Assert.Equal("Back", cut.Find("[data-testid='appbar-back']").GetAttribute("aria-label"));
             }
 
             using (new CultureScope("fr-FR"))
             {
-                cut.SetParametersAndRender(p => p.Add(x => x.ShowBack, true));
+                cut.Render(p => p.Add(x => x.ShowBack, true));
                 Assert.Equal("Retour", cut.Find("[data-testid='appbar-back']").GetAttribute("aria-label"));
             }
         }
@@ -101,7 +101,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton<IStringLocalizer>(new CultureLocalizer());
             using CultureScope _ = new("fr-FR");
 
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.Id, "bar"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.Id, "bar"));
 
             AngleSharp.Dom.IElement toggle = cut.Find("[data-appbar-overflow-toggle]");
             Assert.Equal("BUTTON", toggle.TagName);
@@ -116,7 +116,10 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AngleSharp.Dom.IElement menu = cut.Find("#bar-overflow-menu");
             Assert.Equal("menu", menu.GetAttribute("role"));
             Assert.Equal("Actions de la barre", menu.GetAttribute("aria-label"));
-            Assert.True(menu.HasAttribute("hidden"));
+            // FEAT-0003 R3.3: interactively the closed menu is hidden by the SfPopup root that hosts it.
+            AngleSharp.Dom.IElement? popupRoot = menu.Closest("[data-testid=popup-root]");
+            Assert.NotNull(popupRoot);
+            Assert.True(popupRoot.HasAttribute("hidden"));
             Assert.Empty(menu.Children);
         }
 
@@ -126,9 +129,9 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void U_APPBAR_068_DefaultsAttachOnlyInteractionAndOverflow()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.Placement, AppBarPlacement.Sticky));
-            cut.SetParametersAndRender(p => p.Add(x => x.Title, "Again"));
-            cut.SetParametersAndRender(p => p.Add(x => x.Title, "And again"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.Placement, AppBarPlacement.Sticky));
+            cut.Render(p => p.Add(x => x.Title, "Again"));
+            cut.Render(p => p.Add(x => x.Title, "And again"));
 
             Assert.Single(JSInterop.Invocations, invocation => invocation.Identifier == "import"
                 && invocation.Arguments.Count > 0 && Equals(invocation.Arguments[0], ScriptPath));
@@ -145,7 +148,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             using CultureScope _ = new("fr-FR");
             BunitJSModuleInterop module = SetupModule();
 
-            RenderComponent<SfAppBar>();
+            Render<SfAppBar>();
 
             JSRuntimeInvocation invocation = Assert.Single(module.Invocations, i => i.Identifier == "initializeOverflow");
             Dictionary<string, string> options = Assert.IsType<Dictionary<string, string>>(invocation.Arguments[1]);
@@ -156,7 +159,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void U_APPBAR_069_ScrollEffectsAttachThenUpdate()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.LiftOnScroll, true)
                 .Add(x => x.Placement, AppBarPlacement.Sticky));
 
@@ -164,7 +167,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Equal(true, attach.Arguments[2]);
             Assert.Equal(false, attach.Arguments[3]);
 
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(x => x.LiftOnScroll, true)
                 .Add(x => x.HideOnScroll, true)
                 .Add(x => x.Placement, AppBarPlacement.Fixed));
@@ -183,7 +186,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton<ILogger<SfAppBar>>(logger);
             BunitJSModuleInterop module = SetupModule();
 
-            RenderComponent<SfAppBar>(p => p
+            Render<SfAppBar>(p => p
                 .Add(x => x.Id, "static")
                 .Add(x => x.LiftOnScroll, true)
                 .Add(x => x.HideOnScroll, true));
@@ -197,14 +200,14 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void U_APPBAR_071_PlacementTransitionsAttachAndDetach()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.HideOnScroll, true));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.HideOnScroll, true));
             Assert.Equal(0, Count(module, "attach"));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.Placement, AppBarPlacement.Sticky));
+            cut.Render(p => p.Add(x => x.Placement, AppBarPlacement.Sticky));
             Assert.Equal(1, Count(module, "attach"));
             cut.Instance.OnScrollStateChanged(true, true);
 
-            cut.SetParametersAndRender(p => p.Add(x => x.Placement, AppBarPlacement.Static));
+            cut.Render(p => p.Add(x => x.Placement, AppBarPlacement.Static));
             Assert.Equal(1, Count(module, "detach"));
             cut.WaitForAssertion(() =>
             {
@@ -223,16 +226,16 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             ElementReference first = new("first");
             ElementReference second = new("second");
 
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Placement, AppBarPlacement.Sticky)
                 .Add(x => x.HideOnScroll, true)
                 .Add(x => x.ScrollTarget, first));
             Assert.Equal("first", ((ElementReference)module.Invocations.Single(i => i.Identifier == "attach").Arguments[1]!).Id);
 
-            cut.SetParametersAndRender(p => p.Add(x => x.ScrollTarget, second));
+            cut.Render(p => p.Add(x => x.ScrollTarget, second));
             Assert.Equal("second", ((ElementReference)module.Invocations.Last(i => i.Identifier == "update").Arguments[1]!).Id);
 
-            cut.SetParametersAndRender(p => p.Add(x => x.HideOnScroll, false));
+            cut.Render(p => p.Add(x => x.HideOnScroll, false));
             Assert.Equal(1, Count(module, "detach"));
             Assert.Empty(logger.Messages);
         }
@@ -243,7 +246,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton(new DevelopmentFlag());
             ListLogger<SfAppBar> logger = new();
             Services.AddSingleton<ILogger<SfAppBar>>(logger);
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.Id, "bar"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.Id, "bar"));
 
             cut.Instance.OnScrollTargetMissing();
             cut.Instance.OnScrollTargetMissing();
@@ -256,7 +259,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void U_APPBAR_076_ContextualSwapShowsHiddenBar()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Contextual, true)
                 .Add(x => x.Placement, AppBarPlacement.Sticky)
                 .Add(x => x.HideOnScroll, true)
@@ -264,7 +267,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             cut.Instance.OnScrollStateChanged(false, true);
             cut.WaitForAssertion(() => Assert.Contains("e-appbar-hidden", cut.Find(Root).ClassList));
 
-            cut.FindComponent<SfAppBarContextual>().SetParametersAndRender(c => c.Add(x => x.Visible, true));
+            cut.FindComponent<SfAppBarContextual>().Render(c => c.Add(x => x.Visible, true));
 
             cut.WaitForAssertion(() =>
             {
@@ -279,7 +282,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         {
             BunitJSModuleInterop module = SetupModule();
             module.SetupVoid("detach", _ => true).SetException(new JSDisconnectedException("gone"));
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Placement, AppBarPlacement.Fixed)
                 .Add(x => x.HideOnScroll, true));
 
@@ -295,7 +298,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public async Task U_APPBAR_079_AfterDisposeNoScriptCallOrRender()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.Title, "Before"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.Title, "Before"));
             await cut.Instance.DisposeAsync();
             int calls = module.Invocations.Count;
             int renders = cut.RenderCount;
@@ -313,10 +316,10 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void U_APPBAR_116_PositionChangeReattaches()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
             string firstHost = ((ElementReference)module.Invocations.Single(i => i.Identifier == "initializeOverflow").Arguments[0]!).Id;
 
-            cut.SetParametersAndRender(p => p.Add(x => x.Position, AppBarPosition.Bottom));
+            cut.Render(p => p.Add(x => x.Position, AppBarPosition.Bottom));
 
             Assert.Equal("FOOTER", cut.Find(Root).TagName);
             Assert.Equal(firstHost, ((ElementReference)module.Invocations.Single(i => i.Identifier == "detachOverflow").Arguments[0]!).Id);
@@ -330,7 +333,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         {
             BunitJSModuleInterop module = SetupModule();
 
-            RenderComponent<SfAppBar>();
+            Render<SfAppBar>();
 
             JSRuntimeInvocation invocation = Assert.Single(
                 module.Invocations,
@@ -344,7 +347,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public void I_APPBAR_012_TwoStickyBarsHaveIndependentListeners()
         {
             BunitJSModuleInterop module = SetupModule();
-            IRenderedFragment cut = Render(builder =>
+            var cut = Render(builder =>
             {
                 builder.OpenComponent<HostToggle>(0);
                 builder.AddAttribute(1, nameof(HostToggle.ShowFirst), true);
@@ -356,7 +359,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
                 .Select(i => ((ElementReference)i.Arguments[0]!).Id).ToList();
             Assert.Equal(2, attached.Distinct().Count());
 
-            cut.FindComponent<HostToggle>().SetParametersAndRender(p => p.Add(x => x.ShowFirst, false));
+            cut.FindComponent<HostToggle>().Render(p => p.Add(x => x.ShowFirst, false));
 
             JSRuntimeInvocation detach = Assert.Single(module.Invocations, i => i.Identifier == "detach");
             Assert.Equal(attached[0], ((ElementReference)detach.Arguments[0]!).Id);
@@ -367,7 +370,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-053 A companion in a sibling subtree renders no markup at its own position")]
         public void U_APPBAR_053_CompanionRendersNothingAtItsPosition()
         {
-            IRenderedFragment cut = Render(builder =>
+            var cut = Render(builder =>
             {
                 builder.OpenComponent<SfAppBar>(0);
                 builder.AddAttribute(1, nameof(SfAppBar.Contextual), true);
@@ -422,7 +425,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-057 Own content child components keep their instance and state across a swap")]
         public void U_APPBAR_057_OwnContentStateSurvivesSwap()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Contextual, true)
                 .AddChildContent<Counter>()
                 .AddChildContent<SfAppBarContextual>(c => c.Add(x => x.ChildContent, b => b.AddContent(0, "Delete"))));
@@ -446,7 +449,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton(new DevelopmentFlag());
             ListLogger<SfAppBar> logger = new();
             Services.AddSingleton<ILogger<SfAppBar>>(logger);
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.Contextual, true)
                 .Add(x => x.CompanionVisible, true));
@@ -466,13 +469,13 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-059 When the showing host is disposed the next registered host takes over")]
         public void U_APPBAR_059_NextHostTakesOver()
         {
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.Contextual, true)
                 .Add(x => x.CompanionVisible, true));
             cut.WaitForAssertion(() => Assert.NotNull(cut.Find("#first [data-testid='appbar-contextual-content']")));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.ShowFirst, false));
+            cut.Render(p => p.Add(x => x.ShowFirst, false));
 
             cut.WaitForAssertion(() => Assert.NotNull(cut.Find("#second [data-testid='appbar-contextual-content']")));
         }
@@ -480,13 +483,13 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-007 Removing the first host moves the contextual content to the second host")]
         public void I_APPBAR_007_RemovingFirstHostMovesContent()
         {
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.Contextual, true)
                 .Add(x => x.CompanionVisible, true));
             cut.WaitForAssertion(() => Assert.Single(cut.FindAll(ContextualContent)));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.ShowFirst, false));
+            cut.Render(p => p.Add(x => x.ShowFirst, false));
 
             cut.WaitForAssertion(() =>
             {
@@ -499,13 +502,13 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-062 Disposing a visible companion restores the host's own content")]
         public void U_APPBAR_062_DisposedCompanionRestoresOwnContent()
         {
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.Contextual, true)
                 .Add(x => x.CompanionVisible, true));
             cut.WaitForAssertion(() => Assert.Single(cut.FindAll(ContextualContent)));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.ShowCompanion, false));
+            cut.Render(p => p.Add(x => x.ShowCompanion, false));
 
             cut.WaitForAssertion(() =>
             {
@@ -551,7 +554,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-093 Spacer and separator render inside contextual content as in own content")]
         public void U_APPBAR_093_HelpersInsideContextualContent()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Contextual, true)
                 .AddChildContent<SfAppBarContextual>(c => c
                     .Add(x => x.ChildContent, b =>
@@ -574,7 +577,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-094 A companion rendered before its host is shown once the host renders")]
         public void U_APPBAR_094_CompanionBeforeHost()
         {
-            IRenderedFragment cut = Render(builder =>
+            var cut = Render(builder =>
             {
                 builder.OpenComponent<SfAppBarContextual>(0);
                 builder.AddAttribute(1, nameof(SfAppBarContextual.Visible), true);
@@ -591,7 +594,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-101 Companion content inherits the host's cascade")]
         public void U_APPBAR_101_CompanionContentUsesHostCascade()
         {
-            IRenderedFragment cut = Render(builder =>
+            var cut = Render(builder =>
             {
                 builder.OpenComponent<CascadingValue<string>>(0);
                 builder.AddAttribute(1, "Value", "host-scope");
@@ -624,7 +627,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-118 Companion unmatched attributes go to the contextual wrapper; id and data-testid stay reserved")]
         public void U_APPBAR_118_CompanionUnmatchedAttributes()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Contextual, true)
                 .AddChildContent<SfAppBarContextual>(c => c
                     .Add(x => x.CssClass, "selection")
@@ -648,7 +651,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "I-APPBAR-008 A companion shown from another component shows a hidden bar in the same render")]
         public void I_APPBAR_008_CompanionFromAnotherComponentShowsHiddenBar()
         {
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.Contextual, true)
                 .Add(x => x.ScrollEffects, true)
@@ -657,7 +660,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             first.Instance.OnScrollStateChanged(false, true);
             cut.WaitForAssertion(() => Assert.Contains("e-appbar-hidden", cut.Find("#first").ClassList));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.CompanionVisible, true));
+            cut.Render(p => p.Add(x => x.CompanionVisible, true));
 
             cut.WaitForAssertion(() =>
             {
@@ -713,10 +716,10 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
 
             for (int instance = 0; instance < 2; instance++)
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.ShowBack, true));
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.ShowBack, true));
                 for (int render = 0; render < 4; render++)
                 {
-                    cut.SetParametersAndRender(p => p.Add(x => x.ShowBack, true));
+                    cut.Render(p => p.Add(x => x.ShowBack, true));
                 }
             }
 
@@ -730,7 +733,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Services.AddSingleton(new DevelopmentFlag());
             ListLogger<SfAppBar> logger = new();
             Services.AddSingleton<ILogger<SfAppBar>>(logger);
-            IRenderedComponent<HostToggle> cut = RenderComponent<HostToggle>(p => p
+            IRenderedComponent<HostToggle> cut = Render<HostToggle>(p => p
                 .Add(x => x.ShowFirst, true)
                 .Add(x => x.ShowBackWithoutHandler, true));
             SfAppBar first = cut.FindComponents<SfAppBar>()[0].Instance;
@@ -748,7 +751,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         public async Task U_APPBAR_100_LifecyclePayloadsAreNull()
         {
             List<object?> payloads = [];
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Created, EventCallback.Factory.Create<object>(this, value => payloads.Add(value)))
                 .Add(x => x.Destroyed, EventCallback.Factory.Create<object>(this, value => payloads.Add(value))));
 
@@ -761,20 +764,20 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
         [Fact(DisplayName = "U-APPBAR-117 BorderRadius values that could close the declaration are not written")]
         public void U_APPBAR_117_BorderRadiusRejectsUnsafeValues()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p.Add(x => x.BorderRadius, "8px; color:red"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p.Add(x => x.BorderRadius, "8px; color:red"));
             Assert.DoesNotContain("border-radius", cut.Find(Root).GetAttribute("style") ?? string.Empty, StringComparison.Ordinal);
 
-            cut.SetParametersAndRender(p => p.Add(x => x.BorderRadius, "4px"));
+            cut.Render(p => p.Add(x => x.BorderRadius, "4px"));
             Assert.Null(cut.Find(Root).GetAttribute("style"));
 
-            cut.SetParametersAndRender(p => p.Add(x => x.BorderRadius, "12px"));
+            cut.Render(p => p.Add(x => x.BorderRadius, "12px"));
             Assert.Equal("border-radius: 12px", cut.Find(Root).GetAttribute("style"));
 
             Dictionary<string, object> htmlAttributes = new()
             {
                 ["style"] = "border-radius: 99px; color:red"
             };
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(x => x.BorderRadius, "12px")
                 .Add(x => x.HtmlAttributes, htmlAttributes));
 
@@ -806,7 +809,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             AppBarPlacement placement = (AppBarPlacement)(combination / 6 % 3);
             bool contextual = combination >= 18 && combination % 2 == 0;
             bool showBack = combination % 4 != 0;
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(p => p
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(p => p
                 .Add(x => x.Mode, mode)
                 .Add(x => x.Position, position)
                 .Add(x => x.Placement, placement)
@@ -905,6 +908,9 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.DoesNotContain("appbar-contextual-content", html, StringComparison.Ordinal);
             Assert.DoesNotContain("e-appbar-contextual", html, StringComparison.Ordinal);
             Assert.DoesNotContain(" hidden", html.Split("data-testid=\"appbar-content\"")[1].Split('>')[0], StringComparison.Ordinal);
+            // FEAT-0003 R5.2: static SSR keeps the script-only overflow menu and renders no SfPopup.
+            Assert.Contains("data-appbar-overflow-layer", html, StringComparison.Ordinal);
+            Assert.DoesNotContain("popup-root", html, StringComparison.Ordinal);
             Assert.Equal(0, lifecycleEvents);
         }
 
@@ -912,7 +918,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
 
         private IRenderedComponent<SfAppBar> RenderHostWithCompanions(int count)
         {
-            return RenderComponent<SfAppBar>(p =>
+            return Render<SfAppBar>(p =>
             {
                 p.Add(x => x.Contextual, true).Add(x => x.ChildContent, b => b.AddContent(0, "Own"));
                 for (int i = 0; i < count; i++)
@@ -925,7 +931,7 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
 
         private static void Show(IRenderedComponent<SfAppBarContextual> companion, bool visible)
         {
-            companion.SetParametersAndRender(c => c.Add(x => x.Visible, visible));
+            companion.Render(c => c.Add(x => x.Visible, visible));
         }
 
         private static int CountOccurrences(string text, string value)

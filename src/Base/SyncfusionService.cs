@@ -73,6 +73,19 @@ namespace Syncfusion.Blazor.Toolkit
         /// <exclude />
         internal readonly GlobalOptions _options = CloneOptions(configure?.Value);
 
+        private int _tabScopeCounter;
+
+        /// <exclude />
+        /// <summary>
+        /// Returns the next per-scope ordinal used to build deterministic <c>tab-{n}</c> IDs. The counter
+        /// lives in the scoped service, so a prerender and the following interactive render each start
+        /// at one and assign the same IDs in the same render order.
+        /// </summary>
+        internal int NextTabScopeOrdinal()
+        {
+            return ++_tabScopeCounter;
+        }
+
         private static GlobalOptions CloneOptions(GlobalOptions? source)
         {
             return source is null

@@ -1,0 +1,880 @@
+/*
+ * SfTab styles (strict CSS isolation).
+ *
+ * Every element below the root is rendered by SfTab itself and matches plain selectors. ::deep is
+ * used only to reach the SfButton controls (close, pin, scroll, more) that SfTab places in its
+ * header; panel content projected by the consumer is never styled.
+ * Layout uses logical properties so RTL mirrors through the inherited dir attribute.
+ * Interactive targets are at least 44 x 44 CSS px.
+ */
+
+.e-tab {
+    /* Fallbacks are the Fluent light values of the same SfThemeRoot tokens. */
+    --e-tab-bg: var(--color-sf-content-bg-color, #fafafa);
+    --e-tab-fg: var(--color-sf-content-text-color, #242424);
+    --e-tab-muted: var(--color-sf-content-text-color-alt1, #424242);
+    --e-tab-border: var(--color-sf-border, #d1d1d1);
+    --e-tab-indicator-color: var(--color-sf-primary, #0f6cbd);
+    --e-tab-active-bg: var(--color-sf-primary-light, #b4d6fa);
+    --e-tab-active-fill: var(--color-sf-primary, #0f6cbd);
+    --e-tab-active-fill-text: var(--color-sf-primary-text-color, #ffffff);
+    --e-tab-hover-bg: var(--color-sf-content-bg-color-hover, #f0f0f0);
+    --e-tab-focus-ring: var(--color-sf-primary, #0f6cbd);
+    --e-tab-disabled-fg: var(--color-sf-content-text-color-disabled, #bdbdbd);
+    --e-tab-focus-group-end: 0px;
+    --e-tab-target: 44px;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--e-tab-border);
+    border-radius: 6px;
+    background: var(--e-tab-bg);
+    color: var(--e-tab-fg);
+}
+
+/* Fluent light is the default: there is no prefers-color-scheme fallback, so a dark operating
+   system alone never turns the tab dark. Dark comes only from the SfThemeRoot switch, the
+   e-dark-mode class, on the tab itself (CssClass) or on an ancestor such as body. Scoped CSS
+   tags only the last compound selector, so ".e-dark-mode .e-tab" matches an unscoped ancestor.
+   The indicator, fill and focus ring use a lighter blue than the dark primary token so they
+   keep 3:1 against the dark background. */
+.e-tab.e-dark-mode,
+.e-dark-mode .e-tab {
+    --e-tab-bg: #1f1f1f;
+    --e-tab-fg: #f3f4f6;
+    --e-tab-muted: #d1d5db;
+    --e-tab-border: #6b7280;
+    --e-tab-indicator-color: #93c5fd;
+    --e-tab-active-bg: #1e3a5f;
+    --e-tab-active-fill: #93c5fd;
+    --e-tab-active-fill-text: #111827;
+    --e-tab-hover-bg: #2d2d2d;
+    --e-tab-focus-ring: #93c5fd;
+    --e-tab-disabled-fg: #5c5c5c;
+}
+
+.e-tab-header {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+    border-block-end: 1px solid var(--e-tab-border);
+}
+
+/* The strip is a one-row grid: tab N sits in column 2N-1 and its actions in column 2N. The
+   tablist and the action group are subgrids that span every column, so the close and pin
+   buttons stay outside the tablist in the accessibility tree while the tablist keeps a real
+   layout box. Screen readers that use bounding boxes (Narrator) skip a box-less
+   display: contents tablist, which broke moving to the next tab. */
+.e-tab-strip {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto;
+    justify-content: start;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    outline: none;
+}
+
+.e-tab-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.e-tab-strip:focus-visible {
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: -2px;
+}
+
+.e-tab-list,
+.e-tab-actions {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.e-tab-actions {
+    pointer-events: none;
+}
+
+.e-tab-action-wrap {
+    pointer-events: auto;
+}
+
+@supports not (grid-template-columns: subgrid) {
+    .e-tab-strip {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .e-tab-list,
+    .e-tab-actions {
+        display: contents;
+    }
+}
+
+.e-tab-item-wrap,
+.e-tab-action-wrap {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    grid-row: 1;
+}
+
+.e-tab-actions-menu {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    z-index: 1000;
+}
+
+.e-tab-overflowed {
+    position: absolute;
+    inset-inline-start: -10000px;
+    visibility: hidden;
+}
+
+.e-tab-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: var(--e-tab-target);
+    min-inline-size: var(--e-tab-target);
+    padding-block: 0;
+    padding-inline: 16px;
+    margin: 0;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    background: transparent;
+    color: var(--e-tab-muted);
+    font: inherit;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Prevent intermediate colors during High Contrast state changes. */
+.e-tab .e-tab-item,
+.e-tab .e-tab-item .e-tab-text,
+.e-tab .e-tab-action-wrap {
+    transition: none;
+}
+
+/* Fluent ripple, added by tab.js on a pointer press (never for keyboard activation). */
+.e-tab-ripple {
+    position: absolute;
+    inline-size: 120%;
+    block-size: 120%;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.2;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: e-tab-ripple 600ms ease-out forwards;
+}
+
+@keyframes e-tab-ripple {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(4);
+    }
+}
+
+.e-tab-item:hover:not(.e-tab-disabled) {
+    background: var(--e-tab-hover-bg);
+    color: var(--e-tab-fg);
+}
+
+.e-tab-item:focus-visible {
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: -4px;
+}
+
+.e-tab-item-wrap.e-tab-focus-group::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inset-inline-end: calc(-1 * (var(--e-tab-focus-group-end, 0px) + 4px));
+    z-index: 2;
+    border: 2px solid var(--e-tab-focus-ring);
+    pointer-events: none;
+}
+
+.e-tab-item-wrap.e-tab-focus-group .e-tab-item:focus-visible {
+    outline: none;
+}
+
+.e-tab-active {
+    color: var(--e-tab-fg);
+    font-weight: 600;
+}
+
+.e-tab-style-default .e-tab-active {
+    border-block-end-color: var(--e-tab-indicator-color);
+}
+
+.e-tab-style-fill .e-tab-active {
+    background: var(--e-tab-active-fill);
+    color: var(--e-tab-active-fill-text);
+    border-block-end-color: var(--e-tab-active-fill-text);
+}
+
+.e-tab-style-fill .e-tab-active:hover {
+    background: var(--e-tab-active-fill);
+    color: var(--e-tab-active-fill-text);
+}
+
+.e-tab-style-background .e-tab-item {
+    margin-inline-end: 2px;
+    border-start-start-radius: 6px;
+    border-start-end-radius: 6px;
+}
+
+.e-tab-style-background .e-tab-active {
+    background: var(--e-tab-active-bg);
+    border-block-end-color: var(--e-tab-indicator-color);
+}
+
+/* A tab and its close and pin buttons read as one unit: no gap between them, the action group
+   takes the selected tab's indicator or background, and the gap comes after the group. */
+.e-tab-action-wrap {
+    border-block-end: 3px solid transparent;
+    margin-inline-end: 4px;
+}
+
+.e-tab-style-default .e-tab-action-wrap-active {
+    border-block-end-color: var(--e-tab-indicator-color);
+}
+
+.e-tab-style-fill .e-tab-action-wrap-active {
+    background: var(--e-tab-active-fill);
+    color: var(--e-tab-active-fill-text);
+    border-block-end-color: var(--e-tab-active-fill-text);
+}
+
+.e-tab-style-background .e-tab-action-wrap {
+    border-start-end-radius: 6px;
+}
+
+.e-tab-style-background .e-tab-action-wrap-active {
+    background: var(--e-tab-active-bg);
+    border-block-end-color: var(--e-tab-indicator-color);
+}
+
+.e-tab-style-background .e-tab-item-wrap-has-actions .e-tab-item {
+    margin-inline-end: 0;
+    border-start-end-radius: 0;
+}
+
+/* Disabled: the theme's disabled text colour and a not-allowed cursor; no strikethrough or opacity.
+   Disabled controls are exempt from the WCAG text-contrast minimum (1.4.3). */
+.e-tab-disabled,
+.e-tab-disabled:hover {
+    cursor: not-allowed;
+    color: var(--e-tab-disabled-fg);
+    background: transparent;
+}
+
+.e-tab-pinned-marker {
+    font-size: 12px;
+    line-height: 1;
+}
+
+.e-tab-dragging {
+    opacity: 0.6;
+}
+
+/* Drop markers do not rely on colour: a solid bar for a valid target, a dashed outline for a rejected one. */
+.e-tab-drop-target::before {
+    content: "";
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: -2px;
+    inline-size: 4px;
+    background: currentColor;
+}
+
+.e-tab-drop-invalid {
+    outline: 2px dashed currentColor;
+    outline-offset: -2px;
+    cursor: no-drop;
+}
+
+.e-tab-item-wrap ::deep .e-tab-control,
+.e-tab-header ::deep .e-tab-control {
+    min-inline-size: var(--e-tab-target);
+    min-block-size: var(--e-tab-target);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.e-tab-header ::deep .e-tab-close.e-tab-control,
+.e-tab-header ::deep .e-tab-pin.e-tab-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.e-tab-header ::deep .e-tab-control:focus-visible {
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: -4px;
+}
+
+.e-tab-header ::deep .e-tab-control:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.e-tab-header ::deep .e-tab-close-icon,
+.e-tab-header ::deep .e-tab-pin-icon,
+.e-tab-header ::deep .e-tab-more-icon,
+.e-tab-header ::deep .e-tab-chevron {
+    display: inline-block;
+    position: relative;
+    inline-size: 12px;
+    block-size: 12px;
+}
+
+.e-tab-header ::deep .e-tab-close-icon::before,
+.e-tab-header ::deep .e-tab-close-icon::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 5px;
+    inset-block: 0;
+    inline-size: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.e-tab-header ::deep .e-tab-close-icon::after {
+    transform: rotate(-45deg);
+}
+
+.e-tab-header ::deep .e-tab-close-icon::before,
+.e-tab-header ::deep .e-tab-close-icon::after {
+    inset-block-start: 1px;
+    inset-block-end: -1px;
+}
+
+/* Pin (U+E923) and unpin (U+E924) glyphs come from the e-toolkit-icons font in SfThemeRoot. */
+.e-tab-header ::deep .e-tab-pin-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
+}
+
+.e-tab-header ::deep .e-tab-pin-icon::before {
+    position: relative;
+    inset-block-start: 1px;
+}
+
+/* U+E713 from the e-toolkit-icons font in SfThemeRoot, as in SfToolbar and SfAppBar. */
+.e-tab-header ::deep .e-tab-more-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
+}
+
+.e-tab-header ::deep .e-tab-chevron {
+    border-block-start: 2px solid currentColor;
+    border-inline-start: 2px solid currentColor;
+    inline-size: 8px;
+    block-size: 8px;
+    transform: rotate(-45deg);
+}
+
+.e-tab-header ::deep .e-tab-chevron-end {
+    transform: rotate(135deg);
+}
+
+.e-tab:dir(rtl) .e-tab-header ::deep .e-tab-chevron-start {
+    transform: rotate(45deg);
+}
+
+.e-tab:dir(rtl) .e-tab-header ::deep .e-tab-chevron-end {
+    transform: rotate(-135deg);
+}
+
+.e-tab-overflow {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+}
+
+.e-tab-overflow-menu {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 180px;
+    max-block-size: 320px;
+    overflow-y: auto;
+    padding-block: 4px;
+    border: 1px solid var(--e-tab-border);
+    border-radius: 6px;
+    background: var(--e-tab-bg);
+    color: var(--e-tab-fg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* tab.js switches an open actions menu to position: fixed beside its tab, so overflow: hidden or
+   auto on any ancestor can neither clip it nor add scrollbars. absolute is the fallback until then. */
+.e-tab-actions-menu > .e-tab-overflow-menu {
+    position: absolute;
+    z-index: 1000;
+    inset-block-start: 0;
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+}
+
+/* The "More tabs" menu is hosted by SfPopup, whose fixed root popup.js places beside the trigger.
+   SfPopup is a separate component, so its elements need ::deep. The menu keeps its own surface. */
+.e-tab-overflow ::deep .e-tab-overflow-popup {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 1000;
+}
+
+.e-tab-overflow ::deep .e-tab-overflow-popup > [data-testid="popup-content"] {
+    overflow: visible;
+    padding: 0;
+}
+
+/* The 4px gap tab.js kept between the trigger and the menu. A margin on both sides keeps it when SfPopup flips. */
+.e-tab-overflow ::deep .e-tab-overflow-popup .e-tab-overflow-menu {
+    margin-block: 4px;
+}
+
+.e-tab-vertical .e-tab-overflow ::deep .e-tab-overflow-popup .e-tab-overflow-menu {
+    margin-block: 0;
+    margin-inline: 4px;
+}
+
+.e-tab-overflow-item {
+    min-block-size: var(--e-tab-target);
+    padding-inline: 16px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.e-tab-overflow-item:hover,
+.e-tab-overflow-item:focus-visible {
+    background: var(--e-tab-hover-bg);
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: -2px;
+}
+
+.e-tab-content-wrap {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    touch-action: pan-y;
+}
+
+.e-tab-content {
+    padding: 16px;
+    outline: none;
+}
+
+.e-tab-content[hidden] {
+    display: none;
+}
+
+.e-tab-content:focus-visible {
+    outline: 2px solid var(--e-tab-focus-ring);
+    outline-offset: -2px;
+}
+
+.e-tab-content-active {
+    animation: e-tab-fade 150ms ease;
+}
+
+@keyframes e-tab-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .e-tab-item,
+    .e-tab-content {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .e-tab-ripple {
+        display: none;
+    }
+}
+
+/*
+ * Windows High Contrast / Forced Colors
+ *
+ * Initial: Canvas background with CanvasText.
+ * Hover: Highlight background with HighlightText.
+ * Selected: Preserve Canvas background and CanvasText,
+ *           with the existing selected indicator.
+ *
+ * Child text elements must not paint independent backgrounds.
+ * All colors use Windows system color keywords.
+ */
+@media (forced-colors: active) {
+
+    /* Default tab appearance */
+    .e-tab .e-tab-item,
+    .e-tab .e-tab-action-wrap {
+        background: Button;
+        color: ButtonText;
+        border-block-end-color: Canvas;
+    }
+
+    /*
+     * Prevent nested text from painting a separate Canvas
+     * background over the tab's hover background.
+     */
+    .e-tab .e-tab-item .e-tab-text {
+        background-color: transparent;
+        color: ButtonText;
+        forced-color-adjust: none;
+    }
+
+    /*
+     * Preserve existing selected-tab appearance
+     * across Default, Fill, and Background styles.
+     */
+    .e-tab.e-tab-style-default .e-tab-item.e-tab-active,
+    .e-tab.e-tab-style-fill .e-tab-item.e-tab-active,
+    .e-tab.e-tab-style-background .e-tab-item.e-tab-active,
+    .e-tab.e-tab-style-fill .e-tab-item.e-tab-active:hover,
+    .e-tab.e-tab-style-default .e-tab-action-wrap-active,
+    .e-tab.e-tab-style-fill .e-tab-action-wrap-active,
+    .e-tab.e-tab-style-background .e-tab-action-wrap-active {
+        background: Canvas;
+        color: CanvasText;
+        border-block-end-color: CanvasText;
+    }
+
+    /*
+     * Unselected tab hover:
+     * Highlight provides the Windows theme's highlight color.
+     * HighlightText provides the corresponding readable text.
+     */
+    .e-tab .e-tab-item:hover:not(.e-tab-disabled):not(.e-tab-active) {
+        background: Highlight;
+        color: HighlightText;
+        border-block-end-color: Highlight;
+    }
+
+    /*
+     * Ensure inner text follows the hovered tab's text color
+     * without introducing an independent background.
+     */
+    .e-tab .e-tab-item:hover:not(.e-tab-disabled):not(.e-tab-active) .e-tab-text {
+        background-color: transparent;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    /*
+     * Action wrapper hover.
+     * Keep its colors consistent with Windows system colors.
+     */
+    .e-tab .e-tab-action-wrap:hover:not(.e-tab-action-wrap-active) {
+        background: Highlight;
+        color: HighlightText;
+        border-block-end-color: Canvas;
+    }
+
+    /* Disabled tab text */
+    .e-tab .e-tab-item.e-tab-disabled .e-tab-text {
+        color: GrayText;
+        background: none;
+    }
+
+    /* Disabled tab appearance */
+    .e-tab .e-tab-item.e-tab-disabled,
+    .e-tab .e-tab-item.e-tab-disabled:hover {
+        background: Canvas;
+        color: GrayText;
+        border-block-end-color: Canvas;
+    }
+
+    /* Keyboard focus indicators */
+    .e-tab .e-tab-item:focus-visible,
+    .e-tab-strip:focus-visible,
+    .e-tab-content:focus-visible,
+    .e-tab-overflow-item:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: -4px;
+    }
+
+    /* Overflow menu */
+    .e-tab-overflow-menu {
+        background: Canvas;
+        color: CanvasText;
+        border: 1px solid CanvasText;
+    }
+
+    /* Overflow menu item hover and focus */
+    .e-tab-overflow-item:hover,
+    .e-tab-overflow-item:focus-visible {
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    /* Drag-and-drop target indicator */
+    .e-tab-drop-target::before {
+        background: Highlight;
+    }
+
+    /* Header controls */
+    .e-tab-header ::deep .e-tab-control {
+        background: transparent;
+        color: ButtonText;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+    }
+
+    /* Header control hover */
+    .e-tab-header ::deep .e-tab-control:hover:not(:disabled) {
+        background: Highlight;
+        color: HighlightText;
+    }
+
+    /* Header control keyboard focus */
+    .e-tab-header ::deep .e-tab-control:focus-visible {
+        outline: 2px solid Highlight;
+    }
+
+    /* Disabled header controls */
+    .e-tab-header ::deep .e-tab-control:disabled {
+        color: GrayText;
+        opacity: 1;
+    }
+
+    .e-tab-header ::deep .e-tab-close.e-tab-control {
+        forced-color-adjust: none;
+    }
+}
+
+/*
+ * Orientation (FEAT-0003). Top is the default layout above and needs no rule. The DOM order stays
+ * header then panels, so the tablist is always read first; only the visual order changes.
+ * Bottom: the header sits below the panels and the indicator moves to the edge next to them.
+ * Left / Right: a vertical header on that side of the panels (flex row follows the direction, so
+ * RTL mirrors them). The strip has one row per tab and scrolls on the block axis, and the
+ * indicator sits on the tab's inline-start edge.
+ */
+.e-tab-bottom {
+    flex-direction: column-reverse;
+}
+
+.e-tab-bottom .e-tab-header {
+    border-block-end: 0;
+    border-block-start: 1px solid var(--e-tab-border);
+}
+
+.e-tab-bottom .e-tab-item,
+.e-tab-bottom .e-tab-action-wrap {
+    border-block-end-width: 0;
+    border-block-start: 3px solid transparent;
+}
+
+.e-tab-bottom.e-tab-style-default .e-tab-active,
+.e-tab-bottom.e-tab-style-default .e-tab-action-wrap-active,
+.e-tab-bottom.e-tab-style-background .e-tab-active,
+.e-tab-bottom.e-tab-style-background .e-tab-action-wrap-active {
+    border-block-start-color: var(--e-tab-indicator-color);
+}
+
+.e-tab-bottom.e-tab-style-fill .e-tab-active,
+.e-tab-bottom.e-tab-style-fill .e-tab-action-wrap-active {
+    border-block-start-color: var(--e-tab-active-fill-text);
+}
+
+.e-tab-bottom.e-tab-style-background .e-tab-item,
+.e-tab-bottom.e-tab-style-background .e-tab-action-wrap {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 6px;
+    border-end-end-radius: 6px;
+}
+
+.e-tab-bottom.e-tab-style-background .e-tab-item-wrap-has-actions .e-tab-item {
+    border-end-end-radius: 0;
+}
+
+.e-tab-bottom.e-tab-style-background .e-tab-action-wrap {
+    border-end-start-radius: 0;
+}
+
+/* A vertical tablist overflows along the block axis, so it stays within a container of fixed height. */
+.e-tab-vertical {
+    max-block-size: 100%;
+}
+
+.e-tab-left {
+    flex-direction: row;
+}
+
+.e-tab-right {
+    flex-direction: row-reverse;
+}
+
+.e-tab-vertical .e-tab-header {
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-block-size: 0;
+    max-inline-size: 50%;
+    border-block-end: 0;
+}
+
+.e-tab-left .e-tab-header {
+    border-inline-end: 1px solid var(--e-tab-border);
+}
+
+.e-tab-right .e-tab-header {
+    border-inline-start: 1px solid var(--e-tab-border);
+}
+
+.e-tab-vertical .e-tab-strip {
+    justify-content: stretch;
+    align-content: start;
+    min-block-size: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.e-tab-vertical .e-tab-list,
+.e-tab-vertical .e-tab-actions {
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+}
+
+@supports not (grid-template-columns: subgrid) {
+    .e-tab-vertical .e-tab-strip {
+        flex-direction: column;
+    }
+}
+
+.e-tab-vertical .e-tab-item {
+    justify-content: flex-start;
+    inline-size: 100%;
+}
+
+.e-tab-vertical .e-tab-item,
+.e-tab-vertical .e-tab-action-wrap {
+    border-block-end-width: 0;
+    margin-inline-end: 0;
+}
+
+.e-tab-vertical .e-tab-item {
+    border-inline-start: 3px solid transparent;
+}
+
+.e-tab-vertical.e-tab-style-default .e-tab-active,
+.e-tab-vertical.e-tab-style-background .e-tab-active {
+    border-inline-start-color: var(--e-tab-indicator-color);
+}
+
+.e-tab-vertical.e-tab-style-fill .e-tab-active {
+    border-inline-start-color: var(--e-tab-active-fill-text);
+}
+
+.e-tab-vertical.e-tab-style-background .e-tab-item,
+.e-tab-vertical.e-tab-style-background .e-tab-action-wrap {
+    margin-inline-end: 0;
+    margin-block-end: 2px;
+    border-radius: 0;
+}
+
+.e-tab-vertical .e-tab-content-wrap {
+    min-inline-size: 0;
+}
+
+.e-tab-vertical .e-tab-overflow {
+    justify-content: center;
+}
+
+.e-tab-vertical .e-tab-actions-menu {
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+}
+
+/* A valid drop target in a vertical list is marked by a bar above the tab. */
+.e-tab-vertical .e-tab-drop-target::before {
+    inset-block: auto;
+    inset-block-start: -2px;
+    inset-inline: 4px;
+    inline-size: auto;
+    block-size: 4px;
+}
+
+/* Vertical scroll buttons point up and down, in both directions. */
+.e-tab.e-tab-vertical .e-tab-header ::deep .e-tab-chevron-start {
+    transform: rotate(45deg);
+}
+
+.e-tab.e-tab-vertical .e-tab-header ::deep .e-tab-chevron-end {
+    transform: rotate(-135deg);
+}
+
+.e-tab.e-tab-vertical:dir(rtl) .e-tab-header ::deep .e-tab-chevron-start {
+    transform: rotate(45deg);
+}
+
+.e-tab.e-tab-vertical:dir(rtl) .e-tab-header ::deep .e-tab-chevron-end {
+    transform: rotate(-135deg);
+}
+
+@media (forced-colors: active) {
+    .e-tab.e-tab-bottom .e-tab-item,
+    .e-tab.e-tab-bottom .e-tab-action-wrap,
+    .e-tab.e-tab-bottom .e-tab-item.e-tab-disabled {
+        border-block-start-color: Canvas;
+    }
+
+    .e-tab.e-tab-bottom .e-tab-item.e-tab-active,
+    .e-tab.e-tab-bottom .e-tab-action-wrap-active {
+        border-block-start-color: CanvasText;
+    }
+
+    .e-tab.e-tab-bottom .e-tab-item:hover:not(.e-tab-disabled):not(.e-tab-active) {
+        border-block-start-color: Highlight;
+    }
+
+    .e-tab.e-tab-vertical .e-tab-item,
+    .e-tab.e-tab-vertical .e-tab-item.e-tab-disabled {
+        border-inline-start-color: Canvas;
+    }
+
+    .e-tab.e-tab-vertical .e-tab-item.e-tab-active {
+        border-inline-start-color: CanvasText;
+    }
+
+    .e-tab.e-tab-vertical .e-tab-item:hover:not(.e-tab-disabled):not(.e-tab-active) {
+        border-inline-start-color: Highlight;
+    }
+}

@@ -1,0 +1,234 @@
+.demo {
+    display: grid;
+    gap: 12px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.tab-demo-controls {
+    padding: 12px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+    color: var(--color-sf-content-text-color);
+}
+
+.controls fieldset {
+    display: grid;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    align-content: start;
+    gap: 4px 16px;
+    min-inline-size: 0;
+    inline-size: fit-content;
+    max-inline-size: min(100%, 320px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4px 12px 8px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.controls fieldset:first-of-type {
+    grid-template-columns: max-content;
+}
+
+.controls fieldset:last-of-type {
+    grid-template-columns: max-content;
+}
+
+.controls fieldset.accent-colour-group {
+    max-inline-size: min(100%, 384px);
+    padding-inline: 10px;
+}
+
+.controls fieldset legend {
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.controls .style-options {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 16px;
+}
+
+.controls .accent-options {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: 4px;
+}
+
+.controls .accent-options label {
+    gap: 4px;
+}
+
+.controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 44px;
+}
+
+.swatch {
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--color-sf-content-text-color);
+}
+
+.booking {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    max-inline-size: 880px;
+    border: 1px solid var(--color-sf-border-light);
+    border-radius: 10px;
+    background: var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color));
+}
+
+.booking h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px;
+    border: 1px solid var(--color-sf-border);
+    border-inline-start: 4px solid var(--color-sf-primary);
+    border-radius: 8px;
+    background: var(--color-sf-content-bg-color);
+}
+
+.route div {
+    display: grid;
+    gap: 4px;
+}
+
+.route strong {
+    font-size: 1.5rem;
+}
+
+.route div span,
+.facts dt,
+.people span {
+    color: var(--color-sf-content-text-color-alt1);
+}
+
+.leg {
+    font-size: 1.25rem;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.fact {
+    display: grid;
+    gap: 4px;
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 8px;
+}
+
+.facts dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.field {
+    display: grid;
+    gap: 4px;
+}
+
+.field input,
+.field select {
+    min-block-size: 36px;
+    padding: 4px 8px;
+    border: 1px solid var(--color-sf-border);
+    border-radius: 4px;
+    background: var(--color-sf-content-bg-color);
+    color: var(--color-sf-content-text-color);
+    font: inherit;
+}
+
+.people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.people li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid var(--color-sf-border);
+}
+
+@media (max-width: 480px) {
+    .controls fieldset {
+        inline-size: 100%;
+        max-inline-size: 100%;
+    }
+
+    .controls .style-options,
+    .controls .accent-options {
+        grid-template-columns: repeat(2, minmax(0, max-content));
+    }
+
+    .controls label {
+        max-inline-size: 100%;
+    }
+
+    .booking {
+        padding: 12px;
+    }
+
+    .route {
+        gap: 12px;
+        padding: 12px;
+    }
+}
+
+@media (forced-colors: active) {
+    .tab-demo-controls {
+        border-color: CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+
+    .booking,
+    .route,
+    .fact {
+        border-color: CanvasText;
+        background: Canvas;
+    }
+
+    .route {
+        border-inline-start-color: CanvasText;
+    }
+}
