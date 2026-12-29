@@ -1,0 +1,150 @@
+/*
+ * SfPopup styles.
+ *
+ * Positioning only, for now: popup.js writes left and top in the coordinate space of the root's containing block,
+ * so the root is taken out of flow at the origin. The visual layer (surface, elevation, theme tokens, forced colors)
+ * follows Spec.md §11 in a later step.
+ */
+
+.e-popup {
+    box-sizing: border-box;
+    left: 0;
+    position: fixed;
+    top: 0;
+
+    /* Fluent 2 surface (Spec.md §11.3–§11.4): colours only from SfThemeRoot tokens, with no local fallbacks. */
+    background-color: var(--color-sf-flyout-bg-color);
+    /* --color-sf-border-alt meets 3:1 against the page in light and dark themes (WCAG 1.4.11, A-POPUP-022). */
+    border: 1px solid var(--color-sf-border-alt);
+    border-radius: var(--e-radius);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--color-sf-shadow-color) 14%, transparent), 0 0 2px color-mix(in srgb, var(--color-sf-shadow-color) 12%, transparent);
+    color: var(--color-sf-content-text-color);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--e-font-family);
+    max-inline-size: 100vw;
+    overflow-wrap: anywhere;
+}
+
+/* The display above would otherwise override the user-agent rule for a hidden, retained root (Spec.md §11.6). */
+.e-popup[hidden] {
+    display: none;
+}
+
+.e-popup.e-rtl {
+    direction: rtl;
+}
+
+.e-popup:focus-visible {
+    outline: 2px solid var(--color-sf-primary);
+    outline-offset: 2px;
+}
+
+.e-popup-header,
+.e-popup-footer {
+    flex: 0 0 auto;
+    padding-block: 12px;
+    padding-inline: 16px;
+}
+
+/* The body slot takes the remaining space and scrolls when MaxHeight constrains the surface (PU-POS-060). */
+.e-popup-content {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+    padding-block: 12px;
+    padding-inline: 16px;
+}
+
+.e-popup-header + .e-popup-content {
+    padding-block-start: 0;
+}
+
+/* Visual layer only; popup.js writes its level, one below the surface (Spec.md §9.1). */
+.e-popup-backdrop {
+    background-color: var(--color-sf-overlay-bg-color);
+    inset: 0;
+    position: fixed;
+}
+
+/* Forced Colors (Spec.md §11.5): a system-colour boundary replaces the decorative shadow. */
+@media (forced-colors: active) {
+    .e-popup {
+        border-color: CanvasText;
+        box-shadow: none;
+        forced-color-adjust: auto;
+    }
+
+    .e-popup:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+/* Static SSR and prerender: readable in normal document flow until hydration (Spec.md §6). */
+.e-popup.e-popup-static {
+    left: auto;
+    position: static;
+    top: auto;
+}
+
+/*
+ * Show and hide motion (Spec.md §10). popup.js sets data-e-popup-motion to "<Effect> <show|hide>", the duration and
+ * delay properties, and data-e-popup-from for the start state of a show or the end state of a hide. Only opacity and
+ * transform move. Slide offsets are physical edges and are not mirrored in RTL.
+ */
+.e-popup[data-e-popup-motion] {
+    transition-delay: var(--e-popup-motion-delay, 0ms);
+    transition-duration: var(--e-popup-motion-duration, 0ms);
+    transition-property: opacity, transform;
+    transition-timing-function: ease-out;
+}
+
+.e-popup[data-e-popup-motion$="hide"] {
+    transition-timing-function: ease-in;
+}
+
+/* A show starts from its from-state at once; the transition runs when popup.js removes it. */
+.e-popup[data-e-popup-motion$="show"][data-e-popup-from] {
+    transition: none;
+}
+
+.e-popup[data-e-popup-motion^="Fade "][data-e-popup-from],
+.e-popup[data-e-popup-motion^="Slide"][data-e-popup-from] {
+    opacity: 0;
+}
+
+.e-popup[data-e-popup-motion^="FadeScale "][data-e-popup-from] {
+    opacity: 0;
+    transform: scale(0.92);
+}
+
+.e-popup[data-e-popup-motion^="Scale "][data-e-popup-from] {
+    transform: scale(0.92);
+}
+
+.e-popup[data-e-popup-motion^="SlideTop "][data-e-popup-from] {
+    transform: translateY(-8px);
+}
+
+.e-popup[data-e-popup-motion^="SlideBottom "][data-e-popup-from] {
+    transform: translateY(8px);
+}
+
+.e-popup[data-e-popup-motion^="SlideLeft "][data-e-popup-from] {
+    transform: translateX(-8px);
+}
+
+.e-popup[data-e-popup-motion^="SlideRight "][data-e-popup-from] {
+    transform: translateX(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .e-popup[data-e-popup-motion] {
+        transition: none;
+    }
+}
+
+/* Laid out and measurable, but not painted, until the first position is written (Spec.md §8.1). */
+.e-popup-positioning {
+    visibility: hidden;
+}

@@ -1,4 +1,4 @@
-﻿using System.Runtime.Serialization;
+using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 
 namespace Syncfusion.Blazor.Toolkit
@@ -712,5 +712,207 @@ namespace Syncfusion.Blazor.Toolkit
         /// </summary>
         [EnumMember(Value = "None")]
         None
+    }
+
+    /// <summary>
+    /// Defines the geometry source represented by a <see cref="PopupAnchor"/>.
+    /// </summary>
+    public enum PopupAnchorKind
+    {
+        /// <summary>Uses a connected DOM element.</summary>
+        Element = 0,
+
+        /// <summary>Resolves an existing element from one selector match.</summary>
+        Selector = 1,
+
+        /// <summary>Uses a pointer or other client-space point.</summary>
+        ClientPoint = 2,
+
+        /// <summary>Uses a virtual client-space rectangle.</summary>
+        VirtualRectangle = 3,
+
+        /// <summary>Uses viewport geometry without an element anchor.</summary>
+        Viewport = 4
+    }
+
+    /// <summary>
+    /// Defines placement of an <see cref="SfPopup"/> relative to its anchor or the viewport.
+    /// </summary>
+    /// <remarks>
+    /// The enum has 13 explicit directional and center placements; <see cref="Auto"/> is a separate resolver mode.
+    /// In a right-to-left context, <c>Start</c> and <c>End</c> swap for the <c>Top*</c> and <c>Bottom*</c> placements only.
+    /// </remarks>
+    public enum PopupPlacement
+    {
+        /// <summary>Uses <see cref="BottomStart"/> for an anchored popup and <see cref="Center"/> without an element anchor.</summary>
+        Auto = 0,
+
+        /// <summary>Places above and centered on the inline axis.</summary>
+        Top = 1,
+
+        /// <summary>Places above and aligns to logical inline start.</summary>
+        TopStart = 2,
+
+        /// <summary>Places above and aligns to logical inline end.</summary>
+        TopEnd = 3,
+
+        /// <summary>Places below and centered on the inline axis.</summary>
+        Bottom = 4,
+
+        /// <summary>Places below and aligns to logical inline start.</summary>
+        BottomStart = 5,
+
+        /// <summary>Places below and aligns to logical inline end.</summary>
+        BottomEnd = 6,
+
+        /// <summary>Places left and centered on the block axis.</summary>
+        Left = 7,
+
+        /// <summary>Places left and aligns to the block start.</summary>
+        LeftStart = 8,
+
+        /// <summary>Places left and aligns to the block end.</summary>
+        LeftEnd = 9,
+
+        /// <summary>Places right and centered on the block axis.</summary>
+        Right = 10,
+
+        /// <summary>Places right and aligns to the block start.</summary>
+        RightStart = 11,
+
+        /// <summary>Places right and aligns to the block end.</summary>
+        RightEnd = 12,
+
+        /// <summary>Centers within the active viewport or collision boundary.</summary>
+        Center = 13
+    }
+
+    /// <summary>
+    /// Defines how <see cref="SfPopup"/> placement responds to insufficient available space.
+    /// </summary>
+    public enum PopupCollision
+    {
+        /// <summary>Retains the requested position even if it overflows.</summary>
+        None = 0,
+
+        /// <summary>Tries the opposite side without fitting the result.</summary>
+        Flip = 1,
+
+        /// <summary>Fits within the boundary without changing the requested side.</summary>
+        Fit = 2,
+
+        /// <summary>Flips first and fits the result when necessary.</summary>
+        FlipFit = 3
+    }
+
+    /// <summary>
+    /// Defines the rectangle used for <see cref="SfPopup"/> collision measurement.
+    /// </summary>
+    public enum PopupCollisionBoundary
+    {
+        /// <summary>Uses the visual viewport.</summary>
+        Viewport = 0,
+
+        /// <summary>Uses the visual viewport cut down to the clipping ancestors of the anchor.</summary>
+        ClippingAncestors = 1
+    }
+
+    /// <summary>
+    /// Defines the DOM render destination of an <see cref="SfPopup"/>. This is not a Blazor render mode.
+    /// </summary>
+    public enum PopupRenderMode
+    {
+        /// <summary>Renders at the component declaration point.</summary>
+        Inline = 0,
+
+        /// <summary>Renders in the unique body-level <see cref="SfPopupHost"/>.</summary>
+        DocumentBody = 1,
+
+        /// <summary>Renders in the named <see cref="SfPopupHost"/> selected by <see cref="SfPopup.HostId"/>.</summary>
+        Host = 2
+    }
+
+    /// <summary>
+    /// Defines when <see cref="SfPopup"/> content is created and destroyed while hidden.
+    /// </summary>
+    public enum PopupContentMode
+    {
+        /// <summary>Creates content while open and destroys it after the close motion.</summary>
+        DestroyOnClose = 0,
+
+        /// <summary>Creates content on initial render and retains it hidden after closing.</summary>
+        KeepMounted = 1,
+
+        /// <summary>Creates content on first open and retains it hidden after closing.</summary>
+        Lazy = 2
+    }
+
+    /// <summary>
+    /// Defines a popup entry or exit visual effect.
+    /// </summary>
+    public enum PopupAnimationEffect
+    {
+        /// <summary>Disables motion.</summary>
+        None = 0,
+
+        /// <summary>Fades opacity.</summary>
+        Fade = 1,
+
+        /// <summary>Scales the popup.</summary>
+        Scale = 2,
+
+        /// <summary>Combines opacity and scale.</summary>
+        FadeScale = 3,
+
+        /// <summary>Slides from the top edge.</summary>
+        SlideTop = 4,
+
+        /// <summary>Slides from the bottom edge.</summary>
+        SlideBottom = 5,
+
+        /// <summary>Slides from the left edge.</summary>
+        SlideLeft = 6,
+
+        /// <summary>Slides from the right edge.</summary>
+        SlideRight = 7
+    }
+
+    /// <summary>
+    /// Defines how <see cref="SfPopup"/> width relates to an element anchor.
+    /// </summary>
+    public enum PopupWidthMode
+    {
+        /// <summary>Uses intrinsic content width.</summary>
+        Intrinsic = 0,
+
+        /// <summary>Matches the resolved element anchor width.</summary>
+        MatchAnchor = 1,
+
+        /// <summary>Uses at least the resolved element anchor width.</summary>
+        AtLeastAnchor = 2
+    }
+
+    /// <summary>
+    /// Identifies why an <see cref="SfPopup"/> close was requested.
+    /// </summary>
+    public enum PopupCloseReason
+    {
+        /// <summary>Closed by application code or an external state change.</summary>
+        Programmatic = 0,
+
+        /// <summary>Closed by an Escape request.</summary>
+        Escape = 1,
+
+        /// <summary>Closed by an outside pointer request.</summary>
+        OutsideClick = 2,
+
+        /// <summary>Closed by activating the popup backdrop.</summary>
+        BackdropClick = 3,
+
+        /// <summary>Closed because its owning popup or host closed.</summary>
+        ParentClosed = 4,
+
+        /// <summary>Closed because application navigation occurred.</summary>
+        Navigation = 5
     }
 }

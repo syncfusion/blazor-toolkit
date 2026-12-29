@@ -1,0 +1,12 @@
+@namespace Syncfusion.Blazor.Toolkit
+@inherits ComponentBase
+
+<div class="@(string.IsNullOrWhiteSpace(CssClass) ? "e-popup-host" : "e-popup-host " + CssClass)"
+     data-popup-host="@Id"
+     @attributes="HtmlAttributes">
+    @((RenderFragment)RenderRegistration)
+    @foreach ((SfPopup _, RenderFragment surface) in _surfaces)
+    {
+        @surface
+    }
+</div>

@@ -46,6 +46,7 @@ namespace Syncfusion.Blazor.Toolkit
             });
             _ = services.AddScoped<SyncfusionBlazorToolkitService>();
             _ = services.AddScoped<AppBarContextualRegistry>();
+            services.TryAddScoped<PopupService>();
             if (configure is not null)
             {
                 _ = services.Configure(configure);

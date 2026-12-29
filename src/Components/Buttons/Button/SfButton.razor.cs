@@ -277,7 +277,18 @@ namespace Syncfusion.Blazor.Toolkit
             }
 
             // A host such as the toolbar owns the pressed state of its items and passes it through HtmlAttributes.
-            return HtmlAttributes.TryGetValue(AriaPressedAttribute, out object? hostValue) ? hostValue?.ToString() : null;
+            if (!HtmlAttributes.TryGetValue(AriaPressedAttribute, out object? hostValue) || hostValue is null)
+            {
+                return null;
+            }
+
+            if (hostValue is bool pressed)
+            {
+                return pressed ? "true" : "false";
+            }
+
+            string? value = hostValue.ToString();
+            return bool.TryParse(value, out bool parsed) ? (parsed ? "true" : "false") : value;
         }
 
 
