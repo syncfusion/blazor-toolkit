@@ -1,0 +1,11 @@
+@page "/list/single"
+@rendermode InteractiveServer
+
+<PageTitle>List single</PageTitle>
+<SfList TItem="string" Id="list-single" SelectionMode="ListSelectionMode.Single" DataSource="_items" AriaLabel="Single list">
+</SfList>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta", "Gamma", "Delta"];
+}

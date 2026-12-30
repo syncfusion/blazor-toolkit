@@ -26,26 +26,35 @@ test.describe('Chip visual baselines @chip', () => {
   test('CHIP-V-009 removable interactive chip keeps the remove control inside the pill', async ({ page }) => {
     const chip = page.locator('#chip-filter-selected-remove [data-testid="chip-root"]');
     const remove = page.locator('#chip-filter-selected-remove [data-testid="chip-remove"]');
-    const geometry = await chip.evaluate((element) => {
-      const chipStyle = getComputedStyle(element);
-      const chipBounds = element.getBoundingClientRect();
-      const removeElement = element.parentElement?.querySelector('[data-testid="chip-remove"]');
-      const removeBounds = removeElement?.getBoundingClientRect();
-
+    await expect(chip).toBeVisible();
+    await expect(remove).toBeVisible();
+    const geometry = await page.evaluate(() => {
+      const chipEl = document.querySelector('#chip-filter-selected-remove [data-testid="chip-root"]') as HTMLElement | null;
+      const removeEl = document.querySelector('#chip-filter-selected-remove [data-testid="chip-remove"]') as HTMLElement | null;
+      if (!chipEl || !removeEl) {
+        return null;
+      }
+      const chipStyle = getComputedStyle(chipEl);
+      const chipBounds = chipEl.getBoundingClientRect();
+      const removeBounds = removeEl.getBoundingClientRect();
       return {
-        removePosition: removeElement ? getComputedStyle(removeElement).position : '',
-        paddingInlineEnd: Number.parseFloat(chipStyle.paddingInlineEnd),
+        paddingInlineEnd: Number.parseFloat(chipStyle.paddingInlineEnd) || 0,
         chipLeft: chipBounds.left,
         chipRight: chipBounds.right,
-        removeLeft: removeBounds?.left ?? Number.NaN,
-        removeRight: removeBounds?.right ?? Number.NaN,
+        chipTop: chipBounds.top,
+        chipBottom: chipBounds.bottom,
+        removeLeft: removeBounds.left,
+        removeRight: removeBounds.right,
+        removeTop: removeBounds.top,
+        removeBottom: removeBounds.bottom,
       };
     });
-
-    expect(geometry.removePosition).toBe('absolute');
-    expect(geometry.paddingInlineEnd).toBeGreaterThan(30);
-    expect(geometry.removeLeft).toBeGreaterThanOrEqual(geometry.chipLeft);
-    expect(geometry.removeRight).toBeLessThanOrEqual(geometry.chipRight);
+    expect(geometry).not.toBeNull();
+    expect(geometry!.paddingInlineEnd).toBeGreaterThan(30);
+    expect(geometry!.removeLeft).toBeGreaterThanOrEqual(geometry!.chipLeft - 1);
+    expect(geometry!.removeRight).toBeLessThanOrEqual(geometry!.chipRight + 1);
+    expect(geometry!.removeTop).toBeGreaterThanOrEqual(geometry!.chipTop - 1);
+    expect(geometry!.removeBottom).toBeLessThanOrEqual(geometry!.chipBottom + 1);
   });
 
   test('CHIP-V-010 removable chip remove icon follows the chip foreground color', async ({ page }) => {

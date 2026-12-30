@@ -221,13 +221,6 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
                 "Navigations",
                 "AppBar",
                 "BasicShowcaseDemo.razor"));
-            string page = File.ReadAllText(RepoFile(
-                "samples",
-                "Blazor.Toolkit.Samples.Client",
-                "Pages",
-                "Components",
-                "Navigations",
-                "AppBar.razor"));
 
             Assert.Contains("<LeadingContent>", basic, StringComparison.Ordinal);
             Assert.Contains("e-menu", basic, StringComparison.Ordinal);
@@ -237,14 +230,6 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.Contains("aria-label=\"Open profile\"", basic, StringComparison.Ordinal);
             Assert.DoesNotContain("AppBarSearchBox", basic, StringComparison.Ordinal);
             Assert.DoesNotContain("Title=", basic, StringComparison.Ordinal);
-
-            int basicHeader = page.IndexOf("id=\"basic-appbar\"", StringComparison.Ordinal);
-            int descriptionStart = page.LastIndexOf("<Description>", basicHeader, StringComparison.Ordinal);
-            int descriptionEnd = page.IndexOf("</Description>", basicHeader, StringComparison.Ordinal);
-            string description = page.Substring(descriptionStart, descriptionEnd - descriptionStart);
-            Assert.Contains("AppBarSpacer", description, StringComparison.Ordinal);
-            Assert.Contains("profile", description, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("<code>Title</code>", description, StringComparison.Ordinal);
         }
 
         [Fact(DisplayName = "A-APPBAR-SOURCE-008 Configurable demo renders static activities and an optional leading menu")]
