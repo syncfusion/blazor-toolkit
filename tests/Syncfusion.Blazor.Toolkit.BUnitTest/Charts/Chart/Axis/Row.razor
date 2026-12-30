@@ -50,7 +50,7 @@
         var svg1 = cut.Find("#container_Series_1");
         Assert.True(svg1.GetAttribute("stroke") == "Red");
         await (chartBorder.Instance).DisposeAsync();
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData
     {
@@ -121,7 +121,7 @@
         var svg3 = cut.Find("#container2_AxisLabel_3");
         Assert.True(svg3.GetAttribute("y") == "277.9");
         Assert.True(svg3.GetAttribute("x") == "55.20000000000002");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData1
     {
@@ -197,7 +197,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("y") == "143.9");
         Assert.True(svg.GetAttribute("x") == "132.9");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData2
     {
@@ -273,7 +273,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("y") == "143.9");
         Assert.True(svg.GetAttribute("x") == "58.599999999999994");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData3
     {
@@ -338,7 +338,7 @@
         Assert.True(svg.GetAttribute("stroke") == "#ACE5FF");
         var svg1 = cut.Find("#container_Series_1");
         Assert.True(svg1.GetAttribute("stroke") == "Red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData4
     {
@@ -384,7 +384,7 @@
         var yLine = Convert.ToInt32(cut.Find("#containerAxisLine_1").GetAttribute("d").Split(" ")[1]);
         var area = cut.Find("#container_ChartAreaBorder");
         Assert.True(yLine == (Convert.ToDouble(area.GetAttribute("x")) + Convert.ToDouble(area.GetAttribute("width"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData5
     {
@@ -429,7 +429,7 @@
         await Task.Delay(200);
         var yLine = cut.Find("#containerAxisLine_1").GetAttribute("d").Split(" ")[1];
         Assert.True(yLine == "388.75");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData6
     {
@@ -486,7 +486,7 @@
         Assert.True(svg.ChildElementCount == 5);
         var svg1 = cut.Find("#containerAxisLabels0");
         Assert.True(svg1.ChildElementCount == 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData7
     {
@@ -541,7 +541,7 @@
         Assert.True(svg.ChildElementCount == 3);
         var svg1 = cut.Find("#container0_AxisLabel_1");
         Assert.True(svg1.ChildElementCount == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData8
     {
@@ -605,7 +605,7 @@
         Assert.True(svg1.TextContent.IndexOf("...") == 21);
         var svg2 = cut.Find("#container_AxisTitle_3");
         Assert.True(svg2.TextContent.IndexOf("...") == -1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData9
     {
@@ -674,7 +674,7 @@
         var svg2 = cut.Find("#container_AxisTitle_3");
         Assert.True(svg2.GetAttribute("x") == "26.099999999999994");
         Assert.True(svg2.GetAttribute("y") == "104.13449999999997");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class RowData10
     {
@@ -725,7 +725,7 @@
         row.Instance.Height = "85%";
         row.Instance.BorderWidth = 2;
         row.Instance.BorderColor = "black";
-        cut.SetParametersAndRender();
+        cut.Render();
         // row.Instance.ComponentDispose();
     }
     public class ChartData

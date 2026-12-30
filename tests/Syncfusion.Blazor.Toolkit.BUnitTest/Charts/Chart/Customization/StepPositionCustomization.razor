@@ -34,7 +34,7 @@
         var pathDirection = series.GetAttribute("d").Split("L");
         Assert.True(pathDirection[2].Trim() == "50.68181818181818 147.68871428571427");
         Assert.True(pathDirection[3].Trim() == "50.68181818181818 235.0470714285714");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData
@@ -92,7 +92,7 @@
         var pathDirection = series.GetAttribute("d").Split("L");
         Assert.True(pathDirection[2].Trim() == "0 235.0470714285714");
         Assert.True(pathDirection[3].Trim() == "50.68181818181818 235.0470714285714");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData1
@@ -151,7 +151,7 @@
         Assert.True(pathDirection[2].Trim() == "25.34090909090909 147.68871428571427");
         Assert.True(pathDirection[3].Trim() == "25.34090909090909 235.0470714285714");
         Assert.True(pathDirection[4].Trim() == "50.68181818181818 235.0470714285714");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData2
@@ -207,7 +207,7 @@
         Assert.True(pathDirection[3].Trim() == "50.68181818181818 161.93957142857144");
         Assert.True(pathDirection[4].Trim() == "50.68181818181818 257.72735714285716");
         Assert.True(pathDirection[5].Trim() == "101.36363636363636 257.72735714285716");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData3
@@ -265,7 +265,7 @@
         var pathDirection = series.GetAttribute("d").Split("L");
         Assert.True(pathDirection[5].Trim() == "50.68181818181818 315.41171428571425");
         Assert.True(pathDirection[6].Trim() == "101.36363636363636 315.41171428571425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData4
@@ -324,7 +324,7 @@
         Assert.True(pathDirection[6].Trim() == "76.02272727272727 257.72735714285716");
         Assert.True(pathDirection[7].Trim() == "76.02272727272727 315.41171428571425");
         Assert.True(pathDirection[8].Trim() == "101.36363636363636 315.41171428571425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData5
@@ -382,7 +382,7 @@
         Assert.True(pathDirection[3].Trim() == "50.13636363636364 185.43080555555554");
         Assert.True(pathDirection[4].Trim() == "50.13636363636364 154.76577777777777");
         Assert.True(pathDirection[5].Trim() == "100.27272727272728 154.76577777777777");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData9
@@ -441,7 +441,7 @@
         Assert.True(pathDirection[3].Trim() == "0 154.76577777777777");
         Assert.True(pathDirection[4].Trim() == "50.13636363636364 154.76577777777777");
         Assert.True(pathDirection[5].Trim() == "50.13636363636364 220.41774999999998");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData10
@@ -500,7 +500,7 @@
         Assert.True(pathDirection[3].Trim() == "25.06818181818182 185.43080555555554");
         Assert.True(pathDirection[4].Trim() == "25.06818181818182 154.76577777777777");
         Assert.True(pathDirection[5].Trim() == "50.13636363636364 154.76577777777777");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData11
@@ -557,7 +557,7 @@
         var pathDirection = series.GetAttribute("d").Split("L");
         Assert.True(pathDirection[3].Trim() == "23.229166666666664 257.72735714285716");
         Assert.True(pathDirection[4].Trim() == "69.6875 257.72735714285716");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData12
@@ -612,7 +612,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(pathDirection[3].Trim() == "50.68181818181818 257.72735714285716 M 152.04545454545453 264.0779285714286");
         Assert.True(pathDirection[4].Trim() == "152.04545454545453 264.0779285714286");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData13
@@ -667,7 +667,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(pathDirection[3].Trim() == "50.68181818181818 257.72735714285716 M 152.04545454545453 264.0779285714286");
         Assert.True(pathDirection[4].Trim() == "152.04545454545453 264.0779285714286");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData14
@@ -725,7 +725,7 @@
         var pathDirection = series.GetAttribute("d").Split("L");
         Assert.True(pathDirection[6].Trim() == "93 370M 139 370");
         Assert.True(pathDirection[7].Trim() == "139 264");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData15
@@ -782,7 +782,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(pathDirection[7].Trim() == "22.979166666666664 289.3626111111111 M 137.875 289.3626111111111");
         Assert.True(pathDirection[8].Trim() == "137.875 213.00874999999996");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData17
@@ -840,7 +840,7 @@
         Assert.True(dataLabel.GetAttribute("y") == "254.2470714285714");
         var content = dataLabel.TextContent;
         Assert.True(dataLabel.TextContent == "21.3\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData18
@@ -898,7 +898,7 @@
         Assert.True(dataLabel.GetAttribute("y") == "254.2470714285714");
         var content = dataLabel.TextContent;
         Assert.True(dataLabel.TextContent == "21.3\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData19
@@ -956,7 +956,7 @@
         Assert.True(dataLabel.GetAttribute("y") == "254.2470714285714");
         var content = dataLabel.TextContent;
         Assert.True(dataLabel.TextContent == "21.3\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData20

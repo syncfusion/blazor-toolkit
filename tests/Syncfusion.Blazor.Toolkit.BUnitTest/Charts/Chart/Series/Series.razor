@@ -43,7 +43,7 @@
         var svg1 = cut.Find("#container_Series_1");
         Assert.True(svg1.GetAttribute("stroke") == "#F6B53F");
         Assert.True(svg1.GetAttribute("stroke-width") == "2");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -109,7 +109,7 @@
         var svg = cut.Find("#containerSeriesCollection");
         Assert.True(svg.ChildNodes.Length == 3);
         Assert.DoesNotContain("\n", svg.ChildNodes.Last().TextContent.Trim());
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo2
     {
@@ -165,7 +165,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg.GetAttribute("stroke") == "Yellow");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo3
     {
@@ -220,7 +220,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_1_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");       
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo4
     {
@@ -280,7 +280,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo5
     {
@@ -340,7 +340,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo6
     {
@@ -400,7 +400,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo7
     {
@@ -460,7 +460,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo8
     {
@@ -520,7 +520,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo9
     {
@@ -580,7 +580,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo10
     {
@@ -640,7 +640,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo11
     {
@@ -700,7 +700,7 @@
         var svg = cut.Find("#container_Series_0_Point_2_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
         Assert.True(svg.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo12
     {
@@ -759,7 +759,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_5_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo13
     {
@@ -825,7 +825,7 @@
         Assert.True(svg.TextContent == "-10\n    ");
         var svg1 = cut.Find("#container1_AxisLabel_0");
         Assert.True(svg1.TextContent == "-70\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo14
     {
@@ -877,7 +877,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_TextShape_2").GetAttribute("y"));
         var point = chartobj._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo15
     {
@@ -936,7 +936,7 @@
         var datalabel1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var point1 = chartobj1._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo16
     {
@@ -995,7 +995,7 @@
         var datalabel1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var point1 = chartobj2._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo17
     {
@@ -1054,7 +1054,7 @@
         var datalabel1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var point1 = chartobj3._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo18
     {
@@ -1111,7 +1111,7 @@
         var datalabelHeight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var point = chartobj4._visibleSeriesRenderers[0].Points[1].Regions[0];
         Assert.True((datalabel + datalabelHeight / 2) == (point.Y + point.Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo19
     {
@@ -1172,7 +1172,7 @@
         await Task.Delay(200);
         Assert.True(chartobj5._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj5._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo20
     {
@@ -1232,7 +1232,7 @@
         await Task.Delay(200);
         Assert.True(chartobj6._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj6._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo21
     {
@@ -1292,7 +1292,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj7._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo22
     {
@@ -1351,7 +1351,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj8._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo23
     {
@@ -1410,7 +1410,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj9._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel > point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo24
     {
@@ -1469,7 +1469,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj9._visibleSeriesRenderers[0].Points[2];
         Assert.True(datalabel > (point.SymbolLocations[0].Y - point.Regions[0].Height));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo25
     {
@@ -1522,7 +1522,7 @@
         Assert.True(dataEditSettings.Instance.MaxY == 100);
         var border = cut.FindComponent<ChartSeriesBorder>();
         border.Instance.Width = 4;
-        cut.SetParametersAndRender();
+        cut.Render();
         await border.Instance.DisposeAsync();
         dataEditSettings.Instance.ComponentDispose();
     }
@@ -1575,7 +1575,7 @@
         Assert.True(segment1.GetAttribute("fill") == "blue");
         segment.Instance.SetSegmentValue("2009", "red");
         segment.Instance.DashArray = "2";
-        cut.SetParametersAndRender();
+        cut.Render();
         await segments.Instance.DisposeAsync();   
         await segment.Instance.DisposeAsync();
     }
@@ -1650,7 +1650,7 @@
         SeriesBorderColor = "green";
         SeriesBorderWidth = 2;
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(250);
 
         var updatedSegment = cut.Find("#container_Series_0_Point_1");
@@ -1663,7 +1663,7 @@
         Assert.Equal("green", updatedSeriesRenderer.Series.Border.Color);
         Assert.Equal(2, updatedSeriesRenderer.Series.Border.Width);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartLineData

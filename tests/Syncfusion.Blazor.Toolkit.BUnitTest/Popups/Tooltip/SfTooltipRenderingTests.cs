@@ -9,7 +9,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Tooltip - Content renders in markup")]
         public async Task Content_Renders_InMarkup()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "r1")
                 .Add(p => p.Content, "Hello Tooltip")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -24,7 +24,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void HtmlAttributes_Applied()
         {
             var attrs = new System.Collections.Generic.Dictionary<string, object>() { { "data-test", "r2" } };
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "r2")
                 .Add(p => p.HtmlAttributes, attrs)
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));

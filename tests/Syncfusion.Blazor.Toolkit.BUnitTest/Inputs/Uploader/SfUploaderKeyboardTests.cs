@@ -19,7 +19,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void BrowseButton_IsTabbable_WithCustomTabIndex()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.TabIndex, 7));
 
             // Assert
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void AriaAttributes_Toggle_WithEnabledState()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Disabled, true));
 
             // Assert disabled state
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             Assert.Equal("true", input.GetAttribute("aria-disabled"));
 
             // Act - enable and re-check
-            uploader.SetParametersAndRender(ps => ps.Add(p => p.Disabled, false));
+            uploader.Render(ps => ps.Add(p => p.Disabled, false));
             input = uploader.Find("input");
 
             // Assert enabled state
@@ -54,7 +54,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void BrowseButton_HasTitleAndAriaLabel()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             var browseBtn = uploader.Find("button.e-upload-browse-btn");
@@ -67,7 +67,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Input_IsHiddenFromTabFocus_ByDefault()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert input is not tabbable by default (tabindex set to -1)
             var input = uploader.Find("input");

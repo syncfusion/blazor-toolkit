@@ -34,7 +34,7 @@
 
         Assert.True(cut.Find("#Chart0_AxisLabel_1").GetAttribute("transform").IndexOf("rotate(45") > -1);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -88,7 +88,7 @@
         Assert.True(cut.Find("#Chart0_AxisLabel_5").GetAttribute("transform").IndexOf("rotate(90") > -1);
         Assert.True(cut.Find("#Chart0_AxisLabel_6").GetAttribute("transform").IndexOf("rotate(90") > -1);
         Assert.True(cut.Find("#Chart0_AxisLabel_0").GetAttribute("transform").IndexOf("rotate(90") > -1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo2
     {
@@ -137,7 +137,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#ChartAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 7);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo3
     {
@@ -219,7 +219,7 @@
             Assert.True(label6.GetAttribute("x") == "514.7285714285715");
             Assert.True(label6.GetAttribute("y") == "435.84999999999997");
         });
-        cut.SetParametersAndRender();
+        cut.Render();
         return Task.CompletedTask;
     }
 
@@ -298,7 +298,7 @@
         var svg = cut.FindAll("#container0_AxisLabel_0");
 
         //Assert.True(svg == null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo5
     {
@@ -367,7 +367,7 @@
             Assert.True(svg1.GetAttribute("x") == "509.98928571428576");
             Assert.True(svg1.GetAttribute("y") == "435.84999999999997");
         });
-        cut.SetParametersAndRender();
+        cut.Render();
         return Task.CompletedTask;
     }
     public class SalesInfo6
@@ -437,7 +437,7 @@
             Assert.True(svg1.GetAttribute("x") == "58.360714285714266");
             Assert.True(svg1.GetAttribute("y") == "435.84999999999997");
         });
-        cut.SetParametersAndRender();
+        cut.Render();
         return Task.CompletedTask;
     }
     public class SalesInfo7
@@ -493,7 +493,7 @@
 
         axisLabel = cut.Find("#container0_AxisLabel_1");
         Assert.True(axisLabel.GetAttribute("fill") == "Red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo8
     {
@@ -553,7 +553,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 4);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo9
     {
@@ -607,7 +607,7 @@
         var svg = cut.Find("#containerAxisLabels" + index);
         Assert.True(svg.ChildNodes.Length == 1);
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[0].TextContent == "USA\n    ");
-	    cut.SetParametersAndRender();
+	    cut.Render();
     }
 
     public class ChartData
@@ -656,7 +656,7 @@
         Assert.True(svg.ChildNodes.Length == 2);
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[0].TextContent == "United States of America\n    ");
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[1].TextContent == "United Kingdom\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData0
@@ -718,7 +718,7 @@
         Assert.True(YLastlabel.TextContent == "45\n    ");
         Assert.True(YLastlabel.GetAttribute("x") == "52.6");
         Assert.True(YLastlabel.GetAttribute("y") == "384.9");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo10
     {
@@ -770,7 +770,7 @@
         //Assert.True(label.TextContent == "\n    ");
         var label1 = cut.Find("#container1_AxisLabel_10");
         Assert.True(label1.TextContent == "\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData3
@@ -824,7 +824,7 @@
         Assert.True(Convert.ToDouble(label.GetAttribute("YValue")) == Convert.ToDouble(chartArea.GetAttribute("YValue")));
         var label1 = cut.Find("#container1_AxisLabel_10");
         Assert.True(Convert.ToDouble(label.GetAttribute("YValue")) == Convert.ToDouble(chartArea.GetAttribute("YValue")) + Convert.ToDouble(chartArea.GetAttribute("Height")));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData2
     {
@@ -874,7 +874,7 @@
         await Task.Delay(200);
         var label = cut.Find("#container0_AxisLabel_1");
         Assert.True(label != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData4
@@ -928,7 +928,7 @@
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[0].TextContent == "United Kingdom\n    ");
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[1].TextContent == "United Arab Emirates\n    ");
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[2].TextContent == "Australia\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData5
@@ -983,7 +983,7 @@
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[1].TextContent == "United States of America\n    ");
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[2].TextContent == "United Kingdom\n    ");
         Assert.True(cut.Find("#containerAxisLabels" + index).ChildNodes[3].TextContent == "United Arab Emirates\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData6
@@ -1033,7 +1033,7 @@
         var label = cut.Find("#container0_AxisLabel_0");
         Assert.True(label.TextContent == "South Africa\n    ");
         Assert.True(cut.Find("#container0_AxisLabel_1").TextContent == "United Kingdom\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData7
@@ -1082,7 +1082,7 @@
         await Task.Delay(200);
         var label = cut.Find("#container_Series_0");
         Assert.True(label.GetAttribute("stroke") == "#6200EE");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData8
@@ -1143,7 +1143,7 @@
         Assert.True(label4.ChildElementCount == 1);
         var label0 = cut.Find("#container0_AxisLabel_0");
         Assert.True(label0.ChildElementCount == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData9
@@ -1194,7 +1194,7 @@
         Assert.True(label.ChildElementCount == 3);
         var x = label.GetAttribute("x");
         //Assert.True(Convert.ToDouble(label.GetAttribute("X")) = 4);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData10
@@ -1258,7 +1258,7 @@
         var label0 = cut.Find("#container0_AxisLabel_0");
         Assert.True(Convert.ToDouble(label0.GetAttribute("x")) == 74.75);
         Assert.True(Convert.ToDouble(label0.GetAttribute("y")) == 72.4);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData11
@@ -1310,7 +1310,7 @@
         Assert.True(label1.ChildElementCount == 1);
         Assert.True(label1.ChildNodes[0].TextContent == "Southhhhhhhhhhh...\n    ");
         Assert.True(label1.ChildNodes[1].TextContent == "Koreaaaaaaaaaaa...");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData12
@@ -1363,7 +1363,7 @@
         Assert.True(label1.ChildNodes[0].TextContent == "Southhhhhhhhhhh...\n    ");
         Assert.True(label1.ChildNodes[1].TextContent == "testhhhhhhhhhhhh...");
         Assert.True(label1.ChildNodes[2].TextContent == "Koreaaaaaaaaaaa...");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData13
@@ -1414,7 +1414,7 @@
         label = cut.Find("#container0_AxisLabel_1");
         Assert.True(label.ChildElementCount == 3);
         Assert.True(label.GetAttribute("transform").IndexOf("45") != -1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData14
@@ -1466,7 +1466,7 @@
         label = cut.Find("#container0_AxisLabel_1");
         Assert.True(label.ChildElementCount == 3);
         Assert.True(label.GetAttribute("transform").IndexOf("90") != -1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData15
@@ -1682,7 +1682,7 @@
         Assert.True(label14.GetAttribute("transform") == "rotate(185,449.4347826086956,396.65)");
         var label20 = cut.Find("#container0_AxisLabel_18");
         Assert.True(label20.GetAttribute("transform") == "rotate(185,644.0434782608696,396.65)");
-        cut.SetParametersAndRender();        
+        cut.Render();        
     }
 
     public class ChartData19
@@ -1771,7 +1771,7 @@
         Assert.True(label16.OuterHtml.Contains("rotate(350,579.1739130434783,366.65)"));
         var label20 = cut.Find("#container0_AxisLabel_20");
         Assert.True(label20.OuterHtml.Contains("rotate(350,708.9130434782609,366.65)"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData20
@@ -1853,7 +1853,7 @@
         Assert.True(label4.OuterHtml.Contains("rotate(-10,189.95652173913044,366.65)"));
         var label8 = cut.Find("#container0_AxisLabel_8");
         Assert.True(label8.OuterHtml.Contains("rotate(-10,319.695652173913,366.65)"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData21
@@ -1942,7 +1942,7 @@
         Assert.True(label14.OuterHtml.Contains("rotate(45,514.304347826087,182.65)"));
         var label18 = cut.Find("#container0_AxisLabel_18");
         Assert.True(label18.OuterHtml.Contains("rotate(45,644.0434782608696,182.65)"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData22
@@ -2018,7 +2018,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels0");
         Assert.True(label.ChildElementCount == 11);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData23
@@ -2108,7 +2108,7 @@
         Assert.True(label22.OuterHtml.Contains("rotate(280,755,92.65)"));
         var label15 = cut.Find("#container0_AxisLabel_15");
         Assert.True(label15.OuterHtml.Contains("rotate(280,548.695652173913,92.65)"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData24
@@ -2179,7 +2179,7 @@
         await Task.Delay(200);
         var label = cut.Find("#container0_AxisLabel_0");
         var achor = label.GetAttribute("text-anchor");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartDatas
@@ -2223,7 +2223,7 @@
         Assert.True(cut.Instance.EnableAdaptiveRendering);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildElementCount > 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public List<ChartData3> SalesData = new List<ChartData3>

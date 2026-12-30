@@ -44,7 +44,7 @@
         var multiLevelLabels = cut.FindComponent<ChartMultiLevelLabels>();
         var multiLevelLabel = cut.FindComponent<ChartMultiLevelLabel>();
         multiLevelLabels.Instance.MultiLevelLabels = new List<ChartMultiLevelLabel>();
-        cut.SetParametersAndRender();
+        cut.Render();
         await multiLevelLabels.Instance.DisposeAsync();
         await multiLevelLabel.Instance.DisposeAsync();
     }
@@ -106,7 +106,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "138.37142857142857");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo1
     {
@@ -167,7 +167,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "491.20625");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo2
     {
@@ -227,7 +227,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "69.35");
         Assert.True(svg.GetAttribute("y") == "298.640625");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo3
     {
@@ -295,7 +295,7 @@
         Assert.True(svg.GetAttribute("y") == "348.65000000000003");
         var elements = Convert.ToDouble(cut.Find("#container0_Axis_MultiLevelLabel_Level_1_Text_1").GetAttribute("y"));
         Assert.True(elements > Convert.ToDouble(svg.GetAttribute("y")));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo4
     {
@@ -360,7 +360,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "260.6875");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo5
     {
@@ -424,7 +424,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0");
         Assert.True(svg.GetAttribute("stroke") == "Red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo6
     {
@@ -490,7 +490,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "260.6875");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo7
     {
@@ -557,7 +557,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "260.6875");
         Assert.True(svg.GetAttribute("y") == "318.24999999999994");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo8
     {
@@ -624,7 +624,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "260.6875");
         Assert.True(svg.GetAttribute("y") == "106.89999999999999");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo9
     {
@@ -691,7 +691,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "260.6875");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo10
     {
@@ -753,7 +753,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "255.1875");
         Assert.True(svg.GetAttribute("y") == "48.900000000000006");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo11
     {
@@ -815,7 +815,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "255.1875");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo12
     {
@@ -878,7 +878,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "68.6");
         Assert.True(svg.GetAttribute("y") == "48.900000000000006");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo13
     {
@@ -941,7 +941,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo14
     {
@@ -1004,7 +1004,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "255.1875");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo15
     {
@@ -1067,7 +1067,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "68.6");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo16
     {
@@ -1130,7 +1130,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo17
     {
@@ -1191,7 +1191,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_Axis_MultiLevelLabel_Level_0_Text_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo18
     {
@@ -1255,7 +1255,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo19
     {
@@ -1319,7 +1319,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo20
     {
@@ -1383,7 +1383,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo21
     {
@@ -1447,7 +1447,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "48.899999999999984");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo22
     {
@@ -1508,7 +1508,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo23
     {
@@ -1569,7 +1569,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo24
     {
@@ -1630,7 +1630,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo25
     {
@@ -1695,7 +1695,7 @@
         Assert.True(svg.GetAttribute("x") == "161.89374999999998");
         Assert.True(svg.GetAttribute("y") == "116.89999999999999");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo26
     {
@@ -1760,7 +1760,7 @@
         Assert.True(svg.GetAttribute("x") == "255.1875");
         Assert.True(svg.GetAttribute("y") == "116.89999999999999");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo27
     {
@@ -1825,7 +1825,7 @@
         Assert.True(svg.GetAttribute("x") == "68.6");
         Assert.True(svg.GetAttribute("y") == "116.89999999999999");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo28
     {
@@ -1890,7 +1890,7 @@
         Assert.True(svg.GetAttribute("x") == "68.6");
         Assert.True(svg.GetAttribute("y") == "303.24999999999994");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo29
     {
@@ -1951,7 +1951,7 @@
         Assert.True(svg.GetAttribute("x") == "168.81626506024094");
         Assert.True(svg.GetAttribute("y") == "376.25");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo30
     {
@@ -2010,7 +2010,7 @@
         Assert.True(svg.GetAttribute("x") == "493.28373493975903");
         Assert.True(svg.GetAttribute("y") == "376.25");
         Assert.True(cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo31
     {
@@ -2075,7 +2075,7 @@
         Assert.True(svg.GetAttribute("y") == "348.65000000000003");
         var svg1 = Convert.ToDouble(cut.Find("#container0_Axis_MultiLevelLabel_Level_1_Text_0").GetAttribute("y"));
         Assert.True((Convert.ToDouble(cut.Find("#container0_Axis_MultiLevelLabel_Level_0_Text_0").GetAttribute("y")) < svg1));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo32
     {
@@ -2134,7 +2134,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "150.91666666666666");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo33
     {
@@ -2197,7 +2197,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "502.1833333333334");
         Assert.True(svg.GetAttribute("y") == "376.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo34
     {
@@ -2267,7 +2267,7 @@
         Assert.True(svg.GetAttribute("y") == "348.65000000000003");
         var svg1 = Convert.ToDouble(cut.Find("#container0_Axis_MultiLevelLabel_Level_1_Text_0").GetAttribute("y"));
         Assert.True((Convert.ToDouble(cut.Find("#container0_Axis_MultiLevelLabel_Level_0_Text_0").GetAttribute("y")) < svg1));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo35
     {
@@ -2334,7 +2334,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo36
     {
@@ -2401,7 +2401,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo37
     {
@@ -2468,7 +2468,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo38
     {
@@ -2536,7 +2536,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo39
     {
@@ -2656,7 +2656,7 @@
         Assert.True(svg4 != null);
         var svg5 = cut.Find("#container_BorderLine_11");
         Assert.True(svg5 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo40
     {
@@ -2726,7 +2726,7 @@
         Assert.True(svg.GetAttribute("y") == "333.10833333333335");
         var svg1 = Convert.ToDouble(cut.Find("#container1_Axis_MultiLevelLabel_Level_1_Text_0").GetAttribute("x"));
         Assert.True(svg1 < Convert.ToDouble(cut.Find("#container1_Axis_MultiLevelLabel_Level_0_Text_0").GetAttribute("x")));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo41
     {
@@ -2791,7 +2791,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "65.6");
         Assert.True(svg.GetAttribute("y") == "13.9");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo42
     {
@@ -2855,7 +2855,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_1");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo43
     {
@@ -2919,7 +2919,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_1");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo44
     {
@@ -2982,7 +2982,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_1");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo45
     {
@@ -3046,7 +3046,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_BorderLine_1");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo46
     {
@@ -3112,7 +3112,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "87.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo47
     {
@@ -3178,7 +3178,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "87.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo48
     {
@@ -3244,7 +3244,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "512.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo49
     {
@@ -3310,7 +3310,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "534.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo50
     {
@@ -3376,7 +3376,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "65.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo51
     {
@@ -3442,7 +3442,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "87.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo52
     {
@@ -3508,7 +3508,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "534.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo53
     {
@@ -3574,7 +3574,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "512.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo54
     {
@@ -3640,7 +3640,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "97.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo55
     {
@@ -3706,7 +3706,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "97.6");
         Assert.True(svg.GetAttribute("y") == "385.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo56
     {
@@ -3772,7 +3772,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "97.6");
         Assert.True(svg.GetAttribute("y") == "25.6");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo57
     {
@@ -3838,7 +3838,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "97.6");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo58
     {
@@ -3904,7 +3904,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "544.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo59
     {
@@ -3970,7 +3970,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "502.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo60
     {
@@ -4036,7 +4036,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "502.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo61
     {
@@ -4102,7 +4102,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "512.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo62
     {
@@ -4168,7 +4168,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg.GetAttribute("x") == "502.4");
         Assert.True(svg.GetAttribute("y") == "205.425");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo63
     {
@@ -4231,7 +4231,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container1_Axis_MultiLevelLabel_Rect_0_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo64
     {
@@ -4294,7 +4294,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container1_Axis_MultiLevelLabel_Rect_0_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo65
     {
@@ -4357,7 +4357,7 @@
         Assert.True(labels.ChildNodes[0].TextContent == "aaaaaaaaaaaa...\n    ");
         Assert.True(labels.ChildNodes[1].TextContent == "11111111111");
         Assert.True(labels.ChildNodes[2].TextContent == "2222222222");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo66
     {
@@ -4418,7 +4418,7 @@
         Assert.True(labels.ChildNodes[0].TextContent == "aaaaaaaaaaaa...\n    ");
         Assert.True(labels.ChildNodes[1].TextContent == "11111111111");
         Assert.True(labels.ChildNodes[2].TextContent == "2222222222");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo67
     {
@@ -4479,7 +4479,7 @@
         Assert.True(labels.ChildNodes[0].TextContent == "2222222222\n    ");
         Assert.True(labels.ChildNodes[1].TextContent == "11111111111");
         Assert.True(labels.ChildNodes[2].TextContent == "aaaaaaaaaaaa...");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo68
     {
@@ -4540,7 +4540,7 @@
         Assert.True(labels.ChildNodes[0].TextContent == "aaaaaaaaaaaaaaa\n    ");
         Assert.True(labels.ChildNodes[1].TextContent == "11111111111");
         Assert.True(labels.ChildNodes[2].TextContent == "2222222222");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo69
     {
@@ -4601,7 +4601,7 @@
         Assert.True(firstpath.IndexOf("c") == -1);
         var secondpath = cut.Find("#container0_Axis_MultiLevelLabel_Rect_0_1").GetAttribute("d");
         Assert.True(secondpath.IndexOf("c") == -1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo70
     {
@@ -4689,7 +4689,7 @@
         var svg = cut.Find("#container_BorderLine_0");
         Assert.True(svg != null);
         Assert.True(svg.GetAttribute("d").Split(" ")[2] == "413.65");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo71
     {
@@ -4778,7 +4778,7 @@
         Assert.True(svg.GetAttribute("stroke") == "green");
         var textStyle = cut.FindComponent<ChartAxisMultiLevelLabelTextStyle>();
         var border = cut.FindComponent<ChartAxisMultiLevelLabelBorder>();
-        cut.SetParametersAndRender();
+        cut.Render();
         await textStyle.Instance.DisposeAsync();
         await border.Instance.DisposeAsync();
     }

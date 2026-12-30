@@ -34,7 +34,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 2);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData
     {
@@ -88,7 +88,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 5);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData1
     {
@@ -143,7 +143,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 6);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData2
     {
@@ -201,7 +201,7 @@
         Assert.True(text.TextContent == "1\n    ");
         var text1 = cut.Find("#container0_AxisLabel_1");
         Assert.True(text1.TextContent == "10\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData3
     {
@@ -258,7 +258,7 @@
         var svg = cut.Find("#container_MinorGridLine_0_1");
         Assert.True(svg.GetAttribute("stroke") == "#EDEBE9");
         Assert.True(svg.GetAttribute("stroke-width") == "2");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData4
     {
@@ -318,7 +318,7 @@
         Assert.True(text.TextContent == "1\n    ");
         var text1 = cut.Find("#container0_AxisLabel_1");
         Assert.True(text1.TextContent == "100\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData5
     {
@@ -378,7 +378,7 @@
         Assert.True(text.TextContent == "1\n    ");
         var text1 = cut.Find("#container1_AxisLabel_3");
         Assert.True(text1.TextContent == "1000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData6
     {
@@ -438,7 +438,7 @@
         Assert.True(text.TextContent == "1\n    ");
         var text1 = cut.Find("#container1_AxisLabel_3");
         Assert.True(text1.TextContent == "1000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData7
     {
@@ -496,7 +496,7 @@
         Assert.True(svg.ChildNodes.Length == 8);
         var text = cut.Find("#container_Series_0_Point_0");
         Assert.True(text != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData8
     {
@@ -555,7 +555,7 @@
         var text = cut.Find("#container1_AxisLabel_1");
         Assert.True(text.TextContent == "2\n    ");
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData9
     {
@@ -615,7 +615,7 @@
         var text = cut.Find("#container1_AxisLabel_1");
         Assert.True(text.TextContent == "10\n    ");
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData10
     {
@@ -675,7 +675,7 @@
         Assert.True(svg.GetAttribute("stroke") == "#EDEBE9");
         Assert.True(svg.GetAttribute("stroke-width") == "2");
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData11
     {
@@ -738,7 +738,7 @@
         var svg1 = cut.Find("#containerAxisLabels1");
         Assert.True(svg1.ChildNodes.Length == 5);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData12
     {
@@ -797,7 +797,7 @@
         var svg = cut.Find("#containerSeriesGroup0");
         Assert.True(svg.ChildElementCount - 1 == 10);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData13
     {
@@ -856,7 +856,7 @@
         var svg = cut.Find("#containerSeriesGroup0");
         //Assert.True(svg.ChildElementCount - 1 == 10);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData14
     {
@@ -911,7 +911,7 @@
         var svg = cut.Find("#containerSeriesGroup0");
         Assert.True(svg.ChildElementCount - 1 == 10);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData15
     {
@@ -970,7 +970,7 @@
         var svg = cut.Find("#containerSeriesGroup0");
         Assert.True(svg != null);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData16
     {
@@ -1030,7 +1030,7 @@
         Assert.True(svg.TextContent == "0.1\n    ");
         var svg1 = cut.Find("#container0_AxisLabel_1");
         Assert.True(svg1.TextContent == "10\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData17
     {
@@ -1090,7 +1090,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerSeriesGroup0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData18
     {
@@ -1159,7 +1159,7 @@
         var chartarea = cut.Find("#container_ChartAreaBorder");
         var text = cut.Find("#container1_AxisLabel_0");
         Assert.True(Convert.ToDouble(text.GetAttribute("y")) > (Convert.ToDouble(chartarea.GetAttribute("y")) + (Convert.ToDouble(chartarea.GetAttribute("height")))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData19
     {
@@ -1228,7 +1228,7 @@
         var chartarea = cut.Find("#container_ChartAreaBorder");
         var text = cut.Find("#container1_AxisLabel_0");
         Assert.True(text.TextContent == "\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData20
     {
@@ -1289,7 +1289,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg.TextContent == "$1.00\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData21
     {
@@ -1352,7 +1352,7 @@
         Assert.True(svg != null);
         var svg1 = cut.Find("#container1_AxisLabel_1");
         Assert.True(svg1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData22
     {
@@ -1414,7 +1414,7 @@
         Assert.True(svg != null);
         var svg1 = cut.Find("#container1_AxisLabel_1");
         Assert.True(svg1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData23
     {
@@ -1492,7 +1492,7 @@
         var svg = cut.Find("#container2_AxisLabel_0");
         Assert.True(svg.TextContent == "1\n    ");
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData24
     {
@@ -1571,7 +1571,7 @@
         Assert.True(svg.ChildNodes.Length == 1);
         Assert.True(svg.ChildNodes[0].TextContent.IndexOf("cus") > -1);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData25
     {
@@ -1656,7 +1656,7 @@
         var lastlabel = cut.Find("#container1_AxisLabel_2");
         Assert.True(lastlabel.TextContent == "100\n    ");
         Assert.True(Convert.ToDouble(firstlabel.GetAttribute("x")) > (Convert.ToDouble(lastlabel.GetAttribute("x"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData26
     {
@@ -1712,7 +1712,7 @@
         var label = cut.Find("#container0_AxisLabel_1");
         //Assert.True(label.ChildNodes[0].TextContent == "\n    100\n    \n");
         //Assert.True(label.ChildNodes[1].TextContent == "\n    text\n    \n");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData27
     {
@@ -1763,7 +1763,7 @@
         await Task.Delay(200);
         var label = cut.Find("#container0_AxisLabel_1");
         Assert.True(label.ChildNodes[0].TextContent == "2\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData28
     {
@@ -1813,7 +1813,7 @@
         await Task.Delay(200);
         var label = cut.Find("#container0_AxisLabel_1");
         Assert.True(label.ChildNodes[0].TextContent == "2\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData29
     {
@@ -1876,7 +1876,7 @@
         await Task.Delay(200);
         Assert.Equal(1e-6, cut.Instance._axisContainer.Axes["PrimaryXAxis"].Interval);
         Assert.Equal(1e-6, cut.Instance._axisContainer.Axes["PrimaryYAxis"].Interval);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     private double SmallInterval = 1e-6;
 
@@ -1920,7 +1920,7 @@
         Assert.True(cut.Instance.EnableAdaptiveRendering);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildElementCount > 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }    
     public class ChartLogData
     {

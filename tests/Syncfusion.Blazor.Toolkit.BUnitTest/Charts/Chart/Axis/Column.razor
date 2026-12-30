@@ -32,7 +32,7 @@
         Assert.True(cut.Find("#container0_AxisLabel_3").InnerHtml == "Apr\n    ");
         //Assert.True(cut.Find("#container_AxisTitle_1").GetAttribute("aria-label") == "PrimaryYaxis");
         Assert.True(cut.Find("#container_Series_0_Point_2").GetAttribute("aria-label") == "Mar:34, Gold");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -86,7 +86,7 @@
         column.Instance.Width = "85%";
         column.Instance.BorderWidth = 2;
         column.Instance.BorderColor = "black";
-        cut.SetParametersAndRender();
+        cut.Render();
         // column.Instance.ComponentDispose();
     }
 

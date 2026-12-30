@@ -173,7 +173,7 @@
         {
             new ChartCategory { Start = 1.5, End = 3.5, Text = "Half yearly 1 - Quarter 2"}
         };
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.InvokeAsync(() => chartObj.RemoveTooltipData());
         Assert.True(cut.Instance._tooltipsData.Attributes.Count == 0);
         await category.Instance.DisposeAsync();

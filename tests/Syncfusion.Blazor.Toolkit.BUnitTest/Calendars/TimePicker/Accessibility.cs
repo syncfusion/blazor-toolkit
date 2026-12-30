@@ -9,7 +9,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task DefaultAccessibility()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
             var inputElement = Timepicker.Find("input");
             // Input element Accessibility
             Assert.Equal("combobox", inputElement.GetAttribute("role"));
@@ -38,7 +38,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task InputElementWhenPopupOpen()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
             var inputElement = Timepicker.Find("input");
             // Input element Accessibility when opening the popup
             await Timepicker.Instance.ShowPopupAsync();
@@ -51,7 +51,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task InputAndPopupWhenValueSelected()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters.
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters.
             Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 00, 30, 00)));
             var inputElement = Timepicker.Find("input");
             // Input element Accessibility when predefined value
@@ -72,7 +72,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task InValidValue()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
                 .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
                 .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
                 .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))

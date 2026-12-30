@@ -44,7 +44,7 @@
         var markerBorder = cut.FindComponent<ChartMarkerBorder>();
         Assert.True(markerBorder.Instance.Width == 2);
         Assert.True(markerBorder.Instance.Color == "blue");
-        cut.SetParametersAndRender();
+        cut.Render();
         await (markerBorder.Instance).DisposeAsync();
     }
 
@@ -112,7 +112,7 @@
         MarkerBorderColor = "yellow";
         MarkerBorderWidth = 2;
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(200);
         Assert.Equal("purple", cut.Instance._visibleSeriesRenderers[0].Series.Marker.Fill);
         Assert.Equal(3, cut.Instance._visibleSeriesRenderers[0].Series.Marker.Width);

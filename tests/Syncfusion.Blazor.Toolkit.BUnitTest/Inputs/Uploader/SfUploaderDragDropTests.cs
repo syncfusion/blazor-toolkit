@@ -21,7 +21,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void DropArea_ExternalSelector_IsRespected()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropArea, "#externalZone"));
 
             // Assert
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 }
             };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Copy));
 
             // Act

@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public void ClearButton_IsFocusable_WhenValueExists()
         {
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10));
 
@@ -23,7 +23,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         public async Task ClearButton_IsFocusable_AfterFocusAndJavascriptCallback()
         {
             var focusCount = 0;
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10)
                 .Add(x => x.OnFocus, (NumericFocusEventArgs<int?> _) => focusCount++));
@@ -40,7 +40,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public void Blur_WithoutFocusSession_PreservesValue()
         {
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10));
 
@@ -52,7 +52,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public async Task ExplicitClear_RemainsNullAfterBlur()
         {
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10));
 
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public async Task ClearButton_EnterRestoresInputFocus()
         {
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10));
 
@@ -80,7 +80,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public void ClearButton_IsFocusable_AfterClearAndReentry()
         {
-            var cut = RenderComponent<SfNumericTextBox<int?>>(p => p
+            var cut = Render<SfNumericTextBox<int?>>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, 10));
 

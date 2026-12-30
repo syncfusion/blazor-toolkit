@@ -19,7 +19,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
                     .SetResult("PersistedValue");
 
             // Act
-            var textBox = RenderComponent<SfTextBox>(parameters => parameters.Add(p => p.EnablePersistence, true).Add(p => p.ID, id));
+            var textBox = Render<SfTextBox>(parameters => parameters.Add(p => p.EnablePersistence, true).Add(p => p.ID, id));
             await Task.Delay(100);
 
             var input = textBox.Find("input");
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             // Capture setLocalStorageItem calls
             JSInterop.SetupVoid("setLocalStorageItem").SetVoidResult();
 
-            var textBox = RenderComponent<SfTextBox>(parameters => parameters.Add(p => p.EnablePersistence, true).Add(p => p.ID, id));
+            var textBox = Render<SfTextBox>(parameters => parameters.Add(p => p.EnablePersistence, true).Add(p => p.ID, id));
             await Task.Delay(100);
 
             var input = textBox.Find("input");

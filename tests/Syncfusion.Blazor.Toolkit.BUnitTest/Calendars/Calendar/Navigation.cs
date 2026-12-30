@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000)]
         public void CurrentMonthToNextMonthNavigation()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Calendar => Calendar.Value, new DateTime(1900, 1, 1)));
             var tableElement = component.Find("table");
             Assert.Equal("Month", component.Instance.CurrentView());
@@ -40,7 +40,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: current month to previous month")]
         public void CurrentMonthToPreviousMonthNavigation()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Calendar => Calendar.Value, new DateTime(1900, 1, 1)));
             var tableElement = Calendar.Find("table");
             Assert.Equal("Month", Calendar.Instance.CurrentView());
@@ -73,7 +73,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: nullable current month to next month")]
         public void CurrentMonthToNextMonthNavigationWithNulable()
         {
-            var component = RenderComponent<SfCalendar<DateTime?>>();
+            var component = Render<SfCalendar<DateTime?>>();
             var tableElement = component.Find("table");
             Assert.Equal("Month", component.Instance.CurrentView());
             var buttonList = component.FindAll("button");
@@ -98,7 +98,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: nullable current month to previous month")]
         public void CurrentMonthToPreviousMonthNavigationWithNullable()
         {
-            var component = RenderComponent<SfCalendar<DateTime?>>();
+            var component = Render<SfCalendar<DateTime?>>();
             var tableElement = component.Find("table");
             Assert.Equal("Month", component.Instance.CurrentView());
             var buttonList = component.FindAll("button");
@@ -130,7 +130,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: current year to next year")]
         public void CurrentYearToNextYearNavigation()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year).
             Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -156,7 +156,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: nullable current year to next year")]
         public void CurrentYearToNextYearNavigationWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year));
             var tableElement = Calendar.Find("table");
@@ -181,7 +181,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: current year to previous year")]
         public void CurrentYearToPreviousYear()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year).
             Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -221,7 +221,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: nullable current year to previous year")]
         public void CurrentYearToPreviousYearWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year));
             var tableElement = Calendar.Find("table");
@@ -256,7 +256,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: current decade to next decade")]
         public void CurrentDecadeToNextDecade()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Decade).
             Add(Cal => Cal.Depth, CalendarView.Decade)
             .Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -283,7 +283,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: nullable current decade to next decade")]
         public void CurrentDecadeToNextDecadeWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Decade).
             Add(Cal => Cal.Depth, CalendarView.Decade));
             var tableElement = Calendar.Find("table");
@@ -308,7 +308,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: month to year view via title header")]
         public void MonthToYearNavigationTitleHeader()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Value, new DateTime(1900,1,1)));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -330,7 +330,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: month to year view via title header (nullable)")]
         public void MonthToYearNavigationTitleHeaderWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var Calendar = Render<SfCalendar<DateTime?>>();
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Equal("Month", Calendar.Instance.CurrentView());

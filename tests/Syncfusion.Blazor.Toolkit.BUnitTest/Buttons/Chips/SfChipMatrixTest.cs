@@ -19,12 +19,12 @@ public class SfChipMatrixTest : BunitTestContext
 
     private IRenderedComponent<SfChip> Chip(Action<ComponentParameterCollectionBuilder<SfChip>>? configure = null)
     {
-        return RenderComponent<SfChip>(configure ?? (_ => { }));
+        return Render<SfChip>(configure ?? (_ => { }));
     }
 
     private IRenderedComponent<SfChipSet<T>> SetOf<T>(Action<ComponentParameterCollectionBuilder<SfChipSet<T>>> configure)
     {
-        return RenderComponent(configure);
+        return Render(configure);
     }
 
     [Fact(DisplayName = "CHIP-U-001 Informational renders span")]

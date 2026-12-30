@@ -17,7 +17,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
                 { "data-object", new { X = 1 } }
             };
 
-            var textBox = RenderComponent<SfTextBox>(parameters => parameters.Add(p => p.HtmlAttributes, htmlAttributes));
+            var textBox = Render<SfTextBox>(parameters => parameters.Add(p => p.HtmlAttributes, htmlAttributes));
             var input = textBox.Find("input");
             Assert.NotNull(input);
             Assert.Equal("123", input.GetAttribute("data-num"));
@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         public void LongValue_IsHandled()
         {
             var longVal = new string('a', 10000);
-            var textBox = RenderComponent<SfTextBox>(parameters => parameters.Add(p => p.Value, longVal));
+            var textBox = Render<SfTextBox>(parameters => parameters.Add(p => p.Value, longVal));
             var input = textBox.Find("input");
             Assert.Equal(longVal, input.GetAttribute("value"));
             Assert.Equal(longVal, textBox.Instance.Value);

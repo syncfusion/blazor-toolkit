@@ -1,0 +1,45 @@
+@page "/popup/stack-mixed"
+
+@*
+    Mixed-consumer stack (W-POPUP-075, B-POPUP 127–152 case details): an open SfDialog, SfTooltip and SfDatePicker
+    with ZIndex="2000", then two SfPopup instances opened above them through the shared layer coordinator.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<button id="open-date" type="button" @onclick="() => _date.ShowPopupAsync()">Open date</button>
+<button id="open-first" type="button" @onclick="() => _first.ShowAsync().AsTask()">Open first</button>
+<button id="open-second" type="button" @onclick="() => _second.ShowAsync().AsTask()">Open second</button>
+<button id="close-first" type="button" @onclick="() => _first.HideAsync().AsTask()">Close first</button>
+
+<SfDialog ID="dlg" @bind-Visible="_dialogVisible" Header="Dialog" Width="300px">
+    <p>Dialog content</p>
+</SfDialog>
+<div style="position: absolute; left: 40px; top: 300px;">
+    <SfTooltip ID="tip" Content="Tooltip" OpensOn="Click">
+        <button id="tip-target" type="button">Tooltip target</button>
+    </SfTooltip>
+</div>
+<div style="position: absolute; left: 40px; top: 380px; width: 240px;">
+    <SfDatePicker @ref="_date" TValue="DateTime?" Id="dp" ZIndex="2000" Placeholder="Date" />
+</div>
+<button id="first-anchor" type="button" @ref="_firstAnchor" style="position: absolute; left: 600px; top: 300px;">First anchor</button>
+
+<SfPopup @ref="_first" Id="first" Anchor="@PopupAnchor.FromElement(_firstAnchor)" Width="200px" AriaLabel="First">First</SfPopup>
+<SfPopup @ref="_second" Id="second" Anchor="@PopupAnchor.FromElement(_firstAnchor)" Width="200px" AriaLabel="Second">Second</SfPopup>
+
+@code {
+    private SfDatePicker<DateTime?> _date = default!;
+    private SfPopup _first = default!;
+    private SfPopup _second = default!;
+    private ElementReference _firstAnchor;
+    private bool _dialogVisible = true;
+    private bool _ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

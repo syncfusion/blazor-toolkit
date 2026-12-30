@@ -17,7 +17,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             // Ramadan 1, 1447 AH is approx Feb 18, 2026 AD
             var date = new DateTime(2026, 2, 18);
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Value, date)
                           .Add(p => p.CalendarMode, CalendarType.Islamic)
             );
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Hijri: ConvertToHijri and ConvertToGregorian round-trip")]
         public void Hijri_Conversion_RoundTrip()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>();
+            var calendar = Render<SfCalendar<DateTime>>();
             var originalDate = new DateTime(2026, 3, 10);
             
             // Use public API ConvertToHijri and ConvertToGregorian
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public async Task Hijri_Navigation_Islamic()
         {
             var date = new DateTime(2026, 2, 18); // Ramadan 1, 1447
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Value, date)
                           .Add(p => p.CalendarMode, CalendarType.Islamic)
             );

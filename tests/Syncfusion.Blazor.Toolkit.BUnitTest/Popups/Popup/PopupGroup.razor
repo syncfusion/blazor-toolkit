@@ -1,0 +1,14 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+
+@for (int i = 0; i < Count; i++)
+{
+    <SfPopup @key="i" Visible="true">@Revision</SfPopup>
+}
+
+@code {
+    /// <summary>How many popups to render.</summary>
+    [Parameter] public int Count { get; set; } = 3;
+
+    /// <summary>Changed by tests to force a re-render.</summary>
+    [Parameter] public int Revision { get; set; }
+}

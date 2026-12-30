@@ -42,7 +42,7 @@
         Assert.True(striplineTooltipTextStyle.Instance.FontFamily != "" && striplineTooltipTextStyle.Instance.GetFontFamily(cut.Instance._chartThemeStyle) == "Aerial");
         Assert.True(striplineTooltipTextStyle.Instance.FontWeight != "" && striplineTooltipTextStyle.Instance.GetFontWeight(cut.Instance._chartThemeStyle) == "600");
         Assert.True(striplineTooltipTextStyle.Instance.Color != "" && striplineTooltipTextStyle.Instance.Color == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
         striplineTooltipTextStyle.Instance.ComponentDispose();
     }
 
@@ -98,7 +98,7 @@
         Assert.True(tooltip.Instance.Fill == "");
         Assert.True(tooltip.Instance.ShowHeaderLine == true);
         Assert.True(tooltip.Instance.Content == "");
-        cut.SetParametersAndRender();
+        cut.Render();
         await tooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -160,7 +160,7 @@
         Assert.True(striplineTooltipBorder.Instance.Color == "green", "Border color should be green");
         Assert.True(striplineTooltipBorder.Instance.Width == 3, "Border width should be 3");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         striplineTooltipBorder.Instance.ComponentDispose();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
@@ -217,7 +217,7 @@
         Assert.True(striplineTooltip.Instance.Enable == true);
         Assert.True(striplineTooltip.Instance.ShowHeaderLine == false, "ShowHeaderLine should be false");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -273,7 +273,7 @@
         Assert.True(striplineTooltip.Instance.Enable == true);
         Assert.True(striplineTooltip.Instance.Opacity == 1, "Opacity should be 1");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -329,7 +329,7 @@
         Assert.True(striplineTooltip.Instance.Enable == true);
         Assert.True(striplineTooltip.Instance.Fill == "blue", "Fill should be blue");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -385,7 +385,7 @@
         Assert.True(striplineTooltip.Instance.Enable == true);
         Assert.True(striplineTooltip.Instance.Content == "From: ${stripline.start}<br>To: ${stripline.end}<br>Axis Name: ${axis.name}", "Content should match the check string");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -441,7 +441,7 @@
         Assert.True(striplineTooltip.Instance.Enable == true);
         Assert.True(striplineTooltip.Instance.Header == "Temperature Range", "Header should be 'Temperature Range'");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -495,7 +495,7 @@
         Assert.NotNull(striplineTooltip);
         Assert.True(striplineTooltip.Instance.Enable == false, "Enable should be false by default");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTooltip.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -577,7 +577,7 @@
 
         Assert.True(isTooltipRendered);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 

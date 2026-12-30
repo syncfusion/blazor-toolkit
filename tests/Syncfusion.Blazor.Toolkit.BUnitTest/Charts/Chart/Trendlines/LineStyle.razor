@@ -35,7 +35,7 @@
         Assert.True(svg.GetAttribute("stroke") == "Red");
         Assert.True(svg.GetAttribute("stroke-width") == "1.5");
         Assert.True(svg.GetAttribute("fill") == "none");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData
     {
@@ -92,7 +92,7 @@
         Assert.True(svg.GetAttribute("stroke") == "Red");
         Assert.True(svg.GetAttribute("stroke-width") == "1");
         Assert.True(svg.GetAttribute("fill") == "Red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData1
     {
@@ -147,7 +147,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_chart_legend_text_1");
         Assert.True(svg.GetAttribute("fill") == "#242424");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData2
     {

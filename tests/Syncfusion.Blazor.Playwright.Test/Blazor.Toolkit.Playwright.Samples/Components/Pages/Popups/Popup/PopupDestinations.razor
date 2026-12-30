@@ -1,0 +1,97 @@
+@page "/popup/destinations"
+@inject NavigationManager Nav
+
+@*
+    Destination and lifetime fixture for destinations.spec.ts and render-modes.spec.ts. Query: mode (Inline,
+    DocumentBody, Host), content (DestroyOnClose, KeepMounted, Lazy), host (HostId, default "local"), bodyhost=0 drops
+    the body host, dup=1 adds a second "local" host, clip=1 puts the popup in a transformed, overflow-hidden box,
+    visible=1 opens it on first render. #remove-popup disposes the popup. #status reports the events in data-log.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<div id="status" data-log="@string.Join(",", _log)"></div>
+<button id="open" type="button" @onclick="() => _popup.ShowAsync().AsTask()">Open</button>
+<button id="close" type="button" @onclick="() => _popup.HideAsync().AsTask()">Close</button>
+<button id="to-inline" type="button" @onclick="() => _mode = PopupRenderMode.Inline">Inline next</button>
+<button id="remove-host" type="button" @onclick="() => _showLocalHost = false">Remove host</button>
+<button id="navigate" type="button" @onclick="NavigateSamePage">Navigate</button>
+<button id="remove-popup" type="button" @onclick="() => _showPopup = false">Remove popup</button>
+
+<button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 100px; top: 120px; width: 100px; height: 30px;">Anchor</button>
+
+<div data-testid="inline-parent" id="clipper"
+     style="@(Clip ? "position: absolute; left: 400px; top: 100px; width: 120px; height: 60px; overflow: hidden; transform: translateZ(0);" : null)">
+    @if (_showPopup)
+    {
+    <SfPopup @ref="_popup"
+             Visible="@Visible"
+             Anchor="@PopupAnchor.FromElement(_anchor)"
+             Width="220px"
+             RenderMode="@_mode"
+             HostId="@(Host ?? "local")"
+             ContentMode="@Content"
+             AriaLabel="Destination popup"
+             Opened="@(_ => _log.Add("Opened"))"
+             Closing="@(e => _log.Add("Closing:" + e.Reason))"
+             Closed="@(e => _log.Add("Closed:" + e.Reason))">
+        <PopupStatefulChild />
+    </SfPopup>
+    }
+</div>
+
+@if (_showLocalHost)
+{
+    <div data-testid="local-wrap" style="position: relative;"><SfPopupHost Id="local" /></div>
+}
+@if (Dup)
+{
+    <div data-testid="local-wrap-2"><SfPopupHost Id="local" /></div>
+}
+@if (BodyHost != 0)
+{
+    <div data-testid="body-wrap"><SfPopupHost Id="body" RenderToBody="true" /></div>
+}
+
+@code {
+    private SfPopup _popup = default!;
+    private ElementReference _anchor;
+    private bool _ready;
+    private bool _showLocalHost = true;
+    private bool _showPopup = true;
+    private PopupRenderMode _mode;
+    private readonly List<string> _log = [];
+
+    [SupplyParameterFromQuery] public string? Mode { get; set; }
+    [SupplyParameterFromQuery(Name = "content")] public string? ContentValue { get; set; }
+    [SupplyParameterFromQuery] public string? Host { get; set; }
+    [SupplyParameterFromQuery(Name = "bodyhost")] public int? BodyHostValue { get; set; }
+    [SupplyParameterFromQuery(Name = "dup")] public int? DupValue { get; set; }
+    [SupplyParameterFromQuery(Name = "clip")] public int? ClipValue { get; set; }
+    [SupplyParameterFromQuery(Name = "visible")] public int? VisibleValue { get; set; }
+
+    private bool Dup => DupValue == 1;
+    private bool Clip => ClipValue == 1;
+    private bool Visible => VisibleValue == 1;
+
+    private int BodyHost => BodyHostValue ?? 1;
+
+    private PopupContentMode Content => Enum.TryParse(ContentValue, out PopupContentMode value) ? value : PopupContentMode.DestroyOnClose;
+
+    protected override void OnInitialized()
+    {
+        _mode = Enum.TryParse(Mode, out PopupRenderMode mode) ? mode : PopupRenderMode.Inline;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+
+    private void NavigateSamePage()
+    {
+        Nav.NavigateTo(Nav.Uri + (Nav.Uri.Contains('?', StringComparison.Ordinal) ? "&" : "?") + "n=1");
+    }
+}

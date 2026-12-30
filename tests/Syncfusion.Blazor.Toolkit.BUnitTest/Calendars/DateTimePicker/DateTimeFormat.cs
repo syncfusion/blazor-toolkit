@@ -53,7 +53,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public async Task DefaultFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -67,7 +67,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public async Task DateMonthFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)).Add(p => p.Format, "d/M"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)).Add(p => p.Format, "d/M"));
             var inputEle = dateInstance.Find("input");
             var inputValue = GetDateFormat(dateInstance.Instance.Value, dateInstance.Instance.Format);
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "value with format(y) test case")]
         public async Task YearFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "y"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "y"));
             var inputEle = dateInstance.Find("input");
             var inputValue = GetDateFormat(dateInstance.Instance.Value, "y");
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -97,7 +97,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal(GetDateFormat(dateInstance.Instance.Value, "dddd, MMMM d, yyyy"), selectedCell[0].FirstElementChild.GetAttribute("title"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", shortPattern));
+            dateInstance.RenderWithParameters(("Format", shortPattern));
             inputEle = dateInstance.Find("input");
             inputValue = GetDateFormat(dateInstance.Instance.Value, shortPattern);
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -105,7 +105,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "value with datetimeformat(time) test case")]
         public async Task TimeFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)).Add(p => p.Format, "h:mm tt"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 11, 30, 30)).Add(p => p.Format, "h:mm tt"));
             var inputEle = dateInstance.Find("input");
             var inputValue = GetDateFormat(dateInstance.Instance.Value, "h:mm tt");
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -120,7 +120,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal(GetDateFormat(dateInstance.Instance.Value, "dddd, MMMM d, yyyy"), selectedCell[0].FirstElementChild.GetAttribute("title"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", shortPattern));
+            dateInstance.RenderWithParameters(("Format", shortPattern));
             inputEle = dateInstance.Find("input");
             inputValue = GetDateFormat(dateInstance.Instance.Value, shortPattern);
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -142,7 +142,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public async Task FullDateTimeFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, fullPattern));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, fullPattern));
             var inputEle = dateInstance.Find("input");
             var inputValue = GetDateFormat(dateInstance.Instance.Value, fullPattern);
             Assert.Equal(inputValue, inputEle.GetAttribute("value"));
@@ -175,7 +175,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "value with format(short) test case ")]
         public async Task shortFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "d/M/yy"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "d/M/yy"));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -193,7 +193,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "format(dddd/MMMM/yyyy) test case")]
         public async Task MonthFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "dddd/MMMM/yyyy"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "dddd/MMMM/yyyy"));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -208,14 +208,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal("Friday/March/2021", inputEle.GetAttribute("value"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", "dd/MM/y"));
+            dateInstance.RenderWithParameters(("Format", "dd/MM/y"));
             inputEle = dateInstance.Find("input");
             Assert.Equal("05/03/21", inputEle.GetAttribute("value"));
         }
         [Fact(Timeout = 10000, DisplayName = "custom format(ddd/MMMMTet/y) test case")]
         public async Task CustomFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "ddd/MMMMTet/y"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "ddd/MMMMTet/y"));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -227,14 +227,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal("Fri/MarchTeA/21", inputEle.GetAttribute("value"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", "ddd/MMMMMONTH/y"));
+            dateInstance.RenderWithParameters(("Format", "ddd/MMMMMONTH/y"));
             inputEle = dateInstance.Find("input");
             Assert.Equal("Fri/MarchONT0/21", inputEle.GetAttribute("value"));
         }
         [Fact(Timeout = 10000, DisplayName = "format(MMMM) test case")]
         public async Task MonthOnlyFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "MMMM"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "MMMM"));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -247,14 +247,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal("March", inputEle.GetAttribute("value"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", "dddd/MMM"));
+            dateInstance.RenderWithParameters(("Format", "dddd/MMM"));
             inputEle = dateInstance.Find("input");
             Assert.Equal("Friday/Mar", inputEle.GetAttribute("value"));
         }
         [Fact(Timeout = 10000)]
         public async Task DynamicFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 10, 30, 0)));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5, 10, 30, 0)));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");
@@ -268,7 +268,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             Assert.Equal(inputVal, inputEle.GetAttribute("value"));
             await dateInstance.Instance.HidePopupAsync();
             await dateInstance.Instance.ClosePopupAsync();
-            dateInstance.SetParametersAndRender(("Format", fullPattern));
+            dateInstance.RenderWithParameters(("Format", fullPattern));
             inputEle = dateInstance.Find("input");
             inputVal = GetDateFormat(dateInstance.Instance.Value, fullPattern);
             Assert.Equal(inputVal, inputEle.GetAttribute("value"));
@@ -277,7 +277,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public async Task WithOutYearFormat()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "dd.MM"));
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)).Add(p => p.Format, "dd.MM"));
             await dateInstance.Instance.ShowPopupAsync();
             var popupEle = dateInstance.Find(".e-popup");
             var tableElement = popupEle.QuerySelector("table");

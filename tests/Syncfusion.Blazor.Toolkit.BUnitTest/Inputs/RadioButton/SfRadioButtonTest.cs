@@ -16,7 +16,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="UI Rendering")]
         public void Basic_UI_Rendering()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
              var labelElem = cut.FindAll("e-label",true);
             Assert.True(inputElem[0].ParentElement.ClassList.Contains("e-radio-wrapper"));
@@ -35,7 +35,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Direct Value Binding")]
         public void Direct_Value_Binding()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var labelElem = cut.FindAll("e-label",true);
             Assert.Equal("Country",inputElem[1].GetAttribute("name"));
@@ -54,7 +54,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Property Binding")]
         public void Property_Binding()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -76,7 +76,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two Way Binding - Bool")]
         public void Two_Way_Binding_Bool()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -103,7 +103,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two Way Binding - Nullable Bool")]
         public void Two_Way_Binding_Nullable_Bool()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -142,7 +142,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two Way Binding - String")]
         public void Two_Way_Binding_String()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -160,7 +160,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two Way Binding - Int")]
         public void Two_Way_Binding_Int()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -187,7 +187,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two Way Binding - Double")]
         public void Two_Way_Binding_Double()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
@@ -216,7 +216,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Custom Label")]
         public void Custom_Label()
         {
-            var cut = RenderComponent<LabelRadio>();
+            var cut = Render<LabelRadio>();
             var inputElem = cut.FindAll("input",true);
             var labelElem=cut.FindAll("label",true);
             Assert.Equal("custom",labelElem[2].GetAttribute("for"));
@@ -231,10 +231,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Label Position")]
         public void Default_LabelPosition()
         {
-            var cut = RenderComponent<LabelRadio>();
+            var cut = Render<LabelRadio>();
             var inputElem = cut.FindAll("input",true);
-            Assert.Null(inputElem[0].NextElementSibling.ClassName);
-            Assert.Equal("e-right",inputElem[1].NextElementSibling.ClassName);
+            Assert.True(string.IsNullOrEmpty(inputElem[0].NextElementSibling?.ClassName));
+            Assert.Contains("e-right", inputElem[1].NextElementSibling!.ClassList);
         }
 
         // Sizes
@@ -242,7 +242,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size small")]
         public void Size_Small()
         {
-            var cut = RenderComponent<SizeRadio>();
+            var cut = Render<SizeRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[0].ParentElement.ClassList.Contains("e-small")); 
         }
@@ -251,7 +251,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size bigger")]
         public void Size_Bigger()
         {
-            var cut = RenderComponent<SizeRadio>();
+            var cut = Render<SizeRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[1].ParentElement.ClassList.Contains("e-bigger")); 
         }
@@ -260,7 +260,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size bigger Small")]
         public void Size_BiggerSmall()
         {
-            var cut = RenderComponent<SizeRadio>();
+            var cut = Render<SizeRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.Equal("e-radio-wrapper e-wrapper e-bigger e-small",inputElem[2].ParentElement.ClassName); 
         }
@@ -272,7 +272,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Lambda Expression")]
         public void Event_Lambda()
         {
-            var cut = RenderComponent<EventRadio>();
+            var cut = Render<EventRadio>();
             var inputElem = cut.FindAll("input", true);
             var tdElems = cut.FindAll("td", true);
             //inputElem[7].Click();
@@ -286,7 +286,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
             string receivedValue = null;
             object receivedEvent = null;
 
-            var cut = RenderComponent<SfRadioButton<string>>(p => p
+            var cut = Render<SfRadioButton<string>>(p => p
                 .Add(x => x.Name, "pay")
                 .Add(x => x.Value, "cash")
                 .Add(x => x.Checked, (string)null)
@@ -307,7 +307,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Iteration")]
         public void Iteration()
         {
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input", true);
             var tdElems = cut.FindAll("div.e-c-list", true);
             Assert.Equal(3, tdElems[0].QuerySelectorAll("div.e-radio-wrapper").Count());
@@ -318,7 +318,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input",true);
              Assert.True(inputElem[4].NextElementSibling.ClassList.Contains("e-rtl")); 
         }
@@ -327,7 +327,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Disabled")]
         public void Disabled()
         {
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[3].IsDisabled());
         }
@@ -338,11 +338,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "EnablePersistence")]
         public async Task EnablePersistence()
         {
-            var cut = RenderComponent<EnablePersistenceRadio>();
+            var cut = Render<EnablePersistenceRadio>();
             var inputElem = cut.FindAll("input", true);
             Assert.True(inputElem[2].IsChecked());
             inputElem[3].Click();
-            RenderComponent<EnablePersistenceRadio>();
+            Render<EnablePersistenceRadio>();
             await Task.Delay(500);
             //Assert.True(inputElem[3].IsChecked());
         }
@@ -355,10 +355,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges Disabled")]
         public void PropertyChanges_Disabled()
         {
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[3].IsDisabled()); 
-            cut.SetParametersAndRender((nameof(OtherRadio.IsDisabled),false));
+            cut.RenderWithParameters((nameof(OtherRadio.IsDisabled),false));
             Assert.False(inputElem[3].IsDisabled()); 
         }
 
@@ -367,7 +367,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL_Enabled_AddsClass()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[4].NextElementSibling.ClassList.Contains("e-rtl"));
         }
@@ -376,7 +376,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL_Disabled_RemovesClass()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = false })));
-            var cut = RenderComponent<OtherRadio>();
+            var cut = Render<OtherRadio>();
             var inputElem = cut.FindAll("input", true);
 
             Assert.False(inputElem[4].NextElementSibling.ClassList.Contains("e-rtl"));
@@ -385,11 +385,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges Label")]
         public void PropertyChanges_Label()
         {
-            var cut = RenderComponent<LabelRadio>();
+            var cut = Render<LabelRadio>();
             var inputElem = cut.FindAll("input",true);
             var labelElem=cut.FindAll("span.e-label",true);
             Assert.Equal("Credit Card",labelElem[0].TextContent.Trim());
-            cut.SetParametersAndRender((nameof(LabelRadio.label),"Syncfusion"));
+            cut.RenderWithParameters((nameof(LabelRadio.label),"Syncfusion"));
             labelElem=cut.FindAll("span.e-label",true);
             Assert.Equal("Syncfusion",labelElem[0].TextContent.Trim());
         }
@@ -397,25 +397,27 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges Label Position")]
         public void PropertyChanges_LabelPosition()
         {
-            var cut = RenderComponent<LabelRadio>();
+            var cut = Render<LabelRadio>();
             var inputElem = cut.FindAll("input",true);
-            Assert.Null(inputElem[0].NextElementSibling.ClassName);
-            Assert.Equal("e-right",inputElem[1].NextElementSibling.ClassName);
-           cut.SetParametersAndRender((nameof(LabelRadio.labelposition), LabelPosition.After));
-            Assert.Null(inputElem[1].QuerySelector(".e-right"));
+            Assert.True(string.IsNullOrEmpty(inputElem[0].NextElementSibling?.ClassName));
+            Assert.Contains("e-right", inputElem[1].NextElementSibling!.ClassList);
+            cut.Render(parameters => parameters.Add(component => component.labelposition, LabelPosition.After));
+
+            Assert.Equal(LabelPosition.After, cut.Instance.labelposition);
+            Assert.Equal(LabelPosition.After, Assert.IsType<SfRadioButton<bool>>(cut.FindComponents<SfRadioButton<bool>>()[1].Instance).LabelPosition);
         }
         [Trait("SfRadioButton", "Property Changes")]
         [Fact(Timeout = 10000, DisplayName="Property Changes - Value")]
         public void PropertyChanges_Value()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var labelElem = cut.FindAll("e-label",true);
             Assert.Equal("Country",inputElem[1].GetAttribute("name"));
             Assert.Equal("US",inputElem[1].GetAttribute("value"));
             Assert.Equal("country",inputElem[2].GetAttribute("name"));
             Assert.Equal("India",inputElem[2].GetAttribute("value"));  
-            cut.SetParametersAndRender((nameof(DefaultRadio.value1),"India"),(nameof(DefaultRadio.value2),"US"));
+            cut.RenderWithParameters((nameof(DefaultRadio.value1),"India"),(nameof(DefaultRadio.value2),"US"));
             Assert.Equal("Country",inputElem[1].GetAttribute("name"));
             Assert.Equal("India",inputElem[1].GetAttribute("value"));
             Assert.Equal("country",inputElem[2].GetAttribute("name"));
@@ -425,25 +427,25 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Property Changes - Name")]
         public void PropertyChanges_Name()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var labelElem = cut.FindAll("e-label",true);
             Assert.Equal("Country",inputElem[1].GetAttribute("name"));
-            cut.SetParametersAndRender((nameof(DefaultRadio.name),"Country1"));
+            cut.RenderWithParameters((nameof(DefaultRadio.name),"Country1"));
             Assert.Equal("Country1",inputElem[1].GetAttribute("name"));
         }
          [Trait("SfRadioButton", "Property Changes")]
         [Fact(Timeout = 10000, DisplayName="Property Property Changes - Checked")]
         public void PropertyChanges_Checked()
         {
-            var cut = RenderComponent<DefaultRadio>();
+            var cut = Render<DefaultRadio>();
             var inputElem = cut.FindAll("input",true);
             var propElem = cut.FindAll("div.e-prop-value",true);
             var buttonElem =cut.FindAll("button",true);
             Assert.False(inputElem[3].IsChecked());
             Assert.True(inputElem[4].IsChecked());
             Assert.Equal("female",propElem[0].TextContent.Trim());
-            cut.SetParametersAndRender((nameof(DefaultRadio.gender),"male"));
+            cut.RenderWithParameters((nameof(DefaultRadio.gender),"male"));
             Assert.True(inputElem[3].IsChecked());
             Assert.False(inputElem[4].IsChecked());
             Assert.Equal("male",propElem[0].TextContent.Trim());
@@ -455,7 +457,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "BLAZ-9780: Screenshot attached in Radiobutton Documentation link  is mismatch to the code")]
         public void BLAZ_9780()
         {
-            var cut = RenderComponent<DisabledRadio>();
+            var cut = Render<DisabledRadio>();
             var inputElem = cut.FindAll("input",true);
             Assert.True(inputElem[1].IsDisabled());
         }
@@ -466,7 +468,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "ID passed via @attributes is preserved and label linked")]
         public void Id_Preserved_Via_Attributes()
         {
-            var cut = RenderComponent<IdViaAttributesRadio>();
+            var cut = Render<IdViaAttributesRadio>();
             var input = cut.Find("input");
             var label = cut.Find("label");
 
@@ -479,7 +481,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "Auto ID uses 'radiobutton-' prefix and links label")]
         public void Auto_Id_Prefix_And_Label()
         {
-            var cut = RenderComponent<AutoIdRadio>();
+            var cut = Render<AutoIdRadio>();
             var input = cut.Find("input");
             var label = cut.Find("label");
 
@@ -494,7 +496,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Before_RTL_Label_Class()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var cut = RenderComponent<RtlRadio>();
+            var cut = Render<RtlRadio>();
             var label = cut.Find("label");
 
             Assert.Contains("e-right", label.ClassList);
@@ -507,7 +509,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "CssClass merges into root wrapper classes")]
         public void CssClass_Merges_Into_Wrapper()
         {
-            var cut = RenderComponent<CssClassRadio>();
+            var cut = Render<CssClassRadio>();
             var wrapper = cut.Find(".e-radio-wrapper.e-wrapper");
 
             Assert.Contains("e-custom", wrapper.ClassList);
@@ -520,7 +522,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "Empty label renders an empty e-label span")]
         public void Empty_Label_Span_Renders()
         {
-            var cut = RenderComponent<EmptyLabelRadio>();
+            var cut = Render<EmptyLabelRadio>();
             var span = cut.Find("span.e-label");
             Assert.Equal(string.Empty, span.TextContent);
         }

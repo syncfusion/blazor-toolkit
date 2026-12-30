@@ -27,7 +27,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var calls = new List<string>();
             var file = new FileInfo { Name = "auto.bin", Size = 2048 };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true)
                 .Add(p => p.Created, (object _) => calls.Add("Created"))
                 .Add(p => p.OnUploadStart, (UploadingEventArgs _) => calls.Add("Uploading"))
@@ -54,7 +54,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var calls = new List<string>();
             var file = new FileInfo { Name = "manual.bin", Size = 1024 };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.Created, (object _) => calls.Add("Created"))
                 .Add(p => p.OnUploadStart, (UploadingEventArgs _) => calls.Add("Uploading"))
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         {
             // Arrange
             var file = new FileInfo { Name = "nobar.png", Size = 5000 };
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowProgressBar, false));
 
             // Act & Assert - Should not throw when reporting progress
@@ -102,7 +102,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Dispose_DoesNotThrow()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act / Assert - disposing the rendered component should not throw
             uploader.Dispose();
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Arrange - provide a preloaded file whose name contains HTML/script
             var maliciousName = "<script>alert('x')</script>evil.jpg";
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnableHtmlSanitizer, true)
                 .Add(p => p.ShowFileList, true)
                 .AddChildContent<UploadedFiles>(files => files
@@ -135,7 +135,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task ProgressEvent_LargeValues_HandledWithoutException()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowProgressBar, true));
 
             // Act & Assert - send a very large progress event and ensure no exception

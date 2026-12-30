@@ -1,0 +1,117 @@
+@page "/popup/layering"
+
+@*
+    Dismissal, backdrop and nesting fixture for layering.spec.ts (W-POPUP-065–084). Query (1 = on): escape, outside,
+    backdrop, cancel (Closing cancels), bound (VisibleChanged bound), apply=0 (bound parent ignores requests),
+    childescape=0, zindex (parent ZIndex, default 1000), childzindex (child ZIndex, default 1000), transformed=1 (wraps
+    the parent in a transformed ancestor). "parent" contains "child"; "sibling" is independent. #raise-z sets the parent
+    ZIndex to 2000 while open. #status reports events in data-log.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<div id="status" data-log="@string.Join(",", _log)"></div>
+<div id="controls">
+    <button id="open" type="button" @onclick="() => _parent.ShowAsync().AsTask()">Open</button>
+    <button id="open-sibling" type="button" @onclick="() => _sibling.ShowAsync().AsTask()">Open sibling</button>
+    <button id="toggle" type="button" @onclick="() => _parent.ToggleAsync().AsTask()">Toggle</button>
+    <button id="hide-escape" type="button" @onclick="() => _parent.HideAsync(PopupCloseReason.Escape).AsTask()">Hide Escape</button>
+    <button id="hide-outside" type="button" @onclick="() => _parent.HideAsync(PopupCloseReason.OutsideClick).AsTask()">Hide outside</button>
+    <button id="hide-backdrop" type="button" @onclick="() => _parent.HideAsync(PopupCloseReason.BackdropClick).AsTask()">Hide backdrop</button>
+    <button id="clear" type="button" @onclick="() => _log.Clear()">Clear</button>
+    <button id="raise-z" type="button" @onclick="() => _liveZIndex = 2000">Raise ZIndex</button>
+</div>
+<button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 100px; top: 120px; width: 100px; height: 30px;">Anchor</button>
+<button id="sibling-anchor" type="button" @ref="_siblingAnchor" style="position: absolute; left: 600px; top: 120px; width: 100px; height: 30px;">Sibling anchor</button>
+<div id="outside" style="position: absolute; left: 900px; top: 650px; width: 60px; height: 60px;">Outside</div>
+
+<div id="xform" style="@TransformStyle">
+@if (Bound)
+{
+    <SfPopup @ref="_parent" Id="parent" Visible="@_visible" VisibleChanged="@OnVisibleChanged"
+             Anchor="@PopupAnchor.FromElement(_anchor)" Width="260px" ZIndex="@ParentZIndex"
+             CloseOnEscape="@Escape" DismissOnOutsideClick="@Outside" ShowBackdrop="@Backdrop" AriaLabel="Parent popup"
+             Closing="@OnClosing" Closed="@(e => _log.Add("parent:Closed:" + e.Reason))" Opened="@(_ => _log.Add("parent:Opened"))">
+        @Content
+    </SfPopup>
+}
+else
+{
+    <SfPopup @ref="_parent" Id="parent"
+             Anchor="@PopupAnchor.FromElement(_anchor)" Width="260px" ZIndex="@ParentZIndex"
+             CloseOnEscape="@Escape" DismissOnOutsideClick="@Outside" ShowBackdrop="@Backdrop" AriaLabel="Parent popup"
+             Closing="@OnClosing" Closed="@(e => _log.Add("parent:Closed:" + e.Reason))" Opened="@(_ => _log.Add("parent:Opened"))">
+        @Content
+    </SfPopup>
+}
+</div>
+<SfPopup @ref="_sibling" Id="sibling" Anchor="@PopupAnchor.FromElement(_siblingAnchor)" Width="160px" CloseOnEscape="true" AriaLabel="Sibling popup"
+         Closed="@(e => _log.Add("sibling:Closed:" + e.Reason))">
+    Sibling
+</SfPopup>
+
+@code {
+    private SfPopup _parent = default!;
+    private SfPopup _sibling = default!;
+    private SfPopup _child = default!;
+    private ElementReference _anchor;
+    private ElementReference _siblingAnchor;
+    private ElementReference _inside;
+    private ElementReference _childInside;
+    private bool _ready;
+    private bool _visible;
+    private readonly List<string> _log = [];
+
+    [SupplyParameterFromQuery(Name = "escape")] public int? EscapeValue { get; set; }
+    [SupplyParameterFromQuery(Name = "outside")] public int? OutsideValue { get; set; }
+    [SupplyParameterFromQuery(Name = "backdrop")] public int? BackdropValue { get; set; }
+    [SupplyParameterFromQuery(Name = "cancel")] public int? CancelValue { get; set; }
+    [SupplyParameterFromQuery(Name = "bound")] public int? BoundValue { get; set; }
+    [SupplyParameterFromQuery(Name = "apply")] public int? ApplyValue { get; set; }
+    [SupplyParameterFromQuery(Name = "childescape")] public int? ChildEscapeValue { get; set; }
+    [SupplyParameterFromQuery(Name = "zindex")] public int? ZIndexValue { get; set; }
+    [SupplyParameterFromQuery(Name = "childzindex")] public int? ChildZIndexValue { get; set; }
+    [SupplyParameterFromQuery(Name = "transformed")] public int? TransformedValue { get; set; }
+
+    private int? _liveZIndex;
+    private int ParentZIndex => _liveZIndex ?? ZIndexValue ?? 1000;
+    private int ChildZIndex => ChildZIndexValue ?? 1000;
+    private string TransformStyle => TransformedValue == 1 ? "transform: translateZ(0);" : "";
+
+    private bool Escape => EscapeValue == 1;
+    private bool Outside => OutsideValue == 1;
+    private bool Backdrop => BackdropValue == 1;
+    private bool Bound => BoundValue == 1;
+
+    private RenderFragment Content => @<div>
+        <button id="inside" type="button" @ref="_inside" @onclick="() => _child.ShowAsync().AsTask()">Open child</button>
+        <SfPopup @ref="_child" Id="child" Anchor="@PopupAnchor.FromElement(_inside)" Placement="PopupPlacement.RightStart" Width="160px" ZIndex="@ChildZIndex"
+                 CloseOnEscape="@(ChildEscapeValue != 0)" DismissOnOutsideClick="@Outside" AriaLabel="Child popup" InitialFocusTarget="_childInside"
+                 Closing="@(e => _log.Add("child:Closing:" + e.Reason))" Closed="@(e => _log.Add("child:Closed:" + e.Reason))">
+            <button id="child-before" type="button">Earlier child action</button>
+            <button id="child-inside" type="button" @ref="_childInside">Child action</button>
+        </SfPopup>
+    </div>;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+
+    private void OnClosing(PopupClosingEventArgs args)
+    {
+        _log.Add("parent:Closing:" + args.Reason);
+        args.Cancel = CancelValue == 1;
+    }
+
+    private void OnVisibleChanged(bool value)
+    {
+        _log.Add("parent:VisibleChanged:" + value);
+        if (ApplyValue != 0)
+        {
+            _visible = value;
+        }
+    }
+}

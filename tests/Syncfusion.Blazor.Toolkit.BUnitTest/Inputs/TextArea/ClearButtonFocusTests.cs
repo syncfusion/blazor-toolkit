@@ -12,7 +12,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000)]
         public async Task ClearButton_MouseDown_ClearsValueAndRestoresInputFocus()
         {
-            var cut = RenderComponent<SfTextArea>(p => p
+            var cut = Render<SfTextArea>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, "hello"));
 
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
             var callbackEntered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var callbackCanFinish = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var focusCount = 0;
-            var cut = RenderComponent<SfTextArea>(p => p.Add(x => x.OnFocus,
+            var cut = Render<SfTextArea>(p => p.Add(x => x.OnFocus,
                 EventCallback.Factory.Create<TextAreaFocusInEventArgs>(this, async _ =>
                 {
                     if (Interlocked.Increment(ref focusCount) == 1)

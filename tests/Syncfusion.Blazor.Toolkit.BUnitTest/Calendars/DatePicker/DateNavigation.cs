@@ -54,7 +54,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Month To Next Month")]
         public async Task CurrentMonthToNextMonthNavigation()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Month To Previous Month")]
         public async Task CurrentMonthToPreviousMonthNavigation()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -119,7 +119,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Month To Next Month (Nullable)")]
         public async Task CurrentMonthToNextMonthNavigationWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -147,7 +147,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Month To Previous Month (Nullable)")]
         public async Task CurrentMonthToPreviousMonthNavigationWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -183,7 +183,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Year To Next Year")]
         public async Task CurrentYearToNextYearNavigation()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Year).
                 Add(Cal => Cal.Depth, CalendarView.Year).
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -211,7 +211,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Year To Next Year (Nullable)")]
         public async Task CurrentYearToNextYearNavigationWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Year).
                 Add(Cal => Cal.Depth, CalendarView.Year));
             await calendar.Instance.ShowPopupAsync();
@@ -238,7 +238,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Year To Previous Year")]
         public async Task CurrentYearToPreviousYear()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Year).
                 Add(Cal => Cal.Depth, CalendarView.Year).
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -280,7 +280,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Year To Previous Year (Nullable)")]
         public async Task CurrentYearToPreviousYearWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Year).
                 Add(Cal => Cal.Depth, CalendarView.Year));
             await calendar.Instance.ShowPopupAsync();
@@ -317,7 +317,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Decade To Next Decade")]
         public async Task CurrentDecadeToNextDecade()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Decade).
                 Add(Cal => Cal.Depth, CalendarView.Decade)
                 .Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -345,7 +345,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Current Decade To Next Decade (Nullable)")]
         public async Task CurrentDecadeToNextDecadeWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters => parameters.
                 Add(Cal => Cal.Start, CalendarView.Decade).
                 Add(Cal => Cal.Depth, CalendarView.Decade));
             await calendar.Instance.ShowPopupAsync();
@@ -372,7 +372,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Month To Year Navigation Title Header")]
         public async Task MonthToYearNavigationTitleHeader()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -399,7 +399,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Navigation: Month To Year Navigation Title Header (Nullable)")]
         public async Task MonthToYearNavigationTitleHeaderWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");

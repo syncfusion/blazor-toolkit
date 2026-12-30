@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void DefaultPropertyValues_ShouldBeCorrectlyInitialized()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             Assert.Null(spinner.Instance.Label);
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void HiddenState_ShouldRenderCorrectDOMStructure()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -61,7 +61,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleState_ShouldRenderCorrectDOMStructure()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -85,7 +85,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void HiddenState_ShouldHaveCorrectCSSClasses()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -104,7 +104,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleState_ShouldHaveCorrectCSSClasses()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -124,7 +124,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleState_ShouldHaveCorrectInlineStyles()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -144,7 +144,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleState_ShouldHaveCorrectARIAAttributes()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -168,7 +168,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task LabelProperty_WhenNull_ShouldNotRenderLabelElement()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -187,7 +187,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task LabelProperty_WithCustomValue_ShouldRenderLabelElement()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Label, "Loading..."));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Label, "Loading..."));
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -206,7 +206,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void CssClassProperty_ShouldApplyToRootElement()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.CssClass, "custom-spinner"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.CssClass, "custom-spinner"));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -221,12 +221,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void CssClassProperty_ShouldUpdateDynamically()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.CssClass, "initial-class"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.CssClass, "initial-class"));
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Contains("initial-class", spinnerPane.ClassName);
 
             // Act
-            spinner.SetParametersAndRender(p => p.Add(x => x.CssClass, "updated-class"));
+            spinner.Render(p => p.Add(x => x.CssClass, "updated-class"));
 
             // Assert
             Assert.Contains("updated-class", spinnerPane.ClassName);
@@ -240,7 +240,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void CssClassProperty_ShouldApplyMultipleClasses()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.CssClass, "class-one class-two"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.CssClass, "class-one class-two"));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -256,7 +256,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleProperty_DefaultValue_ShouldBeFalse()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             Assert.False(spinner.Instance.Visible);
@@ -272,7 +272,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleProperty_ExplicitFalse_ShouldBeHidden()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, false));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, false));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -288,7 +288,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleProperty_True_ShouldBeVisible()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -304,19 +304,19 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void VisibleProperty_ShouldUpdateDynamically()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, false));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, false));
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Contains("e-spin-hide", spinnerPane.ClassName);
 
             // Act - Show spinner
-            spinner.SetParametersAndRender(p => p.Add(x => x.Visible, true));
+            spinner.Render(p => p.Add(x => x.Visible, true));
 
             // Assert
             Assert.Contains("e-spin-show", spinnerPane.ClassName);
             Assert.DoesNotContain("e-spin-hide", spinnerPane.ClassName);
 
             // Act - Hide spinner again
-            spinner.SetParametersAndRender(p => p.Add(x => x.Visible, false));
+            spinner.Render(p => p.Add(x => x.Visible, false));
 
             // Assert
             Assert.Contains("e-spin-hide", spinnerPane.ClassName);
@@ -333,7 +333,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             var visibleChangedInvoked = false;
             var newVisibleValue = false;
 
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Visible, false)
                 .Add(x => x.VisibleChanged, EventCallback.Factory.Create<bool>(this, (bool value) =>
                 {
@@ -357,7 +357,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SizeProperty_ShouldAffectSVGDimensions()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Size, "50")
                 .Add(x => x.Visible, true));
 
@@ -377,7 +377,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SizeProperty_Default_ShouldBe30px()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var svgElement = spinner.Find("svg");
@@ -396,7 +396,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void ZIndexProperty_DefaultValue_ShouldBeAuto()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             Assert.Equal("auto", spinner.Instance.ZIndex);
@@ -412,7 +412,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void ZIndexProperty_CustomValue_ShouldBeApplied()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.ZIndex, "9999"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.ZIndex, "9999"));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -427,12 +427,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void ZIndexProperty_ShouldUpdateDynamically()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.ZIndex, "100"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.ZIndex, "100"));
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Equal("z-index: 100;", spinnerPane.GetAttribute("style"));
 
             // Act
-            spinner.SetParametersAndRender(p => p.Add(x => x.ZIndex, "500"));
+            spinner.Render(p => p.Add(x => x.ZIndex, "500"));
 
             // Assert
             Assert.Equal("z-index: 500;", spinnerPane.GetAttribute("style"));
@@ -446,7 +446,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task ChildContentProperty_ShouldAcceptSpinnerTemplates()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -470,7 +470,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_FluentType_ShouldRenderCorrectSvgStructure()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -488,7 +488,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_FluentType_ShouldHaveCorrectPathElement()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -509,7 +509,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_HiddenState_ShouldNotRenderSvg()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -524,7 +524,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_DefaultType_ShouldNotRenderSvgWhenHidden()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Assert
             var spinnerPane = spinner.Find(".e-spinner-pane");
@@ -543,7 +543,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task ShowAsync_ShouldDisplaySpinner()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Contains("e-spin-hide", spinnerPane.ClassName);
 
@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task HideAsync_ShouldHideSpinner()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Contains("e-spin-show", spinnerPane.ClassName);
 
@@ -583,7 +583,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task ShowAsyncThenHideAsync_ShouldWorkCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
             var spinnerPane = spinner.Find(".e-spinner-pane");
 
             // Act & Assert - Show
@@ -605,7 +605,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task MultipleShowAsyncCalls_ShouldNotCauseIssues()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -626,7 +626,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task MultipleHideAsyncCalls_ShouldNotCauseIssues()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Act
             await spinner.Instance.HideAsync();
@@ -647,7 +647,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task HideAsync_WhenAlreadyHidden_ShouldNotCauseIssues()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(); // Default is hidden
+            var spinner = Render<SfSpinner>(); // Default is hidden
 
             // Act
             await spinner.Instance.HideAsync();
@@ -673,7 +673,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             object? eventArgs = null;
 
             // Act
-            var spinner = RenderComponent<SfSpinner>(p => p             
+            var spinner = Render<SfSpinner>(p => p             
                     .Add(e => e.Created, EventCallback.Factory.Create<object>(this, (object args) =>
                     {
                         createdFired = true;
@@ -695,7 +695,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             var beforeOpenFired = false;
             SpinnerEventArgs? capturedArgs = null;
 
-            var spinner = RenderComponent<SfSpinner>(p => p              
+            var spinner = Render<SfSpinner>(p => p              
                     .Add(e => e.OnOpen, EventCallback.Factory.Create<SpinnerEventArgs>(this, (SpinnerEventArgs args) =>
                     {
                         beforeOpenFired = true;
@@ -722,7 +722,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             var beforeCloseFired = false;
             SpinnerEventArgs? capturedArgs = null;
 
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Visible, true)            
                     .Add(e => e.OnClose, EventCallback.Factory.Create<SpinnerEventArgs>(this, (SpinnerEventArgs args) =>
                     {
@@ -747,7 +747,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task OnBeforeOpenEvent_WhenCancelled_ShouldPreventShow()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p         
+            var spinner = Render<SfSpinner>(p => p         
                     .Add(e => e.OnOpen, EventCallback.Factory.Create<SpinnerEventArgs>(this, (SpinnerEventArgs args) =>
                     {
                         args.Cancel = true;
@@ -770,7 +770,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task OnBeforeCloseEvent_WhenCancelled_ShouldPreventHide()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Visible, true)               
                     .Add(e => e.OnClose, EventCallback.Factory.Create<SpinnerEventArgs>(this, (SpinnerEventArgs args) =>
                     {
@@ -796,7 +796,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             // Arrange
             var eventRegistered = false;
 
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                     .Add(e => e.Destroyed, EventCallback.Factory.Create<object>(this, (object args) =>
                     {
                         // Event handler registered - event fires on actual component destruction
@@ -825,7 +825,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             // Arrange
             SpinnerEventArgs? capturedArgs = null;
 
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                     .Add(e => e.OnOpen, EventCallback.Factory.Create<SpinnerEventArgs>(this, (SpinnerEventArgs args) =>
                     {
                         capturedArgs = args;
@@ -851,7 +851,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void FluentTheme_ShouldRenderCorrectSVGStructure()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Assert
             var svgElement = spinner.Find("svg");
@@ -867,7 +867,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SVGPath_DefaultSize_ShouldHaveCorrectAttributes()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
             var svgMarkup = spinner.Markup;
             // Assert
             var pathElement = spinner.Find(".e-path-circle");
@@ -883,7 +883,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SVGPath_CustomSize_ShouldHaveCorrectAttributes()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Size, "50")
                 .Add(x => x.Visible, true));
 
@@ -901,7 +901,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTemplates_EmptyTemplate_ShouldRenderCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder => { }))));
 
@@ -921,7 +921,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTemplates_StringContent_ShouldRenderCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -944,7 +944,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTemplates_HTMLElement_ShouldRenderCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -971,7 +971,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTemplates_ComplexRenderFragment_ShouldRenderCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -1008,7 +1008,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTemplates_ShouldReplaceDefaultAnimation()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -1034,7 +1034,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task SpinnerTarget_ShouldRenderInsideBody()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -1052,12 +1052,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void CssClass_WhenUpdated_ShouldRemoveOldClass()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.CssClass, "old-class"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.CssClass, "old-class"));
             var spinnerPane = spinner.Find(".e-spinner-pane");
             Assert.Contains("old-class", spinnerPane.ClassName);
 
             // Act
-            spinner.SetParametersAndRender(p => p.Add(x => x.CssClass, "new-class"));
+            spinner.Render(p => p.Add(x => x.CssClass, "new-class"));
 
             // Assert
             Assert.Contains("new-class", spinnerPane.ClassName);
@@ -1072,7 +1072,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task LabelElement_ShouldHaveCorrectCSSClass()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Label, "Loading"));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Label, "Loading"));
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -1095,7 +1095,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act & Assert
             var exception = Record.Exception(() => spinner.Dispose());
@@ -1113,7 +1113,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task LabelProperty_EmptyString_ShouldNotRenderLabel()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Label, ""));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Label, ""));
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -1133,7 +1133,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task LabelProperty_Whitespace_ShouldRenderLabel()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Label, "   "));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Label, "   "));
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -1153,7 +1153,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         {
             // Arrange
             var specialLabel = "<script>alert('test')</script>";
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Label, specialLabel));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Label, specialLabel));
 
             // Act
             await spinner.Instance.ShowAsync();
@@ -1173,7 +1173,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SizeProperty_VerySmall_ShouldRenderCorrectly()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Size, "10")
                 .Add(x => x.Visible, true));
 
@@ -1190,7 +1190,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SizeProperty_Large_ShouldRenderCorrectly()
         {
             // Arrange & Act
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Size, "200")
                 .Add(x => x.Visible, true));
 
@@ -1207,7 +1207,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task RapidShowHideCycles_ShouldWorkCorrectly()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act
             for (int i = 0; i < 5; i++)
@@ -1233,7 +1233,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
 
             // Act & Assert
             var exception = Record.Exception(() => spinner.Dispose());
@@ -1247,7 +1247,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void Spinner_VisibleState_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             // Act & Assert
             var exception = Record.Exception(() => spinner.Dispose());
@@ -1261,7 +1261,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task Spinner_AfterShowAsync_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>();
+            var spinner = Render<SfSpinner>();
             await spinner.Instance.ShowAsync();
 
             // Act & Assert
@@ -1276,7 +1276,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task Spinner_AfterHideAsync_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var spinner = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
             await spinner.Instance.HideAsync();
 
             // Act & Assert
@@ -1291,7 +1291,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SpinnerEvents_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                     .Add(e => e.Created, (object args) => { })
                     .Add(e => e.OnOpen, (SpinnerEventArgs args) => { })
                     .Add(e => e.OnClose, (SpinnerEventArgs args) => { }));
@@ -1308,7 +1308,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public void SpinnerTemplates_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .AddChildContent<SpinnerTemplates>(tp => tp
                     .Add(t => t.Template, (RenderFragment)(builder =>
                     {
@@ -1327,7 +1327,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
         public async Task Spinner_WithAllChildComponents_Dispose_ShouldNotThrowException()
         {
             // Arrange
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                 .Add(x => x.Label, "Loading")
                 .Add(x => x.CssClass, "custom-class")
                 .Add(x => x.Size, "40")
@@ -1353,7 +1353,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Spinner
             // Arrange
             var destroyedEventRegistered = false;
 
-            var spinner = RenderComponent<SfSpinner>(p => p
+            var spinner = Render<SfSpinner>(p => p
                     .Add(e => e.Destroyed, (object args) =>
                     {
                         destroyedEventRegistered = true;

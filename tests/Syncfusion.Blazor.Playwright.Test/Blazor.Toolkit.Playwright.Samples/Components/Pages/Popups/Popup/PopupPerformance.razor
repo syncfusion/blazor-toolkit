@@ -1,0 +1,96 @@
+@page "/popup/performance"
+
+@*
+    Performance fixture for performance.spec.ts (PF-POPUP-001–005). Twenty anchored popups, no animation, no backdrop,
+    each opened by #open-N (ShowAsync) or #visible-N (controlled Visible) and closed by #close-N. Popup 0 is the probe;
+    each #nest click opens the next of five nested popups (#nest-0 to #nest-4), so the probe runs inside a busy stack.
+    #to-top, #to-collide and #grow change placement, collision and content of popup 0 while it is open.
+    #status counts PositionChanged calls (data-changes) and renders of this page (data-renders).
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<div id="status" data-changes="@_changes" data-renders="@(++_renders)"></div>
+<button id="nest" type="button" @onclick="() => _depth = Math.Min(5, _depth + 1)">Nest</button>
+<button id="to-top" type="button" @onclick="() => _placement = PopupPlacement.Top">Top</button>
+<button id="to-collide" type="button" @onclick="() => _collision = PopupCollision.None">No collision</button>
+<button id="grow" type="button" @onclick="() => _grown = !_grown">Grow</button>
+
+<div style="display: grid; grid-template-columns: repeat(5, 180px); gap: 24px 16px; padding: 120px 24px;">
+    @for (int i = 0; i < Count; i++)
+    {
+        int index = i;
+        <div>
+            <button id="anchor-@index" type="button" @ref="_anchors[index]" style="width: 120px; height: 32px;">Anchor @index</button>
+            <button id="open-@index" type="button" @onclick="() => _popups[index].ShowAsync().AsTask()">Open @index</button>
+            <button id="visible-@index" type="button" @onclick="() => _visible[index] = true">Show @index</button>
+            <button id="close-@index" type="button" @onclick="() => Close(index)">Close @index</button>
+            <SfPopup @ref="_popups[index]"
+                     @bind-Visible="_visible[index]"
+                     Id="@("perf-" + index)"
+                     Anchor="@PopupAnchor.FromElement(_anchors[index])"
+                     Placement="@(index == 0 ? _placement : PopupPlacement.BottomStart)"
+                     Collision="@(index == 0 ? _collision : PopupCollision.FlipFit)"
+                     AriaLabel="@("Popup " + index)"
+                     PositionChanged="@(e => OnPositionChanged(index))">
+                <span>@(index == 0 && _grown ? "A longer line of content that makes the popup wider and taller than before." : "Popup " + index)</span>
+            </SfPopup>
+        </div>
+    }
+</div>
+
+@* Each level opens on the next #nest click, once its parent is shown: a hidden parent is not a valid anchor. *@
+<button id="nest-anchor" type="button" @ref="_nestAnchor" style="position: absolute; left: 24px; top: 40px;">Nest anchor</button>
+<SfPopup Visible="@(_depth > 0)" Id="nest-0" Anchor="@PopupAnchor.FromElement(_nestAnchor)" Placement="PopupPlacement.RightStart" AriaLabel="Nest 0">
+    <span>Nest 0</span>
+    <SfPopup Visible="@(_depth > 1)" Id="nest-1" Anchor="@PopupAnchor.FromSelector("#nest-0")" Placement="PopupPlacement.RightStart" AriaLabel="Nest 1">
+        <span>Nest 1</span>
+        <SfPopup Visible="@(_depth > 2)" Id="nest-2" Anchor="@PopupAnchor.FromSelector("#nest-1")" Placement="PopupPlacement.RightStart" AriaLabel="Nest 2">
+            <span>Nest 2</span>
+            <SfPopup Visible="@(_depth > 3)" Id="nest-3" Anchor="@PopupAnchor.FromSelector("#nest-2")" Placement="PopupPlacement.RightStart" AriaLabel="Nest 3">
+                <span>Nest 3</span>
+                <SfPopup Visible="@(_depth > 4)" Id="nest-4" Anchor="@PopupAnchor.FromSelector("#nest-3")" Placement="PopupPlacement.RightStart" AriaLabel="Nest 4">
+                    <span>Nest 4</span>
+                </SfPopup>
+            </SfPopup>
+        </SfPopup>
+    </SfPopup>
+</SfPopup>
+
+@code {
+    private const int Count = 20;
+    private readonly SfPopup[] _popups = new SfPopup[Count];
+    private readonly ElementReference[] _anchors = new ElementReference[Count];
+    private readonly bool[] _visible = new bool[Count];
+    private ElementReference _nestAnchor;
+    private bool _ready;
+    private int _depth;
+    private bool _grown;
+    private PopupPlacement _placement = PopupPlacement.BottomStart;
+    private PopupCollision _collision = PopupCollision.FlipFit;
+    private int _changes;
+    private int _renders;
+
+    private void Close(int index)
+    {
+        _visible[index] = false;
+        _placement = PopupPlacement.BottomStart;
+        _collision = PopupCollision.FlipFit;
+        _grown = false;
+    }
+
+    private void OnPositionChanged(int index)
+    {
+        if (index == 0)
+        {
+            _changes++;
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

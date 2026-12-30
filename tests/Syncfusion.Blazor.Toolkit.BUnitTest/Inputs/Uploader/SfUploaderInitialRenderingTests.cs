@@ -24,7 +24,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_RendersWithDefaultStructure()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             
             // Assert - Verify DOM structure
             var input = uploader.Find("input");
@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_DefaultPropertiesInitialization()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var instance = uploader.Instance;
 
             // Assert - Verify all default property values
@@ -85,8 +85,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_GeneratesUniqueID_WhenNotProvided()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader1 = RenderComponent<SfUploader>();
-            var uploader2 = RenderComponent<SfUploader>();
+            var uploader1 = Render<SfUploader>();
+            var uploader2 = Render<SfUploader>();
 
             // Assert
             Assert.NotNull(uploader1.Instance.ID);
@@ -109,7 +109,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const string customID = "myCustomUploader";
 
             // Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ID, customID));
 
             // Assert
@@ -124,7 +124,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_RendersActionButtons_WhenAutoUploadFalse()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, false));
 
             // Assert - Should render upload and clear buttons
@@ -141,7 +141,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_DoesNotRenderFileList_Initially()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert - File list should not be rendered without files
             var fileList = uploader.FindAll("ul.e-upload-files");
@@ -153,7 +153,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_RendersBrowseButton_WithDefaultText()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             var browseButton = uploader.Find("button.e-upload-browse-btn");
@@ -166,7 +166,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_RendersDropArea_WithDefaultText()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             var dropArea = uploader.Find("span.e-file-drop");
@@ -179,7 +179,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_InitializesHttpClientInstance()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.NotNull(uploader.Instance.HttpClientInstance);
@@ -190,7 +190,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Uploader_InputElement_HasCorrectType()
         {
             // Arrange & Act - Feature Group: Initial rendering
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             var input = uploader.Find("input");

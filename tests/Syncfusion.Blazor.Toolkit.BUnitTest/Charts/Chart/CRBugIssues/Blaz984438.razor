@@ -26,7 +26,7 @@
         Assert.True(firstlabel.TextContent.Contains("0.5", StringComparison.OrdinalIgnoreCase));
         var lastlabel = cut.Find("#container1_AxisLabel_3");
         Assert.True(lastlabel.TextContent.Contains("1.5", StringComparison.OrdinalIgnoreCase));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -58,7 +58,7 @@
         Assert.True(firstlabel.TextContent.Contains("0.5", StringComparison.OrdinalIgnoreCase));
         var lastlabel = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True(lastlabel.TextContent.Contains("1.5", StringComparison.OrdinalIgnoreCase));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData

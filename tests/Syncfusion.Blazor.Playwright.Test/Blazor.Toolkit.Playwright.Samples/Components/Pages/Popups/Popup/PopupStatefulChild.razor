@@ -1,0 +1,9 @@
+@* Child content with component-local state, to tell a retained subtree from a recreated one. *@
+<input id="child-input" aria-label="Child state" @bind="_text" @bind:event="oninput" />
+<button id="child-bump" type="button" @onclick="() => _clicks++">Bump</button>
+<span id="child-clicks">@_clicks</span>
+
+@code {
+    private string _text = string.Empty;
+    private int _clicks;
+}

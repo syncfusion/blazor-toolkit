@@ -9,7 +9,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Accessibility: Default ARIA attributes")]
         public void DefaultAccessibility()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>();
+            var component = Render<SfCalendar<DateTime>>();
             DateTime currentDate = DateTime.Now;
             string formattedDate = currentDate.ToString("MMMM yyyy");
             var tableElement = component.Find("table");
@@ -33,7 +33,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Accessibility: navigation icons ARIA when navigating")]
         public void PreviousIconNextIconWhenNavigate()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             var tableElement = Calendar.Find("table");
             var ParentContainer = tableElement?.ParentElement?.ParentElement;
             var ButtonList = ParentContainer?.QuerySelectorAll("button");
@@ -62,7 +62,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Accessibility: table attributes when a date is selected")]
         public void TableElementAttributesWhenSelected()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             var tableElement = Calendar.Find("table");
             var ParentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Equal("grid", tableElement?.GetAttribute("role"));

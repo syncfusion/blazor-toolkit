@@ -34,7 +34,7 @@
         Assert.True(xAxisLabelCollection == 11);
         var yAxisLabelCollection = cut.Find("#containerAxisLabels1").ChildNodes.Length;
         Assert.True(yAxisLabelCollection == 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -72,7 +72,7 @@
         Assert.True(xAxisLabelCollection == 11);
         var yAxisLabelCollection = cut.Find("#containerAxisLabels1").ChildNodes.Length;
         Assert.True(yAxisLabelCollection == 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -108,7 +108,7 @@
         Assert.True(xAxisLabelCollection == 13);
         var yAxisLabelCollection = cut.Find("#containerAxisLabels1").ChildNodes.Length;
         Assert.True(yAxisLabelCollection == 12);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData
     {
@@ -167,7 +167,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_2").TextContent == "2002\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData3
     {
@@ -224,7 +224,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("stroke");
         Assert.True(svg == "blue");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData4
     {
@@ -281,7 +281,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("stroke");
         Assert.True(svg == "Orange");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData5
     {
@@ -339,7 +339,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_TrendLine_0_Point_0_Symbol").GetAttribute("fill");
         Assert.True(svg == "Red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData6
     {
@@ -398,7 +398,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_2").TextContent == "2002\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData7
     {
@@ -457,7 +457,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_2").TextContent == "2002\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData8
     {
@@ -516,7 +516,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_2").TextContent == "2002\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData9
     {
@@ -575,7 +575,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_1").TextContent == "2001\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData10
     {
@@ -635,7 +635,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_5").TextContent == "2005\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData11
     {
@@ -694,7 +694,7 @@
         var svg = cut.Find("#container_Series_0_TrendLine_0").GetAttribute("d");
         Assert.True(svg != null);
         Assert.True(cut.Find("#container0_AxisLabel_5").TextContent == "2005\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData12
     {
@@ -754,7 +754,7 @@
         Assert.True(svg == "5");
         var svg1 = cut.Find("#container_chart_legend_shape_0").GetAttribute("ry");
         Assert.True(svg1 == "5");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData13
     {
@@ -826,7 +826,7 @@
         Assert.True(xAxisLabelCollection.ChildNodes.Length == 6);
         var yAxisLabelCollection = cut.Find("#containerAxisLabels1");
         Assert.True(yAxisLabelCollection.ChildNodes.Length == 5);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class TrendData14
     {
@@ -894,6 +894,6 @@
         Assert.Equal(svg, 3);
         var svg1 = cut.Find("#containerAxisLabels2").ChildNodes.Length;
         Assert.Equal(svg1, 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }

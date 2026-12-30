@@ -19,7 +19,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DefaultInitialize - Renders input with default attributes and classes")]
         public async Task DefaultInitialize()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             var inputElement = dateInstance.Find("input");
             Assert.Contains("e-datepicker", inputElement.ClassName);
             Assert.Contains("e-control-container", inputElement?.ParentElement?.ClassName);
@@ -34,7 +34,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DefaultValue - Component default property values")]
         public async Task DefaultValue()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             Assert.Null(dateInstance.Instance.Value);
             Assert.Null(dateInstance.Instance.Placeholder);
             Assert.Null(dateInstance.Instance.Width);
@@ -47,10 +47,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TabIndex - Renders and updates tabindex parameter")]
         public async Task TabIndex()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.TabIndex, 1));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.TabIndex, 1));
             var inputElement = dateInstance.Find("input");
             Assert.Equal("1", inputElement.GetAttribute("tabindex"));
-            dateInstance.SetParametersAndRender(("TabIndex", 3));
+            dateInstance.RenderWithParameters(("TabIndex", 3));
             inputElement = dateInstance.Find("input");
             Assert.Equal("3", inputElement.GetAttribute("tabindex"));
         }
@@ -58,14 +58,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "CssClass - Applies CssClass to container and popup")]
         public async Task CssClass()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.CssClass, "sample-css"));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.CssClass, "sample-css"));
             await dateInstance.Instance.ShowPopupAsync();
             var containerElement = dateInstance.Find("input").ParentElement;
             var popupElement = dateInstance.Find(".e-popup");
             Assert.Contains("sample-css", containerElement?.ClassName);
             Assert.Contains("sample-css", popupElement.ClassName);
             await dateInstance.Instance.HidePopupAsync();
-            dateInstance.SetParametersAndRender(("CssClass", "test highlight"));
+            dateInstance.RenderWithParameters(("CssClass", "test highlight"));
             await dateInstance.Instance.ShowPopupAsync();
             containerElement = dateInstance.Find("input").ParentElement;
             popupElement = dateInstance.Find(".e-popup");
@@ -79,14 +79,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "ReadOnly - Prevents popup when readonly and opens when not")]
         public async Task ReadOnly()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.Readonly, true));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.Readonly, true));
             var containerElement = dateInstance.Find("input").ParentElement;
             var iconElement = containerElement?.QuerySelector(".e-timeline-today");
             iconElement?.Click();
             await Task.Delay(70);
             var readonlyPopupEle = dateInstance.FindAll(".e-popup");
             Assert.Equal(0, readonlyPopupEle.Count);
-            dateInstance.SetParametersAndRender(("Readonly", false));
+            dateInstance.RenderWithParameters(("Readonly", false));
             containerElement = dateInstance.Find("input").ParentElement;
             iconElement = containerElement?.QuerySelector(".e-timeline-today");
             iconElement?.Click();
@@ -99,10 +99,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "WidthChange - Applies Width style to container")]
         public async Task WidthChange()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.Width, "300px"));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(parameters => parameters.Add(p => p.Width, "300px"));
             var containerElement = dateInstance.Find("input").ParentElement;
             Assert.Contains("width: 300px", containerElement.GetStyle().CssText.Trim());
-            dateInstance.SetParametersAndRender(("Width", "600px"));
+            dateInstance.RenderWithParameters(("Width", "600px"));
             containerElement = dateInstance.Find("input").ParentElement;
             Assert.Contains("width: 600px", containerElement.GetStyle().CssText.Trim());
         }
@@ -110,26 +110,26 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "Placeholder - Sets placeholder attribute on input")]
         public async Task Placeholder()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var dateInstance = Render<SfDatePicker<DateTime?>>(parameters =>
                     parameters.Add(p => p.Placeholder, "Enter the date value"));
             var inputElement = dateInstance.Find("input");
             Assert.Contains("Enter the date value", inputElement.GetAttribute("placeholder"));
-            dateInstance.SetParametersAndRender(("Placeholder", "Enter the date"));
+            dateInstance.RenderWithParameters(("Placeholder", "Enter the date"));
             Assert.Contains("Enter the date", inputElement.GetAttribute("placeholder"));
         }
 
         [Fact(Timeout = 10000, DisplayName = "Enabled - Toggles disabled state and aria attributes")]
         public async Task Enabled()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
-            dateInstance.SetParametersAndRender(("Disabled", true));
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
+            dateInstance.RenderWithParameters(("Disabled", true));
             var inputElement = dateInstance.Find("input");
             var containerElement = inputElement.ParentElement;
             Assert.Contains("e-disabled", containerElement?.ClassName);
             Assert.Contains("e-disabled", inputElement.ClassName);
             Assert.Equal("true", inputElement.GetAttribute("aria-disabled"));
             Assert.True(inputElement.HasAttribute("disabled"));
-            dateInstance.SetParametersAndRender(("Disabled", false));
+            dateInstance.RenderWithParameters(("Disabled", false));
             inputElement = dateInstance.Find("input");
             containerElement = inputElement.ParentElement;
             Assert.DoesNotContain("e-disabled", containerElement?.ClassName);
@@ -141,8 +141,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "HtmlAttributes - Applies html attributes to rendered elements")]
         public async Task HtmlAttributes()
         {
-            var dropdownlist = RenderComponent<SfDatePicker<DateTime?>>();
-            dropdownlist.SetParametersAndRender(("HtmlAttributes", new Dictionary<string, object>() { { "name", "datepicker" }, { "required", "true" }, { "class", "e-date-calendar" } }));
+            var dropdownlist = Render<SfDatePicker<DateTime?>>();
+            dropdownlist.RenderWithParameters(("HtmlAttributes", new Dictionary<string, object>() { { "name", "datepicker" }, { "required", "true" }, { "class", "e-date-calendar" } }));
             var inputElement = dropdownlist.Find("input");
             var containerElement = inputElement.ParentElement;
             Assert.Contains("datepicker", inputElement.GetAttribute("name"));
@@ -153,7 +153,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DateCalendarElement - Calendar popup structure and buttons")]
         public async Task DateCalendarElement()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             var containerElement = dateInstance.Find("input").ParentElement;
             await dateInstance.Instance.ShowPopupAsync();
             var popupElement = dateInstance.Find(".e-popup");
@@ -186,9 +186,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "ClearButton - Shows and handles clear button behavior")]
         public async Task ClearButton()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             var containerElement = dateInstance.Find("input").ParentElement;
-            dateInstance.SetParametersAndRender(("ShowClearButton", true));
+            dateInstance.RenderWithParameters(("ShowClearButton", true));
             containerElement = dateInstance.Find("input").ParentElement;
             var clearElement = containerElement?.Children[1];
             Assert.Contains("e-clear-icon", clearElement?.ClassName);
@@ -276,7 +276,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DefaultDateTimeValue - Renders calendar with provided DateTime and header")]
         public async Task DefaultDateTimeValue()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             var containerElement = dateInstance.Find("input").ParentElement;
@@ -299,7 +299,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "PredefinedValue - Selects and updates predefined non-nullable value")]
         public async Task PredefinedValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(val => val.Value, new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Value);
             await calendar.Instance.ShowPopupAsync();
@@ -311,7 +311,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             Assert.Equal(GetDateFormat(new DateTime(2020, 1, 1), "dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
             await calendar.Instance.HidePopupAsync();
             await calendar.Instance.ClosePopupAsync();
-            calendar.SetParametersAndRender(parameters => parameters.Add(p => p.Value, new DateTime(2020, 1, 2)));
+            calendar.Render(parameters => parameters.Add(p => p.Value, new DateTime(2020, 1, 2)));
             await calendar.Instance.ShowPopupAsync();
             popupElement = calendar.Find(".e-popup");
             tableElement = popupElement.QuerySelector("table");
@@ -326,7 +326,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "PredefinedNullableValue - Selects and updates predefined nullable value")]
         public async Task PredefinedNullableValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
                 parameters.Add(val => val.Value, new DateTime(2020, 1, 1))
             );
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Value);
@@ -339,7 +339,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             Assert.Equal(GetDateFormat(new DateTime(2020, 1, 1), "dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
             await calendar.Instance.HidePopupAsync();
             await calendar.Instance.ClosePopupAsync();
-            calendar.SetParametersAndRender(parameters => parameters.Add(p => p.Value, new DateTime(2020, 1, 2)));
+            calendar.Render(parameters => parameters.Add(p => p.Value, new DateTime(2020, 1, 2)));
             await calendar.Instance.ShowPopupAsync();
             popupElement = calendar.Find(".e-popup");
             tableElement = popupElement.QuerySelector("table");
@@ -354,7 +354,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DayHeaderFormat - Renders day headers using configured DayHeaderFormat")]
         public async Task DayHeaderFormat()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.DayHeaderFormat, DayHeaderFormats.Abbreviated));
             var containerElement = calendar.Find("input").ParentElement;
             var iconElement = containerElement?.QuerySelector(".e-timeline-today");
@@ -363,16 +363,16 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             var tableElement = popupElement.QuerySelector("table");
             var headerElement = tableElement?.QuerySelector(".e-week-header");
             Assert.Equal("Sun", headerElement?.QuerySelector("th")?.TextContent);
-            calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Narrow));
+            calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Narrow));
             tableElement = calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Short));
+            calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Short));
             await calendar.Instance.ShowPopupAsync();
             tableElement = calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Wide));
+            calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Wide));
             await calendar.Instance.ShowPopupAsync();
             tableElement = calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
@@ -382,7 +382,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FirstDayOfAWeek - Updates header when FirstDayOfWeek parameter changes")]
         public async Task FirstDayOfAWeek()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             var containerElement = calendar.Find("input").ParentElement;
             var iconElement = containerElement?.QuerySelector(".e-timeline-today");
             await calendar.Instance.ShowPopupAsync();
@@ -390,11 +390,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             var tableElement = popupElement.QuerySelector("table");
             var headerElement = tableElement?.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            calendar.SetParametersAndRender(("FirstDayOfWeek", 2));
+            calendar.RenderWithParameters(("FirstDayOfWeek", 2));
             tableElement = calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("T", headerElement?.QuerySelector("th")?.TextContent);
-            calendar.SetParametersAndRender(("FirstDayOfWeek", 0));
+            calendar.RenderWithParameters(("FirstDayOfWeek", 0));
             tableElement = calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
@@ -403,10 +403,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "MinValue - Enforces Min date and disables previous navigation")]
         public async Task MinValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), calendar.Instance.Min);
-            calendar.SetParametersAndRender(("Min", new DateTime(2020, 1, 1)));
+            calendar.RenderWithParameters(("Min", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Min);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -427,7 +427,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "NavigateCalendarToMonthviewWithMinValue - Navigation respects Min and view counts")]
         public async Task NavigateCalendarToMonthviewWithMinValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.Min, new DateTime(2020, 3, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -448,9 +448,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "MaxValue - Enforces Max date and disables next navigation")]
         public async Task MaxValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
-            calendar.SetParametersAndRender(("Max", new DateTime(2020, 1, 1)));
+            calendar.RenderWithParameters(("Max", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Max);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -471,10 +471,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "MaxValueWithNullable - Nullable Max disables dates and next navigation")]
         public async Task MaxValueWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2099, 12, 31), calendar.Instance.Max);
-            calendar.SetParametersAndRender(("Max", new DateTime(2020, 1, 1)));
+            calendar.RenderWithParameters(("Max", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Max);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -495,9 +495,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "WeekNumber - Toggles week number column and renders week cells")]
         public async Task WeekNumber()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             Assert.False(calendar.Instance.WeekNumber);
-            calendar.SetParametersAndRender(("WeekNumber", true));
+            calendar.RenderWithParameters(("WeekNumber", true));
             Assert.True(calendar.Instance.WeekNumber);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -509,9 +509,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "WeekNumberWithNullable - Week numbers render when enabled")]
         public async Task WeekNumberWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             Assert.False(calendar.Instance.WeekNumber);
-            calendar.SetParametersAndRender(("WeekNumber", true));
+            calendar.RenderWithParameters(("WeekNumber", true));
             Assert.True(calendar.Instance.WeekNumber);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -523,7 +523,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButton - Shows Today button and toggles its visibility")]
         public async Task TodayButton()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             Assert.True(calendar.Instance.ShowTodayButton);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -534,7 +534,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             Assert.Contains("e-today", buttons?[3].ClassName);
             Assert.Contains("e-btn", buttons?[3].ClassName);
             Assert.Equal("Today", buttons?[3].TextContent);
-            calendar.SetParametersAndRender(("ShowTodayButton", false));
+            calendar.RenderWithParameters(("ShowTodayButton", false));
             Assert.False(calendar.Instance.ShowTodayButton);
             tableElement = calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -545,7 +545,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "WeekRules - Renders week numbers according to WeekRule and validates selected cell title")]
         public async Task WeekRules()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.WeekNumber, true)
             .Add(Cal => Cal.WeekRule, System.Globalization.CalendarWeekRule.FirstDay)
             .Add(Cal => Cal.Value, new DateTime(2021, 1, 1)));
@@ -575,7 +575,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsMonth - Start and Depth set to Month render month grid and focus")]
         public async Task StartAndDepthAsMonth()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Month)
             .Add(Cal => Cal.Depth, CalendarView.Month).Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
@@ -594,7 +594,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsMonthWithNullable - Month view with nullable value focuses today")]
         public async Task StartAndDepthAsMonthWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
                 parameters.Add(Cal => Cal.Start, CalendarView.Month).Add(Cal => Cal.Depth, CalendarView.Month));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -612,7 +612,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsYear - Start and Depth Year render months and selection")]
         public async Task StartAndDepthAsYear()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(Cal => Cal.Start, CalendarView.Year).Add(Cal => Cal.Depth, CalendarView.Year).Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -630,7 +630,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsYearWithNullable - Year view with nullable focuses current month")]
         public async Task StartAndDepthAsYearWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
                 parameters.Add(Cal => Cal.Start, CalendarView.Year).Add(Cal => Cal.Depth, CalendarView.Year));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -648,7 +648,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsDecade - Decade view renders decade ranges and selection")]
         public async Task StartAndDepthAsDecade()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(Cal => Cal.Start, CalendarView.Decade).Add(Cal => Cal.Depth, CalendarView.Decade)
                     .Add(p => p.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
@@ -667,7 +667,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "StartAndDepthAsDecadeWithNullable - Decade view with nullable focuses current year")]
         public async Task StartAndDepthAsDecadeWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime?>>(parameters =>
                 parameters.Add(Cal => Cal.Start, CalendarView.Decade).Add(Cal => Cal.Depth, CalendarView.Decade));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -685,7 +685,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectDays - Selects a day in month view and binds value")]
         public async Task SelectDays()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -700,7 +700,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectDaysWithNullable - Selects a day when value is nullable")]
         public async Task SelectDaysWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -712,7 +712,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectDecade - Selects a decade cell and updates value")]
         public async Task SelectDecade()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(param => param.Add(p => p.Start, CalendarView.Decade).Add(p => p.Depth, CalendarView.Decade)
+            var calendar = Render<SfDatePicker<DateTime>>(param => param.Add(p => p.Start, CalendarView.Decade).Add(p => p.Depth, CalendarView.Decade)
                 .Add(p => p.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -733,7 +733,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectDecadeWithNullable - Selects decade when value is nullable")]
         public async Task SelectDecadeWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Start, CalendarView.Decade).Add(p => p.Depth, CalendarView.Decade));
+            var calendar = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Start, CalendarView.Decade).Add(p => p.Depth, CalendarView.Decade));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -753,7 +753,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectYear - Selects month in year view and updates value")]
         public async Task SelectYear()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(param => param.Add(p => p.Start, CalendarView.Year).Add(p => p.Depth, CalendarView.Year)
+            var calendar = Render<SfDatePicker<DateTime>>(param => param.Add(p => p.Start, CalendarView.Year).Add(p => p.Depth, CalendarView.Year)
                 .Add(p => p.Value, new DateTime(1900, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -775,7 +775,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "SelectYearWithNullable - Selects month in year view with nullable value")]
         public async Task SelectYearWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Start, CalendarView.Year).Add(p => p.Depth, CalendarView.Year));
+            var calendar = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Start, CalendarView.Year).Add(p => p.Depth, CalendarView.Year));
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -796,7 +796,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DynamicValueBinding - Updates UI when Value parameter changes at runtime")]
         public async Task DynamicValueBinding()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             Assert.Null(calendar.Instance.Value);
             var inputElement = calendar.Find("input");
             Assert.Null(inputElement.GetAttribute("value"));
@@ -808,7 +808,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             Assert.Equal(title, headerEle?.InnerHtml.Replace("\n", "").Trim());
             await calendar.Instance.HidePopupAsync();
             await calendar.Instance.ClosePopupAsync();
-            calendar.SetParametersAndRender(("Value", new DateTime(2021, 3, 5)));
+            calendar.RenderWithParameters(("Value", new DateTime(2021, 3, 5)));
             inputElement = calendar.Find("input");
             Assert.NotNull(inputElement.GetAttribute("value"));
             Assert.Contains("2021", inputElement.GetAttribute("value"));
@@ -824,7 +824,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InputValueBinding - Binds input change to component value when user enters text")]
         public async Task InputValueBinding()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             Assert.Null(calendar.Instance.Value);
             var inputElement = calendar.Find("input");
             Assert.Null(inputElement.GetAttribute("value"));
@@ -847,7 +847,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButtonClick - Clicking Today selects today's date in Month view")]
         public async Task TodayButtonClick()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             Assert.Equal(default(DateTime), calendar.Instance.Value);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -868,7 +868,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButtonClickWithNullable - Today button selects date when Value is nullable")]
         public async Task TodayButtonClickWithNullable()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime?>>();
+            var calendar = Render<SfDatePicker<DateTime?>>();
             Assert.Null(calendar.Instance.Value);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -891,7 +891,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButtonClickInOtherViews - Today button works in Year and Decade views and returns to Month view")]
         public async Task TodayButtonClickInOtherViews()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>();
+            var calendar = Render<SfDatePicker<DateTime>>();
             Assert.Equal(default(DateTime), calendar.Instance.Value);
             await calendar.Instance.ShowPopupAsync();
             var popupElement = calendar.Find(".e-popup");
@@ -938,7 +938,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButtonClickWithStartAndDepthAsYear - Today selection in Year start/depth")]
         public async Task TodayButtonClickWithStartAndDepthAsYear()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year));
             Assert.Equal(default(DateTime), calendar.Instance.Value);
@@ -962,7 +962,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "TodayButtonClickWithStartAndDepthAsDecade - Today selection in Decade start/depth")]
         public async Task TodayButtonClickWithStartAndDepthAsDecade()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var calendar = Render<SfDatePicker<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Decade).
             Add(Cal => Cal.Depth, CalendarView.Decade));
             Assert.Equal(default(DateTime), calendar.Instance.Value);
@@ -986,11 +986,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "AllowEdit - Toggles readonly attribute based on AllowEdit parameter")]
         public void AllowEdit()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             var inputElement = dateInstance.Find("input");
             Assert.Null(inputElement.GetAttribute("readonly"));
             Assert.True(dateInstance.Instance.AllowEdit);
-            dateInstance.SetParametersAndRender(("AllowEdit", false));
+            dateInstance.RenderWithParameters(("AllowEdit", false));
             inputElement = dateInstance.Find("input");
             Assert.NotNull(inputElement.GetAttribute("readonly"));
             Assert.False(dateInstance.Instance.AllowEdit);
@@ -999,39 +999,39 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FloatingLabel - Renders float label states for different FloatLabelType values")]
         public void FloatingLabel()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value"));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value"));
             var containerElement = dateInstance.Find("input").ParentElement;
             Assert.DoesNotContain("e-float-text", containerElement?.ClassName);
-            dateInstance.SetParametersAndRender(("FloatLabelType", FloatLabelType.Auto));
+            dateInstance.RenderWithParameters(("FloatLabelType", FloatLabelType.Auto));
             containerElement = dateInstance.Find("input").ParentElement;
             Assert.Contains("e-float-input", containerElement?.ClassName);
             var floatEle = containerElement?.QuerySelector(".e-float-text");
             Assert.NotNull(floatEle);
             Assert.Contains("e-label-bottom", floatEle.ClassName);
-            dateInstance.SetParametersAndRender(("Value", DateTime.Now));
+            dateInstance.RenderWithParameters(("Value", DateTime.Now));
             var inputElement = dateInstance.Find("input");
             containerElement = dateInstance.Find("input").ParentElement;
             floatEle = containerElement?.QuerySelector(".e-float-text");
             Assert.Contains("e-label-top", floatEle?.ClassName);
-            dateInstance.SetParametersAndRender(("FloatLabelType", FloatLabelType.Always));
+            dateInstance.RenderWithParameters(("FloatLabelType", FloatLabelType.Always));
             containerElement = dateInstance.Find("input").ParentElement;
             Assert.Contains("e-float-input", containerElement?.ClassName);
             floatEle = containerElement?.QuerySelector(".e-float-text");
             Assert.NotNull(floatEle);
             Assert.Contains("e-label-top", floatEle.ClassName);
-            dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Always));
+            dateInstance = Render<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Always));
             inputElement = dateInstance.Find("input");
             inputElement.Focus();
             containerElement = dateInstance.Find("input").ParentElement;
             floatEle = containerElement?.QuerySelector(".e-float-text");
             Assert.NotNull(floatEle);
             Assert.Contains("e-label-top", floatEle.ClassName);
-            dateInstance = RenderComponent<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Never));
+            dateInstance = Render<SfDatePicker<DateTime?>>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Never));
             containerElement = dateInstance.Find("input").ParentElement;
             Assert.DoesNotContain("e-float-input", containerElement?.ClassName);
             floatEle = containerElement?.QuerySelector(".e-float-text");
             Assert.Null(floatEle);
-            dateInstance.SetParametersAndRender(("FloatLabelType", FloatLabelType.Auto));
+            dateInstance.RenderWithParameters(("FloatLabelType", FloatLabelType.Auto));
             containerElement = dateInstance.Find("input").ParentElement;
             Assert.Contains("e-float-input", containerElement?.ClassName);
             floatEle = containerElement?.QuerySelector(".e-float-text");
@@ -1048,7 +1048,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DefaultFormat - Uses default format when none provided and selects correct date")]
         public async Task DefaultFormat()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5)));
             await dateInstance.Instance.ShowPopupAsync();
             var popupElement = dateInstance.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -1060,7 +1060,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InputAttribute - Applies InputAttributes to the input element")]
         public void InputAttribute()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param=>param.Add(p=>p.InputAttributes, new Dictionary<string, object>() { { "required", "true" }, { "name", "datepicker" }, { "class", "e-date-calendar"  } }));
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param=>param.Add(p=>p.InputAttributes, new Dictionary<string, object>() { { "required", "true" }, { "name", "datepicker" }, { "class", "e-date-calendar"  } }));
             var inputElement = dateInstance.Find("input");
             var containerElement = inputElement.ParentElement;
             Assert.Contains("datepicker", inputElement.GetAttribute("name"));
@@ -1071,7 +1071,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "CurrentViewMethod - Navigates views by clicking title")]
         public async Task CurrentViewMethod()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>();
+            var dateInstance = Render<SfDatePicker<DateTime>>();
             Assert.Equal("Month", dateInstance.Instance.CurrentView());
             await dateInstance.Instance.ShowPopupAsync();
             var popupElement = dateInstance.Find(".e-popup");
@@ -1091,7 +1091,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "NavigateToMethod - Programmatically navigates between calendar views")]
         public async Task NavigateToMethod()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>();
+            var dateInstance = Render<SfDatePicker<DateTime>>();
             await dateInstance.Instance.ShowPopupAsync();
             var popupElement = dateInstance.Find(".e-popup");
             var tableElement = popupElement.QuerySelector("table");
@@ -1110,7 +1110,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InputKeyActionHandler - Handles keyboard actions on input (alt/tab/select/escape)")]
         public async Task InputKeyActionHandler()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             var keyActionArgs = new Syncfusion.Blazor.Toolkit.Calendars.Internal.KeyActions
             {
@@ -1149,7 +1149,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "ChangeValue - Handles user change and select action to update value")]
         public async Task ChangeValue()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             var inputElement = calendar.Find("input");
             inputElement.Change(new DateTime(2020, 1, 2));
@@ -1166,7 +1166,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "ScrollTONext - Scrolls calendar to next section programmatically")]
         public async Task ScrollTONext()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             await calendar.Instance.ShowPopupAsync();
             calendar.Instance.ScrollToNextSectionAsync();
@@ -1177,7 +1177,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "UpdateFieldSetStatus - Updates fieldset status without changing value")]
         public async Task UpdateFieldSetStatus()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(2015, 3, 3)));
             await calendar.InvokeAsync(() => calendar.Instance.UpdateFieldSetStatus(false));
             Assert.Equal(new DateTime(2015, 3, 3), calendar.Instance.Value);
@@ -1186,7 +1186,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InputKeyActionHandle - Handles Enter select action with provided input string")]
         public async Task InputKeyActionHandle()
         {
-            var calendar = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var calendar = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(2012, 3, 3)));
             var keyActionArgs = new Syncfusion.Blazor.Toolkit.Calendars.Internal.KeyActions
             {
@@ -1200,7 +1200,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FocusOutHandler - Focus out behavior opens popup when icon clicked")]
         public async Task FocusOutHandler()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             var containerElement = dateInstance.Find("input").ParentElement;
@@ -1214,7 +1214,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InteParameters - Input key actions with EnableMask and custom format")]
         public async Task InteParameters()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters
                 .Add(Cal => Cal.Value, new DateTime(1900, 1, 1)).Add(cal => cal.EnableMask , true).Add(cal => cal.Format , "dddd, MMMM dd, yyyy"));
             var keyActionArgs = new Syncfusion.Blazor.Toolkit.Calendars.Internal.KeyActions{ Action = "altUpArrow", };
             await dateInstance.Instance.InputKeyActionHandleAsync(keyActionArgs, "8/10/2024", true);
@@ -1223,7 +1223,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FocusOutAsync - Calls FocusOutAsync without throwing")]
         public async Task FocusOutAsync()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(2012, 3, 3)));
             var containerElement = dateInstance.Find("input");
             await dateInstance.Instance.FocusOutAsync();
@@ -1232,7 +1232,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "GetPersistData - Gets persisted data when enabled")]
         public async Task GetPersistData()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)).Add(Cal => Cal.FullScreen, false));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             var containerElement = dateInstance.Find("input").ParentElement;
@@ -1247,7 +1247,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "InputHandler - Handles raw input and validation")]
         public async Task InputHandler()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             var containerElement = dateInstance.Find("input").ParentElement;
@@ -1261,7 +1261,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task KeyboardTimePopupAction()
         {
 
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             await dateInstance.Instance.ShowPopupAsync();
@@ -1277,7 +1277,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task MoveFocusToPopup()
         {
 
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters => parameters.
                 Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), dateInstance.Instance.Value);
             await dateInstance.Instance.ShowPopupAsync();
@@ -1293,7 +1293,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FocusOut - Focus and then FocusOutAsync to ensure blur handling")]
         public async Task FocusOut()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters =>
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters =>
                 parameters.Add(calendar => calendar.Value, new DateTime(2012, 3, 3)));
             var containerElement = dateInstance.Find("input");
             containerElement.Focus();
@@ -1343,7 +1343,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "DatePickerMaskPlaceholder - Renders mask placeholder child content and properties")]
         public void DatePickerMaskPlaceholder()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime>>(parameters =>parameters
+            var dateInstance = Render<SfDatePicker<DateTime>>(parameters =>parameters
             .Add(calendar => calendar.Value, new DateTime(2012, 3, 3))
             .Add(p => p.EnableMask , true)
             .AddChildContent<DatePickerMaskPlaceholder>(
@@ -1359,7 +1359,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async void EnablePersistence_WritesPersistedValue_OnValueChange()
         {
             JSInterop.SetupVoid("window.localStorage.setItem").SetVoidResult();
-            var datePicker = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters.Add(p => p.EnablePersistence, true));
+            var datePicker = Render<SfDatePicker<DateTime>>(parameters => parameters.Add(p => p.EnablePersistence, true));
             await datePicker.Instance.ShowPopupAsync();
             var popup = datePicker.Find(".e-popup");
             var buttons = popup.QuerySelectorAll("button");
@@ -1374,10 +1374,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         {
             int valueChangeCount = 0;
             DateTime? lastValueFromEvent = null;
-            var datePicker = RenderComponent<SfDatePicker<DateTime?>>(parameters => parameters
+            var datePicker = Render<SfDatePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.ValueChange, (ChangedEventArgs<DateTime?> args) => { valueChangeCount++; lastValueFromEvent = args.Value; })
             );
-            datePicker.SetParametersAndRender(p => p.Add(pp => pp.Value, new DateTime(2021, 1, 1)));
+            datePicker.Render(p => p.Add(pp => pp.Value, new DateTime(2021, 1, 1)));
             Assert.Equal(0, valueChangeCount);
             datePicker.InvokeAsync(async () => await datePicker.Instance.ShowPopupAsync()).GetAwaiter().GetResult();
             var popup = datePicker.Find(".e-popup");
@@ -1391,7 +1391,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "BindingMaxValue - Handles DateTime.MaxValue binding for Value and Max without errors")]
         public async Task BindingMaxValue()
         {
-            var component = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, DateTime.MaxValue).Add(p=>p.Max, DateTime.MaxValue));
+            var component = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, DateTime.MaxValue).Add(p=>p.Max, DateTime.MaxValue));
             var inputElement = component.Find("input");
             Assert.Equal("12/31/9999", inputElement.GetAttribute("value"));
             await component.Instance.ShowPopupAsync();
@@ -1409,12 +1409,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             int changeCount = 0;
             DateTime? dateValue = new DateTime(2021, 3, 5);
             IRenderedComponent<SfDatePicker<DateTime?>>? component = null;
-            component = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, dateValue).Add(p => p.ValueChanged, (DateTime? value) => { dateValue = value; })
+            component = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, dateValue).Add(p => p.ValueChanged, (DateTime? value) => { dateValue = value; })
             .Add(p => p.ValueChange, (ChangedEventArgs<DateTime?> args) => {
                 changeCount++;
                 dateValue = null;
                 Assert.True(args.IsInteracted);
-                component?.SetParametersAndRender(("Value", null));
+                component?.RenderWithParameters(("Value", null));
             }));
             var inputElement = component.Find("input");
             await component.Instance.ShowPopupAsync();
@@ -1432,7 +1432,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task RenderDayCellCustomization()
         {
             var targetDate = new DateTime(2020, 1, 1);
-            var comp = RenderComponent<SfDatePicker<DateTime>>(parameters => parameters
+            var comp = Render<SfDatePicker<DateTime>>(parameters => parameters
                 .Add(p => p.Value, targetDate)
                 .Add(p => p.DayCellRendering, (RenderDayCellEventArgs args) =>
                 {

@@ -1,6 +1,5 @@
 using Xunit;
 using Bunit;
-using static Bunit.ComponentParameterFactory;
 using Syncfusion.Blazor.Toolkit;
 using Microsoft.AspNetCore.Components.Web;
 using Syncfusion.Blazor.Toolkit;
@@ -16,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         public async Task TrailIcon()
         {
             //Appending the trail icon
-            var textBox = RenderComponent<SfTextBox>();
+            var textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             var inputElement = textBox.Find("input");
             inputElement.Focus();
@@ -27,7 +26,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             Assert.Contains("e-date-icon", iconElement.ClassName);
             Assert.Equal(2, containerElement.ChildElementCount);
             //Prepending the trail icon
-            textBox = RenderComponent<SfTextBox>();
+            textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
             inputElement = textBox.Find("input");
             inputElement.Focus();
@@ -43,7 +42,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         public async Task MultipleTrailIcon()
         {
             //Appending the trail icon
-            var textBox = RenderComponent<SfTextBox>();
+            var textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
@@ -70,7 +69,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             Assert.Contains("e-input-group-icon", iconElement5.ClassName);
             Assert.Equal(6, containerElement.ChildElementCount);
             //Prepending the trail icon
-            textBox = RenderComponent<SfTextBox>();
+            textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
             await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
             await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
@@ -101,7 +100,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000, DisplayName = "Prepending and appending icons on same component")]
         public async Task IconsOnBothSides()
         {
-            var textBox = RenderComponent<SfTextBox>();
+            var textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
             var inputElement = textBox.Find("input");
@@ -124,7 +123,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000, DisplayName = "Trail icon with clear button")]
         public async Task ClearButton()
         {
-            var textBox = RenderComponent<SfTextBox>(("ShowClearButton", true));
+            var textBox = RenderWithParameters<SfTextBox>(("ShowClearButton", true));
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             var inputElement = textBox.Find("input");
             inputElement.Focus();
@@ -137,7 +136,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             Assert.Contains("e-input-group-icon", iconElement.ClassName);
             Assert.Contains("e-date-icon", iconElement.ClassName);
             Assert.Equal(3, containerElement.ChildElementCount);
-            textBox.SetParametersAndRender(("Value", "Test"));
+            textBox.RenderWithParameters(("Value", "Test"));
             containerElement = inputElement.ParentElement;
             Assert.NotNull(containerElement);
             clearIconElement = containerElement.Children[1];
@@ -158,7 +157,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         public async Task MultipleTrailIconWithClearButton()
         {
             //Appending the trail icon
-            var textBox = RenderComponent<SfTextBox>(("ShowClearButton", true));
+            var textBox = RenderWithParameters<SfTextBox>(("ShowClearButton", true));
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
@@ -187,7 +186,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             Assert.Contains("e-date-icon", iconElement5.ClassName);
             Assert.Contains("e-input-group-icon", iconElement5.ClassName);
             Assert.Equal(7, containerElement.ChildElementCount);
-            textBox.SetParametersAndRender(("Value", "Test"));
+            textBox.RenderWithParameters(("Value", "Test"));
             containerElement = inputElement.ParentElement;
             Assert.NotNull(containerElement);
             clearIconElement = containerElement.Children[1];
@@ -225,7 +224,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000, DisplayName = "Dynamically enabling clear button with trail icon")]
         public async Task DynamicClearButton()
         {
-            var textBox = RenderComponent<SfTextBox>();
+            var textBox = Render<SfTextBox>();
             await textBox.Instance.AddIconAsync("append", "e-date-icon");
             var inputElement = textBox.Find("input");
             inputElement.Focus();
@@ -235,7 +234,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             Assert.Contains("e-input-group-icon", iconElement.ClassName);
             Assert.Contains("e-date-icon", iconElement.ClassName);
             Assert.Equal(2, containerElement.ChildElementCount);
-            textBox.SetParametersAndRender(parameter => parameter.Add(p => p.Value, "Test").Add(p => p.ShowClearButton, true));
+            textBox.Render(parameter => parameter.Add(p => p.Value, "Test").Add(p => p.ShowClearButton, true));
             containerElement = inputElement.ParentElement;
             Assert.NotNull(containerElement);
             var clearIconElement = containerElement.Children[1];
@@ -266,14 +265,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000, DisplayName = "Multiple trail icons with floatlabel and clear button ")]
         public async Task MultipleIconWithFloatingLabelAndClearButton()
         {
-            var textBox = RenderComponent<SfTextBox>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Always).Add(p => p.ShowClearButton, true));
-            var button = RenderComponent<SfButton>((EventCallback(nameof(SfButton.OnClick), async (MouseEventArgs args) => {
+            var textBox = Render<SfTextBox>(parameter => parameter.Add(p => p.Placeholder, "Enter the value").Add(p => p.FloatLabelType, FloatLabelType.Always).Add(p => p.ShowClearButton, true));
+            var button = Render<SfButton>(parameters => parameters.Add(p => p.OnClick, async (MouseEventArgs args) => {
                 await textBox.Instance.AddIconAsync("append", "e-date-icon");
                 await textBox.Instance.AddIconAsync("append", "e-date-icon");
                 await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
                 await textBox.Instance.AddIconAsync("prepend", "e-date-icon");
-            }))
-            );
+            }));
             var buttonElement = button.Find("button");
             buttonElement.Click();
             await Task.Delay(200);

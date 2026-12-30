@@ -39,7 +39,7 @@
         Assert.True(linearGradient.Instance.Y1 == 0);
         Assert.True(linearGradient.Instance.X2 == 0);
         Assert.True(linearGradient.Instance.Y2 == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
         linearGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -90,7 +90,7 @@
         Assert.True(linearGradient.Instance.Y1 == 0);
         Assert.True(linearGradient.Instance.X2 == 1);
         Assert.True(linearGradient.Instance.Y2 == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
         linearGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -142,7 +142,7 @@
         Assert.True(radialGradient.Instance.Fx == 0);
         Assert.True(radialGradient.Instance.Fy == 0);
         Assert.True(radialGradient.Instance.R == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
         radialGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -194,7 +194,7 @@
         Assert.True(radialGradient.Instance.Fx == 0.5);
         Assert.True(radialGradient.Instance.Fy == 0.5);
         Assert.True(radialGradient.Instance.R == 0.6);
-        cut.SetParametersAndRender();
+        cut.Render();
         radialGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -261,7 +261,7 @@
         Assert.True(lastStop.Instance.Opacity == 1);
         Assert.True(lastStop.Instance.Brighten == 1);
         Assert.True(lastStop.Instance.Lighten == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
         await colorStops.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
     }
@@ -309,7 +309,7 @@
         var stops = cut.FindComponents<ChartGradientColorStop>();
         Assert.True(stops[0].Instance.Opacity == 0.5);
         Assert.True(stops[1].Instance.Opacity == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -401,7 +401,7 @@
         Assert.True(s2Stops[1].Instance.Opacity == 1);
         Assert.True(s2Stops[1].Instance.Brighten == 1);
         Assert.True(s2Stops[1].Instance.Lighten == 0.2);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -461,7 +461,7 @@
         Assert.True(stops[0].Instance.Brighten == 1);
         Assert.True(stops[1].Instance.Brighten == 0.7);
         Assert.True(stops[2].Instance.Brighten == -0.2);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -509,7 +509,7 @@
         Assert.True(stops[0].Instance.Lighten == 0);
         Assert.True(stops[1].Instance.Lighten == -0.3);
         Assert.True(stops[2].Instance.Lighten == 0.2);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -571,7 +571,7 @@
         Assert.True(stops[1].Instance.Opacity == 0.85);
         Assert.True(stops[1].Instance.Brighten == 0.7);
         Assert.True(stops[1].Instance.Lighten == -0.1);
-        cut.SetParametersAndRender();
+        cut.Render();
         linearGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -639,7 +639,7 @@
         Assert.True(stops[1].Instance.Opacity == 0.85);
         Assert.True(stops[1].Instance.Brighten == 1);
         Assert.True(stops[1].Instance.Lighten == -0.2);
-        cut.SetParametersAndRender();
+        cut.Render();
         linearGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -707,7 +707,7 @@
         Assert.True(stops[1].Instance.Opacity == 1);
         Assert.True(stops[1].Instance.Brighten == 1);
         Assert.True(stops[1].Instance.Lighten == -0.1);
-        cut.SetParametersAndRender();
+        cut.Render();
         radialGradient.Instance.ComponentDispose();
         await cut.Instance.DisposeAsync();
     }
@@ -768,7 +768,7 @@
         Assert.True(markerSymbol != null);
         Assert.True(markerSymbol.GetAttribute("fill") == expectedUrl);
         Assert.True(markerSymbol.GetAttribute("stroke") == expectedUrl);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -827,7 +827,7 @@
         Assert.True(markerSymbol != null);
         Assert.True(markerSymbol.GetAttribute("fill") == expectedUrl);
         Assert.True(markerSymbol.GetAttribute("stroke") == expectedUrl);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -890,7 +890,7 @@
         var legendShape = cut.Find("#container_chart_legend_shape_1");
         Assert.True(legendShape != null);
         Assert.True(legendShape.GetAttribute("stroke") == expectedLegendUrl);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 
@@ -953,7 +953,7 @@
         var legendShape = cut.Find("#container_chart_legend_shape_1");
         Assert.True(legendShape != null);
         Assert.True(legendShape.GetAttribute("stroke") == expectedLegendUrl);
-        cut.SetParametersAndRender();
+        cut.Render();
         await cut.Instance.DisposeAsync();
     }
 

@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace Syncfusion.Blazor.Toolkit.Tests
 {
-    public class BunitTestContext : TestContext
+    public class BunitTestContext : BunitContext
     {
         private static readonly CultureInfo TestCulture = BuildTestCulture();
         private static CultureInfo BuildTestCulture()
@@ -63,9 +63,60 @@ namespace Syncfusion.Blazor.Toolkit.Tests
         }
 
         public virtual void AfterEachRun() { }
+
+        private bool _rendererInfoSet;
+
+        /// <summary>
+        /// bUnit 2 throws when a component reads <c>RendererInfo</c> that was never set; the suite was written for an
+        /// interactive renderer. It is set on the first render, after every test has registered its services, because
+        /// creating the renderer locks the service collection.
+        /// </summary>
+        private void EnsureRendererInfo()
+        {
+            if (!_rendererInfoSet)
+            {
+                _rendererInfoSet = true;
+#if NET9_0_OR_GREATER
+                SetRendererInfo(new Microsoft.AspNetCore.Components.RendererInfo("Server", isInteractive: true));
+#endif
+            }
+        }
+
+        public void SetStaticRendererInfo()
+        {
+            _rendererInfoSet = true;
+#if NET9_0_OR_GREATER
+            SetRendererInfo(new Microsoft.AspNetCore.Components.RendererInfo("Static", isInteractive: false));
+#endif
+        }
+
+        public override IRenderedComponent<TComponent> Render<TComponent>(Microsoft.AspNetCore.Components.RenderFragment renderFragment)
+        {
+            EnsureRendererInfo();
+            return base.Render<TComponent>(renderFragment);
+        }
+
+        public override IRenderedComponent<Bunit.Rendering.ContainerFragment> Render(Microsoft.AspNetCore.Components.RenderFragment renderFragment)
+        {
+            EnsureRendererInfo();
+            return base.Render(renderFragment);
+        }
+
+        /// <summary>bUnit 1.x tuple-parameter render kept for the existing suite (see <see cref="BunitV1Compat"/>).</summary>
+        public IRenderedComponent<TComponent> RenderWithParameters<TComponent>(params (string Name, object? Value)[] parameters)
+            where TComponent : Microsoft.AspNetCore.Components.IComponent
+        {
+            return BunitV1Compat.RenderWithParameters<TComponent>(this, parameters);
+        }
+
+        /// <summary>bUnit 1.x synchronous disposal kept for the existing suite.</summary>
+        public void DisposeComponents()
+        {
+            DisposeComponentsAsync().GetAwaiter().GetResult();
+        }
     }
 
-    public abstract class BaseTestContext : TestContext
+    public abstract class BaseTestContext : BunitContext
     //IBeforeTestStarting, IBeforeTestFinished, IAfterTestStarting, IAfterTestFinished
     {
 

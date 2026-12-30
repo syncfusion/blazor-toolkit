@@ -25,7 +25,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_CancelAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.CancelAsync();
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_CancelAsync_WithFileData()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -51,7 +51,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_CancelAsync_WithMultipleFiles()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 },
@@ -71,7 +71,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_ClearAllAsync_ClientSide()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.ClearAllAsync();
@@ -82,7 +82,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_ClearAllAsync_WithAsyncSettings()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .AddChildContent<UploaderAsyncSettings>(settings => settings
                     .Add(s => s.SaveUrl, "/api/upload")
                     .Add(s => s.RemoveUrl, "/api/remove")));
@@ -100,7 +100,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_GetFilesDataAsync_ReturnsAllFiles()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act
             var result = await uploader.Instance.GetFilesDataAsync();
@@ -115,7 +115,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_GetFilesDataAsync_ReturnsEmptyList_WhenNoFiles()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act
             var result = await uploader.Instance.GetFilesDataAsync();
@@ -130,7 +130,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_GetFilesDataAsync_WithIndex()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act
             var result = await uploader.Instance.GetFilesDataAsync(0);
@@ -149,7 +149,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_PauseAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.PauseAsync();
@@ -160,7 +160,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_PauseAsync_WithFileData()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new List<FileInfo>
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -175,7 +175,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_PauseAsync_WithCustomTemplate()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new List<FileInfo>
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -194,7 +194,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.RemoveAsync();
@@ -205,7 +205,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithFileData()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -220,7 +220,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithCustomTemplate()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -235,7 +235,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithRemoveDirectly()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -250,7 +250,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithPostRawFile()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -265,7 +265,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RemoveAsync_WithAllParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -290,7 +290,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_ResumeAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.ResumeAsync();
@@ -301,7 +301,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_ResumeAsync_WithFileData()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -316,7 +316,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_ResumeAsync_WithCustomTemplate()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -335,7 +335,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RetryAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.RetryAsync();
@@ -346,7 +346,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RetryAsync_WithFileData()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -361,7 +361,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RetryAsync_FromCanceledStage()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -376,7 +376,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RetryAsync_FromInitialStage()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -391,7 +391,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_RetryAsync_WithCustomTemplate()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var fileData = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -410,7 +410,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_UploadAsync_WithoutParameters()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act & Assert - Should not throw exception
             await uploader.Instance.UploadAsync();
@@ -421,7 +421,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_UploadAsync_WithSpecificFiles()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var files = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -436,7 +436,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_UploadAsync_WithCustomTemplate()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var files = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 }
@@ -451,7 +451,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_UploadAsync_WithMultipleFiles()
         {
             // Arrange - Feature Group: Public methods
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var files = new FileInfo[]
             {
                 new FileInfo { Name = "file1.pdf", Size = 1024 },

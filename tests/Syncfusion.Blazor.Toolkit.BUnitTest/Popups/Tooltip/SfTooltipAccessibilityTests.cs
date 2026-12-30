@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Tooltip - dynamic wrapper has role attribute (accessibility)")]
         public async Task DynamicWrapper_Has_Role()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "acc1")
                 .Add(p => p.Content, "A11y")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));

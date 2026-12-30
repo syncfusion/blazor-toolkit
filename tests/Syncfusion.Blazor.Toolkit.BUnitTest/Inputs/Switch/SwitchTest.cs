@@ -16,7 +16,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "UI Rendering")]
         public void Basic_UI_Rendering()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("e-switch-wrapper e-wrapper", inputElement[0].ClassName);
             Assert.Equal("e-control e-switch e-lib", inputElement[0].Children[0].ClassName);
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Direct Value Binding")]
         public void Direct_Value_Binding()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.False(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[1].Children[2].ClassList.Contains("e-switch-active"));
@@ -53,7 +53,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Property Binding")]
         public void Property_Binding()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var buttonElement = renderedComponent.FindAll("button", true);
             Assert.False(inputElement[3].Children[1].ClassList.Contains("e-switch-active"));
@@ -72,7 +72,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Null Value Binding")]
         public void NullValue_Binding()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.False(inputElement[3].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[3].Children[2].ClassList.Contains("e-switch-active"));
@@ -91,7 +91,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Two Way Binding")]
         public void Two_Way_Binding()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.False(inputElement[4].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[4].Children[2].ClassList.Contains("e-switch-active"));
@@ -111,7 +111,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Null Value Two Way Binding")]
         public void Null_Value_Two_Way_Binding()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var tdElement = renderedComponent.FindAll("td.e-prop-value", true);
             //Assert.Equal("", tdElement[3].TextContent.Trim());
@@ -131,7 +131,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label On")]
         public void Label_On()
         {
-            var renderedComponent = RenderComponent<LabelSwitch>();
+            var renderedComponent = Render<LabelSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("ON", inputElement[1].Children[1].Children[0].TextContent.Trim());
             inputElement[1].Click();
@@ -149,13 +149,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label Off")]
         public void Label_off()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("OFF", inputElement[1].Children[1].Children[1].TextContent.Trim());
             inputElement[1].Click();
             Assert.False(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[1].Children[2].ClassList.Contains("e-switch-active"));
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.offlabel), "ON"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.offlabel), "ON"));
             Assert.Equal("ON", inputElement[1].Children[1].Children[1].TextContent.Trim());
 
         }
@@ -164,7 +164,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label Custom Label")]
         public void Label_CustomLabel()
         {
-            var renderedComponent = RenderComponent<LabelSwitch>();
+            var renderedComponent = Render<LabelSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("switch", inputElement[0].ParentElement.FirstElementChild.GetAttribute("for"));
             Assert.Equal("switch", inputElement[0].Children[0].Id);
@@ -184,7 +184,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Model and validation message")]
         public void Model_validation_message()
         {
-            var renderedComponent = RenderComponent<Form>();
+            var renderedComponent = Render<Form>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var formElement = renderedComponent.FindAll("form", true);
             Assert.Null(formElement[0].QuerySelector("div.validation-message"));
@@ -200,7 +200,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Model and validation summary")]
         public void Model_validation_summary()
         {
-            var renderedComponent = RenderComponent<Form>();
+            var renderedComponent = Render<Form>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var formElement = renderedComponent.FindAll("form", true);
             Assert.Null(formElement[1].QuerySelector("div.validation-message"));
@@ -215,7 +215,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Edit context and validation message")]
         public void Editcontext_validation_message()
         {
-            var renderedComponent = RenderComponent<Form>();
+            var renderedComponent = Render<Form>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var formElement = renderedComponent.FindAll("form", true);
             Assert.Null(formElement[2].QuerySelector("div.validation-message"));
@@ -231,7 +231,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Edit context and validation summary")]
         public void Editcontext_validation_summary()
         {
-            var renderedComponent = RenderComponent<Form>();
+            var renderedComponent = Render<Form>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var formElement = renderedComponent.FindAll("form", true);
             Assert.Null(formElement[3].QuerySelector("div.validation-message"));
@@ -248,7 +248,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Size_Small")]
         public void Size_Small()
         {
-            var renderedComponent = RenderComponent<SizeSwitch>();
+            var renderedComponent = Render<SizeSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[0].ClassList.Contains("e-small"));
 
@@ -258,7 +258,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Size_Bigger")]
         public void Size_Bigger()
         {
-            var renderedComponent = RenderComponent<SizeSwitch>();
+            var renderedComponent = Render<SizeSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[1].ClassList.Contains("e-bigger"));
 
@@ -268,7 +268,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Size_BiggerSmall")]
         public void Size_BiggerSmall()
         {
-            var renderedComponent = RenderComponent<SizeSwitch>();
+            var renderedComponent = Render<SizeSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("e-switch-wrapper e-wrapper e-bigger e-small", inputElement[2].ClassName);
 
@@ -278,7 +278,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Events - Created")]
         public void Events_Created()
         {
-            var renderedComponent = RenderComponent<EventSwitch>();
+            var renderedComponent = Render<EventSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var tdElement = renderedComponent.FindAll("div.e-s-value", true);
             Assert.Contains("created", tdElement[0].TextContent.Trim());
@@ -287,7 +287,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Events - Native")]
         public void Events_Native()
         {
-            var renderedComponent = RenderComponent<EventSwitch>();
+            var renderedComponent = Render<EventSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var tdElement = renderedComponent.FindAll("td", true);
             inputElement[0].Click();
@@ -299,7 +299,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Other - css")]
         public void Other_CSS()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("e-switch-wrapper e-wrapper e-custom1 e-custom2", inputElement[0].ClassName);
         }
@@ -309,7 +309,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Other_RTL()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[1].ClassList.Contains("e-rtl"));
         }
@@ -318,7 +318,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Other - disabled")]
         public void Other_Disabled()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[2].ClassList.Contains("e-switch-disabled"));
         }
@@ -328,10 +328,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "CSS")]
         public void PropertyChanges_CSS()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("e-switch-wrapper e-wrapper e-custom1 e-custom2", inputElement[0].ClassName);
-            renderedComponent.SetParametersAndRender<SwitchComposite>((nameof(SwitchComposite.css), "e-custom3 e-custom4"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.css), "e-custom3 e-custom4"));
             Assert.Equal("e-switch-wrapper e-wrapper e-custom3 e-custom4", inputElement[0].ClassName);
 
         }
@@ -341,7 +341,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void PropertyChanges_RTL()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[1].ClassList.Contains("e-rtl"));
             Assert.True(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
@@ -353,7 +353,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL_Disabled_RemovesClass()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = false })));
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.False(inputElement[1].ClassList.Contains("e-rtl"));
             Assert.True(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
@@ -365,12 +365,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Disabled")]
         public void PropertyChanges_Disabled()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.True(inputElement[2].ClassList.Contains("e-switch-disabled"));
             Assert.True(inputElement[2].Children[1].ClassList.Contains("e-switch-active"));
             Assert.True(inputElement[2].Children[2].ClassList.Contains("e-switch-active"));
-            renderedComponent.SetParametersAndRender<SwitchComposite>((nameof(SwitchComposite.disabled), false));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.disabled), false));
             Assert.False(inputElement[2].ClassList.Contains("e-switch-disabled"));
             Assert.True(inputElement[2].Children[1].ClassList.Contains("e-switch-active"));
             Assert.True(inputElement[2].Children[2].ClassList.Contains("e-switch-active"));
@@ -381,13 +381,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "label on")]
         public void PropertyChanges_Label_ON()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("ON", inputElement[1].Children[1].Children[0].TextContent.Trim());
             inputElement[1].Click();
             Assert.False(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[1].Children[2].ClassList.Contains("e-switch-active"));
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.onlabel), "OFF"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.onlabel), "OFF"));
             Assert.Equal("OFF", inputElement[1].Children[1].Children[0].TextContent.Trim());
         }
 
@@ -395,13 +395,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "label off")]
         public void PropertyChanges_Label_OFF()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             Assert.Equal("OFF", inputElement[1].Children[1].Children[1].TextContent.Trim());
             inputElement[1].Click();
             Assert.False(inputElement[1].Children[1].ClassList.Contains("e-switch-active"));
             Assert.False(inputElement[1].Children[2].ClassList.Contains("e-switch-active"));
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.offlabel), "ON"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.offlabel), "ON"));
             Assert.Equal("ON", inputElement[1].Children[1].Children[1].TextContent.Trim());
         }
 
@@ -409,7 +409,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "BLAZ-5912_1")]
         public void BLAZ_5912_1()
         {
-            var renderedComponent = RenderComponent<IndexSwitch>();
+            var renderedComponent = Render<IndexSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var formElement = renderedComponent.FindAll("form", true);
             Assert.Null(formElement[0].QuerySelector("div.validation-message"));
@@ -427,7 +427,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void InitialRendering_AriaAndStructure()
         {
             // Arrange
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
 
             // Act
             var root = renderedComponent.Find("div.e-switch-wrapper"); // first switch wrapper
@@ -469,7 +469,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Parameter_Disabled_TogglesAttributeAndClass()
         {
             // Arrange
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var roots = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // The third sample switch in SwitchComposite is marked Disabled in the sample.
@@ -489,7 +489,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Events_ValueChange_Invoked_WithPayload()
         {
             // Arrange
-            var renderedComponent = RenderComponent<EventSwitch>();
+            var renderedComponent = Render<EventSwitch>();
             var roots = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // The EventSwitch sample: first SfSwitch has ValueChange="CheckedChangeHandler"
@@ -517,7 +517,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Events_NativeOnChange_Reverted_WhenDisabled()
         {
             // Arrange
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var roots = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Third switch in SwitchComposite is Disabled
@@ -550,7 +550,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "CSS - Multiple Custom Classes")]
         public void CSS_MultipleCustomClasses()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify multiple custom CSS classes
@@ -562,7 +562,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "CSS - RTL and Disabled Combined")]
         public void CSS_RTLandDisabledCombined()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Create a switch that is both RTL and disabled
@@ -584,7 +584,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "CSS - Size Class Combination")]
         public void CSS_SizeClassCombination()
         {
-            var renderedComponent = RenderComponent<SizeSwitch>();
+            var renderedComponent = Render<SizeSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify bigger and small combined
@@ -601,18 +601,18 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label - Dynamic OnLabel Update")]
         public void Label_DynamicOnLabelUpdate()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify initial OnLabel
             Assert.Equal("ON", inputElement[1].Children[1].Children[0].TextContent.Trim());
 
             // Update OnLabel
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.onlabel), "YES"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.onlabel), "YES"));
             Assert.Equal("YES", inputElement[1].Children[1].Children[0].TextContent.Trim());
 
             // Update again
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.onlabel), "ACTIVE"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.onlabel), "ACTIVE"));
             Assert.Equal("ACTIVE", inputElement[1].Children[1].Children[0].TextContent.Trim());
         }
 
@@ -620,17 +620,17 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label - Dynamic OffLabel Update")]
         public void Label_DynamicOffLabelUpdate()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify initial OffLabel
             Assert.Equal("OFF", inputElement[1].Children[1].Children[1].TextContent.Trim());
 
             // Update OffLabel multiple times
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.offlabel), "NO"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.offlabel), "NO"));
             Assert.Equal("NO", inputElement[1].Children[1].Children[1].TextContent.Trim());
 
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.offlabel), "INACTIVE"));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.offlabel), "INACTIVE"));
             Assert.Equal("INACTIVE", inputElement[1].Children[1].Children[1].TextContent.Trim());
         }
 
@@ -638,12 +638,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Label - Empty String Labels")]
         public void Label_EmptyStringLabels()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Set labels to empty strings
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.onlabel), ""));
-            renderedComponent.SetParametersAndRender((nameof(SwitchComposite.offlabel), ""));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.onlabel), ""));
+            renderedComponent.RenderWithParameters((nameof(SwitchComposite.offlabel), ""));
 
             // Labels should exist but be empty
             Assert.Empty(inputElement[1].Children[1].Children[0].TextContent.Trim());
@@ -658,7 +658,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Input - Type Attribute")]
         public void Input_TypeAttribute()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var checkbox = inputElement[0].Children[0];
 
@@ -670,7 +670,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Input - Tabindex Attribute")]
         public void Input_TabindexAttribute()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var checkbox = inputElement[0].Children[0];
 
@@ -684,7 +684,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Input - Disabled Attribute")]
         public void Input_DisabledAttribute()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
             var disabledCheckbox = inputElement[2].Children[0];
 
@@ -700,7 +700,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Lifecycle - Initial Render State")]
         public void Lifecycle_InitialRenderState()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify all essential elements are rendered
@@ -718,7 +718,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Lifecycle - Re-render Stability")]
         public void Lifecycle_ReRenderStability()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Toggle state
@@ -740,7 +740,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Edge - Toggle While Disabled")]
         public void Edge_ToggleWhileDisabled()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Get disabled switch (should be checked and disabled)
@@ -760,7 +760,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Edge - CSS Class Persistence Across Toggles")]
         public void Edge_CSSClassPersistenceAcrossToggles()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify custom classes persist
@@ -781,7 +781,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void Edge_RTLClassPersistence()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Verify RTL class
@@ -805,13 +805,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Performance - Rapid CSS Updates")]
         public void Performance_RapidCSSUpdates()
         {
-            var renderedComponent = RenderComponent<SwitchComposite>();
+            var renderedComponent = Render<SwitchComposite>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Rapidly update CSS classes
             for (int i = 0; i < 5; i++)
             {
-                renderedComponent.SetParametersAndRender<SwitchComposite>(
+                renderedComponent.RenderWithParameters(
                     (nameof(SwitchComposite.css), $"e-class{i} e-test{i}"));
             }
 
@@ -824,7 +824,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "Performance - Rapid State Toggles")]
         public void Performance_RapidStateToggles()
         {
-            var renderedComponent = RenderComponent<DefaultSwitch>();
+            var renderedComponent = Render<DefaultSwitch>();
             var inputElement = renderedComponent.FindAll("div.e-switch-wrapper", true);
 
             // Perform many rapid toggles

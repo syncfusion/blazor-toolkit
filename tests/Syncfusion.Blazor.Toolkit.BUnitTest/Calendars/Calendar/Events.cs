@@ -11,7 +11,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             bool isCreated = false;
             var CreatedCount = 0;
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.Created, () =>
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.Created, () =>
             {
                 isCreated = true;
                 CreatedCount++;
@@ -25,7 +25,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             bool isRenderDayCellTriggered = false;
             var RenderCount = 0;
-            var component = RenderComponent<SfCalendar<DateTime?>>(parameters => parameters.Add(p => p.DayCellRendering, (RenderDayCellEventArgs args) =>
+            var component = Render<SfCalendar<DateTime?>>(parameters => parameters.Add(p => p.DayCellRendering, (RenderDayCellEventArgs args) =>
             {
                 isRenderDayCellTriggered = true;
                 RenderCount++;
@@ -44,7 +44,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             var SelectedCount = 0;
             var SelectedDate = default(DateTime);
             var SelectedEventDate = default(DateTime);
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.Selected, (SelectedEventArgs<DateTime> args) =>
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.Selected, (SelectedEventArgs<DateTime> args) =>
             {
                 SelectedEventDate = args.Value;
                 SelectedCount++;
@@ -69,7 +69,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             var SelectedEventDate = default(DateTime);
             var DeselectedDate = default(DateTime);
             var DeselectedEventDate = default(DateTime);
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.IsMultiSelection, true).Add(p => p.Selected, (SelectedEventArgs<DateTime> args) =>
             {
                 SelectedEventDate = args.Value;
@@ -113,7 +113,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             int ChangeCount = 0;
             var SelectedDate = default(DateTime);
             var ChangeEventDate = default(DateTime);
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.ValueChange, (ChangedEventArgs<DateTime> args) =>
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.ValueChange, (ChangedEventArgs<DateTime> args) =>
             {
                 IsChangeTriggered = true;
                 ChangeEventDate = args.Value;
@@ -138,7 +138,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             DateTime[] ChangeEventDates= new DateTime[] { };
             var SelectedDate = default(DateTime);
             var ChangeEventDate = default(DateTime);
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.IsMultiSelection, true).
             Add(Cal => Cal.Value, new DateTime(2021, 3, 1)).
             Add(e => e.ValueChange, (ChangedEventArgs<DateTime> args) =>
@@ -189,7 +189,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             bool IsNavigatedTriggered = false;
             string NavigatedView = "";
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var Calendar = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(e => e.Navigated, (NavigatedEventArgs args) =>
             {
                 IsNavigatedTriggered = true;

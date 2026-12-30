@@ -1,0 +1,110 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+
+@*
+    Page-like fixture for destination and content-lifetime tests: one popup declared inside "inline-parent", an
+    optional named host "local" and an optional body host, each in its own wrapper so a test can tell where the
+    surface was rendered. Hosts can be placed before or after the popup and duplicated.
+*@
+@if (BodyHostFirst && ShowBodyHost)
+{
+    <div data-testid="body-wrap"><SfPopupHost Id="body" RenderToBody="true" /></div>
+}
+<div data-testid="inline-parent">
+    @if (Controlled)
+    {
+        <SfPopup @ref="Popup"
+                 Id="@Id"
+                 Visible="@Visible"
+                 VisibleChanged="@OnVisibleChanged"
+                 RenderMode="@Mode"
+                 HostId="@HostId"
+                 ContentMode="@Lifetime"
+                 Opening="@(_ => Log.Add("Opening"))"
+                 Opened="@(_ => Log.Add("Opened"))"
+                 Closing="@(e => Log.Add("Closing:" + e.Reason))"
+                 Closed="@(e => Log.Add("Closed:" + e.Reason))">
+            <PopupLifecycleProbe Counter="@Counter" />
+        </SfPopup>
+    }
+    else
+    {
+        <SfPopup @ref="Popup"
+                 Id="@Id"
+                 Visible="@Visible"
+                 RenderMode="@Mode"
+                 HostId="@HostId"
+                 ContentMode="@Lifetime"
+                 Opening="@(_ => Log.Add("Opening"))"
+                 Opened="@(_ => Log.Add("Opened"))"
+                 Closing="@(e => Log.Add("Closing:" + e.Reason))"
+                 Closed="@(e => Log.Add("Closed:" + e.Reason))">
+            <PopupLifecycleProbe Counter="@Counter" />
+        </SfPopup>
+    }
+</div>
+@if (ShowLocalHost)
+{
+    <div data-testid="local-wrap"><SfPopupHost Id="local" /></div>
+}
+@if (DuplicateLocalHost)
+{
+    <div data-testid="local-wrap-2"><SfPopupHost Id="local" /></div>
+}
+@if (!BodyHostFirst && ShowBodyHost)
+{
+    <div data-testid="body-wrap"><SfPopupHost Id="body" RenderToBody="true" /></div>
+}
+@if (DuplicateBodyHost)
+{
+    <div data-testid="body-wrap-2"><SfPopupHost Id="body-2" RenderToBody="true" /></div>
+}
+
+@code {
+    /// <summary>The popup id. Used by hydration coverage to compare static and interactive renders.</summary>
+    [Parameter] public string? Id { get; set; }
+
+    /// <summary>The popup's destination.</summary>
+    [Parameter] public PopupRenderMode Mode { get; set; }
+
+    /// <summary>The popup's HostId.</summary>
+    [Parameter] public string? HostId { get; set; }
+
+    /// <summary>The popup's content lifetime.</summary>
+    [Parameter] public PopupContentMode Lifetime { get; set; }
+
+    /// <summary>The value passed to Visible.</summary>
+    [Parameter] public bool Visible { get; set; }
+
+    /// <summary>Whether VisibleChanged is bound; the fixture then applies every requested value.</summary>
+    [Parameter] public bool Controlled { get; set; }
+
+    /// <summary>Whether the named host "local" is rendered.</summary>
+    [Parameter] public bool ShowLocalHost { get; set; }
+
+    /// <summary>Whether a second host with the id "local" is rendered.</summary>
+    [Parameter] public bool DuplicateLocalHost { get; set; }
+
+    /// <summary>Whether the body host is rendered.</summary>
+    [Parameter] public bool ShowBodyHost { get; set; }
+
+    /// <summary>Whether a second body host is rendered.</summary>
+    [Parameter] public bool DuplicateBodyHost { get; set; }
+
+    /// <summary>Whether the body host comes before the popup in the render tree.</summary>
+    [Parameter] public bool BodyHostFirst { get; set; }
+
+    /// <summary>Counts the child content's initialization and disposal.</summary>
+    [Parameter] public PopupLifecycleProbe.LifecycleCounter Counter { get; set; } = new();
+
+    /// <summary>The rendered popup.</summary>
+    public SfPopup Popup { get; private set; } = default!;
+
+    /// <summary>Events and callbacks in the order they happened.</summary>
+    public List<string> Log { get; } = [];
+
+    private void OnVisibleChanged(bool value)
+    {
+        Log.Add("VisibleChanged:" + value);
+        Visible = value;
+    }
+}

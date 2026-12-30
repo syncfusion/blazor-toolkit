@@ -26,7 +26,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-REN-001 U-OPEN-002 Sidebar renders closed with documented defaults")]
         public void Defaults_ShouldMatchDocumentedValues()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
 
             Assert.False(component.Instance.IsOpen);
             Assert.Equal(SidebarMode.Overlay, component.Instance.Mode);
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-REN-002 U-REN-003 U-REN-004 U-REN-005 Templates and target render only when supplied")]
         public void Templates_ShouldRenderRegionsOnlyWhenSupplied()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.HeaderTemplate, Fragment("<span>Header</span>"))
                 .Add(s => s.ChildContent, Fragment("<nav>Menu</nav>"))
                 .Add(s => s.FooterTemplate, Fragment("<span>Footer</span>"))
@@ -85,12 +85,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-REN-007 An explicit Id lands on the panel and stays there across re-renders")]
         public void Id_Explicit_ShouldLandOnThePanel()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.Id, "main-nav-sidebar"));
+            var component = Render<SfSidebar>(p => p.Add(s => s.Id, "main-nav-sidebar"));
 
             Assert.Equal("main-nav-sidebar", component.Find("div.e-sidebar").GetAttribute("id"));
             Assert.Null(component.Find(".e-sidebar-container").GetAttribute("id"));
 
-            component.SetParametersAndRender(p => p.Add(s => s.CssClass, "changed"));
+            component.Render(p => p.Add(s => s.CssClass, "changed"));
 
             Assert.Equal("main-nav-sidebar", component.Find("div.e-sidebar").GetAttribute("id"));
         }
@@ -98,22 +98,22 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-REN-014 An omitted Id is generated once and a later value replaces it")]
         public void Id_Generated_ShouldBeStableUntilSet()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
             var generated = component.Find("div.e-sidebar").GetAttribute("id");
 
             Assert.StartsWith("e-sidebar-", generated, StringComparison.Ordinal);
 
-            component.SetParametersAndRender(p => p.Add(s => s.CssClass, "changed"));
+            component.Render(p => p.Add(s => s.CssClass, "changed"));
             Assert.Equal(generated, component.Find("div.e-sidebar").GetAttribute("id"));
 
-            component.SetParametersAndRender(p => p.Add(s => s.Id, "assigned-later"));
+            component.Render(p => p.Add(s => s.Id, "assigned-later"));
             Assert.Equal("assigned-later", component.Find("div.e-sidebar").GetAttribute("id"));
         }
 
         [Fact(Timeout = 10000, DisplayName = "U-REN-008 CssClass is appended to the sidebar element")]
         public void CssClass_ShouldBeAppended()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.CssClass, "custom-one custom-two"));
+            var component = Render<SfSidebar>(p => p.Add(s => s.CssClass, "custom-one custom-two"));
 
             var sidebar = component.Find("div.e-sidebar");
             Assert.Contains("custom-one", sidebar.ClassName);
@@ -127,7 +127,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-OPEN-001 Open sidebar carries the open hooks")]
         public void Open_ShouldRenderOpenClasses()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.IsOpen, true));
+            var component = Render<SfSidebar>(p => p.Add(s => s.IsOpen, true));
 
             var sidebar = component.Find("div.e-sidebar");
             Assert.Contains("e-sidebar-open", sidebar.ClassName);
@@ -141,7 +141,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [InlineData(SidebarMode.Shrink, "e-sidebar-shrink", "e-sidebar-container-shrink")]
         public void Mode_ShouldRenderModeClasses(SidebarMode mode, string sidebarClass, string containerClass)
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.Mode, mode)
                 .Add(s => s.TargetContent, Fragment("<main>Body</main>")));
 
@@ -165,7 +165,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
                 Services.Configure<GlobalOptions>(o => o.EnableRtl = true);
             }
 
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.Position, position));
+            var component = Render<SfSidebar>(p => p.Add(s => s.Position, position));
 
             Assert.Contains(expected, component.Find("div.e-sidebar").ClassName);
             Assert.Equal(rtl, component.Find(".e-sidebar-container").ClassName.Contains("e-rtl", StringComparison.Ordinal));
@@ -174,7 +174,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-OPEN-003 Mini rail keeps a closed sidebar visible to assistive technology")]
         public void Mini_WhenClosed_ShouldStayExposed()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.Mode, SidebarMode.Shrink)
                 .Add(s => s.EnableMini, true)
                 .Add(s => s.Width, "300px")
@@ -193,7 +193,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             Services.Configure<GlobalOptions>(o => o.Animation = GlobalAnimationMode.Disable);
 
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
 
             Assert.Contains("e-sidebar-no-animation", component.Find(".e-sidebar-container").ClassName);
         }
@@ -208,7 +208,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [InlineData(null)]
         public void Width_Unsafe_ShouldFallBackToDefault(string? width)
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.Width, width));
+            var component = Render<SfSidebar>(p => p.Add(s => s.Width, width));
 
             var style = component.Find(".e-sidebar-container").GetAttribute("style");
             Assert.Contains("--e-sidebar-width: 280px;", style);
@@ -218,7 +218,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-CSS-005 calc() lengths are accepted")]
         public void Width_Calc_ShouldBeAccepted()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.Width, "calc(100% - 2rem)"));
+            var component = Render<SfSidebar>(p => p.Add(s => s.Width, "calc(100% - 2rem)"));
 
             Assert.Contains("--e-sidebar-width: calc(100% - 2rem);", component.Find(".e-sidebar-container").GetAttribute("style"));
         }
@@ -230,7 +230,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-MODE-005 U-A11Y-001 U-A11Y-002 U-A11Y-008 Open modal overlay is a modal dialog and the target is inert")]
         public void ModalOverlay_ShouldExposeDialogSemantics()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.TargetContent, Fragment("<main>Body</main>")));
 
@@ -247,7 +247,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [InlineData(SidebarMode.Shrink)]
         public void Docked_ShouldExposeNavigationSemantics(SidebarMode mode)
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.Mode, mode)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.TargetContent, Fragment("<main>Body</main>")));
@@ -262,7 +262,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-MODE-006 Overlay without backdrop is not modal")]
         public void OverlayWithoutBackdrop_ShouldNotBeModal()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.ShowBackdrop, false));
 
@@ -274,7 +274,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-A11Y-003 U-A11Y-007 Explicit Role and AriaLabel win over the defaults")]
         public void RoleAndLabel_Explicit_ShouldWin()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.Role, "complementary")
                 .Add(s => s.AriaLabel, "Main menu"));
@@ -287,7 +287,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-A11Y-013 State changes are announced through a polite live region")]
         public async Task StateChange_ShouldBeAnnounced()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
             var live = component.Find(".e-sidebar-live");
             Assert.Equal("polite", live.GetAttribute("aria-live"));
             Assert.Equal("status", live.GetAttribute("role"));
@@ -303,7 +303,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-FOC-003 Opening a modal overlay starts the focus-entry script")]
         public async Task ModalOpen_ShouldFocusSidebar()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
 
             await component.Instance.OpenAsync();
 
@@ -313,7 +313,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-FOC-010 Opening a docked sidebar does not steal focus")]
         public async Task DockedOpen_ShouldNotFocus()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.Mode, SidebarMode.Push));
+            var component = Render<SfSidebar>(p => p.Add(s => s.Mode, SidebarMode.Push));
 
             await component.Instance.OpenAsync();
 
@@ -327,7 +327,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-OPEN-005 U-OPEN-006 U-OPEN-007 OpenAsync, CloseAsync and ToggleAsync change the state")]
         public async Task Methods_ShouldChangeState()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
 
             await component.Instance.OpenAsync();
             Assert.Contains("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
@@ -347,7 +347,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             List<string> log = new();
             IRenderedComponent<SfSidebar> component = null!;
-            component = RenderComponent<SfSidebar>(p => p
+            component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.OnOpened, Callback<SidebarEventArgs>(this, a => log.Add($"opened:{a.IsOpen}:{a.Trigger}:{component.Find("div.e-sidebar").ClassList.Contains("e-sidebar-open")}")))
                 .Add(s => s.IsOpenChanged, Callback<bool>(this, v => log.Add($"changed:{v}"))));
@@ -363,7 +363,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             List<string> log = new();
             IRenderedComponent<SfSidebar> component = null!;
-            component = RenderComponent<SfSidebar>(p => p
+            component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => log.Add($"closed:{a.IsOpen}:{a.Trigger}:{component.Find("div.e-sidebar").ClassList.Contains("e-sidebar-open")}")))
@@ -379,7 +379,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public async Task NoOp_ShouldRaiseNothing()
         {
             var count = 0;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.OnOpened, Callback<SidebarEventArgs>(this, a => count++))
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => count++))
@@ -394,17 +394,17 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void ParentChange_ShouldUpdateWithoutEvents()
         {
             var count = 0;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.OnOpened, Callback<SidebarEventArgs>(this, a => count++))
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => count++))
                 .Add(s => s.IsOpenChanged, Callback<bool>(this, v => count++)));
 
-            component.SetParametersAndRender(p => p.Add(s => s.IsOpen, true));
+            component.Render(p => p.Add(s => s.IsOpen, true));
             Assert.Contains("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
             Assert.Equal("Sidebar opened", component.Find(".e-sidebar-live").TextContent);
 
-            component.SetParametersAndRender(p => p.Add(s => s.IsOpen, false));
+            component.Render(p => p.Add(s => s.IsOpen, false));
             Assert.DoesNotContain("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
 
             Assert.Equal(0, count);
@@ -413,10 +413,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-OPEN-014 An unrelated parent re-render keeps an internally changed state")]
         public async Task UnrelatedRerender_ShouldKeepInternalState()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
             await component.Instance.OpenAsync();
 
-            component.SetParametersAndRender(p => p.Add(s => s.CssClass, "changed"));
+            component.Render(p => p.Add(s => s.CssClass, "changed"));
 
             Assert.Contains("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
         }
@@ -424,7 +424,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-FOC-002 FocusAsync is safe before and after the first render and never changes state")]
         public async Task FocusAsync_ShouldBeSafe()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
 
             await component.Instance.FocusAsync();
             Assert.DoesNotContain("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
@@ -442,7 +442,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void BackdropClick_Disabled_ShouldIgnore()
         {
             var count = 0;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.CloseOnOverlayClick, false)
@@ -463,7 +463,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void BackdropClick_ShouldClose()
         {
             SidebarEventArgs? args = null;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => args = a)));
@@ -480,7 +480,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Escape_ShouldClose()
         {
             SidebarEventArgs? args = null;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => args = a)));
@@ -497,7 +497,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-UIX-004 CloseOnEscape=false ignores Escape")]
         public void Escape_Disabled_ShouldIgnore()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.CloseOnEscape, false));
 
@@ -510,7 +510,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Swipe_ShouldToggle()
         {
             SidebarEventArgs? last = null;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.OnOpened, Callback<SidebarEventArgs>(this, a => last = a))
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => last = a)));
@@ -529,14 +529,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-LEG-002 Mouse drags and EnableGestures=false never change the state")]
         public void Swipe_MouseOrDisabled_ShouldBeIgnored()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
             var container = component.Find(".e-sidebar-container");
 
             container.PointerDown(new PointerEventArgs { ClientX = 0, ClientY = 0, PointerType = "mouse" });
             container.PointerUp(new PointerEventArgs { ClientX = 200, ClientY = 0, PointerType = "mouse" });
             Assert.DoesNotContain("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
 
-            component.SetParametersAndRender(p => p.Add(s => s.EnableGestures, false));
+            component.Render(p => p.Add(s => s.EnableGestures, false));
             container.PointerDown(new PointerEventArgs { ClientX = 0, ClientY = 0, PointerType = "touch" });
             container.PointerUp(new PointerEventArgs { ClientX = 200, ClientY = 0, PointerType = "touch" });
             Assert.DoesNotContain("e-sidebar-open", component.Find("div.e-sidebar").ClassName);
@@ -545,7 +545,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-LEG-003 A cancelled pointer discards the swipe start")]
         public void PointerCancel_ShouldDiscardSwipe()
         {
-            var component = RenderComponent<SfSidebar>();
+            var component = Render<SfSidebar>();
             var container = component.Find(".e-sidebar-container");
 
             container.PointerDown(new PointerEventArgs { ClientX = 0, ClientY = 0, PointerType = "touch" });
@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public async Task MediaQuery_ShouldFollowMatchChanges()
         {
             List<string> log = new();
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.MediaQuery, "(max-width: 768px)")
                 .Add(s => s.OnOpened, Callback<SidebarEventArgs>(this, a => log.Add($"opened:{a.Trigger}")))
@@ -581,7 +581,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public async Task MediaQuery_NoOp_ShouldRaiseNothing()
         {
             var count = 0;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.MediaQuery, "(max-width: 768px)")
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => count++)));
@@ -595,7 +595,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Navigation_ShouldCloseOpenSidebar()
         {
             SidebarEventArgs? args = null;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.IsOpenChanged, Callback<bool>(this, _ => { }))
@@ -611,7 +611,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Navigation_WhenClosed_ShouldDoNothing()
         {
             var count = 0;
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.IsOpenChanged, Callback<bool>(this, _ => { }))
                 .Add(s => s.OnClosed, Callback<SidebarEventArgs>(this, a => count++)));
@@ -625,7 +625,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-LEG-010 Without two-way binding location changes are ignored")]
         public void Navigation_Disabled_ShouldIgnore()
         {
-            var component = RenderComponent<SfSidebar>(p => p.Add(s => s.IsOpen, true));
+            var component = Render<SfSidebar>(p => p.Add(s => s.IsOpen, true));
 
             NavigateTo("next");
 
@@ -635,7 +635,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-REN-009 HtmlAttributes render safe attributes and never overwrite owned ones")]
         public void HtmlAttributes_ShouldRenderSafeAttributesOnly()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.Id, "owned-id")
                 .Add(s => s.AriaLabel, "Owned label")
                 .Add(s => s.HtmlAttributes, new Dictionary<string, object>
@@ -673,7 +673,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [InlineData(SidebarMode.Shrink, "e-sidebar-shrink")]
         public void HoverExpansion_ShouldOccupyPushAndShrinkLayout(SidebarMode mode, string modeClass)
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableMini, true)
                 .Add(s => s.OpenMiniOnHover, true)
                 .Add(s => s.Mode, mode)
@@ -690,16 +690,16 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(Timeout = 10000, DisplayName = "U-HOV-007 Enabling hover while open takes effect after close")]
         public void EnablingHoverWhileOpen_ShouldExpandAfterClose()
         {
-            var component = RenderComponent<SfSidebar>(p => p
+            var component = Render<SfSidebar>(p => p
                 .Add(s => s.EnableMini, true)
                 .Add(s => s.IsOpen, true)
                 .Add(s => s.EnableAnimation, false)
                 .Add(s => s.TargetContent, Fragment("<main>Body</main>")));
 
-            component.SetParametersAndRender(p => p.Add(s => s.OpenMiniOnHover, true));
+            component.Render(p => p.Add(s => s.OpenMiniOnHover, true));
             Assert.DoesNotContain("onpointerenter", component.Markup, StringComparison.OrdinalIgnoreCase);
 
-            component.SetParametersAndRender(p => p.Add(s => s.IsOpen, false));
+            component.Render(p => p.Add(s => s.IsOpen, false));
             component.Find("div.e-sidebar").TriggerEvent("onpointerenter", new PointerEventArgs { PointerType = "mouse" });
 
             Assert.Contains("e-sidebar-hover", component.Find("div.e-sidebar").ClassName, StringComparison.Ordinal);

@@ -16,7 +16,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Initialization: default calendar structure")]
         public void DefaultInitialize()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>();
+            var calendar = Render<SfCalendar<DateTime>>();
             var tableElement = calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-calendar", parentContainer?.ClassName);
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Initialization: default structure with nullable value type")]
         public void DefaultInitializeWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var calendar = Render<SfCalendar<DateTime?>>();
             var tableElement = calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-calendar", parentContainer?.ClassName);
@@ -66,7 +66,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Properties: default values for calendar")]
         public void DefaultValue()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>();
+            var calendar = Render<SfCalendar<DateTime>>();
             Assert.Equal(default(DateTime), calendar.Instance.Value);
             Assert.Equal(default(DateTime[]), calendar.Instance.Values);
             Assert.Null(calendar.Instance.CssClass);
@@ -80,7 +80,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Properties: default values with nullable type")]
         public void DefaultValueWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var calendar = Render<SfCalendar<DateTime?>>();
             Assert.Null(calendar.Instance.Value);
             Assert.Null(calendar.Instance.Values);
             Assert.Null(calendar.Instance.CssClass);
@@ -94,7 +94,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Value: predefined single date selection")]
         public void PredefinedValue()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(val => val.Value, new DateTime(2020,1,1))
             );
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Value);
@@ -103,7 +103,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(1, selectedCell.Length);
             Assert.Equal("1", selectedCell?[0].FirstElementChild?.TextContent);
             Assert.Equal(new DateTime(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Value", new DateTime(2020, 1, 2)));
+            calendar.RenderWithParameters(("Value", new DateTime(2020, 1, 2)));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(1, selectedCell.Length);
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Value: predefined single date with nullable type")]
         public void PredefinedValueWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime?>>(parameters =>
                 parameters.Add(val => val.Value, new DateTime(2020, 1, 1))
             );
             Assert.Equal(new DateTime(2020, 1, 1), calendar.Instance.Value);
@@ -123,7 +123,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(1, selectedCell.Length);
             Assert.Equal("1", selectedCell?[0].FirstElementChild?.TextContent);
             Assert.Equal(new DateTime(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Value", new DateTime(2020, 1, 2)));
+            calendar.RenderWithParameters(("Value", new DateTime(2020, 1, 2)));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(1, selectedCell.Length);
@@ -134,7 +134,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Values: predefined multiple selections")]
         public void PredefinedValues()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(val => val.Values, new DateTime[] { new DateTime(2020,1,1), new DateTime(2020,1,2) })
                 .Add(multi => multi.IsMultiSelection, true)
             );
@@ -146,7 +146,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(new DateTime(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
             Assert.Equal("2", selectedCell?[1].FirstElementChild?.TextContent);
             Assert.Equal(new DateTime(2020, 1, 2).ToString("dddd, MMMM d, yyyy"), selectedCell?[1].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Values", new DateTime[] { new DateTime(2020, 1, 5), new DateTime(2020, 1, 6) }));
+            calendar.RenderWithParameters(("Values", new DateTime[] { new DateTime(2020, 1, 5), new DateTime(2020, 1, 6) }));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(2, selectedCell.Length);
@@ -159,7 +159,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Values: predefined multiple selections with nullable type")]
         public void PredefinedValuesWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime?>>(parameters =>
                 parameters.Add(val => val.Values, new DateTime[] { new DateTime(2020, 1, 1), new DateTime(2020, 1, 2) })
                 .Add(multi => multi.IsMultiSelection, true)
             );
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(new DateTime(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
             Assert.Equal("2", selectedCell?[1].FirstElementChild?.TextContent);
             Assert.Equal(new DateTime(2020, 1, 2).ToString("dddd, MMMM d, yyyy"), selectedCell?[1].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Values", new DateTime[] { new DateTime(2020, 1, 5), new DateTime(2020, 1, 6) }));
+            calendar.RenderWithParameters(("Values", new DateTime[] { new DateTime(2020, 1, 5), new DateTime(2020, 1, 6) }));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(2, selectedCell.Length);
@@ -184,12 +184,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "CssClass: applies and updates CSS class")]
         public void CssClass()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.CssClass, "class1"));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("class1", parentContainer?.ClassName);
-            Calendar.SetParametersAndRender(("CssClass", "class2"));
+            Calendar.RenderWithParameters(("CssClass", "class2"));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.DoesNotContain("class1", parentContainer?.ClassName);
@@ -199,12 +199,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "CssClass: supports hyphenated class names")]
         public void CssClassWithHyphen()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.CssClass, "custom-class"));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("custom-class", parentContainer?.ClassName);
-            Calendar.SetParametersAndRender(("CssClass", "custom-testing-class-1"));
+            Calendar.RenderWithParameters(("CssClass", "custom-testing-class-1"));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.DoesNotContain("custom-class", parentContainer?.ClassName);
@@ -213,12 +213,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "CssClass: nullable type CSS class behavior")]
         public void CssClassWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.CssClass, "class1"));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("class1", parentContainer?.ClassName);
-            Calendar.SetParametersAndRender(("CssClass", "class2"));
+            Calendar.RenderWithParameters(("CssClass", "class2"));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.DoesNotContain("class1", parentContainer?.ClassName);
@@ -228,12 +228,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TabIndex: applies and updates tab index")]
         public void TabIndex()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.TabIndex, 1));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Equal("1", parentContainer?.GetAttribute("tabindex"));
-            Calendar.SetParametersAndRender(("TabIndex", 2));
+            Calendar.RenderWithParameters(("TabIndex", 2));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.NotEqual("1", parentContainer?.GetAttribute("tabindex"));
@@ -243,12 +243,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TabIndex: nullable type behavior")]
         public void TabIndexWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.TabIndex, 1));
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Equal("1", parentContainer?.GetAttribute("tabindex"));
-            Calendar.SetParametersAndRender(("TabIndex", 2));
+            Calendar.RenderWithParameters(("TabIndex", 2));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.NotEqual("1", parentContainer?.GetAttribute("tabindex"));
@@ -258,20 +258,20 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "DayHeaderFormat: supports different formats")]
         public void DayHeaderFormat()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.DayHeaderFormat, DayHeaderFormats.Abbreviated));
             var tableElement = Calendar.Find("table");
             var headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("Sun", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Narrow));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Narrow));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Short));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Short));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Wide));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Wide));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("Sunday", headerElement?.QuerySelector("th")?.TextContent);
@@ -280,20 +280,20 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "DayHeaderFormat: nullable type behavior")]
         public void DayHeaderFormatWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.DayHeaderFormat, DayHeaderFormats.Abbreviated));
             var tableElement = Calendar.Find("table");
             var headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("Sun", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Narrow));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Narrow));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Short));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Short));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("DayHeaderFormat", DayHeaderFormats.Wide));
+            Calendar.RenderWithParameters(("DayHeaderFormat", DayHeaderFormats.Wide));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("Sunday", headerElement?.QuerySelector("th")?.TextContent);
@@ -302,11 +302,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Enabled flag toggles disabled styling")]
         public void Enabled()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.DoesNotContain("e-disabled", parentContainer?.ClassName);
-            Calendar.SetParametersAndRender(("Disabled", true));
+            Calendar.RenderWithParameters(("Disabled", true));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-disabled", parentContainer?.ClassName);
@@ -315,11 +315,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Enabled: nullable type behavior")]
         public void EnabledWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var Calendar = Render<SfCalendar<DateTime?>>();
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.DoesNotContain("e-disabled", parentContainer?.ClassName);
-            Calendar.SetParametersAndRender(("Disabled", true));
+            Calendar.RenderWithParameters(("Disabled", true));
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-disabled", parentContainer?.ClassName);
@@ -328,15 +328,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "FirstDayOfWeek: updates header order")]
         public void FirstDayOfAWeek()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             var tableElement = Calendar.Find("table");
             var headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("FirstDayOfWeek", 2));
+            Calendar.RenderWithParameters(("FirstDayOfWeek", 2));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("T", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("FirstDayOfWeek", 0));
+            Calendar.RenderWithParameters(("FirstDayOfWeek", 0));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
@@ -345,15 +345,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "FirstDayOfWeek: nullable type behavior")]
         public void FirstDayOfAWeekWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var Calendar = Render<SfCalendar<DateTime?>>();
             var tableElement = Calendar.Find("table");
             var headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("FirstDayOfWeek", 2));
+            Calendar.RenderWithParameters(("FirstDayOfWeek", 2));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("T", headerElement?.QuerySelector("th")?.TextContent);
-            Calendar.SetParametersAndRender(("FirstDayOfWeek", 0));
+            Calendar.RenderWithParameters(("FirstDayOfWeek", 0));
             tableElement = Calendar.Find("table");
             headerElement = tableElement.QuerySelector(".e-week-header");
             Assert.Equal("S", headerElement?.QuerySelector("th")?.TextContent);
@@ -362,10 +362,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Min: disables dates before Min")]
         public void MinValue()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(1900,1,1), Calendar.Instance.Min);
-            Calendar.SetParametersAndRender(("Min", new DateTime(2020, 1, 1)));
+            Calendar.RenderWithParameters(("Min", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), Calendar.Instance.Min);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -384,10 +384,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Min: nullable type navigation disables previous")]
         public async Task MinValueWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020,1,1)));
             Assert.Equal(new DateTime(1900, 1, 1), Calendar.Instance.Min);
-            Calendar.SetParametersAndRender(("Min", new DateTime(2020, 1, 1)));
+            Calendar.RenderWithParameters(("Min", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), Calendar.Instance.Min);
             await Calendar.Instance.NavigateAsync(CalendarView.Month, Calendar.Instance.Min);
             var tableElement = Calendar.Find("table");
@@ -407,7 +407,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: navigate to month view with Min value")]
         public async Task NavigateCalendarToMonthviewWithMinValue()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(Cal => Cal.Min, new DateTime(2020, 3, 1)));
             var tableElement = Calendar.Find("table");
             Assert.Equal(new DateTime(2020, 3, 1), Calendar.Instance.Min);
@@ -426,9 +426,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Max: disables dates after Max")]
         public void MaxValue()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
-            Calendar.SetParametersAndRender(("Max", new DateTime(2020, 1, 1)));
+            Calendar.RenderWithParameters(("Max", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), Calendar.Instance.Max);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -447,10 +447,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Max: nullable type behavior")]
         public void MaxValueWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2099, 12, 31), Calendar.Instance.Max);
-            Calendar.SetParametersAndRender(("Max", new DateTime(2020, 1, 1)));
+            Calendar.RenderWithParameters(("Max", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), Calendar.Instance.Max);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -469,9 +469,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "WeekNumber: toggles week number column")]
         public void WeekNumber()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             Assert.False(Calendar.Instance.WeekNumber);
-            Calendar.SetParametersAndRender(("WeekNumber", true));
+            Calendar.RenderWithParameters(("WeekNumber", true));
             Assert.True(Calendar.Instance.WeekNumber);
             var tableElement = Calendar.Find("table");
             var weekCells = tableElement.QuerySelectorAll("td.e-week-number");
@@ -481,9 +481,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "WeekNumber: nullable type behavior")]
         public void WeekNumberWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var Calendar = Render<SfCalendar<DateTime?>>();
             Assert.False(Calendar.Instance.WeekNumber);
-            Calendar.SetParametersAndRender(("WeekNumber", true));
+            Calendar.RenderWithParameters(("WeekNumber", true));
             Assert.True(Calendar.Instance.WeekNumber);
             var tableElement = Calendar.Find("table");
             var weekCells = tableElement.QuerySelectorAll("td.e-week-number");
@@ -493,7 +493,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: shows and hides today button")]
         public void TodayButton()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>();
+            var Calendar = Render<SfCalendar<DateTime>>();
             Assert.True(Calendar.Instance.ShowTodayButton);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -502,7 +502,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Contains("e-today", buttons?[3].ClassName);
             Assert.Contains("e-btn", buttons?[3].ClassName);
             Assert.Equal("Today", buttons?[3].TextContent);
-            Calendar.SetParametersAndRender(("ShowTodayButton", false));
+            Calendar.RenderWithParameters(("ShowTodayButton", false));
             Assert.False(Calendar.Instance.ShowTodayButton);
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -513,7 +513,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: nullable type behavior")]
         public void TodayButtonWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var Calendar = Render<SfCalendar<DateTime?>>();
             Assert.True(Calendar.Instance.ShowTodayButton);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -522,7 +522,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Contains("e-today", buttons?[3].ClassName);
             Assert.Contains("e-btn", buttons?[3].ClassName);
             Assert.Equal("Today", buttons?[3].TextContent);
-            Calendar.SetParametersAndRender(("ShowTodayButton", false));
+            Calendar.RenderWithParameters(("ShowTodayButton", false));
             Assert.False(Calendar.Instance.ShowTodayButton);
             tableElement = Calendar.Find("table");
             parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -533,7 +533,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "WeekRules: configures week numbering")]
         public void WeekRules()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters=>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters=>
             parameters.Add(Cal => Cal.WeekNumber, true)
             .Add(Cal => Cal.WeekRule, System.Globalization.CalendarWeekRule.FirstDay)
             .Add(Cal => Cal.Value, new DateTime(2020,1,1)));
@@ -542,7 +542,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth set to Month")]
         public void StartAndDepthAsMonth()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Month)
             .Add(Cal => Cal.Depth, CalendarView.Month)
             .Add(Cal => Cal.Value, new DateTime(2020, 1, 1)));
@@ -560,7 +560,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth Month with nullable type")]
         public void StartAndDepthAsMonthWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Month)
             .Add(Cal => Cal.Depth, CalendarView.Month));
             var tableElement = Calendar.Find("table");
@@ -577,7 +577,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth set to Year")]
         public void StartAndDepthAsYear()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Year)
             .Add(Cal => Cal.Depth, CalendarView.Year)
             .Add(Cal => Cal.Value, new DateTime(2021, 1, 1)));
@@ -595,7 +595,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth Year with nullable type")]
         public void StartAndDepthAsYearWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Year)
             .Add(Cal => Cal.Depth, CalendarView.Year));
             var tableElement = Calendar.Find("table");
@@ -612,7 +612,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth set to Decade")]
         public void StartAndDepthAsDecade()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Decade)
             .Add(Cal => Cal.Depth, CalendarView.Decade)
             .Add(Cal => Cal.Value, new DateTime(1900, 1, 1)));
@@ -630,7 +630,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "View: start and depth Decade with nullable type")]
         public void StartAndDepthAsDecadeWithNullable()
         {
-            var Calendar = RenderComponent<SfCalendar<DateTime?>>(parameters =>
+            var Calendar = Render<SfCalendar<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.Start, CalendarView.Decade)
             .Add(Cal => Cal.Depth, CalendarView.Decade));
             var tableElement = Calendar.Find("table");
@@ -650,7 +650,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Expression<Func<DateTime>> dummyExpression = () => TestData.GetDummyDates();
             var dummyValueChanged = new EventCallback<DateTime[]>();
             var dummyHTMLAttr = new Dictionary<string, object>();
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters
                 .Add(val => val.Value, new DateTime(2020, 1, 1))
                 .Add(val => val.ValueExpression , dummyExpression)
@@ -675,7 +675,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public void EnablePersistence_WritesPersistedValue_OnValueChange()
         {
             JSInterop.SetupVoid("window.localStorage.setItem").SetVoidResult();
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.EnablePersistence, true));
+            var calendar = Render<SfCalendar<DateTime>>(parameters => parameters.Add(p => p.EnablePersistence, true));
             var buttons = calendar.FindAll("button");
             Assert.True(buttons.Count >= 4, "expected navigation + today buttons to be present");
             buttons[3].Click();

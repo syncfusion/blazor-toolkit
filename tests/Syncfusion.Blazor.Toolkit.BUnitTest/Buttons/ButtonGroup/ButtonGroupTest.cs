@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Single Selection")]
         public void Single_Selection()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             // Index 1 = second SfButtonGroup in DefaultBG (Mode=Single)
             var singleGroupButtons = buttonGroupComponents[1].FindComponents<Button>();
@@ -39,7 +39,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Multiple Selection")]
         public void Multiple_Selection()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             // Index 2 = third SfButtonGroup in DefaultBG (Mode=Multiple)
             var multipleGroupButtons = buttonGroupComponents[2].FindComponents<Button>();
@@ -60,7 +60,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Multiple with Default Selection")]
         public void Multiple_Default_Selection()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var buttonGroups = defaultBGComponent.FindAll("div.e-btn-group");
             // Index 3 = fourth group (Multiple, first button pre-selected)
             Assert.Contains("e-btn-group", buttonGroups[3].ClassName);
@@ -92,7 +92,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon positions - Top/Right/Bottom/Left applied correctly")]
         public void IconPosition_AllPositions()
         {
-            var iconBGComponent = RenderComponent<IconBG>();
+            var iconBGComponent = Render<IconBG>();
             // Index 2 = third group in IconBG (four buttons with explicit icon positions)
             var buttons = iconBGComponent.FindAll("div.e-btn-group")[2].QuerySelectorAll(".e-btn");
             Assert.Equal(4, buttons.Length);
@@ -113,7 +113,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Disabled")]
         public void DisabledGroup_Others()
         {
-            var othersBGComponent = RenderComponent<OthersBG>();
+            var othersBGComponent = Render<OthersBG>();
             var groupButtons = othersBGComponent.FindAll("div.e-btn-group")[0].QuerySelectorAll(".e-btn");
 
             Assert.NotNull(groupButtons[0]);
@@ -128,7 +128,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Single button disabled")]
         public void SingleButton_Disabled()
         {
-            var othersBGComponent = RenderComponent<OthersBG>();
+            var othersBGComponent = Render<OthersBG>();
             othersBGComponent.WaitForAssertion(() => Assert.True(othersBGComponent.FindAll("div.e-btn-group").Count > 1));
 
             var buttonGroupComponents = othersBGComponent.FindComponents<SfButtonGroup>();
@@ -151,7 +151,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "RTL")]
         public void RTL()
         {
-            var othersBGComponent = RenderComponent<OthersBG>();
+            var othersBGComponent = Render<OthersBG>();
             var buttonGroups = othersBGComponent.FindAll("div.e-btn-group");
             Assert.True(buttonGroups[2].ClassList.Contains("e-rtl"));
         }
@@ -159,7 +159,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Orientation - Vertical")]
         public void Orientation_Vertical()
         {
-            var othersBGComponent = RenderComponent<OthersBG>();
+            var othersBGComponent = Render<OthersBG>();
             var buttonGroups = othersBGComponent.FindAll("div.e-btn-group");
             Assert.True(buttonGroups[3].ClassList.Contains("e-vertical"));
         }
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "PrimaryButtonStyle")]
         public void Style_Primary()
         {
-            var styleComponent = RenderComponent<Style>();
+            var styleComponent = Render<Style>();
             var buttons = styleComponent.FindAll("div.e-btn-group")[0].QuerySelectorAll(".e-btn");
             Assert.Equal(ExpectedButtonCount, buttons.Length);
             foreach (var btn in buttons)
@@ -182,7 +182,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "SuccessButtonStyle")]
         public void Style_Success()
         {
-            var styleComponent = RenderComponent<Style>();
+            var styleComponent = Render<Style>();
             var buttons = styleComponent.FindAll("div.e-btn-group")[1].QuerySelectorAll(".e-btn");
             Assert.Equal(ExpectedButtonCount, buttons.Length);
             foreach (var btn in buttons)
@@ -193,7 +193,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "MixedButtonStyle")]
         public void Style_Mixed()
         {
-            var styleComponent = RenderComponent<Style>();
+            var styleComponent = Render<Style>();
             var buttons = styleComponent.FindAll("div.e-btn-group")[2].QuerySelectorAll(".e-btn");
             Assert.Equal(ExpectedButtonCount, buttons.Length);
             Assert.True(buttons[0].ClassList.Contains("e-info"),    $"Expected e-info on '{buttons[0].ClassName}'");
@@ -204,7 +204,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default Type")]
         public void Type_Default()
         {
-            var typeComponent = RenderComponent<Type>();
+            var typeComponent = Render<Type>();
             var buttonGroups = typeComponent.FindAll("div.e-btn-group");
             Assert.Equal(ExpectedButtonCount, buttonGroups[0].QuerySelectorAll(".e-btn").Length);
             Assert.False(buttonGroups[0].ClassList.Contains("e-outline"));
@@ -214,7 +214,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Outline Type")]
         public void Type_Outline()
         {
-            var typeComponent = RenderComponent<Type>();
+            var typeComponent = Render<Type>();
             var buttonGroups = typeComponent.FindAll("div.e-btn-group");
             Assert.Equal(ExpectedButtonCount, buttonGroups[1].QuerySelectorAll(".e-btn").Length);
             Assert.True(buttonGroups[1].ClassList.Contains("e-outline"));
@@ -224,7 +224,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Nesting-DropdownButton")]
         public void Nesting_DropdownButton()
         {
-            var dropdownComponent = RenderComponent<Dropdown>();
+            var dropdownComponent = Render<Dropdown>();
             var buttonGroups = dropdownComponent.FindAll("div.e-btn-group");
             Assert.Equal(2, buttonGroups[0].QuerySelectorAll(".e-btn").Length);
         }
@@ -233,7 +233,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Nesting-SplitButton")]
         public void Nesting_SplitButton()
         {
-            var dropdownComponent = RenderComponent<Dropdown>();
+            var dropdownComponent = Render<Dropdown>();
             var buttonGroups = dropdownComponent.FindAll("div.e-btn-group");
             Assert.Equal(2, buttonGroups[1].QuerySelectorAll(".e-btn").Length);
         }
@@ -246,7 +246,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Clicking - Component level")]
         public void Clicking_ComponentLevel()
         {
-            var defaultBGComponent    = RenderComponent<DefaultBG>();
+            var defaultBGComponent    = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
 
             // Single mode group (index 1)
@@ -270,7 +270,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Multiple - Toggle on/off")]
         public void Multiple_Toggle_OnOff()
         {
-            var defaultBGComponent    = RenderComponent<DefaultBG>();
+            var defaultBGComponent    = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             var multiGroup   = buttonGroupComponents[2];
             var childButtons = multiGroup.FindComponents<Button>();
@@ -289,7 +289,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Single - Exclusivity across")]
         public void Single_Exclusivity_ComponentBased()
         {
-            var defaultBGComponent    = RenderComponent<DefaultBG>();
+            var defaultBGComponent    = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             var singleGroup  = buttonGroupComponents[1];
             var childButtons = singleGroup.FindComponents<Button>();
@@ -329,7 +329,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Single - Exclusivity across labels (async Task)")]
         public async Task Single_Exclusivity_Async()
         {
-            var defaultBGComponent    = RenderComponent<DefaultBG>();
+            var defaultBGComponent    = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             var singleGroup  = buttonGroupComponents[1];
             var childButtons = singleGroup.FindComponents<Button>();
@@ -358,7 +358,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Single - Radio inputs share same name")]
         public void Single_RadioInputs_ShareName()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var singleSelectionGroup = defaultBGComponent.FindAll("div.e-btn-group")[1];
             var radioInputs = singleSelectionGroup.QuerySelectorAll("input");
             Assert.Equal(ExpectedButtonCount, radioInputs.Length);
@@ -377,7 +377,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Binding - Single mode updates backing fields")]
         public void Binding_SingleMode_Backings()
         {
-            var bindingComponent = RenderComponent<Binding>();
+            var bindingComponent = Render<Binding>();
             // Index 1 = second group in Binding.razor (Single mode)
             var labels   = bindingComponent.FindAll("div.e-btn-group")[1].QuerySelectorAll(".e-btn");
             var instance = bindingComponent.Instance;
@@ -407,7 +407,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Binding - Multiple mode updates backing fields")]
         public void Binding_MultipleMode_Backings()
         {
-            var bindingComponent = RenderComponent<Binding>();
+            var bindingComponent = Render<Binding>();
             // Index 0 = first group in Binding.razor (Multiple mode)
             var labels   = bindingComponent.FindAll("div.e-btn-group")[0].QuerySelectorAll(".e-btn");
             var instance = bindingComponent.Instance;
@@ -443,7 +443,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Mode=Default renders SfButton elements")]
         public void ModeDefault_RendersSfButton()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 0: Mode=Default — Button emits SfButton (button.e-btn), no input/label pairs
             var defaultGroup = extraBGComponent.FindAll("div.e-btn-group")[0];
             var sfButtons    = defaultGroup.QuerySelectorAll(".e-btn");
@@ -460,7 +460,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Content property renders button text")]
         public void Content_RendersButtonText()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
            
             // Group 1: Mode=Default, buttons use Content= property
             var buttons = extraBGComponent.FindAll("div.e-btn-group")[1].QuerySelectorAll(".e-btn");
@@ -478,7 +478,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "ChildContent overrides Content property")]
         public void ChildContent_OverridesContent()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 2: both ChildContent (<span>Child</span>) and Content="Fallback" provided
             var buttons = extraBGComponent.FindAll("div.e-btn-group")[2].QuerySelectorAll(".e-btn");
             Assert.Equal(ExpectedButtonCount, buttons.Length);
@@ -497,7 +497,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Empty ChildContent and Content renders empty button")]
         public void EmptyContent_RendersEmptyButton()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 3: no Content or ChildContent on any button
             var buttons = extraBGComponent.FindAll("div.e-btn-group")[3].QuerySelectorAll(".e-btn");
             Assert.Equal(ExpectedButtonCount, buttons.Length);
@@ -513,7 +513,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "IsToggle property is passed to SfButton")]
         public void IsToggle_PassedToSfButton()
         {
-            var extraBGComponent      = RenderComponent<ExtraBG>();
+            var extraBGComponent      = Render<ExtraBG>();
             var buttonGroupComponents = extraBGComponent.FindComponents<SfButtonGroup>();
             // Group 4: first child IsToggle=true, second IsToggle=false
             var group4Buttons = buttonGroupComponents[4].FindComponents<Button>();
@@ -530,7 +530,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Value property sets input value attribute")]
         public void Value_SetsInputValueAttribute()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 5: Mode=Single, explicit Value= per button
             var inputs = extraBGComponent.FindAll("div.e-btn-group")[5].QuerySelectorAll("input");
             Assert.Equal(ExpectedButtonCount, inputs.Length);
@@ -547,7 +547,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "HtmlAttributes (title) applied in selection mode")]
         public void HtmlAttributes_AppliedInSelectionMode()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 6: Mode=Multiple, each button has title= via HtmlAttributes
             var labels = extraBGComponent.FindAll("div.e-btn-group")[6].QuerySelectorAll("label");
             Assert.Equal(2, labels.Length);
@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "HtmlAttributes (data-testid) applied in Default mode")]
         public void HtmlAttributes_AppliedInDefaultMode()
         {
-            var extraBGComponent = RenderComponent<ExtraBG>();
+            var extraBGComponent = Render<ExtraBG>();
             // Group 7: Mode=Default, button has data-testid= via HtmlAttributes
             var btn = extraBGComponent.FindAll("div.e-btn-group")[7].QuerySelector(".e-btn");
             Assert.NotNull(btn);
@@ -578,7 +578,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Space key activates focused button in Single selection mode")]
         public void SpaceKey_ActivatesButton_SingleMode()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             // Index 1 = second SfButtonGroup in DefaultBG (Mode=Single)
             var singleGroup = buttonGroupComponents[1];
@@ -601,7 +601,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Space key toggles button in Multiple selection mode")]
         public void SpaceKey_TogglesButton_MultipleMode()
         {
-            var defaultBGComponent = RenderComponent<DefaultBG>();
+            var defaultBGComponent = Render<DefaultBG>();
             var buttonGroupComponents = defaultBGComponent.FindComponents<SfButtonGroup>();
             // Index 2 = third SfButtonGroup in DefaultBG (Mode=Multiple)
             var multiGroup = buttonGroupComponents[2];
@@ -626,7 +626,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Space key does not activate disabled button")]
         public void SpaceKey_DoesNotActivate_DisabledButton()
         {
-            var othersBGComponent = RenderComponent<OthersBG>();
+            var othersBGComponent = Render<OthersBG>();
             var buttonGroupComponents = othersBGComponent.FindComponents<SfButtonGroup>();
             // Index 1 = second group in OthersBG (Single mode; middle button disabled)
             var targetGroup = buttonGroupComponents[1];

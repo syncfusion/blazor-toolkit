@@ -24,7 +24,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void OutsideTargetButton_Renders_WithCorrectId()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfButton>(parameters => parameters
+            var cut = Render<SfButton>(parameters => parameters
                 .Add(p => p.Content, "Outside Target"));
 
             // Assert
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void OutsideTargetButton_Renders_WithCorrectContent()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfButton>(parameters => parameters
+            var cut = Render<SfButton>(parameters => parameters
                 .Add(p => p.Content, "Outside Target"));
 
             // Assert
@@ -51,7 +51,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TemplateTooltip_Renders_WithCssClass()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.CssClass, "e-tooltip-css")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TemplateTooltip_OpensOn_IsClick()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.CssClass, "e-tooltip-css")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -79,7 +79,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TemplateTooltip_Target_IsBtn()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.CssClass, "e-tooltip-css")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -93,7 +93,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task TemplateTooltip_ContentTemplate_RendersCustomHtml()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.CssClass, "e-tooltip-css")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -124,7 +124,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipDelay_InitialWidth_Is200px()
         {
             // Arrange & Act — render with initial parameter values (before async init completes)
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Width, "200px")
                 .Add(p => p.Content, "hi")
                 .Add(p => p.ShowTipPointer, true)
@@ -138,7 +138,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipDelay_InitialContent_IsHi()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Width, "200px")
                 .Add(p => p.Content, "hi")
                 .Add(p => p.ShowTipPointer, true)
@@ -152,14 +152,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipDelay_Width_UpdatesTo300px()
         {
             // Arrange
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Width, "200px")
                 .Add(p => p.Content, "hi")
                 .Add(p => p.ShowTipPointer, true)
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show Tooltip")));
 
             // Act — simulate OnInitializedAsync result by updating parameters
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Width, "300px")
                 .Add(p => p.Content, "hello"));
 
@@ -171,14 +171,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipDelay_Content_UpdatesToHello()
         {
             // Arrange
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Width, "200px")
                 .Add(p => p.Content, "hi")
                 .Add(p => p.ShowTipPointer, true)
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show Tooltip")));
 
             // Act — simulate OnInitializedAsync result by updating parameters
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Width, "300px")
                 .Add(p => p.Content, "hello"));
 
@@ -196,7 +196,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -228,7 +228,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -259,7 +259,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -289,7 +289,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -319,7 +319,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -349,7 +349,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             TooltipEventArgs? capturedArgs = null;
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -381,7 +381,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipMethod_Renders_WithContent()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -395,7 +395,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipMethod_IsSticky_Renders()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tooltip1")
                 .Add(p => p.IsSticky, true)
                 .Add(p => p.Target, "#target")
@@ -420,7 +420,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipMethod_Container_IsSetCorrectly()
         {
             // Arrange & Act
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -435,7 +435,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void TooltipMethod_Container_UpdatesOnRerender()
         {
             // Arrange
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -443,7 +443,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                 .AddChildContent<SfButton>(b => b.Add(p => p.CssClass, "TooltipTarget").Add(p => p.Content, "Show Tooltip")));
 
             // Act — simulate ChangeContainer()
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(p => p.Container, ".container2"));
 
             // Assert
@@ -456,7 +456,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             JSInterop.Setup<string>("refreshPosition", _ => true).SetResult(string.Empty);
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
@@ -473,7 +473,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange
             JSInterop.Setup<string>("refresh", _ => true).SetResult(string.Empty);
 
-            var cut = RenderComponent<SfTooltip>(parameters => parameters
+            var cut = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Sample ToolTip")
                 .Add(p => p.Target, ".TooltipTarget")
                 .Add(p => p.OpensOn, "Click")
