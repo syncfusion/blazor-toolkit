@@ -48,3 +48,6 @@ directory's contents.
 - 2026-10-19 — align with package **2.0.1** / GitHub release `v2.0.1`.
   The SPDX SBOM is generated from the **signed** `.nupkg` by `release.yml` on
   **every** release (see DEVELOPMENT.md "Release, signing and publication").
+- 2026-12-03 — candidate CycloneDX snapshots for package **2.0.2** are present
+  under `Syncfusion.Blazor.Toolkit/2.0.2/<tfm>/`. These are preparation
+  artifacts, not evidence that the candidate package is signed or published.

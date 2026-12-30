@@ -1,0 +1,42 @@
+@page "/appbar/edge"
+@layout MainLayout
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<section id="edge-long">
+    <SfAppBar Title="Edge" aria-label="Edge bar">
+        <AppBarSpacer />
+        <SfButton Content="Action" />
+    </SfAppBar>
+    <div style="height:2400px;">Long content</div>
+</section>
+<section id="edge-empty">
+    <SfAppBar Color="AppBarColor.Primary" aria-label="Empty AppBar" />
+</section>
+<section id="edge-one">
+    <SfAppBar Title="One item" aria-label="One-item AppBar">
+        <SfButton Content="Action" />
+    </SfAppBar>
+</section>
+<section id="edge-fifty">
+    <SfAppBar Title="Fifty items" aria-label="Fifty-item AppBar">
+        @for (int index = 1; index <= 50; index++)
+        {
+            <SfButton Content="@($"Item {index}")" />
+        }
+    </SfAppBar>
+</section>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

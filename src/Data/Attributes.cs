@@ -55,10 +55,12 @@ namespace Syncfusion.Blazor.Toolkit
     /// <summary>
     /// Used to Parse string Date Time values into a DateTime Format
     /// </summary>
-    public class DateTimeZoneHandlingConverter : JsonConverter<DateTime>
+    public partial class DateTimeZoneHandlingConverter : JsonConverter<DateTime>
     {
         private readonly DateTime _epoch = new(1970, 1, 1, 0, 0, 0);
-        private readonly Regex _regex = new("^/Date\\(([+-]*\\d+)\\)/$", RegexOptions.CultureInvariant);
+
+        [GeneratedRegex("^/Date\\(([+-]*\\d+)\\)/$", RegexOptions.CultureInvariant)]
+        private static partial Regex DateRegex();
         /// <summary>
         /// Reads a JSON value and converts it to a <see cref="DateTime"/>.
         /// </summary>
@@ -73,7 +75,7 @@ namespace Syncfusion.Blazor.Toolkit
         {
             System.Diagnostics.Debug.Assert(typeToConvert == typeof(DateTime));
             string formatted = reader.GetString()!;
-            Match match = _regex.Match(formatted);
+            Match match = DateRegex().Match(formatted);
 
             return !match.Success || !long.TryParse(match.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out long unixTime)
                 ? DateTime.Parse(formatted, CultureInfo.InvariantCulture)

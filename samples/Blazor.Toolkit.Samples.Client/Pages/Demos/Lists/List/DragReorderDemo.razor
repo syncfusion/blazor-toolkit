@@ -1,0 +1,34 @@
+<div class="drag-reorder-demo">
+    <SfList TItem="Widget"
+            DataSource="@widgets"
+            TextSelector="widget => widget.Title"
+            ItemKey="widget => widget.Id"
+            AllowDragAndDrop="true"
+            AriaLabel="Dashboard widgets">
+        <HeaderTemplate>
+            <strong>Dashboard widgets</strong>
+        </HeaderTemplate>
+        <ItemTemplate>
+            <div class="widget-row">
+                <span class="sb-icons e-grip-vertical widget-drag-icon" aria-hidden="true"></span>
+                <span class="@context.Icon widget-icon" aria-hidden="true"></span>
+                <span class="widget-details">
+                    <strong>@context.Title</strong>
+                    <span>@context.Description</span>
+                </span>
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+
+@code {
+    private readonly Widget[] widgets =
+    [
+        new("w1", "Project timeline", "Milestones and due dates", "sb-icons e-clock"),
+        new("w2", "Weekly activity", "Team progress at a glance", "sb-icons e-chart-2d-clustered-column"),
+        new("w3", "My tasks", "Items needing attention", "sb-icons e-check-box"),
+        new("w4", "Team availability", "Who's working today", "sb-icons e-people")
+    ];
+
+    private sealed record Widget(string Id, string Title, string Description, string Icon);
+}

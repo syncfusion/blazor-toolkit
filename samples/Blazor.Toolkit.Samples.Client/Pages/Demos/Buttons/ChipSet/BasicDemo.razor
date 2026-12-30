@@ -1,0 +1,14 @@
+@using Syncfusion.Blazor.Toolkit
+
+<SfChipSet TItem="string"
+           DataSource="@frameworks"
+           ItemKey="framework => framework"
+           TextSelector="framework => framework"
+           ValueSelector="framework => framework"
+           ChipType="ChipType.Choice"
+           SelectionMode="ChipSelectionMode.Single"
+           AriaLabel="Select a front-end framework" />
+
+@code {
+    private readonly string[] frameworks = ["Blazor", "React", "Angular", "Vue", "MAUI", "Flutter"];
+}

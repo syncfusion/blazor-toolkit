@@ -1,0 +1,27 @@
+@page "/appbar/responsive"
+@page "/appbar/overflow"
+@layout MainLayout
+
+<span id="appbar-ready" data-ready="@(_ready ? "true" : "false")" hidden></span>
+<SfAppBar Title="Responsive" WrapContent="true" aria-label="Responsive bar">
+    <SfButton Content="Home" />
+    <SfButton Content="Docs" />
+    <SfButton Content="Samples" />
+    <AppBarSpacer />
+    <SfButton Content="Account" />
+</SfAppBar>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

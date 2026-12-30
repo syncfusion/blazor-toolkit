@@ -570,6 +570,7 @@ span.me-2.e-toolkit-icons.e-chevron-left {
 .e-toolkit-icons.e-security::before           { content: "\e731"; }
 .e-toolkit-icons.e-navigation::before         { content: "\e732"; }
 .e-toolkit-icons.e-layout::before             { content: "\e733"; }
+.e-toolkit-icons.e-list-view::before          { font-family: "e-toolkit-list-icon"; content: "\e800"; }
 .e-toolkit-icons.e-chevron-left::before      { content: "\e702"; }
 
 /* ---------- Sidebar icons delivered as inline SVGs via mask-image.

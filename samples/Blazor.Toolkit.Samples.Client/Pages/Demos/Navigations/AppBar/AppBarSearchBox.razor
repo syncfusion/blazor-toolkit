@@ -1,0 +1,100 @@
+<div class="appbar-search-box @(_isExpanded ? "appbar-search-box-expanded" : "appbar-search-box-collapsed")"
+     style="@(_isExpanded ? $"width:{Width}" : "width:40px")"
+     @onkeydown="HandleKeyDownAsync">
+    <button @ref="_toggleButton"
+            type="button"
+            class="appbar-search-toggle"
+            aria-label="@(_isExpanded ? $"Close {AriaLabel}" : AriaLabel)"
+            aria-expanded="@(_isExpanded ? "true" : "false")"
+            aria-controls="@_inputId"
+            data-testid="appbar-search-toggle"
+            @onclick="ToggleSearch">
+        <span class="sb-icons e-search appbar-search-toggle-icon" aria-hidden="true"></span>
+    </button>
+    @if (_isExpanded)
+    {
+        <SfTextBox @ref="_textBox"
+                   ID="@_inputId"
+                   Placeholder="@Placeholder"
+                   AriaLabel="@AriaLabel"
+                   Width="100%"
+                   Value="@_value"
+                   ValueChanged="HandleValueChangedAsync"
+                   OnInput="HandleSearchInputAsync" />
+    }
+</div>
+
+@code {
+    private readonly string _inputId = "appbar-search-" + Guid.NewGuid().ToString("N");
+    private string _value = string.Empty;
+    private bool _isExpanded;
+    private bool _focusInputAfterRender;
+    private bool _focusToggleAfterRender;
+    private SfTextBox? _textBox;
+    private ElementReference _toggleButton;
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Search";
+
+    [Parameter]
+    public string AriaLabel { get; set; } = "Search";
+
+    [Parameter]
+    public string Width { get; set; } = "min(260px, calc(100vw - 48px))";
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Value is not null)
+        {
+            _value = Value;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusInputAfterRender && _textBox is not null)
+        {
+            _focusInputAfterRender = false;
+            await _textBox.FocusAsync();
+        }
+        else if (_focusToggleAfterRender)
+        {
+            _focusToggleAfterRender = false;
+            await _toggleButton.FocusAsync();
+        }
+    }
+
+    private void ToggleSearch()
+    {
+        _isExpanded = !_isExpanded;
+        _focusInputAfterRender = _isExpanded;
+        _focusToggleAfterRender = !_isExpanded;
+    }
+
+    private void HandleKeyDownAsync(KeyboardEventArgs args)
+    {
+        if (_isExpanded && args.Key == "Escape")
+        {
+            _isExpanded = false;
+            _focusToggleAfterRender = true;
+        }
+    }
+
+    private async Task HandleValueChangedAsync(string value)
+    {
+        _value = value;
+        await ValueChanged.InvokeAsync(value);
+    }
+
+    private async Task HandleSearchInputAsync(InputEventArgs args)
+    {
+        _value = args.Value ?? string.Empty;
+        await ValueChanged.InvokeAsync(_value);
+    }
+}

@@ -1,0 +1,114 @@
+@namespace Syncfusion.Blazor.Toolkit
+@inherits SfBaseComponent
+
+<SfThemeRoot />
+<CascadingValue Value="this" IsFixed="true">
+	@if (Enum.IsDefined(Position) && Position == AppBarPosition.Bottom)
+	{
+		<footer class="@_class" style="@_style" data-appbar-overflow-root @attributes="_attributes" @ref="_element">
+		@BodyContent
+		</footer>
+	}
+	else
+	{
+		<header class="@_class" style="@_style" data-appbar-overflow-root @attributes="_attributes" @ref="_element">
+		@BodyContent
+		</header>
+	}
+</CascadingValue>
+<script type="module" src="@ScriptPath"></script>
+
+@code {
+	private RenderFragment TitleContentOrText => TitleContent is not null
+		? TitleContent
+		: builder => builder.AddContent(0, Title);
+
+	// The header and the footer share one body so the two host elements cannot drift apart.
+	private RenderFragment BodyContent => RenderBody;
+
+	private void RenderBody(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder __builder)
+	{
+		<div class="e-appbar-content" data-testid="appbar-content" hidden="@(_showContextual)" inert="@(_showContextual)" @ref="_ownContent">
+			@if (_showBackButton)
+			{
+				<div class="e-appbar-leading" data-testid="appbar-leading">
+					<button type="button" class="e-appbar-back" data-testid="appbar-back" aria-label="@_backLabel" @onclick="HandleBackAsync">
+						<span class="e-icons e-appbar-back-icon" aria-hidden="true"></span>
+					</button>
+				</div>
+			}
+			@if (LeadingContent is not null)
+			{
+				<div class="e-appbar-leading" data-testid="appbar-leading">@LeadingContent</div>
+			}
+			@if (_showTitle || !string.IsNullOrEmpty(Subtitle))
+			{
+				<div class="e-appbar-title-area">
+					@if (_showTitle)
+					{
+						@if (TitleLevel == 1)
+						{
+							<h1 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h1>
+						}
+						else if (TitleLevel == 2)
+						{
+							<h2 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h2>
+						}
+						else if (TitleLevel == 3)
+						{
+							<h3 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h3>
+						}
+						else if (TitleLevel == 4)
+						{
+							<h4 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h4>
+						}
+						else if (TitleLevel == 5)
+						{
+							<h5 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h5>
+						}
+						else if (TitleLevel == 6)
+						{
+							<h6 class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</h6>
+						}
+						else
+						{
+							<div class="e-appbar-title" id="@(_resolvedId)-title" data-testid="appbar-title">@TitleContentOrText</div>
+						}
+					}
+					@if (!string.IsNullOrEmpty(Subtitle))
+					{
+						<div class="e-appbar-subtitle" data-testid="appbar-subtitle">@Subtitle</div>
+					}
+				</div>
+			}
+			@ChildContent
+		</div>
+		@if (Contextual && ContextualRegistry.TryGetActive(this, out SfAppBarContextual? companion))
+		{
+			@if (companion is not null)
+			{
+				<div class="@SfAppBar.BuildContextualClass(companion)" data-testid="appbar-contextual-content" @attributes="AppBarAttributes.Filter(companion.HtmlAttributes)" @ref="_contextualContent">
+					@companion.ChildContent
+				</div>
+			}
+		}
+		<button type="button"
+				class="e-appbar-overflow-toggle"
+				data-appbar-overflow-toggle
+				aria-label="@_overflowLabel"
+				aria-haspopup="menu"
+				aria-expanded="false"
+				aria-controls="@($"{_resolvedId}-overflow-menu")"
+				hidden>
+			<span class="e-toolkit-icons e-more-horizontal-1 e-appbar-overflow-icon" aria-hidden="true"></span>
+		</button>
+		<div class="e-appbar-overflow-layer" data-appbar-overflow-layer>
+			<div id="@($"{_resolvedId}-overflow-menu")"
+				 class="e-appbar-overflow-menu"
+				 data-appbar-overflow-menu
+				 role="menu"
+				 aria-label="@_overflowMenuLabel"
+				 hidden></div>
+		</div>
+			}
+}

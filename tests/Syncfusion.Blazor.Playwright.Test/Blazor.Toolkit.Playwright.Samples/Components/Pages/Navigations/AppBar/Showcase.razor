@@ -1,0 +1,275 @@
+@page "/appbar/showcase"
+<main class="appbar-showcase-fixture">
+    <h1 id="appbar-showcase" data-ready="@(_ready ? "true" : "false")">AppBar showcase fixture</h1>
+
+    <div class="appbar-showcase-demo">
+        <SfAppBar Color="AppBarColor.Primary" Title="Basic">
+            <LeadingContent>
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open navigation" />
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <ShowcaseSearchBox AriaLabel="Search workspace" Placeholder="Search workspace" Width="170px" />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-user" aria-label="Open profile">AM</SfButton>
+            </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="appbar-showcase-demo showcase-configurable-dashboard">
+        <div class="showcase-control-row" role="group" aria-label="Configurable AppBar actions">
+            <label><input type="checkbox" @bind="_showMenu" /> Show menu</label>
+            <label><input type="checkbox" @bind="_showTitle" /> Show title</label>
+            <label><input type="checkbox" @bind="_showSearch" /> Show search</label>
+        </div>
+        <SfAppBar Color="AppBarColor.Primary" Title="@(_showTitle ? "Toolkit components" : null)">
+            <LeadingContent>
+                @if (_showMenu)
+                {
+                    <span class="sb-icons e-menu showcase-static-icon" role="img" aria-label="Menu" data-testid="configurable-menu"></span>
+                }
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <span class="sb-icons e-notes showcase-static-icon showcase-static-activity" role="img" aria-label="Notifications" data-testid="configurable-notifications"></span>
+                <span class="sb-icons e-user showcase-static-icon showcase-static-activity" role="img" aria-label="Profile" data-testid="configurable-profile"></span>
+                @if (_showSearch)
+                {
+                    <ShowcaseSearchBox AriaLabel="Search components" Placeholder="Search" Width="170px" />
+                }
+            </ChildContent>
+        </SfAppBar>
+            <section class="showcase-configurable-workspace-body" data-testid="configurable-workspace-body" aria-labelledby="configurable-workspace-heading">
+                <h2 id="configurable-workspace-heading">Workspace overview</h2>
+                <p>Keep projects, teams, and reports together in one place.</p>
+                <div class="showcase-configurable-workspace-summary">
+                    <span><span class="sb-icons e-folder showcase-configurable-workspace-icon" aria-hidden="true"></span><strong>4</strong> active projects</span>
+                    <span><span class="sb-icons e-people showcase-configurable-workspace-icon" aria-hidden="true"></span><strong>12</strong> team members</span>
+                </div>
+            </section>
+    </div>
+
+    <div class="appbar-showcase-demo">
+        <SfAppBar Color="AppBarColor.Primary" Mode="AppBarMode.Dense" Title="Dense">
+            <LeadingContent>
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open dense navigation" />
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-filter" aria-label="Filter results" />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-refresh" aria-label="Refresh results" />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-download" aria-label="Download report" />
+            </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="appbar-showcase-demo showcase-prominent-dashboard">
+        <SfAppBar CssClass="showcase-prominent-appbar"
+                  Mode="AppBarMode.Prominent"
+                  WrapContent="true"
+                  Color="AppBarColor.Primary">
+            <LeadingContent>
+                <div class="showcase-prominent-toolbar">
+                    <span class="sb-icons e-menu showcase-static-icon" role="img" aria-label="Menu" data-testid="prominent-menu"></span>
+                    <span class="showcase-prominent-brand">
+                        <strong>Syncfusion</strong>
+                    </span>
+                </div>
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <ShowcaseSearchBox AriaLabel="Search workspace" Placeholder="Workspace search" Width="170px" />
+                <span class="sb-icons e-notes showcase-static-icon showcase-static-activity" role="img" aria-label="Notifications" data-testid="prominent-notifications"></span>
+                <span class="sb-icons e-user showcase-static-icon showcase-static-activity" role="img" aria-label="Profile" data-testid="prominent-profile"></span>
+                <div class="showcase-prominent-toolbar-rule" role="separator" aria-orientation="horizontal"></div>
+                <section class="showcase-prominent-overview" aria-labelledby="prominent-workspace-title" data-appbar-overflow-exclude>
+                    <div class="showcase-prominent-copy">
+                        <h2 id="prominent-workspace-title">AI Dashboard Workspace</h2>
+                        <p>Manage enterprise productivity with powerful Blazor components.</p>
+                        <span class="showcase-prominent-report">View reports</span>
+                    </div>
+                </section>
+                <section class="showcase-prominent-metrics" role="group" aria-label="Workspace summary">
+                    <article><span class="showcase-prominent-metric-icon sb-icons e-user" aria-hidden="true"></span><div><span class="showcase-prominent-metric-label">Active users</span><strong>1,248</strong><small class="status-up"><span class="sb-icons e-arrow-up" aria-hidden="true"></span> 12.5%</small></div></article>
+                    <article><span class="showcase-prominent-metric-icon sb-icons e-folder" aria-hidden="true"></span><div><span class="showcase-prominent-metric-label">Projects</span><strong>342</strong><small class="status-up"><span class="sb-icons e-arrow-up" aria-hidden="true"></span> 8.2%</small></div></article>
+                    <article><span class="showcase-prominent-metric-icon sb-icons e-check" aria-hidden="true"></span><div><span class="showcase-prominent-metric-label">System uptime</span><strong>98.7%</strong><small class="status-up">Healthy</small></div></article>
+                    <article><span class="showcase-prominent-metric-icon sb-icons e-people" aria-hidden="true"></span><div><span class="showcase-prominent-metric-label">Teams</span><strong>24</strong><small>3 added this month</small></div></article>
+                </section>
+            </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="appbar-showcase-demo">
+        <div class="showcase-control-row">
+            <label for="showcase-color">Color</label>
+            <select id="showcase-color" @bind="_themeColor">
+                <option value="@AppBarColor.Primary">Primary</option>
+                <option value="@AppBarColor.Secondary">Secondary</option>
+            </select>
+        </div>
+        <SfAppBar Color="_themeColor" Title="Theme variant">
+            <LeadingContent>
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open theme navigation" />
+            </LeadingContent>
+            <ChildContent>
+                <AppBarSpacer />
+                <ShowcaseSearchBox AriaLabel="Search theme options" Placeholder="Search theme" Width="170px" />
+                <SfButton CssClass="e-inherit" IconCss="sb-icons e-settings" aria-label="Open theme settings" />
+            </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="appbar-showcase-demo">
+        <div class="showcase-control-row">
+            <label for="showcase-layout">Layout</label>
+            <select id="showcase-layout" @bind="_navigationLayout">
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
+            </select>
+        </div>
+        <SfAppBar Mode="AppBarMode.Regular"
+                  WrapContent="@(_navigationLayout == "vertical")"
+                  Color="AppBarColor.Primary"
+                  Title="@(_navigationLayout == "vertical" ? null : "Workspace")">
+            <LeadingContent>
+                <div class="showcase-navigation-leading">
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open navigation" />
+                    @if (_navigationLayout == "vertical")
+                    {
+                        <span class="showcase-navigation-heading">Workspace</span>
+                    }
+                </div>
+            </LeadingContent>
+            <ChildContent>
+                @if (_navigationLayout == "horizontal")
+                {
+                    <AppBarSpacer />
+                }
+                <nav class="showcase-navigation showcase-navigation--@_navigationLayout" aria-label="Sample workspace navigation">
+                    <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-home" aria-label="Home" aria-current="page">Home</SfButton>
+                    <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-chart-2d-clustered-column" aria-label="Dashboard">Dashboard</SfButton>
+                    <SfButton CssClass="e-inherit navigation-item" IconCss="sb-icons e-settings" aria-label="Settings">Settings</SfButton>
+                </nav>
+            </ChildContent>
+        </SfAppBar>
+    </div>
+
+    <div class="appbar-showcase-demo">
+        <div class="showcase-position-controls">
+            <label for="showcase-position">Position</label>
+            <select id="showcase-position" @bind="_selectedPosition">
+                <option value="@AppBarPosition.Top">Top</option>
+                <option value="@AppBarPosition.Bottom">Bottom</option>
+            </select>
+            <label for="showcase-placement">Placement</label>
+            <select id="showcase-placement" @bind="_selectedPlacement">
+                <option value="@AppBarPlacement.Static">Static</option>
+                <option value="@AppBarPlacement.Sticky">Sticky</option>
+                <option value="@AppBarPlacement.Fixed">Fixed</option>
+            </select>
+        </div>
+        <div class="showcase-position-frame @(_selectedPlacement == AppBarPlacement.Fixed ? "showcase-position-frame-fixed" : null) @(_selectedPosition == AppBarPosition.Bottom ? "showcase-position-frame-bottom" : null)">
+            <SfAppBar Position="_selectedPosition"
+                      Placement="_selectedPlacement"
+                      Color="AppBarColor.Primary"
+                      Title="@($"{_selectedPosition} AppBar")">
+                <LeadingContent>
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open navigation" />
+                </LeadingContent>
+                <ChildContent>
+                    <AppBarSpacer />
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-refresh" aria-label="Refresh position demo" />
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-notes" aria-label="View position demo activity" />
+                </ChildContent>
+            </SfAppBar>
+            @if (_selectedPlacement == AppBarPlacement.Fixed)
+            {
+                <div class="showcase-position-fixed-spacer" aria-hidden="true"></div>
+            }
+            <div class="showcase-position-content">
+                <header class="showcase-position-hero">
+                    <span class="showcase-position-eyebrow">POSITION PREVIEW</span>
+                    <h3>Workspace at a glance</h3>
+                    <p>Scroll within this preview to compare the selected placement.</p>
+                </header>
+                <div class="showcase-position-grid">
+                    <article><span class="showcase-position-card-icon" aria-hidden="true">▥</span><div><h4>Dashboard</h4><p>Overview of your workspace</p></div></article>
+                    <article><span class="showcase-position-card-icon" aria-hidden="true">▤</span><div><h4>Reports</h4><p>Recent project activity</p></div></article>
+                    <article><span class="showcase-position-card-icon" aria-hidden="true">▧</span><div><h4>Projects</h4><p>Team work in progress</p></div></article>
+                    <article><span class="showcase-position-card-icon" aria-hidden="true">⚙</span><div><h4>Settings</h4><p>Manage your preferences</p></div></article>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="appbar-showcase-demo showcase-scroll-demo">
+        <aside class="showcase-scroll-config" aria-labelledby="scroll-config-title">
+            <h3 id="scroll-config-title">Scroll Behavior Configuration</h3>
+            <div class="showcase-scroll-config-controls" role="group" aria-label="Scroll behavior options">
+                <label><input type="checkbox" @bind="_hideOnScroll" /> Hide</label>
+                <label><input type="checkbox" @bind="_liftOnScroll" /> Lift</label>
+            </div>
+        </aside>
+        <div class="showcase-scroll-area" @ref="_scrollTarget">
+            <SfAppBar Placement="AppBarPlacement.Sticky"
+                      ScrollTarget="_scrollTarget"
+                      Color="AppBarColor.Primary"
+                      HideOnScroll="_hideOnScroll"
+                      LiftOnScroll="_liftOnScroll"
+                      Title="Syncfusion">
+                <LeadingContent>
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-menu" aria-label="Open dashboard navigation" />
+                </LeadingContent>
+                <ChildContent>
+                    <AppBarSpacer />
+                    <ShowcaseSearchBox AriaLabel="Search dashboard" Placeholder="Search" Width="170px" />
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-notes" aria-label="View notifications" />
+                    <SfButton CssClass="e-inherit" IconCss="sb-icons e-user" aria-label="Open user profile" />
+                </ChildContent>
+            </SfAppBar>
+            <div class="showcase-scroll-content">
+                <section class="showcase-scroll-hero">
+                    <h3>AI Dashboard Workspace</h3>
+                    <p>Monitor analytics, projects, and team activity.</p>
+                </section>
+                @for (int index = 1; index <= 8; index++)
+                {
+                    <article class="showcase-scroll-row">
+                        <strong>Workspace update @index.ToString("00")</strong>
+                        <span class="showcase-scroll-line"></span>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="content-row">
+        <div class="showcase-loader-host">
+            <div class="overlay"><span class="brand-loader" aria-hidden="true"></span></div>
+        </div>
+    </div>
+</main>
+
+@code {
+    private bool _ready;
+    private bool _hideOnScroll = true;
+    private bool _liftOnScroll;
+    private AppBarColor _themeColor = AppBarColor.Primary;
+    private AppBarPosition _selectedPosition = AppBarPosition.Top;
+    private AppBarPlacement _selectedPlacement = AppBarPlacement.Static;
+    private string _navigationLayout = "horizontal";
+    private ElementReference _scrollTarget;
+    private bool _showMenu = true;
+    private bool _showTitle = true;
+    private bool _showSearch = true;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

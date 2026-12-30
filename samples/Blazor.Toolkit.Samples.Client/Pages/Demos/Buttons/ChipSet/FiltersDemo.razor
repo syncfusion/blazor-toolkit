@@ -1,0 +1,145 @@
+@using Syncfusion.Blazor.Toolkit
+
+<section class="chip-demo-shell chip-demo-panel" aria-labelledby="profile-skills-title">
+    <header class="chip-demo-section-heading">
+        <div id="profile-skills-title" class="chip-demo-panel-title" role="heading" aria-level="3">Profile skills</div>
+    </header>
+
+    <div class="chip-demo-selection-mode">
+        <span id="profile-skills-mode-label" class="chip-demo-field-label">Selection mode</span>
+        <div role="group" aria-labelledby="profile-skills-mode-label">
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(selectionMode == ChipSelectionMode.None)"
+                        SelectedChanged="OnNoneModeSelected"
+                        aria-pressed="@(selectionMode == ChipSelectionMode.None)">
+                    None
+                </Button>
+                <Button Selected="@(selectionMode == ChipSelectionMode.Single)"
+                        SelectedChanged="OnSingleModeSelected"
+                        aria-pressed="@(selectionMode == ChipSelectionMode.Single)">
+                    Single
+                </Button>
+                <Button Selected="@(selectionMode == ChipSelectionMode.Multiple)"
+                        SelectedChanged="OnMultipleModeSelected"
+                        aria-pressed="@(selectionMode == ChipSelectionMode.Multiple)">
+                    Multiple
+                </Button>
+            </SfButtonGroup>
+        </div>
+    </div>
+
+    <SfChipSet TItem="SkillOption"
+               DataSource="@skills"
+               ItemKey="skill => skill.Id"
+               TextSelector="skill => skill.Label"
+               ValueSelector="skill => skill.Id"
+               IconCssSelector="skill => skill.IconCss"
+               ChipType="ChipType.Filter"
+               SelectionMode="@selectionMode"
+               SelectedValue="@SelectedSingleValue"
+               SelectedValueChanged="OnSelectedValueChanged"
+               SelectedValues="@selectedValues"
+               SelectedValuesChanged="OnSelectedValuesChanged"
+               AriaLabel="Available profile skills" />
+
+    <div class="chip-demo-row chip-demo-selected-row" role="group" aria-label="Selected skills; remove a chip to deselect it">
+        <div class="chip-demo-subheading" role="heading" aria-level="4">Selected skills</div>
+        @if (SelectedItems.Any())
+        {
+            @foreach (SkillOption skill in SelectedItems)
+            {
+                <SfChip @key="skill.Id"
+                        Text="@skill.Label"
+                        ChipType="ChipType.Input"
+                        CssClass="e-primary"
+                        Removable="true"
+                        Removed="@(() => RemoveSkill(skill.Id))" />
+            }
+        }
+        else
+        {
+            <div class="chip-demo-empty">No skills selected yet.</div>
+        }
+    </div>
+
+</section>
+
+@code {
+    private sealed record SkillOption(string Id, string Label, string IconCss);
+
+    private readonly List<SkillOption> skills =
+    [
+        new("blazor", "Blazor", "sb-icons e-insert-code"),
+        new("dotnet", ".NET", "sb-icons e-settings"),
+        new("accessibility", "Accessibility", "sb-icons e-eye"),
+        new("design", "Design systems", "sb-icons e-highlight-color"),
+        new("testing", "Testing", "sb-icons e-search")
+    ];
+
+    private IEnumerable<object?> selectedValues = Array.Empty<object?>();
+
+    private ChipSelectionMode selectionMode = ChipSelectionMode.Multiple;
+
+    private object? SelectedSingleValue => selectedValues.FirstOrDefault();
+
+    private IEnumerable<SkillOption> SelectedItems =>
+        skills.Where(skill => selectedValues.Any(value => Equals(value, skill.Id)));
+
+    private void OnSingleModeSelected(bool selected)
+    {
+        if (selected)
+        {
+            SetSelectionMode(ChipSelectionMode.Single);
+        }
+    }
+
+    private void OnNoneModeSelected(bool selected)
+    {
+        if (selected)
+        {
+            SetSelectionMode(ChipSelectionMode.None);
+        }
+    }
+
+    private void OnMultipleModeSelected(bool selected)
+    {
+        if (selected)
+        {
+            SetSelectionMode(ChipSelectionMode.Multiple);
+        }
+    }
+
+    private void SetSelectionMode(ChipSelectionMode mode)
+    {
+        if (selectionMode == mode)
+        {
+            return;
+        }
+
+        if (mode == ChipSelectionMode.None)
+        {
+            selectedValues = Array.Empty<object?>();
+        }
+        else if (mode == ChipSelectionMode.Single && selectedValues.Count() > 1)
+        {
+            selectedValues = [selectedValues.First()];
+        }
+
+        selectionMode = mode;
+    }
+
+    private void OnSelectedValueChanged(object? value)
+    {
+        selectedValues = value is null ? Array.Empty<object?>() : [value];
+    }
+
+    private void OnSelectedValuesChanged(IEnumerable<object?> values)
+    {
+        selectedValues = values.ToArray();
+    }
+
+    private void RemoveSkill(string id)
+    {
+        selectedValues = selectedValues.Where(value => !Equals(value, id)).ToArray();
+    }
+}

@@ -48,3 +48,12 @@ Quick coverage summary for the Syncfusion Blazor Toolkit CI matrix.
   pack job).
 - `actions/attest-build-provenance` produced on every successful
   push to `main`.
+
+## 2.0.2 candidate status
+
+- Package source version: `2.0.2`.
+- Re-count and execute the bUnit suite with the candidate checkout.
+- Re-run the configured Chromium Playwright suite and archive the report.
+- Re-run accessibility evaluation for the new Card, Chip, Sidebar, and
+  Toolbar components. Do not replace historical evidence or conformance
+  statements until evaluators have produced candidate-specific evidence.

@@ -1,0 +1,57 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="chip-closable-demo" aria-labelledby="closable-filters-title">
+    <div class="chip-closable-heading">
+        <h3 id="closable-filters-title">Refine your shopping results</h3>
+        <button type="button" class="chip-example-text-button" @onclick="RestoreFilters">Restore filters</button>
+    </div>
+
+    <div class="chip-example-row chip-closable-row" role="group" aria-label="Active shopping filters">
+        @foreach (FilterOption option in activeFilters)
+        {
+            <SfChip @key="@($"{resetVersion}:{option.Label}")"
+                    Text="@option.Label"
+                    ChipType="ChipType.Input"
+                    Variant="ChipVariant.Filled"
+                    CssClass="@option.CssClass"
+                    Removable="true"
+                    AriaLabel="@option.Label"
+                    Removed="@(_ => RemoveFilter(option.Label))">
+                <RemoveTemplate>
+                    <span class="@option.IconCss" aria-hidden="true"></span>
+                </RemoveTemplate>
+            </SfChip>
+        }
+    </div>
+</div>
+
+@code {
+    private sealed record FilterOption(string Label, string IconCss, string CssClass);
+
+    private readonly List<FilterOption> allFilters =
+    [
+        new("Electronics", "e-toolkit-icons e-close", "e-primary"),
+        new("Free Shipping", "sb-icons e-circle-remove", "e-success"),
+        new("4★ & Above", "sb-icons e-trash", "e-warning"),
+        new("In Stock", "sb-icons e-circle-close", "e-info")
+    ];
+
+    private List<FilterOption> activeFilters = [];
+    private int resetVersion;
+
+    protected override void OnInitialized()
+    {
+        activeFilters = [.. allFilters];
+    }
+
+    private void RemoveFilter(string label)
+    {
+        activeFilters.RemoveAll(option => option.Label == label);
+    }
+
+    private void RestoreFilters()
+    {
+        activeFilters = [.. allFilters];
+        resetVersion++;
+    }
+}

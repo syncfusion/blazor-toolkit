@@ -239,7 +239,10 @@ namespace Syncfusion.Blazor.Toolkit
         /// <value>
         /// <see langword="true"/> for <c>position: fixed</c> against the viewport; <see langword="false"/> for <c>position: absolute</c> inside the layout host. The default is <see langword="true"/>.
         /// </value>
-        /// <remarks>The backdrop follows the same reference: it covers the viewport when fixed and the layout host otherwise.</remarks>
+        /// <remarks>
+        /// Controls the positioning reference for the sidebar and backdrop only: fixed content uses the viewport, while non-fixed content uses the layout host.
+        /// <see cref="SidebarMode.Push"/> and <see cref="SidebarMode.Shrink"/> independently affect <see cref="TargetContent"/> regardless of this value.
+        /// </remarks>
         [Parameter]
         public bool Fixed { get; set; } = true;
 
@@ -293,6 +296,10 @@ namespace Syncfusion.Blazor.Toolkit
         /// Gets or sets the content that sits beside the sidebar and reacts to its state in <see cref="SidebarMode.Push"/> and <see cref="SidebarMode.Shrink"/>.
         /// </summary>
         /// <value>A <see cref="RenderFragment"/>. <see langword="null"/> renders no target region.</value>
+        /// <remarks>
+        /// <see cref="SidebarMode.Push"/> translates this content and <see cref="SidebarMode.Shrink"/> reflows it with margins regardless of <see cref="Fixed"/>.
+        /// Supply the application shell to affect the whole shell, or supply only a smaller region to affect that region.
+        /// </remarks>
         [Parameter]
         public RenderFragment? TargetContent { get; set; }
     }

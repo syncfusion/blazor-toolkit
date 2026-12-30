@@ -1,0 +1,60 @@
+@using Syncfusion.Blazor.Toolkit
+
+<SfChipSet TItem="string"
+           SelectionMode="ChipSelectionMode.Multiple"
+           SelectedValues="@selectedValues"
+           SelectedValuesChanged="OnSelectedValuesChanged"
+           AriaLabel="Delivery states">
+    <SfChip Text="Processing"
+            Value="@("processing")"
+            ChipType="ChipType.Filter"
+            IconCss="sb-icons e-clock"
+            Selected="@IsProcessingSelected" />
+    <SfChip Text="Packed"
+            Value="@("packed")"
+            ChipType="ChipType.Choice"
+            IconCss="sb-icons e-box"
+            Selected="@IsPackedSelected"
+            Disabled="@(!IsProcessingSelected)" />
+    <SfChip Text="Cancelled"
+            Value="@("cancelled")"
+            ChipType="ChipType.Status"
+            IconCss="sb-icons e-close"
+            Disabled="true" />
+    <SfChip Text="Delivered"
+            Value="@("delivered")"
+            ChipType="ChipType.Choice"
+            IconCss="sb-icons e-send"
+            Selected="@IsDeliveredSelected"
+            Disabled="@(!IsProcessingSelected || !IsPackedSelected)" />
+</SfChipSet>
+
+@code {
+    private IEnumerable<object?> selectedValues = ["processing"];
+
+    bool IsProcessingSelected => IsSelected("processing");
+
+    bool IsPackedSelected => IsSelected("packed");
+
+    bool IsDeliveredSelected => IsSelected("delivered");
+
+    bool IsSelected(string value) =>
+        selectedValues.Any(selectedValue => Equals(selectedValue, value));
+
+    private void OnSelectedValuesChanged(IEnumerable<object?> values)
+    {
+        IEnumerable<object?> updatedValues = values.ToArray();
+        if (!updatedValues.Any(value => Equals(value, "processing")))
+        {
+            updatedValues = updatedValues
+                .Where(value => !Equals(value, "packed") && !Equals(value, "delivered"))
+                .ToArray();
+        }
+        else if (!updatedValues.Any(value => Equals(value, "packed")))
+        {
+            updatedValues = updatedValues.Where(value => !Equals(value, "delivered")).ToArray();
+        }
+
+        selectedValues = updatedValues;
+    }
+}
