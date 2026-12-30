@@ -246,6 +246,32 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
 
             JSRuntimeInvocation invocation = PopupModule.Invocations["focusInitial"][^1];
             Assert.Equal("initial-focus", Assert.IsType<ElementReference>(invocation.Arguments[1]).Id);
+            Assert.True(Assert.IsType<bool>(invocation.Arguments[2]));
+            Assert.False(Assert.IsType<bool>(invocation.Arguments[3]));
+        }
+
+        [Fact(DisplayName = "B-POPUP-203 None suppresses automatic focus while preserving the explicit target parameter")]
+        public void InitialFocusBehavior_None_IsPassedToFocusInterop()
+        {
+            ElementReference target = new("initial-focus");
+            Open(p => p
+                .Add(x => x.InitialFocusBehavior, InitialFocusBehavior.None)
+                .Add(x => x.InitialFocusTarget, target));
+
+            JSRuntimeInvocation invocation = PopupModule.Invocations["focusInitial"][^1];
+            Assert.Equal("initial-focus", Assert.IsType<ElementReference>(invocation.Arguments[1]).Id);
+            Assert.False(Assert.IsType<bool>(invocation.Arguments[2]));
+            Assert.False(Assert.IsType<bool>(invocation.Arguments[3]));
+        }
+
+        [Fact(DisplayName = "B-POPUP-204 Automatic modal focus enables the existing fallback")]
+        public void InitialFocusBehavior_AutomaticModal_PassesModalFallbackToFocusInterop()
+        {
+            Open(p => p.Add(x => x.ShowBackdrop, true));
+
+            JSRuntimeInvocation invocation = PopupModule.Invocations["focusInitial"][^1];
+            Assert.True(Assert.IsType<bool>(invocation.Arguments[2]));
+            Assert.True(Assert.IsType<bool>(invocation.Arguments[3]));
         }
 
         [Fact(DisplayName = "B-POPUP-169 Class, style and data attributes merge; unsafe size values are rejected with 7110")]

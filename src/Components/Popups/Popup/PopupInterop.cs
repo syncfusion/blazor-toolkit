@@ -83,6 +83,8 @@ namespace Syncfusion.Blazor.Toolkit
 
         public PopupCollisionBoundary Boundary { get; init; }
 
+        public double Distance { get; init; }
+
         public double OffsetX { get; init; }
 
         public double OffsetY { get; init; }

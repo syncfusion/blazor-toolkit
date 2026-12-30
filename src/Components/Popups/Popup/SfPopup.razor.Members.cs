@@ -41,13 +41,19 @@ namespace Syncfusion.Blazor.Toolkit
         [Parameter]
         public PopupCollisionBoundary CollisionBoundary { get; set; } = PopupCollisionBoundary.Viewport;
 
+        /// <summary>Gets or sets the placement-relative distance from the anchor in CSS pixels.</summary>
+        /// <value>The distance; a positive value moves away from the anchor along the placement's main axis, and a negative value moves toward it. The default is zero.</value>
+        /// <remarks><see cref="PopupPlacement.Center"/> ignores this value. <see cref="OffsetX"/> and <see cref="OffsetY"/> remain independent physical shifts: positive values move right and down, respectively.</remarks>
+        [Parameter]
+        public double Distance { get; set; }
+
         /// <summary>Gets or sets the physical horizontal offset in CSS pixels.</summary>
         /// <value>The offset; a positive value moves right in every direction. The default is zero.</value>
         [Parameter]
         public double OffsetX { get; set; }
 
         /// <summary>Gets or sets the physical vertical offset in CSS pixels.</summary>
-        /// <value>The offset; a positive value moves down. The default is zero, so the popup meets the anchor edge.</value>
+        /// <value>The offset; a positive value moves down. The default is zero.</value>
         [Parameter]
         public double OffsetY { get; set; }
 
@@ -163,9 +169,15 @@ namespace Syncfusion.Blazor.Toolkit
         [Parameter]
         public string? Role { get; set; } = "dialog";
 
-        /// <summary>Gets or sets the element to receive focus when the popup opens.</summary>
+        /// <summary>Gets or sets how the popup manages focus when it opens.</summary>
+        /// <value>One of the <see cref="InitialFocusBehavior"/> values. The default is <see cref="InitialFocusBehavior.Automatic"/>.</value>
+        /// <remarks><see cref="InitialFocusBehavior.Automatic"/> focuses a valid <see cref="InitialFocusTarget"/> or, when one is not available, the first focusable element in the popup. If no focusable element exists, a modal popup focuses its root; a non-modal popup preserves the current focus. <see cref="InitialFocusBehavior.None"/> leaves focus management to the consumer.</remarks>
+        [Parameter]
+        public InitialFocusBehavior InitialFocusBehavior { get; set; } = InitialFocusBehavior.Automatic;
+
+        /// <summary>Gets or sets the element to receive focus when the popup opens automatically.</summary>
         /// <value>The initial focus target. The default is an unassigned element reference.</value>
-        /// <remarks>If the target is not connected or belongs outside the popup, the first eligible descendant is focused; if none exists, the root receives temporary programmatic focus.</remarks>
+        /// <remarks>A target is used only when connected, focusable, and contained by the popup. An invalid target is ignored and the automatic focus fallback is used.</remarks>
         [Parameter]
         public ElementReference InitialFocusTarget { get; set; }
 

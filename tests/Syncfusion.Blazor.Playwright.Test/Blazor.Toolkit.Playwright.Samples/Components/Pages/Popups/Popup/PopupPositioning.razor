@@ -61,6 +61,7 @@
     [SupplyParameterFromQuery(Name = "ph")] public double? PhValue { get; set; }
     [SupplyParameterFromQuery(Name = "ox")] public double? OxValue { get; set; }
     [SupplyParameterFromQuery(Name = "oy")] public double? OyValue { get; set; }
+    [SupplyParameterFromQuery(Name = "distance")] public double? DistanceValue { get; set; }
     [SupplyParameterFromQuery(Name = "cx")] public double? CxValue { get; set; }
     [SupplyParameterFromQuery(Name = "cy")] public double? CyValue { get; set; }
     [SupplyParameterFromQuery(Name = "px0")] public double? Px0Value { get; set; }
@@ -74,6 +75,7 @@
     private double Ph => PhValue ?? 80;
     private double Ox => OxValue ?? 0;
     private double Oy => OyValue ?? 0;
+    private double Distance => DistanceValue ?? 0;
     private double Cx => CxValue ?? 300;
     private double Cy => CyValue ?? 200;
     private double Px0 => Px0Value ?? 200;
@@ -110,6 +112,7 @@
                                             Placement="@Parse(Placement, PopupPlacement.Auto)"
                                             Collision="@Parse(Collision, PopupCollision.FlipFit)"
                                             CollisionBoundary="@Parse(Boundary, PopupCollisionBoundary.Viewport)"
+                                            Distance="@Distance"
                                             OffsetX="@Ox"
                                             OffsetY="@Oy"
                                             Width="@(WidthValue ?? Px(Pw))"

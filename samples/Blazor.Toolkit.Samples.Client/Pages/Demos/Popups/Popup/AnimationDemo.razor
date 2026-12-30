@@ -32,10 +32,10 @@
             <label for="customer-email">Email</label>
             <SfTextBox ID="customer-email" @bind-Value="customerEmail" Type="InputType.Email" Placeholder="Enter email address" Width="100%" />
             <SfButton id="save-customer-trigger"
-                      CssClass="e-popup-sample-trigger"
+                      CssClass="e-popup-sample-trigger e-success"
                       data-testid="sample-trigger"
                       OnClick="@SaveCustomer">
-                Save
+                Confirm
             </SfButton>
         </div>
     </div>
@@ -52,7 +52,7 @@
          AriaDescribedBy="save-status-message">
     <ChildContent>
         <p id="save-status-message">@($"{customerName}’s customer record has been updated successfully")</p>
-        <SfButton OnClick="@(() => statusVisible = false)">Dismiss</SfButton>
+        <SfButton OnClick="@(() => statusVisible = false)" CssClass="e-danger">Dismiss</SfButton>
     </ChildContent>
 </SfPopup>
 

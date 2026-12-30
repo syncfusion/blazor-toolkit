@@ -215,6 +215,17 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             Assert.Equal(12.25, LastRequest().GetProperty("offsetY").GetDouble());
         }
 
+        [Fact(DisplayName = "B-POPUP-206 Placement-relative distance is sent separately from physical offsets")]
+        public void Distance_ComposesWithPhysicalOffsets()
+        {
+            Open(p => p.Add(x => x.Distance, 6.5).Add(x => x.OffsetX, -4.5).Add(x => x.OffsetY, 12.25));
+
+            JsonElement request = LastRequest();
+            Assert.Equal(6.5, request.GetProperty("distance").GetDouble());
+            Assert.Equal(-4.5, request.GetProperty("offsetX").GetDouble());
+            Assert.Equal(12.25, request.GetProperty("offsetY").GetDouble());
+        }
+
         [Fact(DisplayName = "B-POPUP-086 Replacing the element anchor while open sends a new pass")]
         public void ElementAnchor_Replaced()
         {

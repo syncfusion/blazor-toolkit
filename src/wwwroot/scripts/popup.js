@@ -1881,6 +1881,11 @@ const sfPopupOpposite = { Top: 'Bottom', Bottom: 'Top', Left: 'Right', Right: 'L
 // Spec.md §8.1 placement geometry, offsets included. In RTL, Start and End swap in the Top* and Bottom* rows only.
 function sfPopupPlace(placement, a, p, b, rtl, request) {
     const side = sfPopupSide(placement);
+    const distance = side === 'Top' || side === 'Left'
+        ? -request.distance
+        : side === 'Bottom' || side === 'Right'
+            ? request.distance
+            : 0;
     let align = placement.slice(side.length);
     if (side === 'Center') {
         if (request.anchorKind === 'Viewport' && request.boundary === 'ClippingAncestors') {
@@ -1895,22 +1900,22 @@ function sfPopupPlace(placement, a, p, b, rtl, request) {
         if (side === 'Top' || side === 'Bottom') {
             const x = align === 'Start' ? b.left : align === 'End' ? b.right - p.w : b.left + (b.w - p.w) / 2;
             const y = side === 'Top' ? b.top : b.bottom - p.h;
-            return { x: x + request.offsetX, y: y + request.offsetY };
+            return { x: x + request.offsetX, y: y + request.offsetY + distance };
         }
         if (side === 'Left' || side === 'Right') {
             const x = side === 'Left' ? b.left : b.right - p.w;
             const y = align === 'Start' ? b.top : align === 'End' ? b.bottom - p.h : b.top + (b.h - p.h) / 2;
-            return { x: x + request.offsetX, y: y + request.offsetY };
+            return { x: x + request.offsetX + distance, y: y + request.offsetY };
         }
     }
     let x;
     let y;
     if (side === 'Top' || side === 'Bottom') {
         x = align === 'Start' ? a.x : align === 'End' ? a.x + a.w - p.w : a.x + (a.w - p.w) / 2;
-        y = side === 'Top' ? a.y - p.h : a.y + a.h;
+        y = (side === 'Top' ? a.y - p.h : a.y + a.h) + distance;
     } else {
         y = align === 'Start' ? a.y : align === 'End' ? a.y + a.h - p.h : a.y + (a.h - p.h) / 2;
-        x = side === 'Left' ? a.x - p.w : a.x + a.w;
+        x = (side === 'Left' ? a.x - p.w : a.x + a.w) + distance;
     }
     return { x: x + request.offsetX, y: y + request.offsetY };
 }
@@ -2249,7 +2254,10 @@ export function beginOpen(id) {
 }
 
 /** Moves focus into a successfully positioned popup after Blazor has revealed its root. */
-export function focusInitial(id, initialTarget) {
+export function focusInitial(id, initialTarget, shouldFocus, isModal) {
+    if (!shouldFocus) {
+        return;
+    }
     const state = sfPopupInstances.get(id);
     if (!state || state.focusedForOpen || !state.element.isConnected) {
         return;
@@ -2263,8 +2271,12 @@ export function focusInitial(id, initialTarget) {
     if (!target) {
         target = sfPopupFocusableCandidates(state)[0] || null;
     }
-    if (!target) {
+    if (!target && isModal) {
         target = state.element;
+    }
+    if (!target) {
+        state.focusedForOpen = true;
+        return;
     }
     sfPopupSetTemporaryTabIndex(state, target);
     target.focus();

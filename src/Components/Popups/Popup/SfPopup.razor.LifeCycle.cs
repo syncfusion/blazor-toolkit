@@ -76,7 +76,14 @@ namespace Syncfusion.Blazor.Toolkit
             if (positionedBeforePass && _isOpen && _positioned && _focusAfterRenderPending)
             {
                 _focusAfterRenderPending = false;
-                await InvokeVoidAsync(_popupJsModule, _popupInProcessModule, "focusInitial", _resolvedId, InitialFocusTarget).ConfigureAwait(true);
+                await InvokeVoidAsync(
+                    _popupJsModule,
+                    _popupInProcessModule,
+                    "focusInitial",
+                    _resolvedId,
+                    InitialFocusTarget,
+                    InitialFocusBehavior == InitialFocusBehavior.Automatic,
+                    ShowBackdrop).ConfigureAwait(true);
             }
 
             await RaiseFinalEventAsync().ConfigureAwait(true);

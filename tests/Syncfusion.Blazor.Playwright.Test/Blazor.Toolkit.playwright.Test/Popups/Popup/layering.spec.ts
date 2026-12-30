@@ -38,7 +38,7 @@ async function settle(page: Page): Promise<void> {
 }
 
 test.describe('Popup layering and dismissal', () => {
-    test('W-POPUP-133 opening focuses the fallback target and eligible Escape close restores to the invoker', async ({ page }) => {
+    test('W-POPUP-133 Automatic non-modal focus falls back to the first descendant and close restores the invoker', async ({ page }) => {
         await open(page, { escape: 1 });
         await openParent(page);
         await expect(page.locator('#inside')).toBeFocused();
@@ -46,6 +46,26 @@ test.describe('Popup layering and dismissal', () => {
         await expect(page.locator(PARENT)).toHaveCount(0);
         await expect(page.locator('#open')).toBeFocused();
     });
+
+    test('W-POPUP-136 None preserves current focus even when a valid initial target is configured', async ({ page }) => {
+        await open(page, { focus: 'none' });
+        await openParent(page);
+        await page.locator('#inside').click();
+        await expect(page.locator('#child')).toBeVisible();
+        await expect(page.locator('#inside')).toBeFocused();
+        await expect(page.locator('#child-inside')).not.toBeFocused();
+    });
+
+    for (const [id, target] of [['W-POPUP-137', 'external'], ['W-POPUP-138', 'disconnected']] as const) {
+        test(`${id} Automatic ignores a ${target} target and focuses the first descendant`, async ({ page }) => {
+            await open(page, { target });
+            await openParent(page);
+            await expect(page.locator('#inside')).toBeFocused();
+            if (target === 'external') {
+                await expect(page.locator('#external-focus')).not.toBeFocused();
+            }
+        });
+    }
 
     test('W-POPUP-134 ShowBackdrop contains forward and reverse Tab in the active modal scope', async ({ page }) => {
         await open(page, { escape: 1, backdrop: 1 });

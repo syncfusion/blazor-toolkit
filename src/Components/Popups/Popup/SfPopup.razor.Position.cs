@@ -297,6 +297,7 @@ namespace Syncfusion.Blazor.Toolkit
                 Placement = ResolveRequestedPlacement(anchor),
                 Collision = collision,
                 Boundary = DefinedOrLogged(CollisionBoundary, PopupCollisionBoundary.Viewport),
+                Distance = Distance,
                 OffsetX = OffsetX,
                 OffsetY = OffsetY,
                 ZIndex = ZIndex,

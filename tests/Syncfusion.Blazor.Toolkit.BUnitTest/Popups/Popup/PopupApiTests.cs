@@ -8,6 +8,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
     {
         private static readonly Dictionary<Type, string[]> EnumInventory = new()
         {
+            [typeof(InitialFocusBehavior)] = ["Automatic=0", "None=1"],
             [typeof(PopupAnchorKind)] = ["Element=0", "Selector=1", "ClientPoint=2", "VirtualRectangle=3", "Viewport=4"],
             [typeof(PopupPlacement)] = ["Auto=0", "Top=1", "TopStart=2", "TopEnd=3", "Bottom=4", "BottomStart=5", "BottomEnd=6", "Left=7", "LeftStart=8", "LeftEnd=9", "Right=10", "RightStart=11", "RightEnd=12", "Center=13"],
             [typeof(PopupCollision)] = ["None=0", "Flip=1", "Fit=2", "FlipFit=3"],
@@ -25,10 +26,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
 
         private static readonly string[] PopupParameters =
         [
-            "Visible", "VisibleChanged", "Anchor", "Placement", "Collision", "CollisionBoundary", "OffsetX", "OffsetY", "ZIndex",
+            "Visible", "VisibleChanged", "Anchor", "Placement", "Collision", "CollisionBoundary", "Distance", "OffsetX", "OffsetY", "ZIndex",
             "WidthMode", "Width", "Height", "MinWidth", "MinHeight", "MaxWidth", "MaxHeight", "ShowBackdrop",
             "DismissOnOutsideClick", "CloseOnEscape", "RenderMode", "HostId", "ContentMode", "ShowAnimation", "HideAnimation",
-            "Id", "Role", "InitialFocusTarget", "AriaLabel", "AriaLabelledBy", "AriaDescribedBy", "CssClass", "Style", "HtmlAttributes",
+            "Id", "Role", "InitialFocusBehavior", "InitialFocusTarget", "AriaLabel", "AriaLabelledBy", "AriaDescribedBy", "CssClass", "Style", "HtmlAttributes",
             "HeaderTemplate", "ContentTemplate", "FooterTemplate", "ChildContent", "Opening", "Opened", "Closing", "Closed",
             "PositionChanged",
         ];
@@ -102,6 +103,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             Assert.Equal(PopupPlacement.Auto, popup.Placement);
             Assert.Equal(PopupCollision.FlipFit, popup.Collision);
             Assert.Equal(PopupCollisionBoundary.Viewport, popup.CollisionBoundary);
+            Assert.Equal(0, popup.Distance);
             Assert.Equal(0, popup.OffsetX);
             Assert.Equal(0, popup.OffsetY);
             Assert.Equal(PopupWidthMode.Intrinsic, popup.WidthMode);
@@ -114,6 +116,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             Assert.Equal(new PopupAnimationSettings(), popup.HideAnimation);
             Assert.Null(popup.Id);
             Assert.Equal("dialog", popup.Role);
+            Assert.Equal(InitialFocusBehavior.Automatic, popup.InitialFocusBehavior);
+            Assert.Equal(typeof(InitialFocusBehavior), typeof(SfPopup).GetProperty(nameof(SfPopup.InitialFocusBehavior))!.PropertyType);
+            Assert.Equal(typeof(ElementReference), typeof(SfPopup).GetProperty(nameof(SfPopup.InitialFocusTarget))!.PropertyType);
             Assert.Null(popup.Width);
             Assert.Null(popup.HtmlAttributes);
             Assert.Null(popup.ChildContent);

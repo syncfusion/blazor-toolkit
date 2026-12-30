@@ -67,6 +67,154 @@
     position: fixed;
 }
 
+/*
+ * DatePicker surface (FEAT-0004). Scoped to the picker's own class, so no other popup instance is affected. The
+ * values are the legacy DatePicker popup's values (flat, 8px radius, no border, legacy elevation) and the legacy
+ * device backdrop (rgba(0,0,0,.2)). The root is an SfPopup root; the backdrop is the
+ * SfPopup-owned layer that is rendered immediately before it.
+ */
+.e-popup.e-datepicker-sfpopup {
+    background-color: rgb(250, 250, 250);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.e-popup.e-datepicker-sfpopup > .e-popup-content {
+    padding: 0;
+}
+
+.e-popup.e-timepicker-sfpopup {
+    border-color: rgb(224, 224, 224);
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.e-popup.e-timepicker-sfpopup > .e-popup-content {
+    padding: 0;
+    border-radius: inherit;
+}
+
+.e-popup-backdrop:has(+ .e-popup.e-datepicker-sfpopup) {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Device full-screen layout (legacy .e-popup-expand rules, ported to the SfPopup root). */
+.e-popup.e-datepicker-sfpopup.e-popup-expand {
+    border-radius: 0;
+    height: 100%;
+    left: 0 !important;
+    max-height: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    min-width: 100%;
+    top: 0 !important;
+    width: 100%;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-header {
+    background: var(--color-sf-content-bg-color-alt2);
+    height: 20vh;
+    padding: 2vh 6vw;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-header .e-popup-close {
+    color: inherit;
+    float: left;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-header .e-btn.e-flat.e-popup-close {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 400;
+    padding: 0;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-header .e-day-wrapper {
+    margin: 12vh 0 0 0;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-month,
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-day {
+    font-size: 5vw;
+    line-height: 6vw;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-calendar {
+    height: 100%;
+    min-height: 100%;
+    min-width: 100%;
+    width: 100%;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-calendar-cell-container {
+    height: 79vh;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header.e-month,
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header.e-year,
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header.e-decade {
+    border-style: none;
+    border-width: 0;
+    height: 10vh;
+    line-height: 5vh;
+    padding: 2vh 2vw;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header .e-title {
+    left: 5vw;
+    line-height: inherit;
+    margin-left: 0;
+    position: absolute;
+    text-align: center;
+    vertical-align: middle;
+    width: auto;
+}
+
+/* The container's font size sets the whitespace between the prev and next buttons (legacy 14px). */
+.e-popup.e-datepicker-sfpopup ::deep .e-header .e-icon-container {
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header .e-icon-container {
+    float: right;
+    padding-right: 2vw;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header .e-prev,
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-header .e-next {
+    height: 35px;
+    margin-right: 0;
+    vertical-align: inherit;
+    width: 35px;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-footer-container {
+    background: transparent;
+    justify-content: flex-start;
+    left: 45px;
+    position: absolute;
+    top: 11px;
+    width: auto;
+}
+
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-footer-container .e-today {
+    border: 2px outset transparent;
+    display: inline-block;
+    float: none;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+    padding: 1px 6px;
+}
+
+/* The legacy Today button sat in the header flow (about 21px), which the day row still reserves. */
+.e-popup.e-datepicker-sfpopup.e-popup-expand ::deep .e-model-header .e-day-wrapper {
+    margin: calc(12vh + 21px) 0 0 0;
+}
+
 /* Forced Colors (Spec.md §11.5): a system-colour boundary replaces the decorative shadow. */
 @media (forced-colors: active) {
     .e-popup {

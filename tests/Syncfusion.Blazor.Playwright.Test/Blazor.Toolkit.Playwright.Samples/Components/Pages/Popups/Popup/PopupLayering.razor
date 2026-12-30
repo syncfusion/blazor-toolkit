@@ -21,6 +21,7 @@
 </div>
 <button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 100px; top: 120px; width: 100px; height: 30px;">Anchor</button>
 <button id="sibling-anchor" type="button" @ref="_siblingAnchor" style="position: absolute; left: 600px; top: 120px; width: 100px; height: 30px;">Sibling anchor</button>
+<button id="external-focus" type="button" @ref="_externalFocus">External focus target</button>
 <div id="outside" style="position: absolute; left: 900px; top: 650px; width: 60px; height: 60px;">Outside</div>
 
 <div id="xform" style="@TransformStyle">
@@ -29,6 +30,7 @@
     <SfPopup @ref="_parent" Id="parent" Visible="@_visible" VisibleChanged="@OnVisibleChanged"
              Anchor="@PopupAnchor.FromElement(_anchor)" Width="260px" ZIndex="@ParentZIndex"
              CloseOnEscape="@Escape" DismissOnOutsideClick="@Outside" ShowBackdrop="@Backdrop" AriaLabel="Parent popup"
+             InitialFocusTarget="@ParentFocusTarget"
              Closing="@OnClosing" Closed="@(e => _log.Add("parent:Closed:" + e.Reason))" Opened="@(_ => _log.Add("parent:Opened"))">
         @Content
     </SfPopup>
@@ -38,6 +40,7 @@ else
     <SfPopup @ref="_parent" Id="parent"
              Anchor="@PopupAnchor.FromElement(_anchor)" Width="260px" ZIndex="@ParentZIndex"
              CloseOnEscape="@Escape" DismissOnOutsideClick="@Outside" ShowBackdrop="@Backdrop" AriaLabel="Parent popup"
+             InitialFocusTarget="@ParentFocusTarget"
              Closing="@OnClosing" Closed="@(e => _log.Add("parent:Closed:" + e.Reason))" Opened="@(_ => _log.Add("parent:Opened"))">
         @Content
     </SfPopup>
@@ -56,6 +59,7 @@ else
     private ElementReference _siblingAnchor;
     private ElementReference _inside;
     private ElementReference _childInside;
+    private ElementReference _externalFocus;
     private bool _ready;
     private bool _visible;
     private readonly List<string> _log = [];
@@ -70,6 +74,8 @@ else
     [SupplyParameterFromQuery(Name = "zindex")] public int? ZIndexValue { get; set; }
     [SupplyParameterFromQuery(Name = "childzindex")] public int? ChildZIndexValue { get; set; }
     [SupplyParameterFromQuery(Name = "transformed")] public int? TransformedValue { get; set; }
+    [SupplyParameterFromQuery(Name = "focus")] public string? FocusValue { get; set; }
+    [SupplyParameterFromQuery(Name = "target")] public string? TargetValue { get; set; }
 
     private int? _liveZIndex;
     private int ParentZIndex => _liveZIndex ?? ZIndexValue ?? 1000;
@@ -80,11 +86,19 @@ else
     private bool Outside => OutsideValue == 1;
     private bool Backdrop => BackdropValue == 1;
     private bool Bound => BoundValue == 1;
+    private InitialFocusBehavior ChildFocusBehavior => FocusValue == "none" ? InitialFocusBehavior.None : InitialFocusBehavior.Automatic;
+    private ElementReference ParentFocusTarget => TargetValue switch
+    {
+        "external" => _externalFocus,
+        "disconnected" => new ElementReference("disconnected-focus-target"),
+        _ => default,
+    };
 
     private RenderFragment Content => @<div>
         <button id="inside" type="button" @ref="_inside" @onclick="() => _child.ShowAsync().AsTask()">Open child</button>
         <SfPopup @ref="_child" Id="child" Anchor="@PopupAnchor.FromElement(_inside)" Placement="PopupPlacement.RightStart" Width="160px" ZIndex="@ChildZIndex"
-                 CloseOnEscape="@(ChildEscapeValue != 0)" DismissOnOutsideClick="@Outside" AriaLabel="Child popup" InitialFocusTarget="_childInside"
+                 CloseOnEscape="@(ChildEscapeValue != 0)" DismissOnOutsideClick="@Outside" AriaLabel="Child popup"
+                 InitialFocusBehavior="@ChildFocusBehavior" InitialFocusTarget="_childInside"
                  Closing="@(e => _log.Add("child:Closing:" + e.Reason))" Closed="@(e => _log.Add("child:Closed:" + e.Reason))">
             <button id="child-before" type="button">Earlier child action</button>
             <button id="child-inside" type="button" @ref="_childInside">Child action</button>

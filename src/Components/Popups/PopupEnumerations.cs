@@ -715,6 +715,23 @@ namespace Syncfusion.Blazor.Toolkit
     }
 
     /// <summary>
+    /// Specifies how <see cref="SfPopup"/> manages focus when it opens.
+    /// </summary>
+    public enum InitialFocusBehavior
+    {
+        /// <summary>
+        /// Focuses a valid <see cref="SfPopup.InitialFocusTarget"/>, otherwise the first eligible focusable descendant.
+        /// If no eligible descendant exists, modal popups focus their root and non-modal popups preserve the current focus.
+        /// </summary>
+        Automatic = 0,
+
+        /// <summary>
+        /// Does not move focus automatically when the popup opens.
+        /// </summary>
+        None = 1
+    }
+
+    /// <summary>
     /// Defines the geometry source represented by a <see cref="PopupAnchor"/>.
     /// </summary>
     public enum PopupAnchorKind

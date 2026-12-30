@@ -377,7 +377,7 @@
     block-size: 56px;
     flex: none;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: fill;
 }
 
 .e-popup-sample-profile-divider {
@@ -628,6 +628,7 @@
     padding: 1rem;
     border: 1px solid var(--color-sf-border);
     border-radius: var(--e-radius);
+    margin-inline-end: 0.75rem;
 }
 
 .e-popup-playground .e-popup-playground-preview > p {
