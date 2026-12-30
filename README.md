@@ -183,6 +183,7 @@ For full details on commit style, PR requirements, and review criteria, see the 
 | Navigations | Sidebar | Collapsible navigation or utility panel with Overlay, Push, and Shrink modes, responsive breakpoints, an optional mini rail, and keyboard/touch controls. |
 | Navigations | Toolbar | Accessible command bar with horizontal or vertical layout, keyboard navigation, grouped or data-bound items, templates, and four overflow modes. |
 | Popups | Dialog | Modal/popup window for alerts, forms, or confirmations with drag, resize, and animation support. |
+| Popups | Popup | Standalone, reusable base component for displaying custom content in floating panels, flyouts, and overlays. Supports flexible positioning, collision handling, keyboard accessibility, screen readers, focus management, animations, and customizable sizing and visibility. |
 | Popups | Tooltip | Lightweight popup that displays contextual information when users hover over, focus on, or interact with a target element, with customizable positioning and animation support. |
 | Notification | Spinner | Loading indicator with customizable size, type, and overlay for async operations. |
 
@@ -199,6 +200,7 @@ The repository includes specialized skill files that document component usage pa
 - [Navigations skill](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-navigations/SKILL.md)
 - [Notifications skill](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-notifications/SKILL.md)
 - [Popups skill](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/SKILL.md)
+- [Popup component skill](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/popup/SKILL.md)
 
 These skill files are intended to help contributors and maintainers understand the supported patterns, accessibility expectations, and implementation conventions for each toolkit area.
 

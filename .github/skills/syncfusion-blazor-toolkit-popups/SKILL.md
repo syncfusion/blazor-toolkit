@@ -2,12 +2,11 @@
 license: MIT
 name: syncfusion-blazor-toolkit-popups
 description: >
-  Decide which Syncfusion Blazor Toolkit overlay component fits the
-  requirement and route to the right sub-skill.
-  USE FOR: choosing between SfDialog (modal blocking) and SfTooltip (hover
-  help) when both could plausibly fit, picking the right OpensOn mode for
-  tooltip triggers, understanding the focus / aria-modal / role differences
-  between the two, and reviewing the cross-cutting decision matrix.
+  Choose and implement Syncfusion Blazor Toolkit popup components.
+  USE FOR: routing between SfDialog (modal blocking), SfTooltip (brief
+  hover/focus help), and SfPopup (custom anchored surfaces); implementing
+  SfPopup flyouts, context menus, suggestion panels, placement, collision,
+  render destinations, animation, and accessibility semantics.
   DO NOT USE FOR: implementing a dialog (load syncfusion-blazor-toolkit-dialog
   instead), implementing a tooltip (load syncfusion-blazor-toolkit-tooltip
   instead), or building non-blocking progress overlays (use
@@ -19,10 +18,9 @@ metadata:
 
 # Syncfusion Blazor Toolkit: Popups (Router)
 
-The two popup components have very different UX semantics and the most common
-bug in this area is misusing one for the other. This router hands off to the
-right sub-skill; for the **decision matrix** (lifecycle, ARIA, anti-patterns)
-read the link below.
+The popup components have different interaction semantics. Use this router to
+choose between modal dialogs, informational tooltips, and custom anchored
+popup surfaces. For implementation, open the matching sub-skill.
 
 ## Quick Routing
 
@@ -36,6 +34,10 @@ read the link below.
 | Keyboard-shortcut hint ("Ctrl+S") | `SfTooltip` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
 | Brief status / validation copy on hover | `SfTooltip` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
 | HTML / rich content shown on hover | `SfTooltip` + `ContentTemplate` | [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) |
+| Custom flyout, filter panel or suggestion list next to a control | `SfPopup` | [popup/SKILL.md](popup/SKILL.md) |
+| Context menu surface at the pointer | `SfPopup` + `PopupAnchor.FromClientPoint` | [popup/SKILL.md](popup/SKILL.md) |
+| Overflow menu of `SfToolbar`, `SfTab` ("More tabs") or `SfAppBar` | Built in: each hosts its overflow menu in `SfPopup`; no extra popup needed | [syncfusion-blazor-toolkit-navigations](../syncfusion-blazor-toolkit-navigations/SKILL.md) |
+| Popup that must escape an `overflow: hidden` container | `SfPopup` + `PopupRenderMode.DocumentBody` + one `SfPopupHost RenderToBody="true"` | [popup/SKILL.md](popup/SKILL.md) |
 
 ## Cross-Component Decision Matrix
 
@@ -54,6 +56,7 @@ decision cheat-sheet.
 
 - [syncfusion-blazor-toolkit-dialog](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/dialog/SKILL.md) — `SfDialog`
 - [syncfusion-blazor-toolkit-tooltip](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md) — `SfTooltip`
+- [Popup skill](popup/SKILL.md) — `SfPopup`
 
 ## Cross-References to Other Toolkit Skills
 
@@ -68,6 +71,7 @@ decision cheat-sheet.
 
 - Don't use `SfDialog` for a hover-help tooltip — use `SfTooltip` instead
 - Don't use `SfTooltip` for a confirmation — use `SfDialog`
+- Don't use `SfPopup` for a dialog — it adds no `role="dialog"`, modal semantics or focus trap; use `SfDialog`
 - Don't import both `SfDialog` and `SfTooltip` namespaces into the same
   component when you only need one — clarity over completeness
 
@@ -76,3 +80,4 @@ decision cheat-sheet.
 After reading the decision matrix:
 - Building a modal? Open [dialog/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/dialog/SKILL.md).
 - Building hover help? Open [tooltip/SKILL.md](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/skills/syncfusion-blazor-toolkit-popups/tooltip/SKILL.md).
+- Building an anchored flyout or custom popup surface? Open [popup/SKILL.md](popup/SKILL.md).
