@@ -1,0 +1,15 @@
+@page "/list/drag-focus"
+@rendermode InteractiveServer
+
+<main style="min-height: 800px;">
+    <SfList TItem="string"
+            DataSource="_items"
+            AllowDragAndDrop="true"
+            AriaLabel="Draggable list" />
+    <div data-testid="outside-space" style="height: 300px; margin-top: 40px;"></div>
+</main>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["A", "B", "C"];
+}

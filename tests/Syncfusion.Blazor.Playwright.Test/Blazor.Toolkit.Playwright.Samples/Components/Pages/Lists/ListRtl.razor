@@ -1,0 +1,11 @@
+@page "/list/rtl"
+@rendermode InteractiveServer
+
+<div dir="rtl">
+    <SfList TItem="string" Id="list-rtl" SelectionMode="ListSelectionMode.Single" DataSource="_items" AriaLabel="RTL list" />
+</div>
+<ListTestReady />
+
+@code {
+    private readonly string[] _items = ["Alpha", "Beta", "Gamma"];
+}
