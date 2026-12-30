@@ -1,0 +1,50 @@
+@page "/list/touch-preview"
+@rendermode InteractiveServer
+
+<style>
+    .touch-preview-host .touch-widget-row {
+        display: grid;
+        grid-template-columns: 1.25rem 1.5rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .touch-preview-host .touch-widget-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+</style>
+
+<div class="touch-preview-host">
+    <SfList TItem="Widget"
+            DataSource="_widgets"
+            TextSelector="widget => widget.Title"
+            ItemKey="widget => widget.Id"
+            AllowDragAndDrop="true"
+            AriaLabel="Touch preview widgets"
+            style="--e-list-theme-surface: rgb(250, 240, 220); --e-list-theme-text: rgb(21, 54, 99);">
+        <ItemTemplate>
+            <div class="touch-widget-row">
+                <span class="touch-widget-icon">Icon</span>
+                <span class="touch-widget-details">
+                    <strong>@context.Title</strong>
+                    <span>@context.Description</span>
+                </span>
+            </div>
+        </ItemTemplate>
+    </SfList>
+</div>
+<ListTestReady />
+
+@code {
+    private readonly Widget[] _widgets =
+    [
+        new("w1", "Weekly activity", "Team progress at a glance"),
+        new("w2", "Project timeline", "Milestones and due dates")
+    ];
+
+    private sealed record Widget(string Id, string Title, string Description);
+}
