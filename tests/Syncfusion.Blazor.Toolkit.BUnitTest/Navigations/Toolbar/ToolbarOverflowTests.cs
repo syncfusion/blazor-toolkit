@@ -642,7 +642,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             SfPopup instance = cut.FindComponent<SfPopup>().Instance;
             Assert.Equal(PopupAnchorKind.Element, instance.Anchor!.Kind);
             Assert.Equal(PopupPlacement.BottomEnd, instance.Placement);
-            Assert.Equal(PopupCollision.FlipFit, instance.Collision);
+            Assert.Equal(PopupCollision.None, instance.Collision);
             Assert.Equal(PopupRenderMode.Inline, instance.RenderMode);
             Assert.True(instance.DismissOnOutsideClick);
             Assert.False(instance.CloseOnEscape);

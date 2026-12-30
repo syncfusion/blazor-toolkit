@@ -57,6 +57,10 @@
 
     private Theme _currentTheme = Theme.Fluent;
 
+    private bool IsDarkTheme =>
+        _currentTheme.ToString().Contains("Dark") ||
+        _currentTheme.ToString().Contains("HighContrast");
+
     protected override void OnParametersSet()
     {
         base.OnParametersSet();
@@ -97,5 +101,5 @@
     public string LabelColor =>
         CurrentLabelPosition == Syncfusion.Blazor.Toolkit.AxisPosition.Inside
             ? "black"
-            : null;
+            : IsDarkTheme ? "#FFFFFF" : null;
 }

@@ -34,7 +34,7 @@
         <ChartMarker>
             <ChartDataLabel Visible="true"
                             Position="ChartLabelPosition.Bottom"
-                            Format="{value}%">
+                            Format="$ {value}">
                 <ChartDataLabelFont Color="#ffffff"></ChartDataLabelFont>
             </ChartDataLabel>
         </ChartMarker>
@@ -43,7 +43,7 @@
     <!-- Tooltip -->
     <ChartTooltipSettings Enable="true"
                           Header="${point.x}"
-                          Format="Revenue: <b>${point.y}</b>">
+                          Format="Revenue: <b>$ ${point.y}</b>">
     </ChartTooltipSettings>
 </SfChart>
 

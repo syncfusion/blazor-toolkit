@@ -29,7 +29,7 @@
                 @* Top-left of the top-right area: render a hamburger button on tablet/mobile to open the nav overlay. *@
                 @if (IsMobile || IsTablet)
                 {
-                    <SfButton CssClass="e-outline icon-button hamburger-button" IconCss="sb-icons e-menu" aria-label="Open menu" aria-controls="leftSidebar" aria-expanded="@OverlayLeftIsOpen.ToString().ToLower()" OnClick="@ToggleLeftOverlay" @onkeydown="@OnHamburgerKeyDown">
+                    <SfButton id="mobileSidebarToggle" CssClass="e-outline icon-button hamburger-button" IconCss="sb-icons e-menu" aria-label="Open menu" aria-controls="leftSidebar" aria-expanded="@OverlayLeftIsOpen.ToString().ToLower()" OnClick="@ToggleLeftOverlay" @onkeydown="@OnHamburgerKeyDown">
                     </SfButton>
                 }
                 <div class="brand-section">
@@ -169,7 +169,7 @@
             <div style="display: flex;">
                 <LayoutActionButtons SourceUrl="https://gitea.syncfusion.com/essential-studio/blazor-toolkit" IsDarkTheme="IsDarkTheme" OnToggleTheme="@(v => ToggleTheme(v))" />
             </div>
-            <SfButton IconCss="e-toolkit-icons e-close" CssClass="close-btn" aria-label="Close navigation" @onclick="OnLeftSidebarClose"></SfButton>
+            <SfButton IconCss="e-toolkit-icons e-close" CssClass="close-btn" aria-label="Close navigation" OnClick="@OnLeftSidebarClose"></SfButton>
         </div>
         <div class="mobile-nav-wrapper" tabindex="0" @onkeydown="@OnSidebarKeyDown">
             <NavMenu />
@@ -430,18 +430,24 @@
     }
 
     // Close handler for SfSidebar
-    private void OnLeftSidebarClose()
+    private Task OnLeftSidebarClose(MouseEventArgs _)
     {
-        OverlayLeftIsOpen = false;
+        return CloseLeftOverlayAsync();
     }
 
     // Handle keydown events inside the overlay sidebar (Escape to close)
-    private void OnSidebarKeyDown(KeyboardEventArgs e)
+    private async Task OnSidebarKeyDown(KeyboardEventArgs e)
     {
         if (e.Key == "Escape")
         {
-            OverlayLeftIsOpen = false;
+            await CloseLeftOverlayAsync();
         }
+    }
+
+    private async Task CloseLeftOverlayAsync()
+    {
+        await JS.InvokeVoidAsync("mainLayout.focusElement", "mobileSidebarToggle");
+        OverlayLeftIsOpen = false;
     }
 
     // Keyboard support for hamburger: Enter/Space toggle, Escape closes

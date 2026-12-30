@@ -115,6 +115,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Tab
             SfPopup popup = cut.FindComponent<SfPopup>().Instance;
             Assert.Equal(expected, popup.Placement);
             Assert.Equal(PopupCollision.FlipFit, popup.Collision);
+            Assert.Equal(PopupCollisionBoundary.ClippingAncestors, popup.CollisionBoundary);
         }
 
         [Fact(DisplayName = "FEAT-0003 R9.1 R9.2 Changing Orientation at run time keeps selection, pins, mounted panels and focus, closes the popup and adds no listeners")]

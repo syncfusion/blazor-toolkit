@@ -328,6 +328,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Tab
             Assert.Equal(PopupAnchorKind.Element, popup.Anchor!.Kind);
             Assert.Equal(PopupPlacement.BottomEnd, popup.Placement);
             Assert.Equal(PopupCollision.FlipFit, popup.Collision);
+            Assert.Equal(PopupCollisionBoundary.ClippingAncestors, popup.CollisionBoundary);
             Assert.Equal(PopupRenderMode.Inline, popup.RenderMode);
             Assert.True(popup.DismissOnOutsideClick);
             Assert.False(popup.CloseOnEscape);

@@ -3,7 +3,7 @@
     {
         <a style="color:#EDA9ED;cursor:pointer;text-decoration:underline" @onclick="ResetChart">Population >> @SelectedCategory</a>
     }
-    <SfChart @key="@_currentTheme" Title="@ChartTitle" OnPointClick="OnPointClick" Theme="@_currentTheme" OnAxisLabelClick="OnAxisLabelClick">
+    <SfChart @key="@_currentTheme" Title="@ChartTitle" OnPointClick="PointClickCallback" Theme="@_currentTheme" OnAxisLabelClick="OnAxisLabelClick">
         <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Toolkit.ValueType.Category" />
         <ChartPrimaryYAxis Title="Population (in Millions)" Interval="@YAxisInterval"></ChartPrimaryYAxis>
 
@@ -60,6 +60,9 @@
     double YAxisInterval = 1000;
     bool IsDrilled = false;
     string SelectedCategory = string.Empty;
+
+    private EventCallback<PointEventArgs> PointClickCallback =>
+        IsDrilled ? default : EventCallback.Factory.Create<PointEventArgs>(this, OnPointClick);
 
     void OnPointClick(PointEventArgs args)
     {

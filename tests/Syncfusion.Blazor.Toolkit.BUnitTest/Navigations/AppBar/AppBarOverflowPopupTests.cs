@@ -46,7 +46,8 @@ namespace Syncfusion.Blazor.Toolkit.BUnitTest.Navigations.AppBar
             Assert.False(popup.Visible);
             Assert.Equal(PopupAnchorKind.Element, popup.Anchor!.Kind);
             Assert.Equal(PopupPlacement.BottomStart, popup.Placement);
-            Assert.Equal(PopupCollision.FlipFit, popup.Collision);
+            Assert.Equal(PopupCollision.None, popup.Collision);
+            Assert.Equal(PopupCollisionBoundary.ClippingAncestors, popup.CollisionBoundary);
             Assert.Equal(PopupRenderMode.Inline, popup.RenderMode);
             Assert.Equal(PopupContentMode.KeepMounted, popup.ContentMode);
             Assert.True(popup.DismissOnOutsideClick);

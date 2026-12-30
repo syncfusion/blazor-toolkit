@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components.Rendering;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -128,7 +129,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
             {
                 ChartEventLocation point1 = ChartHelper.GetPoint(XAxisRenderer.GetPointValue(firstPointX), YAxisRenderer.GetPointValue(firstPointY), XAxisRenderer, YAxisRenderer, XLength, YLength, isInverted);
                 ChartEventLocation point2 = ChartHelper.GetPoint(XAxisRenderer.GetPointValue(secondPointX), YAxisRenderer.GetPointValue(secondPointY), XAxisRenderer, YAxisRenderer, XLength, YLength, isInverted);
-                _ = Direction.Append(string.Join(string.Empty, startPoint, SPACE, Convert.ToInt64(point1.X), SPACE, Convert.ToInt64(point1.Y), SPACE, 'L', SPACE, Convert.ToInt64(point2.X), SPACE, Convert.ToInt64(point2.Y), SPACE));
+                _ = Direction.Append(string.Join(string.Empty, startPoint, SPACE, Convert.ToInt64(point1.X).ToString(CultureInfo.InvariantCulture), SPACE, Convert.ToInt64(point1.Y).ToString(CultureInfo.InvariantCulture), SPACE, 'L', SPACE, Convert.ToInt64(point2.X).ToString(CultureInfo.InvariantCulture), SPACE, Convert.ToInt64(point2.Y).ToString(CultureInfo.InvariantCulture), SPACE));
             }
         }
 
@@ -147,7 +148,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
             {
                 ChartEventLocation point1 = ChartHelper.TransformToVisible(firstPointX, firstPointY, XAxisRenderer.Axis ?? null!, YAxisRenderer.Axis ?? null!, Series ?? null!);
                 ChartEventLocation point2 = ChartHelper.TransformToVisible(secondPointX, secondPointY, XAxisRenderer.Axis ?? null!, YAxisRenderer.Axis ?? null!, Series ?? null!);
-                _ = Direction.Append(string.Join(string.Empty, startPoint, SPACE, Convert.ToInt64(point1.X), SPACE, Convert.ToInt64(point1.Y), SPACE, 'L', SPACE, Convert.ToInt64(point2.X), SPACE, Convert.ToInt64(point2.Y), SPACE));
+                _ = Direction.Append(string.Join(string.Empty, startPoint, SPACE, Convert.ToInt64(point1.X).ToString(CultureInfo.InvariantCulture), SPACE, Convert.ToInt64(point1.Y).ToString(CultureInfo.InvariantCulture), SPACE, 'L', SPACE, Convert.ToInt64(point2.X).ToString(CultureInfo.InvariantCulture), SPACE, Convert.ToInt64(point2.Y).ToString(CultureInfo.InvariantCulture), SPACE));
             }
         }
 

@@ -330,7 +330,8 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
             }
             else
             {
-                textOption = new TextOptions(tx.ToString(_culture), ty.ToString(_culture), !string.IsNullOrEmpty(Stripline?.TextStyle.Color) ? Stripline.TextStyle.Color : Owner?._chartThemeStyle?.StriplineTextColor ?? string.Empty, Stripline?.TextStyle.GetFontOptions(Owner?._chartThemeStyle ?? null!) ?? null!, Stripline?.Text ?? string.Empty, anchor.ToString(), id, "rotate(" + (double.IsNaN(Stripline?.Rotation ?? 0) ? _axisRenderer?.Orientation == Orientation.Vertical ? 0 : -90 : Stripline?.Rotation) + "," + tx.ToString(_culture) + "," + ty.ToString(_culture) + ")");
+                double rotation = double.IsNaN(Stripline?.Rotation ?? 0) ? _axisRenderer?.Orientation == Orientation.Vertical ? 0 : -90 : Stripline?.Rotation ?? 0;
+                textOption = new TextOptions(tx.ToString(_culture), ty.ToString(_culture), !string.IsNullOrEmpty(Stripline?.TextStyle.Color) ? Stripline.TextStyle.Color : Owner?._chartThemeStyle?.StriplineTextColor ?? string.Empty, Stripline?.TextStyle.GetFontOptions(Owner?._chartThemeStyle ?? null!) ?? null!, Stripline?.Text ?? string.Empty, anchor.ToString(), id, "rotate(" + rotation.ToString(_culture) + "," + tx.ToString(_culture) + "," + ty.ToString(_culture) + ")");
                 string[] locations = ChartHelper.AppendTextElements(Owner ?? null!, id, tx, ty);
                 textOption.X = locations[0];
                 textOption.Y = locations[1];

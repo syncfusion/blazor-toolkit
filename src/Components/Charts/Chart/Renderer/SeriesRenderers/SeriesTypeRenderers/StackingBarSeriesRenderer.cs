@@ -128,7 +128,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
                     double startValue = GetStackingStartValue(pointColumn.Index, GetVisibleSeriesIndex());
                     Rect rect = GetRectangle(pointColumn.XValue + sideBySideInfo.Start, (!Series.Visible && Series._isLegendClicked) ? startValue : Series.Renderer.StackedValues.EndValues[pointColumn.Index], pointColumn.XValue + sideBySideInfo.End, (!Series.Visible && Series._isLegendClicked) ? startValue : Series.Renderer.StackedValues.StartValues[pointColumn.Index]);
                     rect = GetColumnWidthInPixelRect(rect);
-                    PointRenderEventArgs argsData = TriggerEvent(pointColumn, Interior ?? null!, new BorderModel() { Width = Series.Border.Width, Color = Series.Border.Color });
+                    PointRenderEventArgs argsData = TriggerEvent(pointColumn, Interior ?? null!, new BorderModel() { Width = Series.Visible ? Series.Border.Width : 0, Color = Series.Border.Color });
 
                     if (!argsData.Cancel)
                     {

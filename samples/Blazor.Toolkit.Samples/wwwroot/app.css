@@ -24,6 +24,18 @@ h1:focus {
     outline: none;
 }
 
+.dense-showcase-demo .e-appbar-dense .e-appbar-overflow-menu .e-appbar-overflow-menuitem.e-btn:focus-visible {
+    outline: 2px solid var(--color-sf-primary, currentColor);
+    outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+    .dense-showcase-demo .e-appbar-dense .e-appbar-overflow-menu .e-appbar-overflow-menuitem.e-btn:focus-visible {
+        outline-color: Highlight !important;
+        outline-offset: 1px !important;
+    }
+}
+
 .valid.modified:not([type=checkbox]) {
     outline: 1px solid #26b050;
 }

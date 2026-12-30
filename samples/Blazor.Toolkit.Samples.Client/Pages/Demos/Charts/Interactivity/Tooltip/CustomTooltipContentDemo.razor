@@ -38,6 +38,7 @@
             <ChartDataLabel Visible="true"
                             Name="Text"
                             Position="ChartLabelPosition.Middle">
+                <ChartDataLabelFont Color="@TextColor" />
             </ChartDataLabel>
         </ChartMarker>
     </ChartSeries>
@@ -54,6 +55,9 @@
     private Theme CurrentTheme { get; set; } = Theme.Fluent;
 
     private Theme _currentTheme = Theme.Fluent;
+
+    private bool IsDarkTheme => _currentTheme.ToString().Contains("Dark") || _currentTheme.ToString().Contains("HighContrast");
+    private string TextColor => IsDarkTheme ? "#E6EEF8" : "#0B1F3B";
 
     protected override void OnParametersSet()
     {

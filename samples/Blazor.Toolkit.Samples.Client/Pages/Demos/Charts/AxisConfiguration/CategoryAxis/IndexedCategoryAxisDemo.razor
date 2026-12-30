@@ -51,8 +51,9 @@
                  ColumnSpacing="0.2">
         <ChartCornerRadius TopLeft="15" TopRight="15" />
         <ChartMarker Visible="@(!IsIndexed)">
-            <ChartDataLabel Visible="@(!IsIndexed)"
-                            Position="ChartLabelPosition.Top" />
+            <ChartDataLabel Visible="true"
+                            Position="ChartLabelPosition.Top" 
+                            Font="@(new ChartDataLabelFont { Color = DataLabelTextColor })"/>
         </ChartMarker>
     </ChartSeries>
 
@@ -66,8 +67,9 @@
                  ColumnSpacing="0.2">
         <ChartCornerRadius TopLeft="15" TopRight="15" />
         <ChartMarker Visible="@(!IsIndexed)">
-            <ChartDataLabel Visible="@(!IsIndexed)"
-                            Position="ChartLabelPosition.Top" />
+            <ChartDataLabel Visible="true"
+                            Position="ChartLabelPosition.Top"
+                            Font="@(new ChartDataLabelFont { Color = DataLabelTextColor })"/>
         </ChartMarker>
     </ChartSeries>
 
@@ -82,6 +84,9 @@
     private Theme CurrentTheme { get; set; } = Theme.Fluent;
 
     private Theme _currentTheme = Theme.Fluent;
+
+    private bool IsDarkTheme => _currentTheme.ToString().Contains("Dark") || _currentTheme.ToString().Contains("HighContrast");
+    private string DataLabelTextColor => IsDarkTheme ? "#FFFFFF" : "#000000";
 
     protected override void OnParametersSet()
     {

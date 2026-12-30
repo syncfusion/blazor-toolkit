@@ -794,7 +794,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
                 GetLocation(rect ?? null!, availableSize ?? null!, LegendSettings.Margin, Owner?._margin ?? null!, LegendSettings.Border, LegendSettings.Location);
             }
 
-            LegendBounds.Width = LegendSettings?.Position == LegendPosition.Custom ? Math.Min(LegendBounds.Width, (availableSize?.Width ?? 0) - LegendSettings.Location.X - LegendSettings.Border.Width) : LegendBounds.Width;
+            LegendBounds.Width = LegendSettings?.Position == LegendPosition.Custom ? Math.Max(0, Math.Min(LegendBounds.Width, (availableSize?.Width ?? 0) - LegendSettings.Location.X - LegendSettings.Border.Width)) : LegendBounds.Width;
         }
 
         /// <summary>

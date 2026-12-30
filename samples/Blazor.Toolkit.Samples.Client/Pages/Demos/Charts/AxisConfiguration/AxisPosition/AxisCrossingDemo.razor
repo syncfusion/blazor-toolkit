@@ -14,6 +14,7 @@
                        CrossesAt="0">
         <ChartAxisLineStyle Width="2" />
         <ChartAxisMajorTickLines Width="3" Height="6" />
+        <ChartAxisLabelStyle Color="@AxisLabelColor" />
     </ChartPrimaryXAxis>
 
     <ChartPrimaryYAxis Minimum="-6"
@@ -22,12 +23,13 @@
                        CrossesAt="0"
                        OpposedPosition="false">
         <ChartAxisLineStyle Width="2" />
+        <ChartAxisLabelStyle Color="@AxisLabelColor" />
     </ChartPrimaryYAxis>
 
     <ChartSeries DataSource="@AxisCrossingData"
                  XName="X"
                  YName="Y"
-                 Type="ChartSeriesType.Spline"
+                 Type="ChartSeriesType.Area"
                  Width="2">
         <ChartSeriesAnimation Enable="false" />
     </ChartSeries>
@@ -38,6 +40,9 @@
     private Theme CurrentTheme { get; set; } = Theme.Fluent;
 
     private Theme _currentTheme = Theme.Fluent;
+
+    private bool IsDarkTheme => _currentTheme.ToString().Contains("Dark") || _currentTheme.ToString().Contains("HighContrast");
+    private string AxisLabelColor => IsDarkTheme ? "#ffffff" : "#0B1F3B";
 
     protected override void OnParametersSet()
     {

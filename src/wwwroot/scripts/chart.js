@@ -1355,7 +1355,8 @@ const SfChart = (function () {
         return false;
     };
     SfChart.prototype.mouseLeave = function (dotnetref, id, e) {
-        if (!sfBlazorToolkit.base.isNullOrUndefined(this.tooltipBase.tooltipModule)) {
+        const isTouchLeave = e.pointerType === 'touch' || e.pointerType === '2' || this.isTouch;
+        if (!isTouchLeave && !sfBlazorToolkit.base.isNullOrUndefined(this.tooltipBase.tooltipModule)) {
             removeTooltip(this.tooltipBase.tooltipModule.fadeOutDuration, this);
         }
         if (!sfBlazorToolkit.base.isNullOrUndefined(this.crosshairBase.crosshair)) {
@@ -5028,15 +5029,11 @@ export function createTooltip(id, text, top, left, fontSize) {
         'background:#FFFFFF !important; ' +
         'position:absolute;border:1px solid #707070;font-size:' + fontSize + ';border-radius:2px; z-index:10';
     if (!tooltip) {
-        tooltip = sfBlazorToolkit.base.createElement('div', {
-            id: id, innerHTML: '&nbsp;' + text + '&nbsp;', styles: style
-        });
+        tooltip = sfBlazorToolkit.base.createElement('div', { id: id });
         document.body.appendChild(tooltip);
     }
-    else {
-        tooltip.setAttribute('innerHTML', '&nbsp;' + text + '&nbsp;');
-        tooltip.setAttribute('styles', style);
-    }
+    tooltip.textContent = '\u00a0' + text + '\u00a0';
+    tooltip.style.cssText = style;
 }
 
 export function removeElement(id) {

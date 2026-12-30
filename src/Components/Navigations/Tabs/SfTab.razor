@@ -148,6 +148,7 @@
                          Anchor="@PopupAnchor.FromElement(_overflowHost)"
                          Placement="@OverflowPlacement"
                          Collision="PopupCollision.FlipFit"
+                         CollisionBoundary="PopupCollisionBoundary.ClippingAncestors"
                          DismissOnOutsideClick="true"
                          CssClass="e-tab-overflow-popup"
                          Opened="@_overflowPopupOpened">

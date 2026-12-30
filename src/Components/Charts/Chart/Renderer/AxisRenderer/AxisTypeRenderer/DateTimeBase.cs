@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.Charts.Internal
             switch (rangeType)
             {
                 case RangeIntervalType.Years:
-                    interval = CalculateNumericNiceInterval(totalDays / 365);
+                    interval = Math.Max(1, CalculateNumericNiceInterval(totalDays / 365));
                     break;
                 case RangeIntervalType.Quarter:
                     interval = CalculateNumericNiceInterval(totalDays / 365 * 4);
