@@ -188,6 +188,7 @@
         new("Navigations", "Side panels and command toolbars", "e-navigation", "e-navigation", new List<ComponentItem>
         {
             new("AppBar", "navigations/appbar", "ci-appbar", "e-navigation"),
+            new("Breadcrumb", "navigations/breadcrumb", "ci-breadcrumb", "e-navigation"),
             new("Sidebar", "navigations/sidebar", "ci-sidebar", "e-right-left"),
             new("Toolbar", "navigations/toolbar", "ci-toolbar", "e-button"),
         }),
@@ -234,7 +235,7 @@
         ["ci-card"] = "Card.svg",
         ["ci-sidebar"] = "Sidebar.svg",
         ["ci-toolbar"] = "Toolbar.svg",
-        ["ci-list"] = "List.svg",
+        ["ci-breadcrumb"] = "Breadcrumb.svg",
     };
 
     private int TotalComponents => Categories.Sum(c => c.Components.Count(x => x.Available));

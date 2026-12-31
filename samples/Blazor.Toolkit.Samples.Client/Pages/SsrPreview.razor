@@ -1,0 +1,69 @@
+@page "/ssr-preview"
+@layout Layout.PreviewLayout
+@inject Syncfusion.Blazor.Toolkit.SyncfusionBlazorToolkitService SyncfusionService
+
+@* Rendered by static server rendering only (App.razor omits @rendermode for this path).
+   CodePreview shows this document in an iframe when the sample browser is in SSR None mode. *@
+<PageTitle>@(_demoType?.Name ?? "Demo") - static preview</PageTitle>
+
+@if (_demoType is null)
+{
+    <p class="ssr-preview-missing">Demo not found.</p>
+}
+else
+{
+    <div class="ssr-preview-host @(IsRtl ? "e-rtl" : null) @(IsBreadcrumbDemo ? "breadcrumb-demo-page" : null)" dir="@(IsRtl ? "rtl" : "ltr")">
+        @* Some demos throw when rendered without a browser (for example chart series that need a
+           measured size). Show that in the frame instead of failing the whole preview request. *@
+        <ErrorBoundary>
+            <ChildContent>
+                <DynamicComponent Type="_demoType" />
+            </ChildContent>
+            <ErrorContent Context="ex">
+                <p class="ssr-preview-error" role="status">
+                    This demo cannot be rendered with static SSR (@ex.GetType().Name). Switch to Auto, Server, or WASM to view it.
+                </p>
+            </ErrorContent>
+        </ErrorBoundary>
+    </div>
+}
+
+@code {
+    // Only demo components from this assembly may be rendered, so the query string cannot
+    // instantiate arbitrary types.
+    private const string DemoNamespacePrefix = "Blazor.Toolkit.Samples.Client.Pages.Demos.";
+
+    /// <summary>Full type name of the demo component.</summary>
+    [SupplyParameterFromQuery]
+    public string? Demo { get; set; }
+
+    /// <summary><c>rtl</c> to render the demo right-to-left, matching the sample browser shell.</summary>
+    [SupplyParameterFromQuery]
+    public string? Dir { get; set; }
+
+    private bool IsRtl => string.Equals(Dir, "rtl", StringComparison.OrdinalIgnoreCase);
+    private bool IsBreadcrumbDemo => _demoType?.FullName?.StartsWith(
+        "Blazor.Toolkit.Samples.Client.Pages.Demos.Navigations.Breadcrumb.",
+        StringComparison.Ordinal) == true;
+
+    private Type? _demoType;
+
+    protected override void OnParametersSet()
+    {
+        _demoType = ResolveDemo(Demo);
+        SyncfusionService.EnableRtl(IsRtl);
+    }
+
+    private static Type? ResolveDemo(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name) || !name.StartsWith(DemoNamespacePrefix, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var type = typeof(SsrPreview).Assembly.GetType(name, throwOnError: false);
+        return type is not null && !type.IsAbstract && typeof(ComponentBase).IsAssignableFrom(type)
+            ? type
+            : null;
+    }
+}

@@ -1,0 +1,91 @@
+@using Syncfusion.Blazor.Toolkit
+
+    <SfSidebar Id="bc-icons-settings"
+               @bind-IsOpen="_settingsOpen"
+               Mode="SidebarMode.Shrink"
+               Position="SidebarPosition.End"
+               Responsive="false"
+               Fixed="false"
+               Width="240px"
+               AriaLabel="Icons and appearance options">
+        <HeaderTemplate>
+            <h3 class="h6 m-0">Icons and appearance</h3>
+        </HeaderTemplate>
+        <ChildContent>
+            <div class="breadcrumb-demo-sidebar-controls">
+                <label class="breadcrumb-demo-field">
+                    <span>Appearance</span>
+                    <select id="bc-icons-appearance" @bind="appearance">
+                        @foreach (BreadcrumbAppearance value in Enum.GetValues<BreadcrumbAppearance>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </label>
+                <label class="breadcrumb-demo-field">
+                    <span>Display mode</span>
+                    <select id="bc-icons-display-mode" @bind="displayMode">
+                        @foreach (BreadcrumbDisplayMode value in Enum.GetValues<BreadcrumbDisplayMode>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </label>
+                <label class="breadcrumb-demo-field">
+                    <span>Theme color</span>
+                    <select @bind="themeColor">
+                        <option value="@BreadcrumbThemeColor.Default">Default</option>
+                        <option value="@BreadcrumbThemeColor.Primary">Primary</option>
+                        <option value="@BreadcrumbThemeColor.Success">Success</option>
+                        <option value="@BreadcrumbThemeColor.Warning">Warning</option>
+                        <option value="@BreadcrumbThemeColor.Danger">Danger</option>
+                    </select>
+                </label>
+                <label class="breadcrumb-demo-field">
+                    <span>Size</span>
+                    <select @bind="breadcrumbSize">
+                        <option value="@BreadcrumbSize.Small">Small</option>
+                        <option value="@BreadcrumbSize.Medium">Medium</option>
+                        <option value="@BreadcrumbSize.Large">Large</option>
+                        <option value="@BreadcrumbSize.ExtraLarge">Extra Large</option>
+                    </select>
+                </label>
+            </div>
+        </ChildContent>
+        <TargetContent>
+            <div class="breadcrumb-demo-preview-pane">
+                <div class="breadcrumb-demo-preview-toolbar">
+                    <SfButton CssClass="e-flat breadcrumb-demo-settings-button"
+                              IconCss="sb-icons e-settings"
+                              aria-label="@(_settingsOpen ? "Hide icons and appearance options" : "Show icons and appearance options")"
+                              aria-controls="bc-icons-settings"
+                              aria-expanded="@(_settingsOpen ? "true" : "false")"
+                              OnClick="ToggleSettings" />
+                </div>
+                <div class="breadcrumb-demo-live-preview">
+                    <SfBreadcrumb Id="@(ShowIcons ? "bc-icons-on" : "bc-icons-off")"
+                                  Appearance="@appearance"
+                                  ThemeColor="@themeColor"
+                                  Size="@breadcrumbSize"
+                                  DisplayMode="@displayMode"
+                                  EnableNavigation="false"
+                                  AriaLabel="Product breadcrumb">
+                        <SfBreadcrumbItem Text="Home" Url="/" IconCss="sb-icons e-home" />
+                        <SfBreadcrumbItem Text="Products" Url="/products" IconCss="sb-icons e-folder" />
+                        <SfBreadcrumbItem Text="Details" IconCss="sb-icons e-file-document" />
+                    </SfBreadcrumb>
+                </div>
+            </div>
+        </TargetContent>
+    </SfSidebar>
+
+@code {
+    private bool _settingsOpen = true;
+    BreadcrumbAppearance appearance = BreadcrumbAppearance.Subtle;
+    BreadcrumbThemeColor themeColor = BreadcrumbThemeColor.Default;
+    BreadcrumbSize breadcrumbSize = BreadcrumbSize.Medium;
+    BreadcrumbDisplayMode displayMode = BreadcrumbDisplayMode.IconAndText;
+
+    bool ShowIcons => displayMode != BreadcrumbDisplayMode.TextOnly;
+    void ToggleSettings() => _settingsOpen = !_settingsOpen;
+}

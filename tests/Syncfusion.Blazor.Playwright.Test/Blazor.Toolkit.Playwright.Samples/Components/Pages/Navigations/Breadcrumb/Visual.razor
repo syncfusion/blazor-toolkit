@@ -1,0 +1,168 @@
+@page "/breadcrumb/visual"
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - Visual fixtures</h1>
+
+<button id="vis-rtl" type="button" @onclick="@(() => _rtl = !_rtl)">Toggle RTL</button>
+<button id="vis-dark" type="button" @onclick="@(() => _dark = !_dark)">Toggle dark</button>
+
+<section id="vis-default" class="shot" style="padding:8px; width:480px">
+    <SfBreadcrumb Id="bc-vis-default" AriaLabel="Default trail" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+</section>
+
+<section id="vis-default-dark" class="shot e-dark-mode" style="background:#1b1a19; padding:8px; width:480px">
+    <SfBreadcrumb Id="bc-vis-default-dark" AriaLabel="Default dark trail" CssClass="e-dark-mode" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+</section>
+
+<section id="vis-icons" class="shot" style="padding:8px; width:480px">
+    <SfBreadcrumb Id="bc-vis-icons" AriaLabel="Icon trail" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_icons" />
+</section>
+
+<section id="vis-disabled" class="shot" style="padding:8px; width:480px">
+    <SfBreadcrumb Id="bc-vis-disabled-root" AriaLabel="Disabled root" Disabled="true" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+    <SfBreadcrumb Id="bc-vis-disabled-item" AriaLabel="Disabled item" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_disabledItem" />
+</section>
+
+<section id="vis-empty" class="shot" style="padding:8px; width:480px">
+    <SfBreadcrumb Id="bc-vis-empty" AriaLabel="Empty trail" DataSource="@(Array.Empty<BreadcrumbItem>())">
+        <EmptyTemplate><p id="vis-empty-text" style="margin:0">No location</p></EmptyTemplate>
+    </SfBreadcrumb>
+</section>
+
+<section id="vis-collapsed" class="shot" style="padding:8px; width:640px">
+    <SfBreadcrumb Id="bc-vis-collapsed" AriaLabel="Collapsed trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Collapsed" DataSource="_seven" EnableNavigation="false" />
+</section>
+
+<section id="vis-menu" class="shot" style="padding:8px; width:480px; height:320px">
+    <SfBreadcrumb Id="bc-vis-menu" AriaLabel="Menu trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_menuItems" />
+</section>
+
+<section id="vis-menu-compact" class="shot" style="padding:8px; width:480px; height:240px">
+    <SfBreadcrumb Id="bc-vis-menu-compact" AriaLabel="Compact menu trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_six" />
+</section>
+
+<section id="vis-menu-long" class="shot" style="padding:8px; width:480px; height:240px">
+    <SfBreadcrumb Id="bc-vis-menu-long" AriaLabel="Long-label menu trail" MaxItems="2" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_longMenuItems" />
+</section>
+
+<section id="vis-wrap" class="shot" style="padding:8px; width:360px">
+    <SfBreadcrumb Id="bc-vis-wrap" AriaLabel="Wrap trail" OverflowMode="BreadcrumbOverflowMode.Wrap" DataSource="_long" />
+</section>
+
+<section id="vis-scroll" class="shot" style="padding:8px; width:360px">
+    <SfBreadcrumb Id="bc-vis-scroll" AriaLabel="Scroll trail" OverflowMode="BreadcrumbOverflowMode.Scroll" DataSource="_long" />
+</section>
+
+<section id="vis-hidden" class="shot" style="padding:8px; width:360px">
+    <SfBreadcrumb Id="bc-vis-hidden" AriaLabel="Hidden trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Hidden" DataSource="_long" />
+</section>
+
+<section id="vis-long-label" class="shot" style="padding:8px; width:320px">
+    <SfBreadcrumb Id="bc-vis-long-label" AriaLabel="Long label trail" MaxItems="0" OverflowMode="BreadcrumbOverflowMode.Hidden" DataSource="_longLabel" />
+</section>
+
+<section id="vis-runtime" class="shot @(_dark ? "e-dark-mode" : null)" style="@(_dark ? "background:#1b1a19; padding:8px; width:480px" : "padding:8px; width:480px")">
+    <SfBreadcrumb Id="bc-vis-runtime" AriaLabel="Runtime trail" CssClass="@(_dark ? "e-dark-mode" : null)" EnableRtl="_rtl" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+</section>
+
+<section id="vis-rtl-menu" class="shot" dir="rtl" style="padding:8px; width:480px; height:320px">
+    <SfBreadcrumb Id="bc-vis-rtl-menu" AriaLabel="RTL menu trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_seven" />
+</section>
+
+<section id="vis-semantic" class="shot" style="padding:8px">
+    @foreach (BreadcrumbThemeColor color in Enum.GetValues<BreadcrumbThemeColor>())
+    {
+        <SfBreadcrumb Id="@($"bc-vis-sem-{color}".ToLowerInvariant())" AriaLabel="@($"{color} light")" ThemeColor="color" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+    }
+</section>
+
+<section id="vis-semantic-dark" class="shot e-dark-mode" style="background:#1b1a19; padding:8px">
+    @foreach (BreadcrumbThemeColor color in Enum.GetValues<BreadcrumbThemeColor>())
+    {
+        <SfBreadcrumb Id="@($"bc-vis-semdark-{color}".ToLowerInvariant())" AriaLabel="@($"{color} dark")" CssClass="e-dark-mode" ThemeColor="color" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+    }
+</section>
+
+<section id="vis-semantic-forced" class="shot" style="padding:8px">
+    @foreach (BreadcrumbAppearance appearance in Enum.GetValues<BreadcrumbAppearance>())
+    {
+        <SfBreadcrumb Id="@($"bc-vis-fc-{appearance}".ToLowerInvariant())" AriaLabel="@($"{appearance} forced")" Appearance="appearance" ThemeColor="BreadcrumbThemeColor.Danger" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_three" />
+    }
+</section>
+
+<div id="vis-clip" style="overflow:hidden; height:70px; width:360px; border:1px solid #999; padding:4px">
+    <SfBreadcrumb Id="bc-vis-clip" AriaLabel="Clipped trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_seven" />
+</div>
+
+<div style="height:600px"></div>
+
+@code {
+    private bool _interactiveReady;
+    private bool _rtl;
+    private bool _dark;
+    private readonly List<BreadcrumbItem> _three =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = "Library", Url = "/breadcrumb/target/library" },
+        new BreadcrumbItem { Text = "Book" },
+    ];
+
+    private readonly List<BreadcrumbItem> _icons =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home", IconCss = "e-icons e-home" },
+        new BreadcrumbItem { Text = "Folder", Url = "/breadcrumb/target/folder", IconCss = "e-icons e-folder" },
+        new BreadcrumbItem { Text = "File", IconCss = "e-icons e-file" },
+    ];
+
+    private readonly List<BreadcrumbItem> _disabledItem =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = "Locked", Url = "/breadcrumb/target/locked", Disabled = true },
+        new BreadcrumbItem { Text = "Book" },
+    ];
+
+    private readonly List<BreadcrumbItem> _seven = [.. Enumerable.Range(0, 7).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+
+    private readonly List<BreadcrumbItem> _six = [.. Enumerable.Range(0, 6).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+
+    private readonly List<BreadcrumbItem> _longMenuItems =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = string.Concat(Enumerable.Repeat("Long hidden category label ", 12)), Url = "/breadcrumb/target/long-menu" },
+        new BreadcrumbItem { Text = "Level 2", Url = "/breadcrumb/target/level2" },
+        new BreadcrumbItem { Text = "Level 3", Url = "/breadcrumb/target/level3" },
+        new BreadcrumbItem { Text = "Level 4", Url = "/breadcrumb/target/level4" },
+        new BreadcrumbItem { Text = "Current", Url = "/breadcrumb/target/current" },
+    ];
+
+    private readonly List<BreadcrumbItem> _menuItems = MenuItems();
+
+    private readonly List<BreadcrumbItem> _long = [.. Enumerable.Range(0, 9).Select(i => new BreadcrumbItem { Text = "Category level " + i, Url = "/breadcrumb/target/long" + i })];
+
+    private readonly List<BreadcrumbItem> _longLabel =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = "An exceptionally long category label that cannot fit on one narrow line", Url = "/breadcrumb/target/longlabel" },
+        new BreadcrumbItem { Text = "Book" },
+    ];
+
+    private static List<BreadcrumbItem> MenuItems()
+    {
+        List<BreadcrumbItem> items = [.. Enumerable.Range(0, 7).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+        items[2].Disabled = true;
+        return items;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+}

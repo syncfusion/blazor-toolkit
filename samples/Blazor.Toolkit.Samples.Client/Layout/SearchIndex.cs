@@ -254,7 +254,17 @@ namespace Blazor.Toolkit.Samples.Client.Layout
             new("Item Types", "navigations/toolbar#items"),
             new("Templates", "navigations/toolbar#templates"),
             new("Editor", "navigations/toolbar#editor"),
-            new("Orientation", "navigations/toolbar#orientation")
+            new("Orientation", "navigations/toolbar#orientation"),
+
+            new("Breadcrumb", "navigations/breadcrumb"),
+            new("Breadcrumb Icons", "navigations/breadcrumb#icons"),
+            new("Breadcrumb Active and Disabled", "navigations/breadcrumb#active-disabled"),
+            new("Breadcrumb Navigation", "navigations/breadcrumb#navigation"),
+            new("Breadcrumb Overflow", "navigations/breadcrumb#overflow"),
+            new("Breadcrumb Templates", "navigations/breadcrumb#templates"),
+            new("Breadcrumb Data-Bound", "navigations/breadcrumb#datasource"),
+            new("Breadcrumb File Explorer", "navigations/breadcrumb#file-explorer"),
+            new("Breadcrumb Events", "navigations/breadcrumb#events")
         };
     }
     public record SearchItem(string Title, string Url);

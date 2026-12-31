@@ -1,0 +1,85 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="file-explorer">
+    <div class="file-explorer__table-wrap" role="region" aria-label="Files and folders" tabindex="0">
+        <div class="file-explorer__breadcrumb-row">
+            <SfBreadcrumb Id="bc-file-explorer"
+                          DataSource="@Trail"
+                          ActiveItem="@CurrentFolder.Path"
+                          EnableNavigation="false"
+                          OnItemClick="OnTrailClick"
+                          AriaLabel="Current folder path" />
+        </div>
+        <table class="file-explorer__table">
+            <caption>Items in the @CurrentFolder.Name folder</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Modified</th>
+                    <th scope="col">Size</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in CurrentFolder.Children)
+                {
+                    <tr>
+                        <td>
+                            @if (entry.IsFolder)
+                            {
+                                <button type="button" class="file-explorer__name file-explorer__open" @onclick="() => Open(entry)">
+                                    <span class="sb-icons e-folder" aria-hidden="true"></span>@entry.Name
+                                </button>
+                            }
+                            else
+                            {
+                                <span class="file-explorer__name"><span class="sb-icons e-file-document" aria-hidden="true"></span>@entry.Name</span>
+                            }
+                        </td>
+                        <td><time datetime="@entry.Date">@entry.Modified</time></td>
+                        <td>@entry.Size</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    record Entry(string Name, string Path, bool IsFolder, string Date, string Modified, string Size, Entry[] Children);
+
+    static Entry Folder(string name, string path, string date, string modified, params Entry[] children) =>
+        new(name, path, true, date, modified, "—", children);
+
+    static Entry File(string name, string date, string modified, string size) =>
+        new(name, "", false, date, modified, size, Array.Empty<Entry>());
+
+    // Three folder levels below the root: My files → Projects → Northstar → Brand assets.
+    static readonly Entry root =
+        Folder("My files", "/files", "2026-11-24", "Today",
+            Folder("Projects", "/files/projects", "2026-11-24", "Today",
+                Folder("Northstar", "/files/projects/northstar", "2026-11-24", "Today, 9:41 AM",
+                    Folder("Brand assets", "/files/projects/northstar/brand-assets", "2026-11-24", "Today, 9:41 AM",
+                        File("colors.json", "2026-11-22", "Nov 22, 2026", "4 KB"),
+                        File("logo-primary.svg", "2026-11-21", "Nov 21, 2026", "18 KB"),
+                        File("typography.md", "2026-11-20", "Nov 20, 2026", "6 KB")),
+                    File("brief.pdf", "2026-11-18", "Nov 18, 2026", "220 KB")),
+                Folder("Atlas", "/files/projects/atlas", "2026-11-10", "Nov 10, 2026",
+                    File("roadmap.xlsx", "2026-11-10", "Nov 10, 2026", "36 KB"))),
+            File("notes.txt", "2026-11-01", "Nov 1, 2026", "2 KB"));
+
+    List<Entry> path = new() { root };
+
+    Entry CurrentFolder => path[^1];
+
+    List<BreadcrumbItem> Trail => path.Select(f => new BreadcrumbItem { Text = f.Name, Url = f.Path }).ToList();
+
+    void Open(Entry folder) => path.Add(folder);
+
+    void OnTrailClick(BreadcrumbItemClickEventArgs args)
+    {
+        if (args.Index < path.Count - 1)
+        {
+            path.RemoveRange(args.Index + 1, path.Count - args.Index - 1);
+        }
+    }
+}

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     @* Follows the request path base, so the app works at "/" locally and under "/blazor-toolkit/" on Cloudflare. *@
     <base href="@($"{HttpContextAccessor.HttpContext?.Request.PathBase}/")" />
-    <ResourcePreloader />
+        <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["Blazor.Toolkit.Samples.styles.css"]" />
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="@Assets["highlight.css"]" />
     <link rel="stylesheet" href="@Assets["global-fonts.css"]" />
     <link rel="stylesheet" href="@Assets["css/list.css"]" />
+    <link rel="stylesheet" href="@Assets["css/breadcrumb.css"]" />
     <ImportMap />
     <link rel="stylesheet" href="@Assets["topbar.css"]" />
 
@@ -25,17 +26,17 @@
         // Prefer cookie value (written by client JS) for initial server prerender
         var selected = ModeService.CurrentMode;
         try
-        {
+    {
             var cookie = HttpContextAccessor.HttpContext?.Request?.Cookies["renderMode"];
             if (!string.IsNullOrEmpty(cookie) && Enum.TryParse<Blazor.Toolkit.Samples.Client.Services.RenderMode>(cookie, out var parsed))
             {
                 selected = parsed;
-            }
+    }
         }
         catch { }
 
         switch (selected)
-        {
+    {
             case Blazor.Toolkit.Samples.Client.Services.RenderMode.InteractiveServer:
                 rm = InteractiveServer;
                 break;
@@ -46,23 +47,23 @@
             default:
                 rm = InteractiveAuto;
                 break;
-        }
+    }
     }
     <HeadOutlet @rendermode="rm" />
 </head>
 
 <body>
     <Routes @rendermode="InteractiveAuto" />
-    <ReconnectModal />
-    <script src="@Assets["virtualizeSection.js"]"></script>
-    <script src="@Assets["_framework/blazor.web.js"]"></script>
-    <script src="@Assets["highlight.min.js"]"></script>
-    <script src="@Assets["mainlayout.js"]"></script>
-    <script src="@Assets["renderMode.js"]"></script>
-    <script src="@Assets["toc.js"]"></script>
-    <script src="@Assets["scroll-effects.js"]"></script>
-    <script src="@Assets["culture.js"]"></script>
-    <script src="https://syncfusion.boldagent.ai/widgetscript-api/v1/widgets/9a864cee-ce8c-46b1-b2c2-45a76221c69d" defer async></script>
+        <ReconnectModal />
+        <script src="@Assets["virtualizeSection.js"]"></script>
+        <script src="@Assets["_framework/blazor.web.js"]"></script>
+        <script src="@Assets["highlight.min.js"]"></script>
+        <script src="@Assets["mainlayout.js"]"></script>
+        <script src="@Assets["renderMode.js"]"></script>
+        <script src="@Assets["toc.js"]"></script>
+        <script src="@Assets["scroll-effects.js"]"></script>
+        <script src="@Assets["culture.js"]"></script>
+        <script src="https://syncfusion.boldagent.ai/widgetscript-api/v1/widgets/9a864cee-ce8c-46b1-b2c2-45a76221c69d" defer async></script>
 </body>
 
 </html>

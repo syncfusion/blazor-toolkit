@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -239,5 +239,14 @@
   </data>
   <data name="ResetZoom" xml:space="preserve">
     <value>Zoom zurücksetzen</value>
+  </data>
+  <data name="Breadcrumb_Label" xml:space="preserve">
+    <value>Brotkrümelnavigation</value>
+  </data>
+  <data name="Breadcrumb_ShowMore" xml:space="preserve">
+    <value>Weitere Brotkrümelelemente anzeigen</value>
+  </data>
+  <data name="Breadcrumb_ScrollRegion" xml:space="preserve">
+    <value>Scrollbarer Brotkrümelpfad</value>
   </data>
 </root>

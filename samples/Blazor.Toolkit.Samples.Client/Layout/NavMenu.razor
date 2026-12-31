@@ -259,7 +259,7 @@
                 </li>
 
                 <li class="sf-nav-item sf-nav-item-tight">
-                    <details class="sf-menu-group" open='@IsGroupOpen("navigations")'>
+                    <details class="sf-menu-group" open='@IsGroupOpen("navigations", "breadcrumbs")'>
                         <summary class="sf-menu-summary">
                             <span class="e-toolkit-icons e-navigation sf-menu-icon" aria-hidden="true"></span>
                             <span class="sf-menu-summary-label">Navigations</span>
@@ -269,6 +269,11 @@
                             <li class="sf-nav-item sf-sub-item @(IsActive("navigations/appbar") ? "is-active" : "")">
                                 <NavLink class="sf-nav-link" href="navigations/appbar" Match="NavLinkMatch.All">
                                     <span>AppBar</span>
+                                </NavLink>
+                            </li>
+                            <li class="sf-nav-item sf-sub-item @(IsActive("navigations/breadcrumb") ? "is-active" : "")">
+                                <NavLink class="sf-nav-link" href="navigations/breadcrumb" Match="NavLinkMatch.All">
+                                    <span>Breadcrumb</span>
                                 </NavLink>
                             </li>
                             <li class="sf-nav-item sf-sub-item @(IsActive("navigations/sidebar") ? "is-active" : "")">
@@ -858,7 +863,8 @@
             || relativeUri.Equals("popups", StringComparison.OrdinalIgnoreCase)
             || relativeUri.StartsWith("popups/", StringComparison.OrdinalIgnoreCase)
             || relativeUri.Equals("navigations", StringComparison.OrdinalIgnoreCase)
-            || relativeUri.StartsWith("navigations/", StringComparison.OrdinalIgnoreCase);
+            || relativeUri.StartsWith("navigations/", StringComparison.OrdinalIgnoreCase)
+            || relativeUri.StartsWith("breadcrumbs/", StringComparison.OrdinalIgnoreCase);
     }
 
     // Returns true when the current route is one of the entries shown

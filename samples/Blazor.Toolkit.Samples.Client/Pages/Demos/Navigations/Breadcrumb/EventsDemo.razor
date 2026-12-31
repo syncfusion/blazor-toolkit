@@ -1,0 +1,60 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <SfBreadcrumb Id="bc-events"
+                  EnableNavigation="true"
+                  ActiveItem="@activeItem"
+                  ActiveItemChanged="OnActiveItemChanged"
+                  OnItemClick="OnItemClick"
+                  AriaLabel="Breadcrumb event sample">
+        <SfBreadcrumbItem Text="Home" Url="/" />
+        <SfBreadcrumbItem Text="Products" Url="/products" />
+        <SfBreadcrumbItem Text="Computer peripherals" Url="/products/peripherals" />
+        <SfBreadcrumbItem Text="Keyboards" Url="/products/peripherals/keyboards" />
+    </SfBreadcrumb>
+
+    <section class="breadcrumb-event-log" aria-labelledby="breadcrumb-event-log-title">
+        <div class="breadcrumb-demo-toolbar">
+            <h3 id="breadcrumb-event-log-title" class="breadcrumb-demo-title">Event log</h3>
+            <SfButton @onclick="ClearEventLog" Disabled="@(eventLog.Count == 0)">Clear</SfButton>
+        </div>
+
+        @if (eventLog.Count == 0)
+        {
+            <div class="breadcrumb-demo-empty" role="status">
+                <span class="sb-icons e-circle-info" aria-hidden="true"></span>
+                <span><strong>No events yet</strong> Activate an item to see events here.</span>
+            </div>
+        }
+        else
+        {
+            <ol class="breadcrumb-event-log__list" aria-live="polite">
+                @foreach (string entry in eventLog)
+                {
+                    <li>@entry</li>
+                }
+            </ol>
+        }
+    </section>
+</div>
+
+@code {
+    string? activeItem = "/products/peripherals/keyboards";
+    readonly List<string> eventLog = new();
+
+    void Log(string entry) => eventLog.Insert(0, entry);
+
+    void OnItemClick(BreadcrumbItemClickEventArgs args)
+    {
+        args.Cancel = true;
+        Log($"OnItemClick: {args.Item.Text} (index {args.Index}); navigation canceled.");
+    }
+
+    void OnActiveItemChanged(string? value)
+    {
+        activeItem = value;
+        Log($"ActiveItemChanged: {value}");
+    }
+
+    void ClearEventLog() => eventLog.Clear();
+}

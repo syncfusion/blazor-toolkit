@@ -1,0 +1,90 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar">
+        <SfButtonGroup Mode="SelectionMode.Single" CssClass="e-round-corner">
+            <Button Selected="@(!showingApiPath)" SelectedChanged="@(selected => SelectGuide(selected))">Guide path</Button>
+            <Button Selected="@showingApiPath" SelectedChanged="@(selected => SelectApi(selected))">API path</Button>
+        </SfButtonGroup>
+        <SfButtonGroup CssClass="e-round-corner">
+            <Button @onclick="AddItem">Add item</Button>
+            <Button @onclick="RemoveItem" Disabled="@(items.Count <= 1)">Remove item</Button>
+        </SfButtonGroup>
+        <SfButton CssClass="e-outline" OnClick="Reset">Reset</SfButton>
+    </div>
+    <SfBreadcrumb Id="@(refreshCount == 0 ? "bc-datasource" : "bc-datasource-refresh")"
+                  DataSource="@items"
+                  @bind-ActiveItem="activeItem"
+                  EnableNavigation="false"
+                  AriaLabel="Documentation breadcrumb" />
+</div>
+
+@code {
+    int refreshCount;
+    int addedCount;
+    bool showingApiPath;
+    string? activeItem = "/docs/components/breadcrumb";
+    List<BreadcrumbItem> items = CreateGuidePath();
+
+    static List<BreadcrumbItem> CreateGuidePath() => new()
+    {
+        new() { Text = "Docs", Url = "/docs" },
+        new() { Text = "Components", Url = "/docs/components" },
+        new() { Text = "Breadcrumb", Url = "/docs/components/breadcrumb" }
+    };
+
+    static List<BreadcrumbItem> CreateApiPath() => new()
+    {
+        new() { Text = "Docs", Url = "/docs" },
+        new() { Text = "API reference", Url = "/docs/api" },
+        new() { Text = "Navigations", Url = "/docs/api/navigations" },
+        new() { Text = "SfBreadcrumb", Url = "/docs/api/navigations/sfbreadcrumb" }
+    };
+
+    void AddItem()
+    {
+        addedCount++;
+        string url = $"{items[^1].Url}/section-{addedCount}";
+        items = items.Append(new BreadcrumbItem { Text = $"Section {addedCount}", Url = url }).ToList();
+        activeItem = url;
+    }
+
+    void RemoveItem()
+    {
+        items = items.Take(items.Count - 1).ToList();
+        activeItem = items[^1].Url;
+    }
+
+    void Refresh(bool apiPath)
+    {
+        refreshCount++;
+        showingApiPath = apiPath;
+        items = apiPath ? CreateApiPath() : CreateGuidePath();
+        activeItem = apiPath ? "/docs/api/navigations/sfbreadcrumb" : "/docs/components/breadcrumb";
+    }
+
+    void SelectGuide(bool selected)
+    {
+        if (selected)
+        {
+            Refresh(false);
+        }
+    }
+
+    void SelectApi(bool selected)
+    {
+        if (selected)
+        {
+            Refresh(true);
+        }
+    }
+
+    void Reset()
+    {
+        refreshCount = 0;
+        addedCount = 0;
+        showingApiPath = false;
+        activeItem = "/docs/components/breadcrumb";
+        items = CreateGuidePath();
+    }
+}

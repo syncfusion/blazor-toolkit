@@ -1,0 +1,206 @@
+@page "/breadcrumb/basic"
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - Basic</h1>
+
+<div class="test-container">
+    <button id="before" type="button">Before</button>
+
+    <h2>Declarative</h2>
+    <SfBreadcrumb Id="bc-decl" AriaLabel="Documentation path">
+        <SfBreadcrumbItem Text="Home" Url="/breadcrumb/target/home" IconCss="e-icons e-home" />
+        <SfBreadcrumbItem Text="Docs" Url="/breadcrumb/target/docs" />
+        <SfBreadcrumbItem Text="API" />
+    </SfBreadcrumb>
+
+    <h2>DataSource</h2>
+    <SfBreadcrumb @ref="_data" Id="bc-data" DataSource="_items" ActiveItem="@_active" ActiveItemChanged="OnActiveChanged" OverflowMode="BreadcrumbOverflowMode.None"
+                  ChildContent="@(_mixed ? MixedChildren : null)" EmptyTemplate="@(_withEmpty ? EmptyFragment : null)" />
+    <p id="active-value">Active: @(_active ?? "null")</p>
+    <p id="active-changed">ActiveItemChanged: @_activeChangedCount</p>
+    <button id="refresh-insert" type="button" @onclick="InsertItem">Insert</button>
+    <button id="refresh-remove" type="button" @onclick="RemoveItem">Remove</button>
+    <button id="refresh-sort" type="button" @onclick="SortItems">Sort</button>
+    <button id="refresh-mutate" type="button" @onclick="MutateItem">Mutate</button>
+    <button id="set-active" type="button" @onclick="@(() => _active = "/breadcrumb/target/laptops")">Set active</button>
+    <button id="clear-data" type="button" @onclick="ClearData">Clear</button>
+    <button id="null-data" type="button" @onclick="NullData">Null</button>
+    <button id="focus-data" type="button" @onclick="@(() => _data!.FocusAsync())">Focus data</button>
+
+    <h2>Key, duplicates, null values</h2>
+    <SfBreadcrumb Id="bc-key" ActiveItem="settings" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Admin", Url = "/breadcrumb/target/admin" }, new BreadcrumbItem { Text = "Settings", ItemKey = "settings" }, new BreadcrumbItem { Text = "Users", Url = "/breadcrumb/target/users" } })" />
+    <SfBreadcrumb Id="bc-active-middle" ActiveItem="/breadcrumb/target/settings" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Admin", Url = "/breadcrumb/target/admin" }, new BreadcrumbItem { Text = "Settings", Url = "/breadcrumb/target/settings" }, new BreadcrumbItem { Text = "Users", Url = "/breadcrumb/target/users" } })" />
+    <SfBreadcrumb Id="bc-dup" ActiveItem="/breadcrumb/target/same" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "First", Url = "/breadcrumb/target/same", ItemKey = 1 }, new BreadcrumbItem { Text = "Second", Url = "/breadcrumb/target/same", ItemKey = 1 }, new BreadcrumbItem { Text = "Third" } })" />
+    <SfBreadcrumb Id="bc-dup-keys" ActiveItem="/breadcrumb/target/end" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "First", Url = "/breadcrumb/target/first", ItemKey = "duplicate" }, new BreadcrumbItem { Text = "Second", Url = "/breadcrumb/target/second", ItemKey = "duplicate" }, new BreadcrumbItem { Text = "Last", Url = "/breadcrumb/target/end" } })" />
+    <SfBreadcrumb Id="bc-nulls" ActiveItem="   " OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new BreadcrumbItem[] { new BreadcrumbItem { Text = null, Url = "/breadcrumb/target/untitled", IconCss = "e-icons e-folder" }, null!, new BreadcrumbItem { Text = "No url" }, new BreadcrumbItem { Text = "Last" } })" />
+
+    <h2>Navigation</h2>
+    <SfBreadcrumb Id="bc-nav-off" EnableNavigation="false" OnItemClick="LogClick" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-repeat" EnableNavigation="false" EnableActiveItemNavigation="true" OnItemClick="LogClick" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-delay" DataSource="_navItems" OnItemClick="DelayedClick" ActiveItemChanged="@(v => Log("changed:" + v))" OverflowMode="BreadcrumbOverflowMode.None" />
+    <label><input id="cancel" type="checkbox" @bind="_cancel" /> Cancel</label>
+    <SfBreadcrumb Id="bc-active-nav" EnableActiveItemNavigation="true" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-app" OnItemClick="LogClick" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Root", Url = "/breadcrumb/target/root" }, new BreadcrumbItem { Text = "Handled", ItemKey = "handled" }, new BreadcrumbItem { Text = "Here" } })" />
+    <SfBreadcrumb Id="bc-absolute" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Absolute", Url = "http://localhost:5000/breadcrumb/target/absolute" }, new BreadcrumbItem { Text = "Relative", Url = "breadcrumb/target/relative" }, new BreadcrumbItem { Text = "Here" } })" />
+
+    <h2>Disabled</h2>
+    <SfBreadcrumb Id="bc-disabled-item" OnItemClick="LogClick" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" }, new BreadcrumbItem { Text = "Locked", Url = "/breadcrumb/target/locked", Disabled = true }, new BreadcrumbItem { Text = "Here" } })" />
+    <SfBreadcrumb Id="bc-disabled-root" Disabled="true" OnItemClick="LogClick" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+
+    <h2>Attributes and labels</h2>
+    <SfBreadcrumb Id="bc-attrs" AriaLabel="Exact label" CssClass="custom-crumbs" HtmlAttributes="@(new Dictionary<string, object> { ["data-test"] = "root", ["aria-label"] = "override" })">
+        <SfBreadcrumbItem Text="One" Url="/breadcrumb/target/one" CssClass="first-crumb" Id="crumb-one" HtmlAttributes="@(new Dictionary<string, object> { ["data-crumb"] = "one" })" />
+        <SfBreadcrumbItem Text="Two" />
+    </SfBreadcrumb>
+    <SfBreadcrumb Id="bc-blank-label" AriaLabel="  " DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-icon-only" DisplayMode="BreadcrumbDisplayMode.IconOnly" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home", IconCss = "e-icons e-home" }, new BreadcrumbItem { Text = "Plain", Url = "/breadcrumb/target/plain" }, new BreadcrumbItem { Text = "Here", IconCss = "e-icons e-folder" } })" />
+    <SfBreadcrumb Id="bc-unicode" OverflowMode="BreadcrumbOverflowMode.None"
+                  DataSource="@(new[] { new BreadcrumbItem { Text = "الرئيسية", Url = "/breadcrumb/target/ar" }, new BreadcrumbItem { Text = "日本語 <b>raw</b>", Url = "/breadcrumb/target/ja" }, new BreadcrumbItem { Text = "Emoji 🚀" } })" />
+
+    <h2>Templates</h2>
+    <SfBreadcrumb Id="bc-template" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None">
+        <ItemTemplate Context="item"><em class="tpl">@_templatePrefix@item.Text</em></ItemTemplate>
+        <SeparatorTemplate><span class="sep-tpl">@_separator</span></SeparatorTemplate>
+    </SfBreadcrumb>
+    <button id="template-refresh" type="button" @onclick="@(() => { _templatePrefix = "»"; _separator = "|"; })">Refresh templates</button>
+    <SfBreadcrumb @ref="_empty" Id="bc-empty" DataSource="@(Array.Empty<BreadcrumbItem>())">
+        <EmptyTemplate><p id="empty-text">No location</p></EmptyTemplate>
+    </SfBreadcrumb>
+    <button id="focus-empty" type="button" @onclick="@(() => _empty!.FocusAsync())">Focus empty</button>
+
+    <h2>Two instances</h2>
+    <SfBreadcrumb Id="bc-twin-a" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-twin-b" DataSource="_navItems" OverflowMode="BreadcrumbOverflowMode.None" ActiveItem="@_twinActive" />
+    <button id="twin-active" type="button" @onclick="@(() => _twinActive = "/breadcrumb/target/products")">Twin active</button>
+
+    <button id="after" type="button">After</button>
+    <ol id="log">
+        @foreach (string line in _log)
+        {
+            <li>@line</li>
+        }
+    </ol>
+</div>
+
+@code {
+    private SfBreadcrumb? _data;
+    private SfBreadcrumb? _empty;
+    private bool _interactiveReady;
+    private bool _cancel;
+    private bool _mixed;
+    private bool _withEmpty;
+    private string? _active;
+    private string? _twinActive;
+    private int _activeChangedCount;
+    private string _templatePrefix = "·";
+    private string _separator = ">";
+    private readonly List<string> _log = [];
+    private List<BreadcrumbItem>? _items = Initial();
+
+    private readonly List<BreadcrumbItem> _navItems =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = "Products", Url = "/breadcrumb/target/products" },
+        new BreadcrumbItem { Text = "Phones", ItemKey = "phones" },
+        new BreadcrumbItem { Text = "Current", Url = "/breadcrumb/target/current" },
+    ];
+
+    private static List<BreadcrumbItem> Initial()
+    {
+        return
+        [
+            new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home", ItemKey = "home" },
+            new BreadcrumbItem { Text = "Electronics", Url = "/breadcrumb/target/electronics", ItemKey = "electronics" },
+            new BreadcrumbItem { Text = "Laptops", Url = "/breadcrumb/target/laptops", ItemKey = "laptops" },
+            new BreadcrumbItem { Text = "Gaming", ItemKey = "gaming" },
+        ];
+    }
+
+    private RenderFragment MixedChildren => @<SfBreadcrumbItem Text="Declared" />;
+
+    private RenderFragment EmptyFragment => @<p id="data-empty">Nothing here</p>;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private void Log(string line)
+    {
+        _log.Add(line);
+        StateHasChanged();
+    }
+
+    private void OnActiveChanged(string? value)
+    {
+        _active = value;
+        _activeChangedCount++;
+    }
+
+    private void LogClick(BreadcrumbItemClickEventArgs e)
+    {
+        Log($"click:{e.Index}:{e.Item.Text}:{e.IsActiveItem}");
+    }
+
+    private async Task DelayedClick(BreadcrumbItemClickEventArgs e)
+    {
+        Log("click-start:" + e.Index);
+        await Task.Delay(300);
+        e.Cancel = _cancel;
+        Log("click-end:" + e.Index);
+    }
+
+    private void InsertItem()
+    {
+        _items = [.. _items ?? [], new BreadcrumbItem { Text = "Inserted", ItemKey = "inserted" }];
+        (_items[^1], _items[^2]) = (_items[^2], _items[^1]);
+    }
+
+    private void RemoveItem()
+    {
+        _items = [.. (_items ?? []).Where(i => !Equals(i.ItemKey, "electronics"))];
+    }
+
+    private void SortItems()
+    {
+        _items = [.. (_items ?? []).OrderBy(i => i.Text, StringComparer.Ordinal)];
+    }
+
+    private void MutateItem()
+    {
+        if (_items is { Count: > 0 })
+        {
+            _items[0].Text = "Start";
+        }
+    }
+
+    private void ClearData()
+    {
+        _items = [];
+        _mixed = true;
+        _withEmpty = true;
+    }
+
+    private void NullData()
+    {
+        _items = null;
+        _mixed = true;
+    }
+}

@@ -1,0 +1,25 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar">
+        <SfButton CssClass="e-outline" OnClick="Reset">Reset</SfButton>
+    </div>
+    <SfBreadcrumb @key="resetVersion"
+                  Id="bc-default"
+                  AriaLabel="Basic breadcrumb"
+                  Appearance="@BreadcrumbAppearance.Ghost"
+                  EnableNavigation="false">
+        <SeparatorTemplate><span aria-hidden="true">/</span></SeparatorTemplate>
+        <ChildContent>
+            <SfBreadcrumbItem Text="Home" Url="/" />
+            <SfBreadcrumbItem Text="Components" Url="/components" />
+            <SfBreadcrumbItem Text="Breadcrumb" />
+        </ChildContent>
+    </SfBreadcrumb>
+</div>
+
+@code {
+    int resetVersion;
+
+    void Reset() => resetVersion++;
+}

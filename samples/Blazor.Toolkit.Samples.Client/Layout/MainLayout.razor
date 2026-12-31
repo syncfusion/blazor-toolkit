@@ -135,12 +135,15 @@
                     @* Cascade the TOC holder to @Body so the rendered page can publish its section list
                        into the same instance the right sidebar reads from. *@
                     <CascadingValue Value="@_tocHolder">
-                        @if (!IsAccessibilityPage)
-                        {
-                            <SfBreadcrumb />
-                        }
-                        @Body
-                        <PageFooter />
+                        @* SSR None previews render in a separate document, so they need the shell's direction. *@
+                        <CascadingValue Name="ShellIsRtl" Value="IsRtl">
+                            @if (!IsAccessibilityPage)
+                            {
+                                <SampleBreadcrumb />
+                            }
+                            @Body
+                            <PageFooter />
+                        </CascadingValue>
                     </CascadingValue>
                 </CascadingValue>
             </article>

@@ -1,0 +1,11 @@
+@page "/breadcrumb/target/{Name}"
+
+@layout MainLayout
+
+<h1 id="target-name">Target: @Name</h1>
+<a id="target-back" href="/breadcrumb/basic">Back</a>
+
+@code {
+    [Parameter]
+    public string? Name { get; set; }
+}

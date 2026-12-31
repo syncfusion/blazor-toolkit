@@ -305,13 +305,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 Comp<ToolbarItem>(Item("Option A"), ("Text", "More"), ("Type", ToolbarItemType.DropDown)));
 
             cut.Find("[data-testid='toolbar-dropdown']").Click();
-            Assert.Contains(JSInterop.Invocations.ToArray(), invocation => invocation.Identifier == "trackNestedMenus");
+            Assert.True(JSInterop.Invocations["trackNestedMenus"].Count > 0);
 
             await cut.InvokeAsync(() => cut.Instance.CloseNestedMenusFromOutsideAsync());
 
             Assert.Empty(cut.FindAll("[data-testid='toolbar-nested-popup']"));
             Assert.Equal("false", cut.Find("[data-testid='toolbar-dropdown']").GetAttribute("aria-expanded"));
-            Assert.Contains(JSInterop.Invocations.ToArray(), invocation => invocation.Identifier == "untrackNestedMenus");
+            Assert.True(JSInterop.Invocations["untrackNestedMenus"].Count > 0);
         }
 
         [Fact(DisplayName = "U-TB-012 A Split primary click does not open; the chevron does")]

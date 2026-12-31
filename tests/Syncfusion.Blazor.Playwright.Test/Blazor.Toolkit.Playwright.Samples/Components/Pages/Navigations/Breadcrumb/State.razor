@@ -1,0 +1,161 @@
+@page "/breadcrumb/state"
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+@inject NavigationManager Navigation
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - State, culture and lifecycle</h1>
+
+<div class="test-container">
+    <h2>App-owned active item (restored from the URL)</h2>
+    <SfBreadcrumb Id="bc-state" AriaLabel="State trail" EnableNavigation="false" ActiveItem="@Active" ActiveItemChanged="OnActiveChanged"
+                  OverflowMode="BreadcrumbOverflowMode.None" DataSource="_stateItems" />
+    <p id="state-active">Active: @(Active ?? "null")</p>
+
+    <h2>Component-owned overflow state</h2>
+    <SfBreadcrumb Id="bc-state-collapsed" AriaLabel="Collapsed state trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Collapsed" DataSource="_longTrail" />
+
+    <h2>Culture and direction</h2>
+    <button id="culture-ar" type="button" @onclick="@(() => SetCulture("ar-SA"))">Arabic</button>
+    <button id="culture-fr" type="button" @onclick="@(() => SetCulture("fr-CH"))">French (no resource)</button>
+    <button id="culture-en" type="button" @onclick="@(() => SetCulture("en-US"))">English</button>
+    <button id="rtl-null" type="button" @onclick="@(() => _enableRtl = null)">EnableRtl null</button>
+    <button id="rtl-true" type="button" @onclick="@(() => _enableRtl = true)">EnableRtl true</button>
+    <button id="label-change" type="button" @onclick="@(() => _label = _label == "Store path" ? "Catalog path" : "Store path")">Change label</button>
+    <button id="label-blank" type="button" @onclick="@(() => _label = null)">Blank label</button>
+    <p id="culture-name">Culture: @_cultureName</p>
+    <div id="culture-host" dir="@_hostDir">
+        <SfBreadcrumb Id="bc-culture" AriaLabel="@_label" EnableRtl="_enableRtl" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_cultureItems" />
+    </div>
+
+    <h2>Root parameter churn</h2>
+    <button id="churn" type="button" @onclick="Churn">Churn</button>
+    <p id="churn-state">@($"{_churnCount}|{_appearance}|{_size}|{_color}|{_maxItems}|{_churnDisabled}")</p>
+    <SfBreadcrumb Id="bc-churn" AriaLabel="Churn trail" Appearance="_appearance" Size="_size" ThemeColor="_color" MaxItems="_maxItems"
+                  Disabled="_churnDisabled" OverflowMode="BreadcrumbOverflowMode.Collapsed" DataSource="_longTrail" />
+
+    <h2>Disposal</h2>
+    <button id="remove-menu" type="button" @onclick="@(() => { _showDisposable = false; Log("removed"); })">Remove</button>
+    @if (_showDisposable)
+    {
+        <SfBreadcrumb Id="bc-dispose" AriaLabel="Disposable trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_longTrail"
+                      EnableNavigation="false" OnItemClick="@(e => Log("click:" + e.Index))"
+                      OverflowOpened="@(_ => Log("opened"))" OverflowClosed="@(e => Log("closed:" + e.Reason))" />
+    }
+
+    <h2>Template failure</h2>
+    <button id="throw-template" type="button" @onclick="@(() => _throw = true)">Throw</button>
+    <ErrorBoundary>
+        <ChildContent>
+            <SfBreadcrumb Id="bc-throw" AriaLabel="Throwing trail" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_stateItems"
+                          EnableNavigation="false" OnItemClick="@(e => Log("throw-click:" + e.Index))" ActiveItemChanged="@(v => Log("throw-active:" + v))">
+                <ItemTemplate Context="item">@ThrowingContent(item)</ItemTemplate>
+            </SfBreadcrumb>
+        </ChildContent>
+        <ErrorContent>
+            <p id="template-error" role="alert">The trail could not be shown.</p>
+        </ErrorContent>
+    </ErrorBoundary>
+
+    <ol id="log">
+        @foreach (string line in _log)
+        {
+            <li>@line</li>
+        }
+    </ol>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "active")]
+    private string? Active { get; set; }
+
+    private bool _interactiveReady;
+    private bool _showDisposable = true;
+    private bool _throw;
+    private bool? _enableRtl;
+    private string? _label = "Store path";
+    private string? _hostDir;
+    private string _cultureName = CultureInfo.CurrentUICulture.Name;
+    private int _churnCount;
+    private BreadcrumbAppearance _appearance = BreadcrumbAppearance.Solid;
+    private BreadcrumbSize _size = BreadcrumbSize.Medium;
+    private BreadcrumbThemeColor _color = BreadcrumbThemeColor.Primary;
+    private int _maxItems = 3;
+    private bool _churnDisabled;
+    private readonly List<string> _log = [];
+
+    private readonly List<BreadcrumbItem> _stateItems =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home", ItemKey = "home" },
+        new BreadcrumbItem { Text = "Store", Url = "/breadcrumb/target/store", ItemKey = "store" },
+        new BreadcrumbItem { Text = "Phones", Url = "/breadcrumb/target/phones", ItemKey = "phones" },
+        new BreadcrumbItem { Text = "Cases", ItemKey = "cases" },
+    ];
+
+    private readonly List<BreadcrumbItem> _longTrail = [.. Enumerable.Range(0, 7).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+
+    private readonly List<BreadcrumbItem> _cultureItems =
+    [
+        new BreadcrumbItem { Text = "الرئيسية", Url = "/breadcrumb/target/ar-home" },
+        new BreadcrumbItem { Text = "Café", Url = "/breadcrumb/target/cafe" },
+        new BreadcrumbItem { Text = "Größe", Url = "/breadcrumb/target/size" },
+        new BreadcrumbItem { Text = "Ελληνικά", Url = "/breadcrumb/target/el" },
+        new BreadcrumbItem { Text = "日本語" },
+    ];
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private void OnActiveChanged(string? value)
+    {
+        // The app owns the active item and persists it in the URL, so a recreated page restores it.
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("active", value), replace: true);
+    }
+
+    private void SetCulture(string name)
+    {
+        CultureInfo culture = CultureInfo.GetCultureInfo(name);
+        CultureInfo.CurrentCulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+        _cultureName = CultureInfo.CurrentUICulture.Name;
+        // The app owns document direction; the component inherits it (TBC-RTL-002).
+        _hostDir = culture.TextInfo.IsRightToLeft ? "rtl" : null;
+    }
+
+    private void Churn()
+    {
+        _churnCount++;
+        BreadcrumbAppearance[] appearances = Enum.GetValues<BreadcrumbAppearance>();
+        BreadcrumbSize[] sizes = Enum.GetValues<BreadcrumbSize>();
+        BreadcrumbThemeColor[] colors = Enum.GetValues<BreadcrumbThemeColor>();
+        _appearance = appearances[_churnCount % appearances.Length];
+        _size = sizes[_churnCount % sizes.Length];
+        _color = colors[_churnCount % colors.Length];
+        _maxItems = 2 + (_churnCount % 4);
+        _churnDisabled = _churnCount % 3 == 0;
+    }
+
+    private RenderFragment ThrowingContent(BreadcrumbItem item) => __builder =>
+    {
+        if (_throw)
+        {
+            throw new InvalidOperationException("Template failure for " + item.Text);
+        }
+        <span class="tpl">@item.Text</span>
+    };
+
+    private void Log(string line)
+    {
+        _log.Add(line);
+        StateHasChanged();
+    }
+}
