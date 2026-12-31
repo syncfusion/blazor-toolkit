@@ -38,7 +38,7 @@ async function settle(page: Page): Promise<void> {
 }
 
 test.describe('Popup layering and dismissal', () => {
-    test('W-POPUP-133 Automatic non-modal focus falls back to the first descendant and close restores the invoker', async ({ page }) => {
+    test('W-POPUP-139 Automatic non-modal focus falls back to the first descendant and close restores the invoker', async ({ page }) => {
         await open(page, { escape: 1 });
         await openParent(page);
         await expect(page.locator('#inside')).toBeFocused();

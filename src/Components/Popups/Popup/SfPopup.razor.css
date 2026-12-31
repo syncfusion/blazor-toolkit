@@ -56,6 +56,12 @@
     padding-inline: 16px;
 }
 
+/* Breadcrumb owns a compact, vertically scrolling menu list; keep SfPopup as its only surface. */
+.e-popup.e-popup-breadcrumb > .e-popup-content {
+    overflow: hidden;
+    padding: 0;
+}
+
 .e-popup-header + .e-popup-content {
     padding-block-start: 0;
 }

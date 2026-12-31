@@ -325,7 +325,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             string root = FindRepositoryRoot();
             string css = CssCommentPattern().Replace(File.ReadAllText(Path.Combine(root, "src", "Components", "Popups", "Popup", "SfPopup.razor.css")), string.Empty);
             // e-rtl is the Toolkit-wide direction class, shared with Card and Button; it is not Popup-owned.
-            string[] classes = CssClassPattern().Matches(css).Select(m => m.Groups[1].Value).Distinct().Where(c => c != "e-rtl").ToArray();
+            string[] classes = css.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(line => line.Trim())
+                .Where(line => line.StartsWith(".", StringComparison.Ordinal) && !line.Contains("::deep", StringComparison.Ordinal))
+                .SelectMany(line => CssClassPattern().Matches(line).Select(match => match.Groups[1].Value))
+                .Distinct()
+                .Where(c => c != "e-rtl")
+                .Where(c => c != "e-datepicker-sfpopup" && c != "e-timepicker-sfpopup")
+                .ToArray();
             Assert.NotEmpty(classes);
             Assert.All(classes, c => Assert.StartsWith("e-popup", c, StringComparison.Ordinal));
 

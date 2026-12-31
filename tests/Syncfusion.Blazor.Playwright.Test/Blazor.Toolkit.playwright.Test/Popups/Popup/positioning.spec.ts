@@ -276,15 +276,15 @@ test.describe('Popup positioning', () => {
         expect(await resolved(page)).toBe('Top');
     });
 
-    test('W-POPUP-242 positive Bottom distance composes with physical offsets', async ({ page }) => {
+    test('W-POPUP-251 positive Bottom distance composes with physical offsets', async ({ page }) => {
         await open(page, { placement: 'Bottom', collision: 'None', distance: 8, ox: -3, oy: 2 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
-        near(p.x, a.x - 3, 'x');
+        near(p.x, a.x + (a.width - p.width) / 2 - 3, 'x');
         near(p.y, a.y + a.height + 10, 'y');
     });
 
-    test('W-POPUP-243 positive distance is preserved when Bottom flips to Top', async ({ page }) => {
+    test('W-POPUP-252 positive distance is preserved when Bottom flips to Top', async ({ page }) => {
         await open(page, { ay: 650, placement: 'Bottom', collision: 'FlipFit', distance: 8 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
@@ -292,7 +292,7 @@ test.describe('Popup positioning', () => {
         expect(await resolved(page)).toBe('Top');
     });
 
-    test('W-POPUP-244 positive horizontal distance moves Right away from its anchor', async ({ page }) => {
+    test('W-POPUP-253 positive horizontal distance moves Right away from its anchor', async ({ page }) => {
         await open(page, { placement: 'Right', collision: 'None', distance: 6, ox: 2, oy: -4 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
@@ -300,7 +300,7 @@ test.describe('Popup positioning', () => {
         near(p.y, a.y + (a.height - p.height) / 2 - 4, 'physical vertical offset');
     });
 
-    test('W-POPUP-245 positive distance is preserved when Right flips to Left', async ({ page }) => {
+    test('W-POPUP-254 positive distance is preserved when Right flips to Left', async ({ page }) => {
         await open(page, { ax: 880, placement: 'Right', collision: 'FlipFit', distance: 6 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
@@ -308,7 +308,7 @@ test.describe('Popup positioning', () => {
         expect(await resolved(page)).toBe('Left');
     });
 
-    test('W-POPUP-246 Center ignores placement-relative distance', async ({ page }) => {
+    test('W-POPUP-255 Center ignores placement-relative distance', async ({ page }) => {
         await open(page, { placement: 'Center', collision: 'None', distance: 18 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
@@ -316,7 +316,7 @@ test.describe('Popup positioning', () => {
         near(p.y, a.y + (a.height - p.height) / 2, 'y');
     });
 
-    test('W-POPUP-247 negative Bottom distance moves toward the anchor', async ({ page }) => {
+    test('W-POPUP-256 negative Bottom distance moves toward the anchor', async ({ page }) => {
         await open(page, { placement: 'Bottom', collision: 'None', distance: -6 });
         const p = await positioned(page);
         const a = await rectOf(page, '#anchor');
