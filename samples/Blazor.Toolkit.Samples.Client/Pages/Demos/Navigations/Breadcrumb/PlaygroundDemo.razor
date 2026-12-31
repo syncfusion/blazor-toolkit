@@ -1,0 +1,161 @@
+    <SfSidebar Id="bc-playground-settings"
+               @bind-IsOpen="_settingsOpen"
+               Mode="SidebarMode.Shrink"
+               Position="SidebarPosition.End"
+               Responsive="false"
+               Fixed="false"
+               Width="280px"
+               AriaLabel="Breadcrumb playground options">
+        <HeaderTemplate>
+            <h3 class="h6 m-0">Playground options</h3>
+        </HeaderTemplate>
+        <ChildContent>
+            <div class="breadcrumb-playground-controls">
+                <fieldset>
+            <legend>Items and active page</legend>
+            <label>
+                Home label
+                <input @bind="_homeText" />
+            </label>
+            <label>
+                Section label
+                <input @bind="_sectionText" />
+            </label>
+            <label>
+                Active page
+                <select @bind="_activeItem">
+                    <option value="@HomeUrl">Home</option>
+                    <option value="@BreadcrumbUrl">Breadcrumb</option>
+                    <option value="@ExploreUrl">Toolkit Explore</option>
+                </select>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Navigation</legend>
+            <label><input type="checkbox" @bind="_enableNavigation" /> Enable navigation links</label>
+            <label><input type="checkbox" @bind="_enableActiveItemNavigation" /> Navigate from active item</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Appearance</legend>
+            <label>
+                Treatment
+                <select @bind="_appearance">
+                    @foreach (BreadcrumbAppearance value in Enum.GetValues<BreadcrumbAppearance>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Theme color
+                <select @bind="_themeColor">
+                    @foreach (BreadcrumbThemeColor value in Enum.GetValues<BreadcrumbThemeColor>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Link decoration
+                <select @bind="_linkDecoration">
+                    @foreach (BreadcrumbLinkDecoration value in Enum.GetValues<BreadcrumbLinkDecoration>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Size
+                <select @bind="_size">
+                    @foreach (BreadcrumbSize value in Enum.GetValues<BreadcrumbSize>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+            <label>
+                Display
+                <select @bind="_displayMode">
+                    @foreach (BreadcrumbDisplayMode value in Enum.GetValues<BreadcrumbDisplayMode>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+        </fieldset>
+
+            <fieldset>
+            <legend>Overflow</legend>
+            <label>
+                Maximum items
+                <input type="number" min="0" max="5" @bind="_maxItems" />
+            </label>
+            <label>
+                Mode
+                <select @bind="_overflowMode">
+                    @foreach (BreadcrumbOverflowMode value in Enum.GetValues<BreadcrumbOverflowMode>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+        </fieldset>
+            </div>
+        </ChildContent>
+        <TargetContent>
+        <div class="breadcrumb-playground-preview-pane">
+            <div class="breadcrumb-demo-preview-toolbar">
+                <SfButton CssClass="e-flat breadcrumb-demo-settings-button"
+                          IconCss="sb-icons e-settings"
+                          aria-label="@(_settingsOpen ? "Hide breadcrumb playground options" : "Show breadcrumb playground options")"
+                          aria-controls="bc-playground-settings"
+                          aria-expanded="@(_settingsOpen ? "true" : "false")"
+                          OnClick="ToggleSettings" />
+            </div>
+            <div class="breadcrumb-playground-preview">
+                <SfBreadcrumb DataSource="@Items"
+                              @bind-ActiveItem="_activeItem"
+                              EnableNavigation="@_enableNavigation"
+                              EnableActiveItemNavigation="@_enableActiveItemNavigation"
+                              Appearance="@_appearance"
+                              LinkDecoration="@_linkDecoration"
+                              ThemeColor="@_themeColor"
+                              Size="@_size"
+                              DisplayMode="@_displayMode"
+                              MaxItems="@_maxItems"
+                              OverflowMode="@_overflowMode"
+                              AriaLabel="Playground breadcrumb" />
+            </div>
+        </div>
+        </TargetContent>
+    </SfSidebar>
+
+@code {
+    private bool _settingsOpen = true;
+    private string _homeText = "Home";
+    private string _sectionText = "Breadcrumb";
+    private const string HomeUrl = "/";
+    private const string BreadcrumbUrl = "/navigations/breadcrumb";
+    private const string ExploreUrl = "https://blazor.syncfusion.com/demos/toolkit/explore";
+    private string? _activeItem = ExploreUrl;
+    private bool _enableNavigation = true;
+    private bool _enableActiveItemNavigation;
+    private BreadcrumbAppearance _appearance = BreadcrumbAppearance.Ghost;
+    private BreadcrumbLinkDecoration _linkDecoration = BreadcrumbLinkDecoration.None;
+    private BreadcrumbThemeColor _themeColor = BreadcrumbThemeColor.Primary;
+    private BreadcrumbSize _size = BreadcrumbSize.Medium;
+    private BreadcrumbDisplayMode _displayMode = BreadcrumbDisplayMode.IconAndText;
+    private int _maxItems = 3;
+    private BreadcrumbOverflowMode _overflowMode = BreadcrumbOverflowMode.None;
+
+    private IReadOnlyList<BreadcrumbItem> Items =>
+    [
+        new() { Text = _homeText, Url = HomeUrl, IconCss = "e-icons e-home", ItemKey = "home", Id = "playground-home" },
+        new() { Text = _sectionText, Url = BreadcrumbUrl, ItemKey = "breadcrumb" },
+        new() { Text = "Toolkit Explore", Url = ExploreUrl, IconCss = "e-icons e-file", ItemKey = "explore" }
+    ];
+
+    private void ToggleSettings() => _settingsOpen = !_settingsOpen;
+}

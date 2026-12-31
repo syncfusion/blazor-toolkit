@@ -1,0 +1,170 @@
+@page "/breadcrumb/overflow"
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - Overflow</h1>
+
+<div class="test-container">
+    <button id="before" type="button">Before</button>
+    <button id="w-320" type="button" @onclick="@(() => _width = "320px")">320</button>
+    <button id="w-540" type="button" @onclick="@(() => _width = "540px")">540</button>
+    <button id="w-wide" type="button" @onclick="@(() => _width = "1400px")">Wide</button>
+    <button id="disable-root" type="button" @onclick="@(() => _disabled = !_disabled)">Disable</button>
+    <button id="show" type="button" @onclick="@(() => _menu!.ShowOverflowAsync())">Show</button>
+    <button id="hide" type="button" @onclick="@(() => _menu!.HideOverflowAsync())">Hide</button>
+    <button id="toggle" type="button" @onclick="@(() => _menu!.ToggleOverflowAsync())">Toggle</button>
+    <button id="controlled-open" type="button" @onclick="@(() => _open = !_open)">Controlled</button>
+    <button id="few-items" type="button" @onclick="@(() => _menuItems = Trail(3))">Few items</button>
+    <label><input id="cancel-open" type="checkbox" @bind="_cancelOpen" /> Cancel open</label>
+    <label><input id="cancel-close" type="checkbox" @bind="_cancelClose" /> Cancel close</label>
+    <p id="open-state">Open: @_open</p>
+
+    <h2>Collapsed</h2>
+    <SfBreadcrumb Id="bc-collapsed" AriaLabel="Collapsed trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Collapsed" DataSource="_collapsedItems" EnableNavigation="false" />
+
+    <h2>Menu</h2>
+    <SfBreadcrumb @ref="_menu" Id="bc-menu" AriaLabel="Menu trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_menuItems"
+                  Disabled="_disabled" @bind-OverflowOpen="_open"
+                  OverflowOpening="OnOpening" OverflowOpened="@(_ => Log("opened"))" OverflowClosing="OnClosing"
+                  OverflowClosed="@(e => Log("closed:" + e.Reason))"
+                  OnItemClick="@(e => Log("click:" + e.Index))" />
+
+    <h2>Second menu</h2>
+    <SfBreadcrumb Id="bc-menu-2" AriaLabel="Second menu" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_collapsedItems" />
+
+    <h2>Styled menu</h2>
+    <label>Menu appearance
+        <select id="menu-appearance" @bind="_menuAppearance">
+            @foreach (BreadcrumbAppearance value in Enum.GetValues<BreadcrumbAppearance>())
+            {
+                <option value="@value">@value</option>
+            }
+        </select>
+    </label>
+    <label>Menu theme
+        <select id="menu-theme" @bind="_menuTheme">
+            @foreach (BreadcrumbThemeColor value in Enum.GetValues<BreadcrumbThemeColor>())
+            {
+                <option value="@value">@value</option>
+            }
+        </select>
+    </label>
+    <label>Menu decoration
+        <select id="menu-decoration" @bind="_menuDecoration">
+            @foreach (BreadcrumbLinkDecoration value in Enum.GetValues<BreadcrumbLinkDecoration>())
+            {
+                <option value="@value">@value</option>
+            }
+        </select>
+    </label>
+    <label>Menu size
+        <select id="menu-size" @bind="_menuSize">
+            @foreach (BreadcrumbSize value in Enum.GetValues<BreadcrumbSize>())
+            {
+                <option value="@value">@value</option>
+            }
+        </select>
+    </label>
+    <SfBreadcrumb Id="bc-menu-styled"
+                  AriaLabel="Styled menu trail"
+                  Appearance="@_menuAppearance"
+                  ThemeColor="@_menuTheme"
+                  LinkDecoration="@_menuDecoration"
+                  Size="@_menuSize"
+                  MaxItems="3"
+                  OverflowMode="BreadcrumbOverflowMode.Menu"
+                  DataSource="_menuItems" />
+
+    <h2>Width driven</h2>
+    <div id="frame" style="width:@_width; max-width:100%; border:1px dashed #999">
+        <SfBreadcrumb Id="bc-width" AriaLabel="Width trail" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_longItems" />
+        <SfBreadcrumb Id="bc-width-collapsed" AriaLabel="Width collapsed" OverflowMode="BreadcrumbOverflowMode.Collapsed" DataSource="_longItems" />
+        <SfBreadcrumb Id="bc-scroll" AriaLabel="Scroll trail" OverflowMode="BreadcrumbOverflowMode.Scroll" DataSource="_longItems" />
+        <SfBreadcrumb Id="bc-hidden-width" AriaLabel="Hidden width trail" OverflowMode="BreadcrumbOverflowMode.Hidden" DataSource="_longItems" />
+    </div>
+
+    <h2>Other modes</h2>
+    <div style="width:360px">
+        <SfBreadcrumb Id="bc-wrap" AriaLabel="Wrap trail" OverflowMode="BreadcrumbOverflowMode.Wrap" DataSource="_longItems" />
+    </div>
+    <SfBreadcrumb Id="bc-none" AriaLabel="None trail" MaxItems="2" OverflowMode="BreadcrumbOverflowMode.None" DataSource="_collapsedItems" />
+    <SfBreadcrumb Id="bc-hidden" AriaLabel="Hidden trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Hidden" DataSource="_collapsedItems" />
+    <SfBreadcrumb Id="bc-negative" AriaLabel="Negative trail" MaxItems="-3" DataSource="_collapsedItems" />
+    <SfBreadcrumb Id="bc-greater" AriaLabel="Greater trail" MaxItems="40" DataSource="_collapsedItems" />
+    <SfBreadcrumb Id="bc-rtl-menu" AriaLabel="RTL menu" EnableRtl="true" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_collapsedItems" />
+    <div style="width:320px" dir="rtl">
+        <SfBreadcrumb Id="bc-rtl-scroll" AriaLabel="RTL scroll" OverflowMode="BreadcrumbOverflowMode.Scroll" DataSource="_longItems" />
+    </div>
+
+    <button id="after" type="button">After</button>
+    <ol id="log">
+        @foreach (string line in _log)
+        {
+            <li>@line</li>
+        }
+    </ol>
+</div>
+
+@code {
+    private SfBreadcrumb? _menu;
+    private bool _interactiveReady;
+    private bool _disabled;
+    private bool _open;
+    private bool _cancelOpen;
+    private bool _cancelClose;
+    private string _width = "1400px";
+    private BreadcrumbAppearance _menuAppearance = BreadcrumbAppearance.Ghost;
+    private BreadcrumbThemeColor _menuTheme = BreadcrumbThemeColor.Primary;
+    private BreadcrumbLinkDecoration _menuDecoration = BreadcrumbLinkDecoration.None;
+    private BreadcrumbSize _menuSize = BreadcrumbSize.Medium;
+    private readonly List<string> _log = [];
+    private readonly List<BreadcrumbItem> _collapsedItems = Trail(7);
+    private List<BreadcrumbItem> _menuItems = MenuTrail();
+    private readonly List<BreadcrumbItem> _longItems =
+    [
+        .. Enumerable.Range(0, 9).Select(i => new BreadcrumbItem { Text = "Category level " + i, Url = "/breadcrumb/target/long" + i }),
+    ];
+
+    private static List<BreadcrumbItem> Trail(int count)
+    {
+        return [.. Enumerable.Range(0, count).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+    }
+
+    private static List<BreadcrumbItem> MenuTrail()
+    {
+        List<BreadcrumbItem> items = Trail(8);
+        items[3].Disabled = true;
+        items[2].Url = null;
+        return items;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private void Log(string line)
+    {
+        _log.Add(line);
+        StateHasChanged();
+    }
+
+    private void OnOpening(BreadcrumbOverflowOpeningEventArgs e)
+    {
+        Log("opening");
+        e.Cancel = _cancelOpen;
+    }
+
+    private void OnClosing(BreadcrumbOverflowClosingEventArgs e)
+    {
+        Log("closing:" + e.Reason);
+        e.Cancel = _cancelClose;
+    }
+}

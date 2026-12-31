@@ -1,0 +1,29 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar">
+        <SfCheckBox TChecked="bool" @bind-Checked="disableEntireTrail" Label="Disable the entire breadcrumb" />
+        <SfButton CssClass="e-outline" OnClick="Reset">Reset</SfButton>
+    </div>
+    <SfBreadcrumb Id="@(disableEntireTrail ? "bc-disabled-root" : "bc-active-disabled-items")"
+                  Disabled="@disableEntireTrail"
+                  EnableNavigation="false"
+                  @bind-ActiveItem="activeItem"
+                  AriaLabel="Workspace breadcrumb with active and disabled items">
+        <SfBreadcrumbItem Text="Home" Url="/" />
+        <SfBreadcrumbItem Text="Workspaces" Url="/workspaces" />
+        <SfBreadcrumbItem Text="Archive" Url="/workspaces/archive" Disabled="true" />
+        <SfBreadcrumbItem Text="Quarterly reports" Url="/workspaces/archive/quarterly-reports" />
+    </SfBreadcrumb>
+</div>
+
+@code {
+    bool disableEntireTrail;
+    string? activeItem = "/workspaces/archive/quarterly-reports";
+
+    void Reset()
+    {
+        disableEntireTrail = false;
+        activeItem = "/workspaces/archive/quarterly-reports";
+    }
+}

@@ -73,12 +73,12 @@
     {
         <div>
             <div class="mb-2 preview-section">
-                <div class="preview-host" style="@GetWidthStyle()">
-                    @if (PreviewComponent is not null)
-                    {
-                        <DynamicComponent Type="PreviewComponent" />
-                    }
-                </div>
+                    <div class="preview-host" style="@GetWidthStyle()">
+                        @if (PreviewComponent is not null)
+                        {
+                            <DynamicComponent Type="PreviewComponent" />
+                        }
+                    </div>
             </div>
         </div>
     }
@@ -276,14 +276,13 @@
             color: var(--text-color);
         }
 
-        /* Establishes a containing block so absolutely-positioned descendants
-           (e.g. SfSpinner's .e-spinner-pane) stay inside this CodePreview
-           instead of overlaying other CodePreviews further down the page. */
+        /* Centers the sample inside its host and contains absolutely-positioned descendants
+           (e.g. SfSpinner's .e-spinner-pane) within this CodePreview. */
         .code-preview-wrapper .preview-host {
             position: relative;
             min-height: 80px;
             min-width: 80px;
-            display: inline-block;
+            display: flex;
             align-items: center;
             justify-content: center;
         }

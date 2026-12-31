@@ -1,0 +1,131 @@
+@page "/breadcrumb/themes"
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - Themes</h1>
+
+<button id="toggle-rtl" type="button" @onclick="@(() => _rtl = !_rtl)">Toggle RTL</button>
+<button id="toggle-dark" type="button" @onclick="@(() => _dark = !_dark)">Toggle dark</button>
+<button id="clear-dir" type="button" @onclick="@(() => _parentDir = null)">Clear parent dir</button>
+<button id="set-parent-rtl" type="button" @onclick="@(() => _parentDir = "rtl")">Parent RTL</button>
+
+<section id="shot-light" class="shot">
+    <SfBreadcrumb Id="bc-light" AriaLabel="Light trail" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-dark" class="shot e-dark-mode" style="background:#1b1a19; padding:8px">
+    <SfBreadcrumb Id="bc-dark" AriaLabel="Dark trail" CssClass="e-dark-mode" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-runtime" class="shot @(_dark ? "e-dark-mode" : null)" style="@(_dark ? "background:#1b1a19; padding:8px" : "padding:8px")">
+    <SfBreadcrumb Id="bc-runtime" AriaLabel="Runtime trail" CssClass="@(_dark ? "e-dark-mode" : null)" EnableRtl="_rtl" DataSource="_items" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Collapsed" />
+</section>
+
+<section id="shot-inherit" class="shot" dir="@_parentDir">
+    <SfBreadcrumb Id="bc-inherit" AriaLabel="Inherited trail" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-rtl" class="shot" dir="rtl">
+    <SfBreadcrumb Id="bc-rtl" AriaLabel="RTL trail" DataSource="_items" MaxItems="3" />
+</section>
+
+<section id="shot-disabled" class="shot">
+    <SfBreadcrumb Id="bc-theme-disabled" AriaLabel="Disabled trail" Disabled="true" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-appearance" class="shot">
+    @foreach (BreadcrumbAppearance appearance in Enum.GetValues<BreadcrumbAppearance>())
+    {
+        @foreach (BreadcrumbThemeColor color in _semanticColors)
+        {
+            <SfBreadcrumb Id="@($"bc-{appearance}-{color}".ToLowerInvariant())" AriaLabel="@($"{appearance} {color}")" Appearance="appearance" ThemeColor="color" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+        }
+    }
+</section>
+
+<section id="shot-appearance-dark" class="shot e-dark-mode" style="background:#1b1a19; padding:8px">
+    @foreach (BreadcrumbThemeColor color in _semanticColors)
+    {
+        <SfBreadcrumb Id="@($"bc-dark-{color}".ToLowerInvariant())" AriaLabel="@($"Dark {color}")" CssClass="e-dark-mode" ThemeColor="color" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+    }
+</section>
+
+<section id="shot-default-theme" class="shot">
+    <SfBreadcrumb Id="bc-default-theme" AriaLabel="Default neutral theme" Appearance="BreadcrumbAppearance.Outline" ThemeColor="BreadcrumbThemeColor.Default" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-default-theme-dark" class="shot e-dark-mode" style="background:#1b1a19; padding:8px">
+    <SfBreadcrumb Id="bc-default-theme-dark" AriaLabel="Default neutral theme dark" CssClass="e-dark-mode" Appearance="BreadcrumbAppearance.Outline" ThemeColor="BreadcrumbThemeColor.Default" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-link-decoration" class="shot">
+    <SfBreadcrumb Id="bc-decoration-none" AriaLabel="No link decoration" LinkDecoration="BreadcrumbLinkDecoration.None" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-decoration-underline" AriaLabel="Always underline links" LinkDecoration="BreadcrumbLinkDecoration.Underline" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+    <SfBreadcrumb Id="bc-decoration-hover" AriaLabel="Underline links on hover" LinkDecoration="BreadcrumbLinkDecoration.UnderlineOnHover" DataSource="_items" OverflowMode="BreadcrumbOverflowMode.None" />
+</section>
+
+<section id="shot-sizes" class="shot">
+    @foreach (BreadcrumbSize size in Enum.GetValues<BreadcrumbSize>())
+    {
+        <SfBreadcrumb Id="@($"bc-size-{size}".ToLowerInvariant())" AriaLabel="@($"{size} trail")" Size="size" DataSource="_items" MaxItems="3" />
+    }
+</section>
+
+<section id="shot-display" class="shot">
+    @foreach (BreadcrumbDisplayMode mode in Enum.GetValues<BreadcrumbDisplayMode>())
+    {
+        <SfBreadcrumb Id="@($"bc-display-{mode}".ToLowerInvariant())" AriaLabel="@($"{mode} trail")" DisplayMode="mode" DataSource="_iconItems" OverflowMode="BreadcrumbOverflowMode.None" />
+    }
+</section>
+
+<section id="shot-precedence" class="shot">
+    <SfBreadcrumb Id="bc-precedence" AriaLabel="Precedence trail" DisplayMode="BreadcrumbDisplayMode.IconOnly" Appearance="BreadcrumbAppearance.Outline">
+        <ItemTemplate Context="item"><em class="tpl">T:@item.Text</em></ItemTemplate>
+        <ChildContent>
+            <SfBreadcrumbItem Text="Own" IconCss="e-icons e-home"><i class="own">Own content</i></SfBreadcrumbItem>
+            <SfBreadcrumbItem Text="Templated" IconCss="e-icons e-folder" />
+        </ChildContent>
+    </SfBreadcrumb>
+</section>
+
+@code {
+    private bool _interactiveReady;
+    private bool _rtl;
+    private bool _dark;
+    private string? _parentDir = "rtl";
+    private readonly BreadcrumbThemeColor[] _semanticColors =
+    [
+        BreadcrumbThemeColor.Primary,
+        BreadcrumbThemeColor.Success,
+        BreadcrumbThemeColor.Warning,
+        BreadcrumbThemeColor.Danger
+    ];
+
+    private readonly List<BreadcrumbItem> _items =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" },
+        new BreadcrumbItem { Text = "Library", Url = "/breadcrumb/target/library" },
+        new BreadcrumbItem { Text = "Locked", Url = "/breadcrumb/target/locked", Disabled = true },
+        new BreadcrumbItem { Text = "Shelf", Url = "/breadcrumb/target/shelf" },
+        new BreadcrumbItem { Text = "Book" },
+    ];
+
+    private readonly List<BreadcrumbItem> _iconItems =
+    [
+        new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home", IconCss = "e-icons e-home" },
+        new BreadcrumbItem { Text = "No icon", Url = "/breadcrumb/target/noicon" },
+        new BreadcrumbItem { Text = "Folder", IconCss = "e-icons e-folder" },
+    ];
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+}

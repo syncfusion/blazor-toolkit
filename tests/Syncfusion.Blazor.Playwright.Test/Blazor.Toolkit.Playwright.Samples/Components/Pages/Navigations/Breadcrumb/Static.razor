@@ -1,0 +1,9 @@
+@page "/breadcrumb/static"
+@attribute [ExcludeFromInteractiveRouting]
+
+@* Static SSR fixture: no interactive render mode, so no circuit and no breadcrumb.js. *@
+<p id="static-page">Static page</p>
+<SfBreadcrumb Id="bc-static" AriaLabel="Static trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Collapsed"
+              DataSource="@(Enumerable.Range(0, 6).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i }).ToList())" />
+<SfBreadcrumb Id="bc-static-none" AriaLabel="Static full trail" OverflowMode="BreadcrumbOverflowMode.None"
+              DataSource="@(new[] { new BreadcrumbItem { Text = "Home", Url = "/breadcrumb/target/home" }, new BreadcrumbItem { Text = "Docs", Url = "/breadcrumb/target/docs" }, new BreadcrumbItem { Text = "Here" } })" />

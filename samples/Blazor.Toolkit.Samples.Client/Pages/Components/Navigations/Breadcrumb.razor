@@ -1,0 +1,135 @@
+@page "/navigations/breadcrumb"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Navigations.Breadcrumb
+
+<PageTitle>Blazor Breadcrumb Demo | Syncfusion Toolkit</PageTitle>
+
+<div class="breadcrumb-demo-page">
+<Description>
+    <Header>
+        <h1 id="blazor-toolkit-breadcrumb-component">Blazor Toolkit Breadcrumb Component</h1>
+    </Header>
+    <Content>
+        Use <code>SfBreadcrumb</code> with <code>SfBreadcrumbItem</code> and a <code>/</code> separator to show a hierarchical trail. When <code>ActiveItem</code> is unset, the final item is the current page and renders as plain text. Use <code>LinkDecoration</code> to style built-in URL links.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DefaultDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/DefaultDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="icons">Icons and appearance</h2>
+    </Header>
+    <Content>
+        Use <code>IconCss</code>, <code>DisplayMode</code>, <code>Appearance</code>, <code>ThemeColor</code>, and <code>Size</code> to apply icon and visual options consistently across built-in breadcrumb items.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(IconsDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/IconsDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="active-disabled">Active and Disabled</h2>
+    </Header>
+    <Content>
+        Use <code>ActiveItem</code> to identify the current page and <code>BreadcrumbItem.Disabled</code> or the root <code>Disabled</code> property to keep disabled items visible and non-interactive.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(ActiveDisabledDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/ActiveDisabledDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="navigation">Navigation</h2>
+    </Header>
+    <Content>
+        Use <code>EnableNavigation</code> to choose built-in links and <code>EnableActiveItemNavigation</code> to allow or prevent activating the current item; <code>OnItemClick</code> handles app-defined activation.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(NavigationDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/NavigationDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="overflow">Overflow</h2>
+    </Header>
+    <Content>
+        Use <code>MaxItems</code> and <code>OverflowMode</code> to compare Menu, None, Scroll, Wrap, Hidden, and Collapsed behavior. The default mode is <code>None</code>; Hidden keeps a count-limited path ending at the resolved active item.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(OverflowDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/OverflowDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="templates">Templates</h2>
+    </Header>
+    <Content>
+        Use <code>ItemTemplate</code> or <code>SeparatorTemplate</code> to customize visible content while retaining breadcrumb semantics; select one template mode at a time.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(TemplatesDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/TemplatesDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="datasource">Data-Bound</h2>
+    </Header>
+    <Content>
+        Use <code>DataSource</code> with <code>BreadcrumbItem</code> collections for app-, API-, or CMS-driven trails, and refresh the collection or snapshot to update the path.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(DataSourceDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/DataSourceDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="file-explorer">File Explorer</h2>
+    </Header>
+    <Content>
+        Combine <code>DataSource</code>, <code>BreadcrumbItem</code>, and <code>OnItemClick</code> to navigate a sample file hierarchy and filter the file list from the selected folder.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(FileExplorerDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/FileExplorerDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="events">Events</h2>
+    </Header>
+    <Content>
+        Use <code>OnItemClick</code>, <code>ActiveItemChanged</code>, and the overflow lifecycle events to observe one focused activation flow without leaving the sample.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(EventsDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/EventsDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="playground">Playground</h2>
+    </Header>
+    <Content>
+        Adjust common item, navigation, appearance, and overflow settings to see their effect on a live breadcrumb trail.
+    </Content>
+</Description>
+
+<CodePreview PreviewComponent="typeof(PlaygroundDemo)" SourceFile="/Pages/Demos/Navigations/Breadcrumb/PlaygroundDemo.razor" IsFullWidth="true" />
+
+</div>
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList = new RightToc.TocItem[]
+    {
+        new("icons", "Icons"),
+        new("active-disabled", "Active and Disabled"),
+        new("navigation", "Navigation"),
+        new("overflow", "Overflow"),
+        new("templates", "Templates"),
+        new("datasource", "Data-Bound"),
+        new("file-explorer", "File Explorer"),
+        new("events", "Events"),
+        new("playground", "Playground"),
+    };
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}

@@ -336,6 +336,15 @@
   <data name="Chip_ShowLess" xml:space="preserve">
     <value>Show less</value>
   </data>
+  <data name="Breadcrumb_Label" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="Breadcrumb_ShowMore" xml:space="preserve">
+    <value>Show more breadcrumb items</value>
+  </data>
+  <data name="Breadcrumb_ScrollRegion" xml:space="preserve">
+    <value>Scrollable breadcrumb trail</value>
+  </data>
   <data name="Sidebar_Label" xml:space="preserve">
     <value>Sidebar</value>
   </data>
@@ -345,7 +354,7 @@
   <data name="Sidebar_Closed" xml:space="preserve">
     <value>Sidebar closed</value>
   </data>
-  <data name="List_FilterPlaceholder" xml:space="preserve">
+    <data name="List_FilterPlaceholder" xml:space="preserve">
     <value>Search</value>
   </data>
   <data name="List_Loading" xml:space="preserve">

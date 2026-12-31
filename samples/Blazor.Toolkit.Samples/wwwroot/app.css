@@ -124,7 +124,7 @@ h1:focus {
     text-decoration: none;
     transition: color .15s ease;
 }
-.page-content a:hover {
+.page-content a:hover:not(.e-breadcrumb-content):not(.e-breadcrumb-menu-link) {
     color: var(--sf-link-hover);
     text-decoration: underline;
 }
@@ -306,7 +306,7 @@ h1:focus {
     text-decoration: none;
     transition: color .15s ease;
 }
-.page-content a:hover {
+.page-content a:hover:not(.e-breadcrumb-content):not(.e-breadcrumb-menu-link) {
     color: var(--sf-link-hover);
     text-decoration: underline;
 }

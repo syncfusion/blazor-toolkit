@@ -1,0 +1,29 @@
+@page "/breadcrumb/stress"
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - 50 instances</h1>
+<div id="stress-frame" style="width:@_width">
+    @for (int i = 0; i < 50; i++)
+    {
+        <SfBreadcrumb Id="@("bc-stress-" + i)" AriaLabel="@("Trail " + i)" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+    }
+</div>
+<button id="stress-narrow" type="button" @onclick="@(() => _width = "360px")">Narrow</button>
+
+@code {
+    private bool _interactiveReady;
+    private string _width = "1200px";
+    private readonly List<BreadcrumbItem> _items = [.. Enumerable.Range(0, 10).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+}

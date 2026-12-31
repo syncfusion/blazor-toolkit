@@ -1,0 +1,255 @@
+@namespace Syncfusion.Blazor.Toolkit
+@inherits SfBaseComponent
+
+@* Shared theme emitter: render-time sibling placed BEFORE the root element (never inside it). Only one instance per renderer emits. *@
+<SfThemeRoot />
+<nav @attributes="_attributes"
+     @ref="_rootElement"
+     id="@_rootId"
+     class="@_rootClass"
+     aria-label="@EffectiveAriaLabel"
+     dir="@_direction"
+     data-overflow-open="@(_open ? "true" : null)"
+     @onkeydown="OnRootKeyDownAsync">
+    <CascadingValue Value="this" IsFixed="true">
+        @* Declarative SfBreadcrumbItem children register here and render nothing (Spec TBC-PREC-002). A non-null DataSource
+           wins, so ChildContent is not rendered at all then (TBC-PREC-001, TBC-PREC-004). *@
+        @if (DataSource is null)
+        {
+            @ChildContent
+        }
+    </CascadingValue>
+    @if (_items.Count == 0)
+    {
+        @EmptyTemplate
+    }
+    else if (_mode == BreadcrumbOverflowMode.Scroll)
+    {
+        <div class="e-breadcrumb-scroll"
+             @ref="_scrollElement"
+             role="@(_scrollOverflowing ? "region" : null)"
+             aria-label="@(_scrollOverflowing ? ScrollRegionLabel : null)"
+             tabindex="@(_scrollOverflowing ? "0" : null)"
+             @onkeydown="OnScrollKeyDownAsync">
+            @List
+        </div>
+    }
+    else
+    {
+        @List
+    }
+    @if (RenderMeasureMirror)
+    {
+        @* Off-screen copy of every item, used only to measure widths for the width rules (TBC-OVF-006–TBC-OVF-008). *@
+        <ol class="e-breadcrumb-list e-breadcrumb-measure" aria-hidden="true" inert>
+            @for (int i = 0; i < _items.Count; i++)
+            {
+                int index = i;
+                <li class="e-breadcrumb-item" data-measure-index="@index"><span class="e-breadcrumb-content">@ItemContent(index)</span>@if (i < _items.Count - 1) { @Separator }</li>
+            }
+            <li class="e-breadcrumb-item e-breadcrumb-collapsed-item" data-measure-control="true"><button type="button" tabindex="-1" class="@(_mode == BreadcrumbOverflowMode.Menu ? "e-breadcrumb-menu-trigger" : "e-breadcrumb-collapsed")"><span class="e-breadcrumb-overflow-glyph" aria-hidden="true"></span></button>@Separator</li>
+        </ol>
+    }
+</nav>
+
+@code {
+    private RenderFragment List => __builder =>
+    {
+        @* Every li is emitted directly in this one loop, so all @key values are siblings and Blazor keeps each item's DOM
+           element across inserts, removals and reorders (TBC-PREC-006). A fragment per li would put each key in its own
+           region, where keys are not matched. *@
+        <ol class="e-breadcrumb-list">
+            @foreach (ListEntry entry in ListEntries())
+            {
+                if (entry.Index < 0 && _layout.Control == BreadcrumbOverflowControl.Menu)
+                {
+                    @* No focusin handler here: focus moving into the menu inside this li must keep _focusInOverflow true. *@
+                    <li @key="CollapsedKey" class="e-breadcrumb-item e-breadcrumb-collapsed-item">
+                        @MenuControl
+                    </li>
+                }
+                else if (entry.Index < 0 && _layout.Control == BreadcrumbOverflowControl.HiddenIndicator)
+                {
+                    <li @key="CollapsedKey" class="e-breadcrumb-item e-breadcrumb-hidden-indicator" aria-hidden="true">
+                        <span>»</span>
+                    </li>
+                }
+                else if (entry.Index < 0)
+                {
+                    <li @key="CollapsedKey" class="e-breadcrumb-item e-breadcrumb-collapsed-item" @onfocusin="@(() => _focusInOverflow = false)">
+                        @CollapsedControl
+                    </li>
+                }
+                else
+                {
+                    int index = entry.Index;
+                    bool middle = entry.Middle;
+                    <li @key="KeyOf(index)"
+                        @attributes="_sources[index]?.HtmlAttributes"
+                        id="@_items[index].Id"
+                        class="@ItemClass(index, middle)"
+                        data-tbc-middle="@(middle ? "true" : null)"
+                        @onfocusin="@(() => _focusInOverflow = middle)">
+                        @RenderElement(index)
+                        @if (!entry.Last && !(_layout.Control == BreadcrumbOverflowControl.HiddenIndicator && index == _layout.Visible[0]))
+                        {
+                            @Separator
+                        }
+                    </li>
+                }
+            }
+        </ol>
+    };
+
+    private RenderFragment RenderElement(int index) => __builder =>
+    {
+        BreadcrumbItem item = _items[index];
+        switch (ElementFor(index))
+        {
+            case BreadcrumbElement.Disabled:
+                @* aria-disabled is ignored on a generic span, so the role the item would have when enabled is kept. *@
+                <span class="@ContentClass(index, "e-breadcrumb-content e-disabled")" id="@ElementId(index)" role="@DisabledRole(index)" aria-disabled="true" aria-current="@AriaCurrent(index)">@ItemContent(index)</span>
+                break;
+            case BreadcrumbElement.Current:
+                <span class="@ContentClass(index, "e-breadcrumb-content")" id="@ElementId(index)" aria-current="page">@ItemContent(index)</span>
+                break;
+            case BreadcrumbElement.Link:
+                <a class="@ContentClass(index, "e-breadcrumb-content e-breadcrumb-link")" id="@ElementId(index)" href="@item.Url" data-tbc-link="true" aria-current="@AriaCurrent(index)"
+                   @onclick="@(e => OnItemActivatedAsync(index, e, fromMenu: false))">@ItemContent(index)</a>
+                break;
+            case BreadcrumbElement.Button:
+                <button type="button" class="@ContentClass(index, "e-breadcrumb-content e-breadcrumb-button")" id="@ElementId(index)" aria-current="@AriaCurrent(index)"
+                        @onclick="@(e => OnItemActivatedAsync(index, e, fromMenu: false))">@ItemContent(index)</button>
+                break;
+            default:
+                <span class="e-breadcrumb-content" id="@ElementId(index)" aria-current="@AriaCurrent(index)">@ItemContent(index)</span>
+                break;
+        }
+    };
+
+    private RenderFragment ItemContent(int index) => __builder =>
+    {
+        BreadcrumbItem item = _items[index];
+        SfBreadcrumbItem? source = _sources[index];
+        if (source?.ChildContent is not null)
+        {
+            @source.ChildContent
+        }
+        else if (ItemTemplate is not null)
+        {
+            @ItemTemplate(item)
+        }
+        else
+        {
+            bool showIcon = !string.IsNullOrWhiteSpace(item.IconCss) && _displayMode != BreadcrumbDisplayMode.TextOnly;
+            @if (showIcon)
+            {
+                <span class="e-breadcrumb-icon @item.IconCss" aria-hidden="true"></span>
+            }
+            @if (!string.IsNullOrEmpty(item.Text))
+            {
+                <span class="@(showIcon && _displayMode == BreadcrumbDisplayMode.IconOnly ? "e-breadcrumb-text e-breadcrumb-text-hidden" : "e-breadcrumb-text")">@item.Text</span>
+            }
+        }
+    };
+
+    private RenderFragment Separator => __builder =>
+    {
+        <span class="e-breadcrumb-separator" aria-hidden="true">@SeparatorTemplate</span>
+    };
+
+    private RenderFragment CollapsedControl => __builder =>
+    {
+        <button type="button"
+                id="@TriggerId"
+                class="e-breadcrumb-collapsed"
+                aria-label="@ShowMoreLabel"
+                aria-expanded="@(_open ? "true" : "false")"
+                aria-disabled="@(_disabled ? "true" : null)"
+                tabindex="@(_disabled ? "-1" : null)"
+                @onclick="OnTriggerClickAsync">
+            <span class="e-breadcrumb-overflow-glyph" aria-hidden="true"></span>
+        </button>
+        @Separator
+    };
+
+    private RenderFragment MenuControl => __builder =>
+    {
+        <button type="button"
+                @onfocus="@(() => _focusInOverflow = false)"
+                id="@TriggerId"
+                class="e-breadcrumb-menu-trigger"
+                aria-label="@ShowMoreLabel"
+                aria-haspopup="menu"
+                aria-expanded="@(_open ? "true" : "false")"
+                aria-controls="@(_open ? MenuId : null)"
+                aria-disabled="@(_disabled ? "true" : null)"
+                tabindex="@(_disabled ? "-1" : null)"
+                @onclick="OnTriggerClickAsync"
+                @onkeydown="OnTriggerKeyDownAsync">
+            <span class="e-breadcrumb-overflow-glyph" aria-hidden="true"></span>
+        </button>
+        @if (_interactive)
+        {
+            <SfPopup Visible="@_open"
+                     Anchor="@_anchor"
+                     DismissOnOutsideClick="true"
+                     CloseOnEscape="false"
+                     ShowAnimation="@_menuShowAnimation"
+                     HideAnimation="@_menuHideAnimation"
+                     CssClass="e-popup-breadcrumb"
+                     Closing="OnPopupClosingAsync"
+                     Opened="OnPopupOpenedAsync">
+                @MenuContent
+            </SfPopup>
+        }
+        @Separator
+    };
+
+    @* Breadcrumb-owned Menu content inside SfPopup (Spec TBC-OVF-022, TBC-OVF-029, ADR-014). SfPopup owns placement,
+       collision, layering and outside dismissal; this fragment owns roles, roving focus and keys. It stays a private
+       fragment so no public type is added beyond API.md. *@
+    private RenderFragment MenuContent => __builder =>
+    {
+        <div class="@_menuContentClass" dir="@_direction" style="@_menuContentStyle">
+            <ul class="e-breadcrumb-menu"
+                role="menu"
+                id="@MenuId"
+                aria-labelledby="@TriggerId"
+                @onkeydown="OnMenuKeyDownAsync"
+                @onfocusin="@(() => _focusInOverflow = true)">
+                @for (int position = 0; position < _layout.Hidden.Count; position++)
+                {
+                    int index = _layout.Hidden[position];
+                    BreadcrumbItem item = _items[index];
+                    bool disabled = IsItemDisabled(index);
+                    string tabindex = position == _menuFocusPosition ? "0" : "-1";
+                    <li @key="KeyOf(index)" role="none" class="e-breadcrumb-menu-item">
+                        @if (!disabled && IsMenuLink(index))
+                        {
+                            <a role="menuitem"
+                               id="@MenuItemId(index)"
+                               class="e-breadcrumb-menu-link"
+                               href="@item.Url"
+                               data-tbc-link="true"
+                               tabindex="@tabindex"
+                               aria-current="@AriaCurrent(index)"
+                               @onclick="@(e => OnItemActivatedAsync(index, e, fromMenu: true))">@ItemContent(index)</a>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    role="menuitem"
+                                    id="@MenuItemId(index)"
+                                    class="@(disabled ? "e-breadcrumb-menu-button e-disabled" : "e-breadcrumb-menu-button")"
+                                    tabindex="@tabindex"
+                                    aria-disabled="@(disabled ? "true" : null)"
+                                    aria-current="@AriaCurrent(index)"
+                                    @onclick="@(e => OnItemActivatedAsync(index, e, fromMenu: true))">@ItemContent(index)</button>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    };
+}

@@ -1,0 +1,19 @@
+.file-explorer__open {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.file-explorer__open:hover {
+    text-decoration: underline;
+}
+
+.file-explorer__open:focus-visible {
+    outline: 2px solid var(--color-sf-primary, #0f6cbd);
+    outline-offset: 2px;
+}

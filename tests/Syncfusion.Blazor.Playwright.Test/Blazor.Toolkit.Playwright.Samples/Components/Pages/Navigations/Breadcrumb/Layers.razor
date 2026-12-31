@@ -1,0 +1,75 @@
+@page "/breadcrumb/layers"
+@using Microsoft.AspNetCore.Components.Web
+
+@layout MainLayout
+
+<span id="interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></span>
+
+<h1>Breadcrumb - Layers and collisions</h1>
+
+<div class="test-container">
+    <button id="open-dialog" type="button" @onclick="@(() => _dialogVisible = true)">Open dialog</button>
+    <p id="dialog-state">Dialog: @_dialogVisible</p>
+    <p id="dialog-opened" data-opened="@(_dialogOpened ? "true" : "false")" hidden></p>
+
+    <SfDialog ID="bc-dialog" @bind-Visible="_dialogVisible" Opened="@(() => _dialogOpened = true)" Closed="@(() => _dialogOpened = false)" Header="Breadcrumb dialog" IsModal="true" Width="420px">
+        <DialogTemplates>
+            <Content>
+                <SfBreadcrumb Id="bc-in-dialog" AriaLabel="Dialog trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+            </Content>
+        </DialogTemplates>
+    </SfDialog>
+
+    <h2>Clipped panel</h2>
+    <div id="clip-panel" style="overflow:hidden; height:70px; width:360px; border:1px solid #999">
+        <SfBreadcrumb Id="bc-clipped" AriaLabel="Clipped trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+    </div>
+
+    <h2>Transformed ancestor</h2>
+    <div id="transform-panel" style="transform:translateX(20px); width:360px; border:1px solid #999">
+        <SfBreadcrumb Id="bc-transformed" AriaLabel="Transformed trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+    </div>
+
+    <h2>Scroll container</h2>
+    <div id="scroll-panel" style="overflow:auto; height:120px; width:420px; border:1px solid #999">
+        <div style="height:40px"></div>
+        <SfBreadcrumb Id="bc-scrolled" AriaLabel="Scrolled trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+        <div style="height:400px"></div>
+    </div>
+
+    <h2>Edges</h2>
+    <div id="edge-end" style="position:fixed; inset-inline-end:0; top:200px">
+        <SfBreadcrumb Id="bc-edge-end" AriaLabel="End edge trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_wideItems" />
+    </div>
+    <div id="edge-bottom" style="position:fixed; inset-inline-start:0; bottom:0">
+        <SfBreadcrumb Id="bc-edge-bottom" AriaLabel="Bottom edge trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+    </div>
+    <div id="edge-top" style="position:fixed; inset-inline-start:40%; top:0">
+        <SfBreadcrumb Id="bc-edge-top" AriaLabel="Top edge trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_items" />
+    </div>
+    <div id="edge-start" dir="rtl" style="position:fixed; left:0; top:320px">
+        <SfBreadcrumb Id="bc-edge-rtl" AriaLabel="RTL edge trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_wideItems" />
+    </div>
+    <div style="position:fixed; inset-inline-start:30%; top:420px">
+        <SfBreadcrumb Id="bc-tall" AriaLabel="Tall menu trail" MaxItems="3" OverflowMode="BreadcrumbOverflowMode.Menu" DataSource="_tallItems" />
+    </div>
+    <div style="height:2000px"></div>
+</div>
+
+@code {
+    private bool _interactiveReady;
+    private bool _dialogVisible;
+    private bool _dialogOpened;
+    private readonly List<BreadcrumbItem> _items = [.. Enumerable.Range(0, 7).Select(i => new BreadcrumbItem { Text = "Level " + i, Url = "/breadcrumb/target/level" + i })];
+    private readonly List<BreadcrumbItem> _wideItems = [.. Enumerable.Range(0, 7).Select(i => new BreadcrumbItem { Text = "A rather long folder name " + i, Url = "/breadcrumb/target/wide" + i })];
+    private readonly List<BreadcrumbItem> _tallItems = [.. Enumerable.Range(0, 40).Select(i => new BreadcrumbItem { Text = "Node " + i, Url = "/breadcrumb/target/node" + i })];
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+}

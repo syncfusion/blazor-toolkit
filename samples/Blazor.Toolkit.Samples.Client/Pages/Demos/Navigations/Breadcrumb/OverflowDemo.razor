@@ -1,0 +1,86 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar breadcrumb-overflow-toolbar">
+        <label class="breadcrumb-demo-field breadcrumb-overflow-control">
+            <span>Overflow mode</span>
+            <select id="bc-overflow-mode" value="@selectedMode" @onchange="OnModeChanged">
+                <option value="@OverflowChoice.Menu">Menu</option>
+                <option value="@OverflowChoice.None">None</option>
+                <option value="@OverflowChoice.Scroll">Scroll</option>
+                <option value="@OverflowChoice.Wrap">Wrap</option>
+                <option value="@OverflowChoice.Hide">Hide</option>
+                <option value="@OverflowChoice.Collapsed">Collapsed</option>
+            </select>
+        </label>
+        <label class="breadcrumb-demo-field breadcrumb-overflow-control">
+            <span>MaxItems</span>
+            <SfNumericTextBox TValue="int?" CssClass="breadcrumb-overflow-numeric" Value="@maxItems" ValueChanged="OnMaxItemsChanged" Min="2" Max="6" Step="1" Width="180px" />
+        </label>
+        <SfButton CssClass="e-outline" OnClick="Reset">Reset</SfButton>
+    </div>
+    <div class="breadcrumb-overflow-stage">
+        <SfBreadcrumb @key="resetVersion"
+                      Id="bc-overflow-responsive"
+                      MaxItems="@maxItemsValue"
+                      OverflowMode="@overflowMode"
+                      EnableNavigation="false"
+                      AriaLabel="Product category breadcrumb">
+            <SfBreadcrumbItem Text="Home" Url="/" />
+            <SfBreadcrumbItem Text="Products" Url="/products" />
+            <SfBreadcrumbItem Text="Computers" Url="/products/computers" />
+            <SfBreadcrumbItem Text="Laptops" Url="/products/computers/laptops" />
+            <SfBreadcrumbItem Text="Ultrabooks" Url="/products/computers/laptops/ultrabooks" />
+            <SfBreadcrumbItem Text="Enterprise 14" />
+        </SfBreadcrumb>
+    </div>
+</div>
+
+@code {
+    enum OverflowChoice
+    {
+        Menu,
+        None,
+        Scroll,
+        Wrap,
+        Hide,
+        Collapsed
+    }
+
+    OverflowChoice selectedMode = OverflowChoice.None;
+    BreadcrumbOverflowMode overflowMode = BreadcrumbOverflowMode.None;
+    int? maxItems = 3;
+    int maxItemsValue => Math.Max(2, maxItems ?? 3);
+    int resetVersion;
+
+    void OnModeChanged(ChangeEventArgs args)
+    {
+        if (!Enum.TryParse(args.Value?.ToString(), out OverflowChoice choice))
+        {
+            return;
+        }
+
+        selectedMode = choice;
+        overflowMode = choice switch
+        {
+            OverflowChoice.Menu => BreadcrumbOverflowMode.Menu,
+            OverflowChoice.None => BreadcrumbOverflowMode.None,
+            OverflowChoice.Scroll => BreadcrumbOverflowMode.Scroll,
+            OverflowChoice.Wrap => BreadcrumbOverflowMode.Wrap,
+            OverflowChoice.Hide => BreadcrumbOverflowMode.Hidden,
+            OverflowChoice.Collapsed => BreadcrumbOverflowMode.Collapsed,
+            _ => BreadcrumbOverflowMode.Collapsed
+        };
+    }
+
+    void OnMaxItemsChanged(int? value) =>
+        maxItems = Math.Max(2, value ?? 3);
+
+    void Reset()
+    {
+        selectedMode = OverflowChoice.None;
+        overflowMode = BreadcrumbOverflowMode.None;
+        maxItems = 3;
+        resetVersion++;
+    }
+}

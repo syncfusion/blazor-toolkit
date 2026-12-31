@@ -1,0 +1,579 @@
+/*
+ * SfBreadcrumb styles (Spec section 12).
+ *
+ * Colors come only from the shared Toolkit tokens that SfThemeRoot emits, so light, dark and runtime theme switches
+ * follow without component rules. Layout uses logical properties, so RTL mirrors without extra rules (TBC-RTL-003).
+ * Templates and SfBreadcrumbItem content are rendered by the consumer, so selectors that reach into them use ::deep.
+ *
+ * Public custom properties (TBC-THEME-003): --e-breadcrumb-gap, --e-breadcrumb-target, --e-breadcrumb-font-size.
+ * A consumer declaration on the root wins over the size-class default because the defaults are declared with :where().
+ */
+
+:where(.e-breadcrumb) {
+    --e-breadcrumb-gap: 4px;
+    --e-breadcrumb-target: 44px;
+    --e-breadcrumb-font-size: 14px;
+}
+
+:where(.e-breadcrumb.e-breadcrumb-size-small) {
+    --e-breadcrumb-font-size: 12px;
+}
+
+:where(.e-breadcrumb.e-breadcrumb-size-large) {
+    --e-breadcrumb-font-size: 18px;
+}
+
+:where(.e-breadcrumb.e-breadcrumb-size-extra-large) {
+    --e-breadcrumb-font-size: 22px;
+}
+
+/* Semantic color families (TBC-THEME-013). Text on transparent surfaces uses the content text token, which is contrast
+   validated against the page surface; the semantic color marks borders, underlines and the active emphasis bar. */
+.e-breadcrumb {
+    --e-breadcrumb-accent: var(--color-sf-primary);
+    --e-breadcrumb-fill: var(--color-sf-primary-bg-color);
+    --e-breadcrumb-fill-hover: var(--color-sf-primary-bg-color-hover);
+    --e-breadcrumb-fill-pressed: var(--color-sf-primary-bg-color-pressed);
+    --e-breadcrumb-on-fill: var(--color-sf-primary-text-color);
+    --e-breadcrumb-border-color: var(--color-sf-primary-border-color);
+    --e-breadcrumb-tint: color-mix(in srgb, var(--color-sf-primary) 12%, transparent);
+    --e-breadcrumb-text: var(--color-sf-content-text-color);
+    --e-breadcrumb-muted: var(--color-sf-content-text-color-alt, var(--color-sf-content-text-color));
+    --e-breadcrumb-disabled-text: var(--color-sf-content-text-color-disabled);
+    --e-breadcrumb-focus: var(--color-sf-primary);
+    --e-breadcrumb-target-size: max(44px, var(--e-breadcrumb-target));
+}
+
+.e-breadcrumb.e-breadcrumb-theme-success {
+    --e-breadcrumb-accent: var(--color-sf-success);
+    --e-breadcrumb-fill: var(--color-sf-success-bg-color);
+    --e-breadcrumb-fill-hover: var(--color-sf-success-bg-color-hover);
+    --e-breadcrumb-fill-pressed: var(--color-sf-success-bg-color-pressed);
+    --e-breadcrumb-on-fill: var(--color-sf-success-text);
+    --e-breadcrumb-border-color: var(--color-sf-success-border-color);
+    --e-breadcrumb-tint: color-mix(in srgb, var(--color-sf-success) 12%, transparent);
+}
+
+/* The shared dark success fill gives white text 4.34:1; darken it so solid crumbs reach 4.5:1 (TBC-THEME-009). */
+.e-dark-mode .e-breadcrumb.e-breadcrumb-theme-success,
+.e-breadcrumb.e-dark-mode.e-breadcrumb-theme-success {
+    --e-breadcrumb-fill: color-mix(in srgb, var(--color-sf-success-bg-color) 85%, #000);
+}
+
+.e-breadcrumb.e-breadcrumb-theme-warning {
+    --e-breadcrumb-accent: var(--color-sf-warning);
+    --e-breadcrumb-fill: var(--color-sf-warning-bg-color);
+    --e-breadcrumb-fill-hover: var(--color-sf-warning-bg-color-hover);
+    --e-breadcrumb-fill-pressed: var(--color-sf-warning-bg-color-pressed);
+    --e-breadcrumb-on-fill: var(--color-sf-warning-text);
+    --e-breadcrumb-border-color: var(--color-sf-warning-border-color);
+    --e-breadcrumb-tint: color-mix(in srgb, var(--color-sf-warning) 14%, transparent);
+}
+
+.e-breadcrumb.e-breadcrumb-theme-danger {
+    --e-breadcrumb-accent: var(--color-sf-danger);
+    --e-breadcrumb-fill: var(--color-sf-danger-bg-color);
+    --e-breadcrumb-fill-hover: var(--color-sf-danger-bg-color-hover);
+    --e-breadcrumb-fill-pressed: var(--color-sf-danger-bg-color-pressed);
+    --e-breadcrumb-on-fill: var(--color-sf-danger-text);
+    --e-breadcrumb-border-color: var(--color-sf-danger-border-color);
+    --e-breadcrumb-tint: color-mix(in srgb, var(--color-sf-danger) 12%, transparent);
+}
+
+.e-breadcrumb.e-breadcrumb-theme-default {
+    --e-breadcrumb-accent: var(--color-sf-content-text-color);
+    --e-breadcrumb-fill: var(--color-sf-content-bg-color);
+    --e-breadcrumb-fill-hover: var(--color-sf-content-bg-color-hover, var(--color-sf-content-bg-color));
+    --e-breadcrumb-fill-pressed: var(--color-sf-content-bg-color-selected, var(--color-sf-content-bg-color-alt1, var(--color-sf-content-bg-color)));
+    --e-breadcrumb-on-fill: var(--color-sf-content-text-color);
+    --e-breadcrumb-border-color: var(--color-sf-content-border, var(--color-sf-border-light, currentColor));
+    --e-breadcrumb-tint: color-mix(in srgb, var(--color-sf-content-text-color) 12%, transparent);
+    --e-breadcrumb-focus: var(--color-sf-content-text-color);
+}
+
+.e-breadcrumb {
+    box-sizing: border-box;
+    color: var(--e-breadcrumb-text);
+    display: block;
+    font-family: var(--e-font-family), var(--e-font-sans);
+    font-size: var(--e-breadcrumb-font-size);
+    line-height: 1.4;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    position: relative;
+}
+
+.e-breadcrumb-list {
+    align-items: center;
+    column-gap: var(--e-breadcrumb-gap);
+    display: flex;
+    flex-wrap: nowrap;
+    list-style: none;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 2px;
+    row-gap: var(--e-breadcrumb-gap);
+}
+
+.e-breadcrumb-mode-wrap .e-breadcrumb-list {
+    flex-wrap: wrap;
+}
+
+.e-breadcrumb-mode-none .e-breadcrumb-list {
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    max-inline-size: none;
+}
+
+.e-breadcrumb-item {
+    align-items: center;
+    column-gap: var(--e-breadcrumb-gap);
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+    min-inline-size: 0;
+    white-space: nowrap;
+}
+
+/* Shared crumb box: links, buttons, the current item and plain text. 44 x 44 CSS px targets at every size
+   (TBC-THEME-009); padding keeps the focus ring inside the target. */
+.e-breadcrumb-content,
+.e-breadcrumb-collapsed,
+.e-breadcrumb-menu-trigger {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: inherit;
+    column-gap: 6px;
+    display: inline-flex;
+    font: inherit;
+    justify-content: center;
+    margin: 0;
+    min-block-size: var(--e-breadcrumb-target-size);
+    min-inline-size: var(--e-breadcrumb-target-size);
+    padding-block: 4px;
+    padding-inline: 8px;
+    text-decoration: none;
+}
+
+a.e-breadcrumb-content,
+button.e-breadcrumb-content,
+.e-breadcrumb-collapsed,
+.e-breadcrumb-menu-trigger {
+    cursor: pointer;
+}
+
+/* Appearance variants apply to Toolkit-owned item content only. */
+.e-breadcrumb-appearance-solid .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    background: var(--e-breadcrumb-fill);
+    color: var(--e-breadcrumb-on-fill);
+}
+
+.e-breadcrumb-appearance-solid a.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover,
+.e-breadcrumb-appearance-solid button.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover {
+    background: var(--e-breadcrumb-fill-hover);
+}
+
+.e-breadcrumb-appearance-solid a.e-breadcrumb-content:not(.e-breadcrumb-custom-content):active,
+.e-breadcrumb-appearance-solid button.e-breadcrumb-content:not(.e-breadcrumb-custom-content):active {
+    background: var(--e-breadcrumb-fill-pressed);
+}
+
+.e-breadcrumb-appearance-outline .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    border-color: var(--e-breadcrumb-border-color);
+}
+
+.e-breadcrumb-appearance-subtle .e-breadcrumb-content:not(.e-breadcrumb-custom-content),
+.e-breadcrumb-appearance-ghost a.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover,
+.e-breadcrumb-appearance-ghost button.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover,
+.e-breadcrumb-appearance-outline a.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover,
+.e-breadcrumb-appearance-outline button.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover {
+    background: var(--e-breadcrumb-tint);
+}
+
+.e-breadcrumb-appearance-subtle a.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover,
+.e-breadcrumb-appearance-subtle button.e-breadcrumb-content:not(.e-breadcrumb-custom-content):hover {
+    background: color-mix(in srgb, var(--e-breadcrumb-accent) 20%, transparent);
+}
+
+.e-breadcrumb-link-decoration-underline a.e-breadcrumb-link:not(.e-breadcrumb-custom-content) .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline a.e-breadcrumb-link:not(.e-breadcrumb-custom-content):focus-visible .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline-on-hover a.e-breadcrumb-link:not(.e-breadcrumb-custom-content):hover .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline-on-hover a.e-breadcrumb-link:not(.e-breadcrumb-custom-content):focus-visible .e-breadcrumb-text {
+    text-decoration: underline;
+    text-decoration-color: var(--e-breadcrumb-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.e-breadcrumb.e-breadcrumb-link-decoration-none a.e-breadcrumb-link:not(.e-breadcrumb-custom-content),
+.e-breadcrumb.e-breadcrumb-link-decoration-none a.e-breadcrumb-link:not(.e-breadcrumb-custom-content):hover {
+    text-decoration: none;
+}
+
+.e-breadcrumb a.e-breadcrumb-link:hover,
+.e-breadcrumb a.e-breadcrumb-link:focus,
+.e-breadcrumb-menu-scope a.e-breadcrumb-menu-link:hover,
+.e-breadcrumb-menu-scope a.e-breadcrumb-menu-link:focus {
+    text-decoration: none;
+}
+
+/* Active state is not color-only: weight plus aria-current (TBC-THEME-004). */
+.e-breadcrumb-item.e-active > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    color: var(--e-breadcrumb-text);
+    font-weight: 600;
+}
+
+.e-breadcrumb-appearance-solid .e-breadcrumb-item.e-active > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    background: var(--e-breadcrumb-fill-pressed);
+    color: var(--e-breadcrumb-on-fill);
+}
+
+.e-breadcrumb-appearance-outline .e-breadcrumb-item.e-active > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    background: var(--e-breadcrumb-tint);
+    border-color: var(--e-breadcrumb-accent);
+    color: var(--e-breadcrumb-accent);
+}
+
+.e-breadcrumb-appearance-subtle .e-breadcrumb-item.e-active > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    background: color-mix(in srgb, var(--e-breadcrumb-accent) 24%, transparent);
+    color: var(--e-breadcrumb-accent);
+}
+
+.e-breadcrumb-appearance-ghost .e-breadcrumb-item.e-active > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    color: var(--e-breadcrumb-text);
+}
+
+/* Disabled items use the shared theme token at full opacity (TBC-THEME-005). */
+.e-breadcrumb.e-disabled,
+.e-breadcrumb .e-disabled {
+    opacity: 1;
+}
+
+.e-breadcrumb .e-disabled > .e-breadcrumb-content,
+.e-breadcrumb .e-breadcrumb-content.e-disabled,
+.e-breadcrumb [aria-disabled="true"] {
+    background: transparent;
+    border-color: transparent;
+    color: var(--e-breadcrumb-disabled-text);
+    cursor: not-allowed;
+}
+
+.e-breadcrumb .e-breadcrumb-item.e-active.e-disabled > .e-breadcrumb-content:not(.e-breadcrumb-custom-content) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--e-breadcrumb-disabled-text);
+}
+
+.e-breadcrumb .e-breadcrumb-item.e-disabled > .e-breadcrumb-separator,
+.e-breadcrumb .e-breadcrumb-item:has(+ .e-breadcrumb-item.e-disabled) > .e-breadcrumb-separator {
+    color: var(--e-breadcrumb-disabled-text);
+}
+
+.e-breadcrumb .e-breadcrumb-content.e-breadcrumb-custom-content {
+    background: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+}
+
+.e-breadcrumb .e-breadcrumb-hidden-indicator {
+    color: var(--e-breadcrumb-muted);
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.e-breadcrumb-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-size: 1em;
+    line-height: 1;
+}
+
+.e-breadcrumb-text {
+    overflow-wrap: anywhere;
+}
+
+/* Outside Scroll, a label longer than the space left (for example the last item once Collapsed or Menu cannot remove
+   more) truncates with an ellipsis instead of overflowing the trail; the full text stays the accessible name. The
+   off-screen measuring copy keeps natural widths, so measurement is unchanged. */
+.e-breadcrumb:not(.e-breadcrumb-mode-scroll):not(.e-breadcrumb-mode-none) .e-breadcrumb-list:not(.e-breadcrumb-measure) > .e-breadcrumb-item:has(.e-breadcrumb-text:not(.e-breadcrumb-text-hidden)) {
+    flex-shrink: 1;
+    max-inline-size: 100%;
+}
+
+.e-breadcrumb:not(.e-breadcrumb-mode-scroll):not(.e-breadcrumb-mode-none) .e-breadcrumb-list:not(.e-breadcrumb-measure) > .e-breadcrumb-item:has(.e-breadcrumb-text:not(.e-breadcrumb-text-hidden)) > .e-breadcrumb-content {
+    max-inline-size: 100%;
+    min-inline-size: min(var(--e-breadcrumb-target-size), 100%);
+}
+
+.e-breadcrumb:not(.e-breadcrumb-mode-scroll):not(.e-breadcrumb-mode-none) .e-breadcrumb-list:not(.e-breadcrumb-measure) > .e-breadcrumb-item > .e-breadcrumb-content .e-breadcrumb-text:not(.e-breadcrumb-text-hidden) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* IconOnly keeps supplied text in the accessibility tree (TBC-THEME-015, TBC-TPL-004). */
+.e-breadcrumb-text-hidden {
+    block-size: 1px;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+}
+
+/* Default separator: CSS chevron that mirrors in RTL (TBC-TPL-002, ADR-007). Neutral color in every theme color. */
+.e-breadcrumb-separator {
+    align-items: center;
+    color: var(--e-breadcrumb-muted);
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    min-inline-size: 0.75em;
+}
+
+.e-breadcrumb-separator:empty::before {
+    block-size: 0.4em;
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    content: "";
+    display: inline-block;
+    inline-size: 0.4em;
+    transform: rotate(45deg);
+}
+
+.e-breadcrumb-separator:empty:dir(rtl)::before {
+    transform: rotate(-45deg);
+}
+
+/* Overflow controls: the glyph is three dots drawn with CSS so no icon font is needed. */
+.e-breadcrumb-collapsed,
+.e-breadcrumb-menu-trigger {
+    color: var(--e-breadcrumb-text);
+}
+
+.e-breadcrumb-collapsed:hover,
+.e-breadcrumb-menu-trigger:hover,
+.e-breadcrumb-collapsed[aria-expanded="true"],
+.e-breadcrumb-menu-trigger[aria-expanded="true"] {
+    background: var(--e-breadcrumb-tint);
+}
+
+.e-breadcrumb-overflow-glyph {
+    background:
+        radial-gradient(circle, currentColor 1.5px, transparent 1.7px) 0 50% / 6px 6px repeat-x;
+    block-size: 6px;
+    display: inline-block;
+    inline-size: 18px;
+}
+
+/* One visible 2 px focus-visible outline with 2 px offset on every focusable part (TBC-KBD-007, TBC-KBD-014). */
+.e-breadcrumb-content:focus-visible,
+.e-breadcrumb-collapsed:focus-visible,
+.e-breadcrumb-menu-trigger:focus-visible,
+.e-breadcrumb-scroll:focus-visible,
+.e-breadcrumb-menu-link:focus-visible,
+.e-breadcrumb-menu-button:focus-visible {
+    outline: 2px solid var(--e-breadcrumb-focus);
+    outline-offset: 2px;
+}
+
+/* Scroll mode (TBC-OVF-010): padding keeps focus rings inside the clipped region. */
+.e-breadcrumb-scroll {
+    border-radius: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px;
+    scrollbar-width: thin;
+}
+
+/* Revealed Collapsed items and the menu animate in (TBC-OVF-018). */
+.e-breadcrumb-revealed {
+    animation: e-breadcrumb-reveal 150ms ease-out;
+}
+
+@keyframes e-breadcrumb-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Menu content inside SfPopup. SfPopup owns the surface, layer and z-index (TBC-OVF-027). */
+.e-breadcrumb-menu {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    color: var(--color-sf-content-text-color);
+    font-family: var(--e-font-family), var(--e-font-sans);
+    font-size: var(--e-breadcrumb-font-size, 14px);
+    inline-size: max-content;
+    list-style: none;
+    margin: 0;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvh - 16px);
+    min-inline-size: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px;
+    white-space: normal;
+}
+
+.e-breadcrumb-menu-item {
+    margin: 0;
+}
+
+.e-breadcrumb-menu-link,
+.e-breadcrumb-menu-button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    color: inherit;
+    column-gap: 6px;
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding-block: 4px;
+    padding-inline: 12px;
+    text-align: start;
+    text-decoration: none;
+}
+
+.e-breadcrumb-menu-link:hover,
+.e-breadcrumb-menu-button:hover {
+    background: var(--color-sf-flyout-bg-color-hover, var(--color-sf-content-bg-color-hover));
+}
+
+.e-breadcrumb-menu-button.e-disabled {
+    color: var(--color-sf-content-text-color-disabled);
+    cursor: default;
+}
+
+.e-breadcrumb-appearance-solid .e-breadcrumb-menu-link,
+.e-breadcrumb-appearance-solid .e-breadcrumb-menu-button {
+    background: var(--e-breadcrumb-fill);
+    color: var(--e-breadcrumb-on-fill);
+}
+
+.e-breadcrumb-appearance-solid .e-breadcrumb-menu-link:hover,
+.e-breadcrumb-appearance-solid .e-breadcrumb-menu-button:hover {
+    background: var(--e-breadcrumb-fill-hover);
+}
+
+.e-breadcrumb-appearance-outline .e-breadcrumb-menu-link,
+.e-breadcrumb-appearance-outline .e-breadcrumb-menu-button {
+    border: 1px solid var(--e-breadcrumb-border-color);
+}
+
+.e-breadcrumb-appearance-outline .e-breadcrumb-menu-link:hover,
+.e-breadcrumb-appearance-outline .e-breadcrumb-menu-button:hover,
+.e-breadcrumb-appearance-subtle .e-breadcrumb-menu-link,
+.e-breadcrumb-appearance-subtle .e-breadcrumb-menu-button,
+.e-breadcrumb-appearance-ghost .e-breadcrumb-menu-link:hover,
+.e-breadcrumb-appearance-ghost .e-breadcrumb-menu-button:hover {
+    background: var(--e-breadcrumb-tint);
+}
+
+.e-breadcrumb-appearance-subtle .e-breadcrumb-menu-link:hover,
+.e-breadcrumb-appearance-subtle .e-breadcrumb-menu-button:hover {
+    background: color-mix(in srgb, var(--e-breadcrumb-accent) 20%, transparent);
+}
+
+.e-breadcrumb-link-decoration-underline .e-breadcrumb-menu-link .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline .e-breadcrumb-menu-link:focus-visible .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline-on-hover .e-breadcrumb-menu-link:hover .e-breadcrumb-text,
+.e-breadcrumb-link-decoration-underline-on-hover .e-breadcrumb-menu-link:focus-visible .e-breadcrumb-text {
+    text-decoration: underline;
+    text-decoration-color: var(--e-breadcrumb-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.e-breadcrumb-link-decoration-none .e-breadcrumb-menu-link,
+.e-breadcrumb-link-decoration-none .e-breadcrumb-menu-link:hover,
+.e-breadcrumb-link-decoration-none .e-breadcrumb-menu-link:focus-visible {
+    text-decoration: none;
+}
+
+/* Off-screen measurement copy: laid out but never seen, focused or announced. Clipping to a zero-size box keeps its
+   max-content width out of the page's scrollable overflow (no page scroll at 320 px, TBC-THEME-010); the items are
+   flex: 0 0 auto, so their measured widths are unchanged. */
+.e-breadcrumb-measure {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+    inline-size: 0;
+    overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .e-breadcrumb-revealed {
+        animation: none;
+    }
+}
+
+/* Forced Colors / High Contrast: boundaries, separators, the trigger and focus stay visible (TBC-THEME-006). */
+@media (forced-colors: active) {
+    .e-breadcrumb a.e-breadcrumb-content,
+    .e-breadcrumb button.e-breadcrumb-content,
+    .e-breadcrumb-collapsed,
+    .e-breadcrumb-menu-trigger {
+        border-color: ButtonText;
+        color: LinkText;
+        forced-color-adjust: none;
+        background: Canvas;
+    }
+
+    .e-breadcrumb-collapsed,
+    .e-breadcrumb-menu-trigger {
+        color: ButtonText;
+    }
+
+    .e-breadcrumb-item.e-active > .e-breadcrumb-content {
+        color: CanvasText;
+    }
+
+    .e-breadcrumb [aria-disabled="true"],
+    .e-breadcrumb .e-disabled > .e-breadcrumb-content {
+        border-color: GrayText;
+        color: GrayText;
+    }
+
+    .e-breadcrumb-separator {
+        color: CanvasText;
+    }
+
+    .e-breadcrumb-menu {
+        border-color: CanvasText;
+    }
+
+    .e-breadcrumb-content:focus-visible,
+    .e-breadcrumb-collapsed:focus-visible,
+    .e-breadcrumb-menu-trigger:focus-visible,
+    .e-breadcrumb-scroll:focus-visible,
+    .e-breadcrumb-menu-link:focus-visible,
+    .e-breadcrumb-menu-button:focus-visible {
+        outline-color: Highlight;
+    }
+}

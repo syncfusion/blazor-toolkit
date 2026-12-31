@@ -1,0 +1,31 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar">
+        <SfCheckBox TChecked="bool" @bind-Checked="enableNavigation" Label="EnableNavigation" />
+        <SfCheckBox TChecked="bool" @bind-Checked="enableActiveItemNavigation" Label="EnableActiveItemNavigation" />
+    </div>
+    <SfBreadcrumb Id="bc-navigation"
+                  EnableNavigation="@enableNavigation"
+                  EnableActiveItemNavigation="@enableActiveItemNavigation"
+                  @bind-ActiveItem="activeItem"
+                  OnItemClick="OnClicked"
+                  AriaLabel="Navigation breadcrumb">
+        <SfBreadcrumbItem Text="Home" Url="/" />
+        <SfBreadcrumbItem Text="Breadcrumb" Url="/navigations/breadcrumb" />
+        <SfBreadcrumbItem Text="Toolkit Explore" Url="@ToolkitExploreUrl" />
+    </SfBreadcrumb>
+</div>
+
+@code {
+    bool enableNavigation = true;
+    bool enableActiveItemNavigation;
+    const string ToolkitExploreUrl = "https://blazor.syncfusion.com/demos/toolkit/explore";
+    string? activeItem = ToolkitExploreUrl;
+    string lastClick = "No in-page selection yet.";
+
+    void OnClicked(BreadcrumbItemClickEventArgs args)
+    {
+        lastClick = $"Selected {args.Item.Text} (index {args.Index}).";
+    }
+}

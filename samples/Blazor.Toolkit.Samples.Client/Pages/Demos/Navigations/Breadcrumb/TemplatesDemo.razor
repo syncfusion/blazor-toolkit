@@ -1,0 +1,72 @@
+@using Syncfusion.Blazor.Toolkit
+
+<div class="breadcrumb-demo-sample">
+    <div class="breadcrumb-demo-toolbar">
+        <SfButtonGroup Mode="SelectionMode.Single" CssClass="e-round-corner">
+            <Button Selected="@(templateChoice == TemplateChoice.ItemTemplate)"
+                    SelectedChanged="@(selected => SetTemplate(selected, TemplateChoice.ItemTemplate))">
+                ItemTemplate
+            </Button>
+            <Button Selected="@(templateChoice == TemplateChoice.SeparatorTemplate)"
+                    SelectedChanged="@(selected => SetTemplate(selected, TemplateChoice.SeparatorTemplate))">
+                SeparatorTemplate
+            </Button>
+        </SfButtonGroup>
+        <SfButton CssClass="e-outline" OnClick="Reset">Reset</SfButton>
+    </div>
+
+    @if (templateChoice == TemplateChoice.ItemTemplate)
+    {
+        <SfBreadcrumb @key="resetVersion" Id="bc-template-item" EnableNavigation="false" AriaLabel="Checkout item template">
+            <ItemTemplate Context="item">
+                <SfChip ChipType="ChipType.Informational"
+                        Variant="ChipVariant.Outlined"
+                        Size="ChipSize.Small"
+                        Text="@item.Text" />
+            </ItemTemplate>
+            <ChildContent>
+                <SfBreadcrumbItem Text="Cart" Url="/checkout/cart" />
+                <SfBreadcrumbItem Text="Shipping" Url="/checkout/shipping" />
+                <SfBreadcrumbItem Text="Payment" />
+            </ChildContent>
+        </SfBreadcrumb>
+    }
+    else
+    {
+        <SfBreadcrumb @key="resetVersion" Id="bc-template-separator" EnableNavigation="false" AriaLabel="Project path with custom separators">
+            <SeparatorTemplate>
+                <span class="breadcrumb-template-arrow" aria-hidden="true">→</span>
+            </SeparatorTemplate>
+            <ChildContent>
+                <SfBreadcrumbItem Text="Workspace" Url="/workspace" />
+                <SfBreadcrumbItem Text="Projects" Url="/workspace/projects" />
+                <SfBreadcrumbItem Text="Annual report" />
+            </ChildContent>
+        </SfBreadcrumb>
+    }
+</div>
+
+@code {
+    enum TemplateChoice
+    {
+        ItemTemplate,
+        SeparatorTemplate
+    }
+
+    TemplateChoice templateChoice = TemplateChoice.ItemTemplate;
+    int resetVersion;
+
+    void SetTemplate(bool selected, TemplateChoice choice)
+    {
+        if (selected)
+        {
+            templateChoice = choice;
+        }
+    }
+
+    void Reset()
+    {
+        templateChoice = TemplateChoice.ItemTemplate;
+        resetVersion++;
+    }
+}
