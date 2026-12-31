@@ -11,7 +11,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U062_CheckedValues_Bind()
         {
             IReadOnlyList<string>? bound = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.CheckedValuesChanged, value => bound = value?.ToArray()));
@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U064_DisabledNotCheckable()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.DisabledSelector, _ => true));
@@ -34,7 +34,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U065_ExpandedShowsNested()
         {
             var parent = new Node("P", new[] { new Node("C", null) });
-            var cut = RenderComponent<SfList<Node>>(parameters => parameters
+            var cut = Render<SfList<Node>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { parent })
                 .Add(list => list.TextSelector, item => item.Name)
                 .Add(list => list.ChildItemsSelector, item => item.Children));
@@ -56,7 +56,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U070_NestedDepthRenders()
         {
             var root = new Node("1", new[] { new Node("2", new[] { new Node("3", null) }) });
-            var cut = RenderComponent<SfList<Node>>(parameters => parameters
+            var cut = Render<SfList<Node>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { root })
                 .Add(list => list.TextSelector, item => item.Name)
                 .Add(list => list.ChildItemsSelector, item => item.Children)
@@ -79,7 +79,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U074_CollapsedChildrenRemoved()
         {
             var parent = new Node("P", new[] { new Node("C", null) });
-            var cut = RenderComponent<SfList<Node>>(parameters => parameters
+            var cut = Render<SfList<Node>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { parent })
                 .Add(list => list.TextSelector, item => item.Name)
                 .Add(list => list.ChildItemsSelector, item => item.Children));
@@ -97,7 +97,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 current = new Node("n" + index, new[] { current });
             }
 
-            var cut = RenderComponent<SfList<Node>>(parameters => parameters
+            var cut = Render<SfList<Node>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { current! })
                 .Add(list => list.TextSelector, item => item.Name)
                 .Add(list => list.ChildItemsSelector, item => item.Children));

@@ -17,7 +17,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_DataBoundClickAndSubThresholdMovement_ShowNoPreviewAndPreserveSelection()
         {
             var clicked = false;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -42,7 +42,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_DataBoundMovementAtThresholdActivatesPreviewAndReordersOnce()
         {
             var callbacks = new List<string>();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.DragStart, _ => callbacks.Add("start"))
@@ -77,7 +77,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             string[]? orderAtDrop = null;
             string[]? orderAtDropped = null;
             IRenderedComponent<SfList<string>>? cut = null;
-            cut = RenderComponent<SfList<string>>(parameters => parameters
+            cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.DragStart, _ => callbacks.Add("start"))
@@ -118,7 +118,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             int dropCount = 0;
             int droppedCount = 0;
             int startCount = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.DragStart, EventCallback.Factory.Create<ListDragStartEventArgs<string>>(this, args =>
@@ -145,7 +145,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_NonPrimaryPointerDown_DoesNotCancelActiveDrag()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
@@ -163,7 +163,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void ControlledMultiple_ClickTogglesSelection()
         {
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters.Add(host => host.Initial, new[] { "A" }));
+            var host = Render<ControlledSelectionHost>(parameters => parameters.Add(host => host.Initial, new[] { "A" }));
             host.FindAll(Item)[1].Click();
             Assert.Equal(1, host.Instance.BindCount);
             Assert.Equal("true", host.FindAll(Item)[0].GetAttribute("aria-selected"));
@@ -174,7 +174,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_WithoutValueField_MarksOnlyTheHeldItem()
         {
-            var cut = RenderComponent<SfList<DragItem>>(parameters => parameters
+            var cut = Render<SfList<DragItem>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { new DragItem(1, "Apple"), new DragItem(2, "Banana") })
                 .Add(list => list.TextSelector, item => item.Text)
@@ -193,7 +193,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_DataBoundPreviewFollowsPointerAndClearsAfterDrop()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
@@ -223,7 +223,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void KeyboardDrag_MovesTheFocusedItem()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" }));
             cut.Find("[data-testid='list-root']").KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
@@ -313,7 +313,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Click_DoesNotMarkEveryItemAsDropTarget()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].Click();
             Assert.DoesNotContain(cut.FindAll(Item), item => item.ClassName.Contains("e-list-item-drop-target", StringComparison.Ordinal));
@@ -335,7 +335,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var first = new Person("Ada");
             var same = new Person("Ada");
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { first, new Person("Grace") })
                 .Add(list => list.TextSelector, item => item.Name)
@@ -347,12 +347,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void SortOrder_ReordersWhileFilteringQueryUnchanged()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.Query, "a")
                 .Add(list => list.DataSource, new[] { "beta", "alpha", "gamma" }));
             Assert.Equal("beta", cut.FindAll("[data-testid='list-item-text']")[0].TextContent);
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.SortOrder, ListSortOrder.Ascending));
+            cut.Render(parameters => parameters.Add(list => list.SortOrder, ListSortOrder.Ascending));
             Assert.Equal(new[] { "alpha", "beta", "gamma" }, cut.FindAll("[data-testid='list-item-text']").Select(node => node.TextContent).ToArray());
         }
 
@@ -361,7 +361,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_SetsDraggingAndDropTargetClasses()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].PointerDown(new PointerEventArgs { Button = 0 });
@@ -374,7 +374,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_DataBound_LiveTargetAndRootCleanup()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
@@ -396,7 +396,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_CanceledDrop_ClearsTransientClasses()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.DragStart, EventCallback.Factory.Create<ListDragStartEventArgs<string>>(this, args =>
@@ -420,7 +420,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_CanceledOnDrop_ClearsTransientClasses()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.OnDrop, EventCallback.Factory.Create<ListDropEventArgs<string>>(this, args =>
@@ -444,7 +444,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_DisabledHoverTarget_ClearsPreviousTarget()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" })
                 .Add(list => list.DisabledSelector, item => item == "C"));
@@ -464,7 +464,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Drag_GroupedTemplate_LiveTargetPreservesRendering()
         {
-            var cut = RenderComponent<SfList<GroupedDragRow>>(parameters => parameters
+            var cut = Render<SfList<GroupedDragRow>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { new GroupedDragRow("A", "G1"), new GroupedDragRow("B", "G2") })
                 .Add(list => list.TextSelector, row => row.Name)
@@ -495,7 +495,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_FilteringEnabled_ReordersVisibleItemsAndRaisesCallbacks()
         {
             var callbacks = new List<string>();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" })
@@ -516,7 +516,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_FilteringWithCustomResult_PreservesItemsWithoutRepeatingFiltering()
         {
             int filteringCalls = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.Query, "al")
@@ -545,7 +545,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Virtualized_UsesVirtualizeAndKeepsSelectedKey()
         {
             string[] source = [.. Enumerable.Range(0, 80).Select(index => "Item " + index)];
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.EnableVirtualization, true)
                 .Add(list => list.Height, "240px")
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)

@@ -26,12 +26,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Density_DenseClassIsPresentAndRowsHaveNoInlineMinHeight()
         {
-            var dense = RenderComponent<SfList<string>>(parameters => parameters
+            var dense = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.Density, ListDensity.Dense)
                 .Add(list => list.DataSource, new[] { "A" }));
             Assert.Contains("e-list-dense", dense.Find("[data-testid='list-root']").ClassName);
             Assert.DoesNotContain("min-height", dense.Find(Item).GetAttribute("style") ?? string.Empty);
-            var comfortable = RenderComponent<SfList<string>>(parameters => parameters
+            var comfortable = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A" }));
             Assert.DoesNotContain("e-list-dense", comfortable.Find("[data-testid='list-root']").ClassName);
         }
@@ -39,7 +39,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Virtualization_DoesNotRenderEveryItem()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.EnableVirtualization, true)
                 .Add(list => list.Height, "200px")
                 .Add(list => list.DataSource, Enumerable.Range(0, 200).Select(index => "Item " + index).ToArray()));
@@ -50,7 +50,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Empty_ErrorStillWinsOverEmpty()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.HasError, true));
 
             Assert.NotNull(cut.Find("[data-testid='list-error']"));
@@ -60,7 +60,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void EmptyState_UsesStatusSemanticsWithoutItemRole()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple));
 
             var empty = cut.Find("[data-testid='list-empty']");
@@ -80,7 +80,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ListSelectionMode.Multiple
             })
             {
-                var cut = RenderComponent<SfList<string>>(parameters => parameters
+                var cut = Render<SfList<string>>(parameters => parameters
                     .Add(list => list.SelectionMode, mode)
                     .Add(list => list.CheckMode, ListCheckMode.Multiple)
                     .Add(list => list.DataSource, new[] { "A" }));
@@ -97,7 +97,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void CheckMode_None_UsesListitemWithCheckbox()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" }));
@@ -110,7 +110,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void CheckMode_GroupedUsesGridRowGroupStructure()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -132,7 +132,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var order = new List<string>();
             string[] source = ["A", "B", "C"];
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, source)
                 .Add(list => list.DragStart, _ => order.Add("start"))
@@ -150,7 +150,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_FilteringEnabledQueryUnset_ReordersRenderedWindowAndPreservesCallbackOrder()
         {
             var order = new List<string>();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" })
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public async Task Drag_CustomFilteredQuery_ReordersCachedMembershipWithoutFilteringAgain()
         {
             int filteringCalls = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta", "Gamma" })
@@ -203,7 +203,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void Drag_CancelPreventsDropped()
         {
             int dropped = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.OnDrop, args => args.Cancel = true)
@@ -223,7 +223,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
                 module.Setup<string?>("getLocalStorageItem", _ => true).SetResult(null);
                 module.SetupVoid("setLocalStorageItem").SetVoidResult();
-                var cut = RenderComponent<SfList<string>>(parameters => parameters
+                var cut = Render<SfList<string>>(parameters => parameters
                     .Add(list => list.Id, "saved")
                     .Add(list => list.EnablePersistence, true)
                     .Add(list => list.SelectionMode, ListSelectionMode.Single)
@@ -254,7 +254,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
                 module.Setup<string?>("getLocalStorageItem", _ => true)
                     .SetResult("{\"selected\":[\"B\"],\"checked\":[\"B\"],\"focused\":\"B\",\"expanded\":[],\"order\":[],\"sort\":0,\"query\":null,\"css\":null}");
-                var cut = RenderComponent<SfList<string>>(parameters => parameters
+                var cut = Render<SfList<string>>(parameters => parameters
                     .Add(list => list.Id, "restore-string")
                     .Add(list => list.EnablePersistence, true)
                     .Add(list => list.SelectionMode, ListSelectionMode.Single)
@@ -284,7 +284,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
                 module.Setup<string?>("getLocalStorageItem", _ => true).SetResult(null);
                 module.SetupVoid("setLocalStorageItem").SetVoidResult();
-                var cut = RenderComponent<SfList<string>>(parameters => parameters
+                var cut = Render<SfList<string>>(parameters => parameters
                     .Add(list => list.Id, "empty-string")
                     .Add(list => list.EnablePersistence, true)
                     .Add(list => list.SelectionMode, ListSelectionMode.Single)
@@ -312,7 +312,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
                 module.Setup<string?>("getLocalStorageItem", _ => true).SetResult(null);
                 module.SetupVoid("setLocalStorageItem").SetVoidResult();
-                var cut = RenderComponent<SfList<PersistenceItem>>(parameters => parameters
+                var cut = Render<SfList<PersistenceItem>>(parameters => parameters
                     .Add(list => list.Id, "complex-save")
                     .Add(list => list.EnablePersistence, true)
                     .Add(list => list.SelectionMode, ListSelectionMode.Single)
@@ -340,7 +340,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/base.js");
                 module.Setup<string?>("getLocalStorageItem", _ => true)
                     .SetResult("{\"order\":[\"2\",\"1\"]}");
-                var cut = RenderComponent<SfList<NumericPersistenceItem>>(parameters => parameters
+                var cut = Render<SfList<NumericPersistenceItem>>(parameters => parameters
                     .Add(list => list.Id, "numeric-order")
                     .Add(list => list.EnablePersistence, true)
                     .Add(list => list.AllowDragAndDrop, true)
@@ -365,7 +365,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task ClearSelection_NotifiesControlledParent()
         {
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters
+            var host = Render<ControlledSelectionHost>(parameters => parameters
                 .Add(component => component.Initial, new[] { "A" }));
             await host.InvokeAsync(() => host.FindComponent<SfList<string>>().Instance.ClearSelection());
             host.WaitForAssertion(() => Assert.True(host.Instance.BindCount >= 1));
@@ -375,7 +375,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task SelectAll_NotifiesControlledParent()
         {
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters
+            var host = Render<ControlledSelectionHost>(parameters => parameters
                 .Add(component => component.Initial, Array.Empty<string>()));
             await host.InvokeAsync(() => host.FindComponent<SfList<string>>().Instance.SelectAll());
             host.WaitForAssertion(() => Assert.Equal(1, host.Instance.BindCount));
@@ -385,7 +385,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void ControlledMultiple_ClickRaisesSelectionPipelineForEveryItem()
         {
-            var host = RenderComponent<ControlledSelectionEventsHost>();
+            var host = Render<ControlledSelectionEventsHost>();
 
             host.FindAll(Item)[0].Click();
             host.FindAll(Item)[1].Click();
@@ -402,7 +402,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void ControlledSelection_InitiallySelectedNestedChildRendersSelected()
         {
-            var host = RenderComponent<ControlledNestedSelectionHost>();
+            var host = Render<ControlledNestedSelectionHost>();
 
             host.Find("[data-testid='list-expand']").Click();
 
@@ -416,7 +416,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("focus", _ => true);
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" }));
             await cut.InvokeAsync(() => cut.Instance.FocusAsync());
@@ -428,7 +428,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("scrollIntoView", _ => true);
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             await cut.InvokeAsync(() => cut.Instance.ScrollIntoViewAsync("B"));
             Assert.Contains(module.Invocations, call => call.Identifier == "scrollIntoView");
@@ -440,7 +440,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("scrollIntoView", _ => true);
             var items = new[] { new ScrollItem("A"), new ScrollItem("B") };
-            var cut = RenderComponent<SfList<ScrollItem>>(parameters => parameters
+            var cut = Render<SfList<ScrollItem>>(parameters => parameters
                 .Add(list => list.DataSource, items));
 
             await cut.InvokeAsync(() => cut.Instance.ScrollIntoViewAsync(items[1]));
@@ -462,7 +462,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("scrollIntoView", _ => true);
             var items = new[] { new ScrollItem("A"), new ScrollItem("B") };
-            var cut = RenderComponent<SfList<ScrollItem>>(parameters => parameters
+            var cut = Render<SfList<ScrollItem>>(parameters => parameters
                 .Add(list => list.DataSource, items)
                 .Add(list => list.ItemKey, item => item.Name));
 
@@ -476,7 +476,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Checks_ParentClearUpdatesRenderedState()
         {
-            var host = RenderComponent<ControlledCheckHost>(parameters => parameters
+            var host = Render<ControlledCheckHost>(parameters => parameters
                 .Add(component => component.Initial, new[] { "A" }));
             Assert.Contains("e-list-item-checked", host.FindAll(Item)[0].ClassName);
             host.Instance.Replace(Array.Empty<string>());

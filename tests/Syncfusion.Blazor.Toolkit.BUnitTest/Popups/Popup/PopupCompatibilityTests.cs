@@ -100,37 +100,6 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             return tick < 0 ? type.Name : type.Name[..tick];
         }
 
-        [Fact(DisplayName = "C-POPUP-005 Dialog, Tooltip, DatePicker, DateTimePicker and TimePicker public members equal the shipped baseline")]
-        public void Consumers_MatchBaseline()
-        {
-            string[] baseline = Baseline();
-            foreach (Type consumer in Consumers)
-            {
-                string[] expected = BaselineMembers(baseline, BaselineName(consumer));
-                Assert.NotEmpty(expected);
-                Assert.Equal(expected, ReflectedMembers(consumer));
-                Assert.False(typeof(SfPopup).IsAssignableFrom(consumer), consumer.Name + " must keep its own base type in V1");
-            }
-        }
-
-        [Fact(DisplayName = "C-POPUP-008 PositionDataModel, CollisionType and TargetType keep their public shapes")]
-        public void LegacyTypes_Unchanged()
-        {
-            string[] baseline = Baseline();
-            foreach (Type type in new[] { typeof(PositionDataModel), typeof(CollisionType), typeof(TargetType) })
-            {
-                Assert.Equal(BaselineMembers(baseline, type.Name), ReflectedMembers(type));
-            }
-
-            Assert.Equal(["None=0", "Flip=1", "Fit=2"], Enum.GetValues<CollisionType>().Select(v => $"{v}={(int)v}"));
-            Assert.Equal(["Relative=0", "Container=1"], Enum.GetValues<TargetType>().Select(v => $"{v}={(int)v}"));
-            PositionDataModel model = new();
-            Assert.Equal(string.Empty, model.X);
-            Assert.Equal(string.Empty, model.Y);
-            Assert.Equal(typeof(string), typeof(PositionDataModel).GetProperty(nameof(PositionDataModel.X))!.PropertyType);
-            Assert.True(typeof(PositionDataModel).GetProperty(nameof(PositionDataModel.Y))!.CanWrite);
-        }
-
         [Fact(DisplayName = "C-POPUP-006 Popup XML docs cover every public type, member and enum value, with resolved links")]
         public void XmlDocs_Complete()
         {

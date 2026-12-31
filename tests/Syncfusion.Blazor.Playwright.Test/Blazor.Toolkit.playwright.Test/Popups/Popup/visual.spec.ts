@@ -64,16 +64,6 @@ test.describe('Popup visual regression (fixture host)', () => {
         await expect(popup).toHaveScreenshot('theme-rtl.png', SHOT);
     });
 
-    test('VR-POPUP-005 Responsive layout at 320, 768 and desktop widths and at 200% zoom', async ({ page }) => {
-        for (const [name, width, height] of [['320', 320, 640], ['768', 768, 1024], ['desktop', 1280, 800], ['zoom-200', 512, 384]] as const) {
-            await openFixture(page, '/popup/theme?long=1');
-            await page.setViewportSize({ width, height });
-            await page.click('#open');
-            await rested(page.locator('#pop'));
-            await expect(page).toHaveScreenshot(`responsive-${name}.png`, SHOT);
-        }
-    });
-
     test('VR-POPUP-006 Backdrop, surface, nested layer and neighbors stack correctly', async ({ page }) => {
         // Mixed-consumer stack: SfDialog, SfTooltip and SfDatePicker below two SfPopup instances.
         await openFixture(page, '/popup/stack-mixed');

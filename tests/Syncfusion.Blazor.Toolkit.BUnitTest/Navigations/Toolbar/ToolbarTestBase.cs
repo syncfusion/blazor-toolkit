@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             RenderFragment? content = null,
             Action<ComponentParameterCollectionBuilder<SfToolbar>>? configure = null)
         {
-            return RenderComponent<SfToolbar>(p =>
+            return Render<SfToolbar>(p =>
             {
                 if (content is not null)
                 {

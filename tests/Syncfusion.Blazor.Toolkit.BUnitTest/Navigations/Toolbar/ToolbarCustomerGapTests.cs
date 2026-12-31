@@ -111,7 +111,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 new() { Id = "copy", Text = "Copy", IconCss = "e-icons e-copy" },
                 new() { Id = "paste", Text = "Paste", IconCss = "e-icons e-paste", Enabled = false }
             ];
-            IRenderedComponent<SfToolbar> cut = RenderComponent<SfToolbar>(p => p
+            IRenderedComponent<SfToolbar> cut = Render<SfToolbar>(p => p
                 .Add(t => t.Items, models)
                 .Add(t => t.OnItemClick, EventCallback.Factory.Create<ToolbarItemClickEventArgs>(this, a => clicked = a.ItemId)));
 
@@ -132,7 +132,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                 seen = ctx.Item.Text;
                 builder.AddContent(0, ctx.Item.IconCss);
             };
-            IRenderedComponent<SfToolbar> cut = RenderComponent<SfToolbar>(p => p
+            IRenderedComponent<SfToolbar> cut = Render<SfToolbar>(p => p
                 .Add(t => t.Items, models)
                 .Add(t => t.ItemTemplate, template)
                 .Add(t => t.OnItemClick, EventCallback.Factory.Create<ToolbarItemClickEventArgs>(this, a =>
@@ -151,7 +151,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         public void Items_MixedOrder()
         {
             List<ToolbarItemModel> models = [new() { Id = "bound", Text = "Bound" }];
-            IRenderedComponent<SfToolbar> cut = RenderComponent<SfToolbar>(p => p
+            IRenderedComponent<SfToolbar> cut = Render<SfToolbar>(p => p
                 .Add(t => t.Items, models)
                 .AddChildContent(Item("Declared")));
 

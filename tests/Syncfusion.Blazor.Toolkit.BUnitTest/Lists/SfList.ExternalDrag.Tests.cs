@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task TouchDragStart_RendersTheRazorPreviewOnce()
         {
-            var cut = RenderComponent<SfList<string>>(p => p
+            var cut = Render<SfList<string>>(p => p
                 .Add(l => l.DataSource, new[] { "A", "B" })
                 .Add(l => l.AllowDragAndDrop, true)
                 .Add(l => l.ItemTemplate, item => builder =>
@@ -117,7 +117,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
         IRenderedComponent<TwoListHost> Host(Row[] left, Row[] right, Action<TwoListHost>? setup = null, Row[]? third = null)
         {
-            IRenderedComponent<TwoListHost> cut = RenderComponent<TwoListHost>();
+            IRenderedComponent<TwoListHost> cut = Render<TwoListHost>();
             cut.Instance.Left = [.. left];
             cut.Instance.Right = [.. right];
             cut.Instance.Third = third is null ? null : new List<Row>(third);
@@ -315,7 +315,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task External_DifferentItemType_IsIgnored()
         {
-            var cut = RenderComponent<ListPairHost>();
+            var cut = Render<ListPairHost>();
             await cut.Find("#a [data-testid='list-item']").TriggerEventAsync("onpointerdown", new PointerEventArgs { Button = 0, ClientX = 10, ClientY = 10 });
             await cut.Find("#a [data-testid='list-item']").TriggerEventAsync("onpointermove", new PointerEventArgs { ClientX = 40, ClientY = 10 });
             await cut.Find("#b [data-testid='list-item']").TriggerEventAsync("onpointerup", new PointerEventArgs { Button = 0 });
@@ -352,7 +352,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             ListDropEventArgs<string>? drop = null;
             ListDroppedEventArgs<string>? dropped = null;
-            var cut = RenderComponent<SfList<string>>(p => p
+            var cut = Render<SfList<string>>(p => p
                 .Add(l => l.DataSource, new[] { "A", "B", "C", "D" })
                 .Add(l => l.AllowDragAndDrop, true)
                 .Add(l => l.SelectionMode, ListSelectionMode.Multiple)
@@ -377,7 +377,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public async Task SameList_MixedGroupBatch_IsRejected()
         {
             int drops = 0;
-            var cut = RenderComponent<SfList<Row>>(p => p
+            var cut = Render<SfList<Row>>(p => p
                 .Add(l => l.DataSource, new[] { new Row("A", "G1"), new Row("B", "G1"), new Row("C", "G2") })
                 .Add(l => l.TextSelector, r => r.Id)
                 .Add(l => l.ItemKey, r => r.Id)
@@ -398,7 +398,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task SameList_DragStartCancel_LeavesNoFeedback()
         {
-            var cut = RenderComponent<SfList<string>>(p => p
+            var cut = Render<SfList<string>>(p => p
                 .Add(l => l.DataSource, new[] { "A", "B" })
                 .Add(l => l.AllowDragAndDrop, true)
                 .Add(l => l.DragStart, a => a.Cancel = true));

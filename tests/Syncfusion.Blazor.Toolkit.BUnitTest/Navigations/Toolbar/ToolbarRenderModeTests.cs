@@ -56,11 +56,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "I-TB-014 A parent re-render keeps item state such as the selected toggle")]
         public void ParentRerender_KeepsItemState()
         {
-            IRenderedComponent<ToggleHost> cut = RenderComponent<ToggleHost>();
+            IRenderedComponent<ToggleHost> cut = Render<ToggleHost>();
             cut.Find(".e-btn").Click();
             Assert.Equal("true", cut.Find(".e-btn").GetAttribute("aria-pressed"));
 
-            cut.SetParametersAndRender(p => p.Add(h => h.Label, "changed"));
+            cut.Render(p => p.Add(h => h.Label, "changed"));
 
             Assert.Equal("true", cut.Find(".e-btn").GetAttribute("aria-pressed"));
             Assert.Equal("changed", cut.Find("#label").TextContent);
@@ -69,7 +69,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "I-TB-015 A bound Selected value survives re-rendering and flows both ways")]
         public void BoundSelected_SurvivesRerender()
         {
-            IRenderedComponent<ToggleHost> cut = RenderComponent<ToggleHost>(p => p.Add(h => h.Initial, true));
+            IRenderedComponent<ToggleHost> cut = Render<ToggleHost>(p => p.Add(h => h.Initial, true));
             Assert.Equal("true", cut.Find(".e-btn").GetAttribute("aria-pressed"));
 
             cut.Find(".e-btn").Click();
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "U-TB-069 Toggling one item does not re-render its sibling items")]
         public void ItemToggle_RendersOnlyThatItem()
         {
-            IRenderedComponent<ToggleHost> cut = RenderComponent<ToggleHost>();
+            IRenderedComponent<ToggleHost> cut = Render<ToggleHost>();
             IReadOnlyList<IRenderedComponent<ToolbarItem>> items = cut.FindComponents<ToolbarItem>();
             int siblingBefore = items[1].RenderCount;
             int ownBefore = items[0].RenderCount;
@@ -97,7 +97,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         [Fact(DisplayName = "U-TB-069 Reporting an item change does not re-render the toolbar or a sibling item")]
         public void ItemChangeNotification_DoesNotRerenderToolbar()
         {
-            IRenderedComponent<ToggleHost> cut = RenderComponent<ToggleHost>();
+            IRenderedComponent<ToggleHost> cut = Render<ToggleHost>();
             IRenderedComponent<SfToolbar> toolbar = cut.FindComponent<SfToolbar>();
             IReadOnlyList<IRenderedComponent<ToolbarItem>> items = cut.FindComponents<ToolbarItem>();
             int toolbarBefore = toolbar.RenderCount;

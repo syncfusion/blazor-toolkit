@@ -20,7 +20,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void Default_RendersHeaderWithRegularClasses()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
 
             AngleSharp.Dom.IElement root = cut.Find(Root);
             Assert.Equal("HEADER", root.TagName);
@@ -38,7 +38,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void Bottom_RendersFooter()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.Position, AppBarPosition.Bottom));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters.Add(bar => bar.Position, AppBarPosition.Bottom));
 
             Assert.Equal("FOOTER", cut.Find(Root).TagName);
         }
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void TitleAndSubtitle_RenderOutsideTheHeading()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Id, "bar")
                 .Add(bar => bar.Title, "Inbox")
                 .Add(bar => bar.Subtitle, "3 unread")
@@ -62,7 +62,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void AuthorAriaLabel_WinsOverGeneratedLabel()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Title, "Inbox")
                 .AddUnmatched("aria-label", "Dashboard"));
 
@@ -74,7 +74,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void IdAndTestId_AreStable()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.Id, "bar"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters.Add(bar => bar.Id, "bar"));
 
             AngleSharp.Dom.IElement root = cut.Find(Root);
             Assert.Equal("bar", root.Id);
@@ -85,7 +85,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void ShowBack_RendersButtonAndRaisesOnBackWithoutNavigation()
         {
             int clicks = 0;
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.BackLabel, "Back to orders")
                 .Add(bar => bar.OnBack, EventCallback.Factory.Create<MouseEventArgs>(this, () => clicks++)));
@@ -101,7 +101,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void LeadingContent_SuppressesBackButton()
         {
             RenderFragment leading = builder => builder.AddContent(0, "Brand");
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.LeadingContent, leading));
 
@@ -112,8 +112,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void Elevation_ClampsAndOmitsDefault()
         {
-            IRenderedComponent<SfAppBar> high = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.Elevation, 9));
-            IRenderedComponent<SfAppBar> low = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.Elevation, -2));
+            IRenderedComponent<SfAppBar> high = Render<SfAppBar>(parameters => parameters.Add(bar => bar.Elevation, 9));
+            IRenderedComponent<SfAppBar> low = Render<SfAppBar>(parameters => parameters.Add(bar => bar.Elevation, -2));
 
             Assert.Equal("5", high.Find(Root).GetAttribute("data-elevation"));
             Assert.Equal("0", low.Find(Root).GetAttribute("data-elevation"));
@@ -129,7 +129,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
                 builder.OpenComponent<AppBarSeparator>(1);
                 builder.CloseComponent();
             };
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.ChildContent, content));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters.Add(bar => bar.ChildContent, content));
 
             Assert.Equal("true", cut.Find(".e-appbar-spacer").GetAttribute("aria-hidden"));
             AngleSharp.Dom.IElement separator = cut.Find(".e-appbar-separator");
@@ -144,7 +144,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Contextual_ReplacesVisibleContentInTheHost()
         {
             RenderFragment companion = builder => builder.AddContent(0, "Selected");
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.Title, "Photos")
                 .AddChildContent<SfAppBarContextual>(companionParameters => companionParameters
@@ -159,7 +159,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void Rtl_ComesFromTheToolkitService()
         {
             Services.GetRequiredService<SyncfusionBlazorToolkitService>().EnableRtl(true);
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
 
             AngleSharp.Dom.IElement root = cut.Find(Root);
             Assert.Contains("e-rtl", root.ClassName);
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             // The scope id is a hash of the project-relative path, so it differs between platforms; the test checks
             // that the compiler-generated scope reaches every AppBar element instead of pinning one hash value.
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters.Add(bar => bar.Title, "Inbox"));
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters.Add(bar => bar.Title, "Inbox"));
 
             static string[] Scopes(AngleSharp.Dom.IElement element) =>
                 element.Attributes.Select(attribute => attribute.Name)
@@ -187,7 +187,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact]
         public void DrawerInset_WritesComponentTokensBeforeAuthorStyle()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, "280px")
                 .AddUnmatched("style", "color:red"));
 
@@ -200,7 +200,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-001 Default render uses the header shell contract")]
         public void U_APPBAR_001_DefaultRender_UsesHeaderShellContract()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder => builder.AddContent(0, "One button")));
 
             AngleSharp.Dom.IElement root = cut.Find(Root);
@@ -217,13 +217,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-002 Bottom and top swap host element and class")]
         public void U_APPBAR_002_PositionSwap_SwitchesHeaderAndFooter()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Bottom));
 
             Assert.Equal("FOOTER", cut.Find(Root).TagName);
             Assert.Contains("e-appbar-bottom", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Position, AppBarPosition.Top));
+            cut.Render(parameters => parameters.Add(bar => bar.Position, AppBarPosition.Top));
 
             Assert.Equal("HEADER", cut.Find(Root).TagName);
             Assert.DoesNotContain("e-appbar-bottom", cut.Find(Root).ClassList);
@@ -238,18 +238,18 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
                 builder.OpenComponent<AppBarStatefulChild>(0);
                 builder.CloseComponent();
             };
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Top)
                 .Add(bar => bar.ChildContent, child));
 
             Assert.Equal(1, AppBarStatefulChild.InitializedCount);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Bottom)
                 .Add(bar => bar.ChildContent, child));
             Assert.Equal(2, AppBarStatefulChild.InitializedCount);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Position, AppBarPosition.Top)
                 .Add(bar => bar.ChildContent, child));
             Assert.Equal(3, AppBarStatefulChild.InitializedCount);
@@ -258,48 +258,48 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-004 Mode class swaps without stacking")]
         public void U_APPBAR_004_ModeClass_SwapsCleanly()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Mode, AppBarMode.Prominent));
             Assert.Contains("e-appbar-prominent", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Mode, AppBarMode.Dense));
+            cut.Render(parameters => parameters.Add(bar => bar.Mode, AppBarMode.Dense));
             Assert.Contains("e-appbar-dense", cut.Find(Root).ClassList);
             Assert.DoesNotContain("e-appbar-prominent", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Mode, AppBarMode.Regular));
+            cut.Render(parameters => parameters.Add(bar => bar.Mode, AppBarMode.Regular));
             Assert.DoesNotContain("e-appbar-dense", cut.Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-005 Placement class swaps without stacking")]
         public void U_APPBAR_005_PlacementClass_SwapsCleanly()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Placement, AppBarPlacement.Sticky));
             Assert.Contains("e-appbar-sticky", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Placement, AppBarPlacement.Fixed));
+            cut.Render(parameters => parameters.Add(bar => bar.Placement, AppBarPlacement.Fixed));
             Assert.Contains("e-appbar-fixed", cut.Find(Root).ClassList);
             Assert.DoesNotContain("e-appbar-sticky", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Placement, AppBarPlacement.Static));
+            cut.Render(parameters => parameters.Add(bar => bar.Placement, AppBarPlacement.Static));
             Assert.DoesNotContain("e-appbar-fixed", cut.Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-006 Color classes resolve and swap cleanly")]
         public void U_APPBAR_006_ColorClasses_ResolveAndSwapCleanly()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Color, AppBarColor.Primary));
             Assert.Contains("e-primary", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Color, AppBarColor.Danger));
+            cut.Render(parameters => parameters.Add(bar => bar.Color, AppBarColor.Danger));
             Assert.Contains("e-danger", cut.Find(Root).ClassList);
             Assert.DoesNotContain("e-primary", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Color, AppBarColor.Inherit));
+            cut.Render(parameters => parameters.Add(bar => bar.Color, AppBarColor.Inherit));
             Assert.Contains("e-inherit", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.Color, AppBarColor.Transparent));
+            cut.Render(parameters => parameters.Add(bar => bar.Color, AppBarColor.Transparent));
             Assert.Contains("e-transparent", cut.Find(Root).ClassList);
             Assert.DoesNotContain("e-inherit", cut.Find(Root).ClassList);
         }
@@ -328,7 +328,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
             foreach (AppBarPlacement placement in placements)
             foreach (AppBarColor color in colors)
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                     .Add(bar => bar.Mode, mode)
                     .Add(bar => bar.Position, position)
                     .Add(bar => bar.Placement, placement)
@@ -344,24 +344,24 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-008 CssClass updates and clears")]
         public void U_APPBAR_008_CssClass_UpdatesAndClears()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.CssClass, "a b"));
             Assert.Contains("a", cut.Find(Root).ClassList);
             Assert.Contains("b", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.CssClass, "c"));
+            cut.Render(parameters => parameters.Add(bar => bar.CssClass, "c"));
             Assert.Contains("c", cut.Find(Root).ClassList);
             Assert.DoesNotContain("a", cut.Find(Root).ClassList);
             Assert.DoesNotContain("b", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.CssClass, null));
+            cut.Render(parameters => parameters.Add(bar => bar.CssClass, null));
             Assert.DoesNotContain("c", cut.Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-009 Unmatched attributes are applied as given")]
         public void U_APPBAR_009_UnmatchedAttributes_AreAppliedAsGiven()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.HtmlAttributes, new Dictionary<string, object>
                 {
                     ["data-x"] = "1",
@@ -380,7 +380,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-010 HtmlAttributes class merges with CssClass and state class")]
         public void U_APPBAR_010_HtmlAttributesClass_MergesWithCssClass()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Mode, AppBarMode.Dense)
                 .Add(bar => bar.CssClass, "z")
                 .Add(bar => bar.HtmlAttributes, new Dictionary<string, object>
@@ -398,7 +398,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-011 HtmlAttributes role is preserved")]
         public void U_APPBAR_011_HtmlAttributesRole_IsPreserved()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.HtmlAttributes, new Dictionary<string, object>
                 {
                     ["role"] = "region",
@@ -410,10 +410,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-014 Empty and projected child content")]
         public void U_APPBAR_014_EmptyAndProjectedChildContent_RenderExpectedRegions()
         {
-            IRenderedComponent<SfAppBar> empty = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> empty = Render<SfAppBar>();
             Assert.Equal(1, empty.FindAll("[data-testid='appbar-content']").Count);
 
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder =>
                 {
                     builder.OpenElement(0, "button");
@@ -439,13 +439,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
                 builder.OpenComponent<AppBarStatefulChild>(0);
                 builder.CloseComponent();
             };
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Mode, AppBarMode.Regular)
                 .Add(bar => bar.ChildContent, child));
 
             Assert.Equal(1, AppBarStatefulChild.InitializedCount);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Mode, AppBarMode.Dense)
                 .Add(bar => bar.Color, AppBarColor.Primary)
                 .Add(bar => bar.Placement, AppBarPlacement.Fixed)
@@ -460,7 +460,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-016 Spacer helper renders its contract")]
         public void U_APPBAR_016_Spacer_RendersContract()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder =>
                 {
                     builder.OpenComponent<AppBarSpacer>(0);
@@ -477,7 +477,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-017 Separator helper renders its contract")]
         public void U_APPBAR_017_Separator_RendersContract()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder =>
                 {
                     builder.OpenComponent<AppBarSeparator>(0);
@@ -494,7 +494,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-018 Helpers render declaration order")]
         public void U_APPBAR_018_Helpers_RenderInDeclarationOrder()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ChildContent, builder =>
                 {
                     builder.OpenComponent<AppBarSpacer>(0);
@@ -514,37 +514,37 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-022 Gutters false adds the no-gutters class")]
         public void U_APPBAR_022_GuttersFalse_AddsNoGuttersClass()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Gutters, false));
 
             Assert.Contains("e-appbar-no-gutters", cut.Find(Root).ClassList);
-            Assert.DoesNotContain("e-appbar-no-gutters", RenderComponent<SfAppBar>().Find(Root).ClassList);
+            Assert.DoesNotContain("e-appbar-no-gutters", Render<SfAppBar>().Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-023 WrapContent adds the wrap class")]
         public void U_APPBAR_023_WrapContent_AddsWrapClass()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.WrapContent, true));
 
             Assert.Contains("e-appbar-wrap", cut.Find(Root).ClassList);
-            Assert.DoesNotContain("e-appbar-wrap", RenderComponent<SfAppBar>().Find(Root).ClassList);
+            Assert.DoesNotContain("e-appbar-wrap", Render<SfAppBar>().Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-024 SafeArea false adds the no-safe-area class")]
         public void U_APPBAR_024_SafeAreaFalse_AddsNoSafeAreaClass()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.SafeArea, false));
 
             Assert.Contains("e-appbar-no-safe-area", cut.Find(Root).ClassList);
-            Assert.DoesNotContain("e-appbar-no-safe-area", RenderComponent<SfAppBar>().Find(Root).ClassList);
+            Assert.DoesNotContain("e-appbar-no-safe-area", Render<SfAppBar>().Find(Root).ClassList);
         }
 
         [Fact(DisplayName = "U-APPBAR-111 BorderRadius defaults to 4px")]
         public void U_APPBAR_111_BorderRadius_DefaultsTo4Px()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
 
             Assert.Equal("4px", cut.Instance.BorderRadius);
             Assert.Null(cut.Find(Root).GetAttribute("style"));
@@ -553,7 +553,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-112 BorderRadius applies caller-supplied CSS radius")]
         public void U_APPBAR_112_BorderRadius_AppliesCallerSuppliedCssRadius()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.BorderRadius, "12px"));
 
             Assert.Equal("12px", cut.Instance.BorderRadius);
@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-025 Drawer insets add owned style declarations")]
         public void U_APPBAR_025_DrawerInsets_AddOwnedStyleDeclarations()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, "280px")
                 .Add(bar => bar.DrawerInsetEnd, "4rem"));
 
@@ -571,7 +571,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
             Assert.Contains("--e-appbar-inset-start: 280px", style);
             Assert.Contains("--e-appbar-inset-end: 4rem", style);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, null)
                 .Add(bar => bar.DrawerInsetEnd, null));
             Assert.Null(cut.Find(Root).GetAttribute("style"));
@@ -580,7 +580,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-026 Drawer inset style merges after owned declarations")]
         public void U_APPBAR_026_DrawerInsetStyle_MergesWithAuthorStyle()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.DrawerInsetStart, "280px")
                 .AddUnmatched("style", "color: red"));
 
@@ -596,7 +596,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
             string[] invalidInsets = ["1px; background:url(x)", "}", "<b>"];
             foreach (string invalid in invalidInsets)
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                     .Add(bar => bar.DrawerInsetStart, invalid));
 
                 Assert.DoesNotContain(invalid, cut.Find(Root).GetAttribute("style") ?? string.Empty);
@@ -606,19 +606,19 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-031 Default renders no back button")]
         public void U_APPBAR_031_Default_HasNoBackButton()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
             Assert.Empty(cut.FindAll("[data-testid='appbar-back']"));
         }
 
         [Fact(DisplayName = "U-APPBAR-033 Custom and whitespace BackLabel")]
         public void U_APPBAR_033_BackLabel_CustomAndWhitespace()
         {
-            IRenderedComponent<SfAppBar> custom = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> custom = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.BackLabel, "Return to inbox"));
             Assert.Equal("Return to inbox", custom.Find("[data-testid='appbar-back']").GetAttribute("aria-label"));
 
-            IRenderedComponent<SfAppBar> blank = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> blank = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.BackLabel, "   "));
             Assert.Equal("Back", blank.Find("[data-testid='appbar-back']").GetAttribute("aria-label"));
@@ -628,7 +628,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void U_APPBAR_035_BackButton_RaisesOnBackPerActivation()
         {
             int clickCount = 0;
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.OnBack, EventCallback.Factory.Create<MouseEventArgs>(this, () => clickCount++)));
 
@@ -641,7 +641,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-036 LeadingContent wins over ShowBack")]
         public void U_APPBAR_036_LeadingContent_WinsOverShowBack()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.LeadingContent, builder => builder.AddContent(0, "Brand")));
 
@@ -652,7 +652,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-037 ShowBack without handler still renders")]
         public void U_APPBAR_037_ShowBackWithoutHandler_RendersButton()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true));
 
             Assert.Single(cut.FindAll("[data-testid='appbar-back']"));
@@ -661,7 +661,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-038 Back title and children have contract order")]
         public void U_APPBAR_038_BackTitleAndChildren_HaveContractOrder()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.ShowBack, true)
                 .Add(bar => bar.OnBack, EventCallback.Factory.Create<MouseEventArgs>(this, () => { }))
                 .Add(bar => bar.Title, "Inbox")
@@ -687,7 +687,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-039 Title and subtitle render with stable id")]
         public void U_APPBAR_039_TitleAndSubtitle_RenderWithStableId()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Id, "bar")
                 .Add(bar => bar.Title, "Inbox")
                 .Add(bar => bar.Subtitle, "3 unread"));
@@ -702,7 +702,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             for (int level = 1; level <= 6; level++)
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                     .Add(bar => bar.Id, $"bar-{level}")
                     .Add(bar => bar.Title, "Inbox")
                     .Add(bar => bar.Subtitle, "3 unread")
@@ -719,7 +719,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             foreach (int level in new[] { 0, 7, -1 })
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                     .Add(bar => bar.Title, "Inbox")
                     .Add(bar => bar.TitleLevel, level));
 
@@ -731,7 +731,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-042 TitleContent wins over Title")]
         public void U_APPBAR_042_TitleContent_WinsOverTitle()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Id, "templated")
                 .Add(bar => bar.Title, "Ignored")
                 .Add(bar => bar.TitleLevel, 2)
@@ -745,7 +745,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-043 Title creates host aria-labelledby")]
         public void U_APPBAR_043_Title_CreatesHostLabel()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Id, "main")
                 .Add(bar => bar.Title, "Inbox"));
 
@@ -755,7 +755,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-044 Author aria label and labelledby win")]
         public void U_APPBAR_044_AuthorAriaLabel_WinsOverTitleLabel()
         {
-            IRenderedComponent<SfAppBar> labelled = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> labelled = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Title, "Inbox")
                 .Add(bar => bar.HtmlAttributes, new Dictionary<string, object>
                 {
@@ -764,7 +764,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
             Assert.Equal("Main", labelled.Find(Root).GetAttribute("aria-label"));
             Assert.Null(labelled.Find(Root).GetAttribute("aria-labelledby"));
 
-            IRenderedComponent<SfAppBar> labelledBy = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> labelledBy = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Title, "Inbox")
                 .Add(bar => bar.HtmlAttributes, new Dictionary<string, object>
                 {
@@ -776,7 +776,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-045 Title subtitle and back label encode text")]
         public void U_APPBAR_045_TextValues_AreEncoded()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Title, "<script>x</script>")
                 .Add(bar => bar.Subtitle, "<b>y</b>")
                 .Add(bar => bar.ShowBack, true)
@@ -798,7 +798,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-046 Subtitle-only renders no title or host label")]
         public void U_APPBAR_046_SubtitleOnly_RendersNoTitleOrHostLabel()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Subtitle, "3 unread"));
 
             Assert.Empty(cut.FindAll("[data-testid='appbar-title']"));
@@ -812,7 +812,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             foreach (string? title in new string?[] { null, "", "   " })
             {
-                IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+                IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                     .Add(bar => bar.Title, title));
 
                 Assert.Empty(cut.FindAll("[data-testid='appbar-title']"));
@@ -823,7 +823,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-048 Invalid TitleLevel with no title stays silent")]
         public void U_APPBAR_048_InvalidTitleLevelWithoutTitle_StaysSilent()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.TitleLevel, 9));
 
             Assert.Empty(cut.FindAll("[data-testid='appbar-title']"));
@@ -834,7 +834,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             const string LongTitle = "0123456789";
             const string Bidirectional = "🙂 مرحبا שלום";
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Title, LongTitle + Bidirectional));
 
             AngleSharp.Dom.IElement title = cut.Find("[data-testid='appbar-title']");
@@ -847,7 +847,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             int createdCount = 0;
             int destroyedCount = 0;
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Created, EventCallback.Factory.Create<object>(this, _ => createdCount++))
                 .Add(bar => bar.Destroyed, EventCallback.Factory.Create<object>(this, _ => destroyedCount++))
                 .Add(bar => bar.Contextual, true)
@@ -864,7 +864,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-079 Parameter changes after dispose do not render")]
         public async Task U_APPBAR_079_ParameterChangesAfterDispose_AreNoOps()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true));
 
             await cut.Instance.DisposeAsync();
@@ -882,12 +882,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public async Task U_APPBAR_095_Created_FiresOnceAcrossParameterChanges()
         {
             int createdCount = 0;
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Created, EventCallback.Factory.Create<object>(this, _ => createdCount++)));
 
-            await cut.InvokeAsync(() => cut.SetParametersAndRender(parameters => parameters
+            await cut.InvokeAsync(() => cut.Render(parameters => parameters
                 .Add(bar => bar.Title, "One")));
-            await cut.InvokeAsync(() => cut.SetParametersAndRender(parameters => parameters
+            await cut.InvokeAsync(() => cut.Render(parameters => parameters
                 .Add(bar => bar.Title, "Two")));
 
             Assert.Equal(1, createdCount);
@@ -898,7 +898,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         {
             int destroyedCount = 0;
             object? payload = "not-null";
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Destroyed, EventCallback.Factory.Create<object>(this, value =>
                 {
                     destroyedCount++;
@@ -915,7 +915,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-072 JS scroll state callback swaps lifted and hidden classes")]
         public void U_APPBAR_072_ScrollStateCallback_SwapsClasses()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Elevation, 4)
                 .Add(bar => bar.Placement, AppBarPlacement.Sticky)
                 .Add(bar => bar.HideOnScroll, true));
@@ -942,13 +942,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-075 Turning effects off clears scroll state")]
         public void U_APPBAR_075_EffectsOff_ClearsScrollState()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Placement, AppBarPlacement.Sticky)
                 .Add(bar => bar.LiftOnScroll, true)
                 .Add(bar => bar.HideOnScroll, true));
 
             cut.Instance.OnScrollStateChanged(true, true);
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Placement, AppBarPlacement.Sticky)
                 .Add(bar => bar.LiftOnScroll, false)
                 .Add(bar => bar.HideOnScroll, false));
@@ -961,7 +961,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-051 Contextual host with invisible companion shows own content")]
         public void U_APPBAR_051_ContextualInvisible_ShowsOwnContent()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.ChildContent, builder => builder.AddContent(0, "Own")));
 
@@ -973,7 +973,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-054 Visible companions restore in reverse visibility order")]
         public void U_APPBAR_054_Companions_RestoreInReverseVisibilityOrder()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.ChildContent, builder => builder.AddContent(0, "Own"))
                 .AddChildContent<SfAppBarContextual>(a => a
@@ -992,7 +992,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-060 Contextual true false true restores and reapplies companion")]
         public void U_APPBAR_060_ContextualToggle_RestoresAndReappliesCompanion()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.ChildContent, builder => builder.AddContent(0, "Own"))
                 .AddChildContent<SfAppBarContextual>(child => child
@@ -1002,12 +1002,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
             cut.WaitForAssertion(() =>
                 Assert.Contains("Selected", cut.Find("[data-testid='appbar-contextual-content']").TextContent));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Contextual, false));
             Assert.Empty(cut.FindAll("[data-testid='appbar-contextual-content']"));
             Assert.Contains("Own", cut.Find("[data-testid='appbar-content']").TextContent);
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(bar => bar.Contextual, true));
             cut.WaitForAssertion(() =>
                 Assert.Contains("Selected", cut.Find("[data-testid='appbar-contextual-content']").TextContent));
@@ -1016,7 +1016,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-066 Contextual states add no live region")]
         public void U_APPBAR_066_ContextualStates_AddNoLiveRegion()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.ChildContent, builder => builder.AddContent(0, "Own"))
                 .AddChildContent<SfAppBarContextual>(child => child
@@ -1032,7 +1032,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-067 Contextual swap keeps title labelling and hidden own content")]
         public void U_APPBAR_067_ContextualSwap_KeepsTitleLabelAndHiddenOwnContent()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Contextual, true)
                 .Add(bar => bar.Id, "photos")
                 .Add(bar => bar.Title, "Photos")
@@ -1061,7 +1061,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
 
             try
             {
-                IRenderedComponent<SfAppBarContextual> cut = RenderComponent<SfAppBarContextual>(parameters => parameters
+                IRenderedComponent<SfAppBarContextual> cut = Render<SfAppBarContextual>(parameters => parameters
                     .Add(p => p.Visible, false));
                 cut.Instance.WarnNoFocusableElement("selection");
 
@@ -1099,7 +1099,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void U_APPBAR_028_RtlSetting_UpdatesHost()
         {
             Services.GetRequiredService<SyncfusionBlazorToolkitService>().EnableRtl(true);
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
 
             AngleSharp.Dom.IElement root = cut.Find(Root);
             Assert.Contains("e-rtl", root.ClassList);
@@ -1110,15 +1110,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         public void U_APPBAR_029_RuntimeRtlSetting_GainsAndLosesState()
         {
             SyncfusionBlazorToolkitService service = Services.GetRequiredService<SyncfusionBlazorToolkitService>();
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>();
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>();
 
             service.EnableRtl(true);
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.CssClass, "rtl-change"));
+            cut.Render(parameters => parameters.Add(bar => bar.CssClass, "rtl-change"));
             Assert.Contains("e-rtl", cut.Find(Root).ClassList);
             Assert.Equal("rtl", cut.Find(Root).GetAttribute("dir"));
 
             service.EnableRtl(false);
-            cut.SetParametersAndRender(parameters => parameters.Add(bar => bar.CssClass, "rtl-change"));
+            cut.Render(parameters => parameters.Add(bar => bar.CssClass, "rtl-change"));
             Assert.DoesNotContain("e-rtl", cut.Find(Root).ClassList);
             Assert.Null(cut.Find(Root).GetAttribute("dir"));
         }
@@ -1126,7 +1126,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations
         [Fact(DisplayName = "U-APPBAR-030 Undefined enum values fall back to defaults")]
         public void U_APPBAR_030_UndefinedEnumValues_FallBackToDefaults()
         {
-            IRenderedComponent<SfAppBar> cut = RenderComponent<SfAppBar>(parameters => parameters
+            IRenderedComponent<SfAppBar> cut = Render<SfAppBar>(parameters => parameters
                 .Add(bar => bar.Mode, (AppBarMode)9)
                 .Add(bar => bar.Position, (AppBarPosition)5)
                 .Add(bar => bar.Placement, (AppBarPlacement)7)

@@ -669,7 +669,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
 
             localizer.Value = "Plus";
             CultureInfo changed = new("fr-FR");
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowSettings, new ToolbarOverflowSettings()));
+            cut.Render(p => p.Add(t => t.OverflowSettings, new ToolbarOverflowSettings()));
 
             Assert.Equal("Plus", cut.Find(OverflowButton).GetAttribute("aria-label"));
             Assert.Same(cut.Instance, cut.Instance);
@@ -682,7 +682,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Item("A"));
             Assert.Null(cut.Find("[data-testid='toolbar-root']").GetAttribute("dir"));
 
-            cut.SetParametersAndRender(p => p.Add(t => t.EnableRtl, true));
+            cut.Render(p => p.Add(t => t.EnableRtl, true));
 
             Assert.Equal("rtl", cut.Find("[data-testid='toolbar-root']").GetAttribute("dir"));
         }
@@ -693,7 +693,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderToolbar(Item("A"));
             for (int i = 0; i < 20; i++)
             {
-                cut.SetParametersAndRender(p => p
+                cut.Render(p => p
                     .Add(t => t.OverflowMode, i % 2 == 0 ? ToolbarOverflowMode.MultiRow : ToolbarOverflowMode.Extended)
                     .Add(t => t.CssClass, "pass-" + i));
             }

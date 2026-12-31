@@ -461,8 +461,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
             Assert.Equal(1, ObserveCalls());
 
-            cut.SetParametersAndRender(p => p.Add(t => t.CssClass, "extra"));
-            cut.SetParametersAndRender(p => p.Add(t => t.AriaLabel, "Again"));
+            cut.Render(p => p.Add(t => t.CssClass, "extra"));
+            cut.Render(p => p.Add(t => t.AriaLabel, "Again"));
 
             Assert.Equal(1, ObserveCalls());
         }
@@ -514,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
+            cut.Render(p => p.Add(t => t.Orientation, ToolbarOrientation.Vertical));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -523,10 +523,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
         public void Trigger_OverflowMode()
         {
             IRenderedComponent<SfToolbar> cut = RenderMeasured(1000);
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Scrollable));
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -541,11 +541,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             string[] popupVisibleItems = BarTexts(cut);
             Assert.Equal(new[] { "A", "B", "C" }, popupVisibleItems);
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, intermediateMode));
+            cut.Render(p => p.Add(t => t.OverflowMode, intermediateMode));
             Assert.Equal(new[] { "A", "B", "C", "D", "E" }, BarTexts(cut));
             int before = SettledMeasureCalls();
 
-            cut.SetParametersAndRender(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
+            cut.Render(p => p.Add(t => t.OverflowMode, ToolbarOverflowMode.Popup));
 
             Assert.Equal(popupVisibleItems, BarTexts(cut));
             Assert.Equal(2, cut.Instance.GetOverflowItems().Count);
@@ -561,7 +561,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
-            cut.FindComponent<ToolbarItem>().SetParametersAndRender(p => p.Add(i => i.Priority, 5));
+            cut.FindComponent<ToolbarItem>().Render(p => p.Add(i => i.Priority, 5));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -574,7 +574,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
-            cut.FindComponent<ToolbarItem>().SetParametersAndRender(p => p.Add(i => i.Visible, false));
+            cut.FindComponent<ToolbarItem>().Render(p => p.Add(i => i.Visible, false));
 
             WaitForMeasureCalls(before + 1);
         }
@@ -592,12 +592,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Navigations.Toolbar
                     builder.AddContent(1, Item("B", ("Id", "b")));
                 }
             };
-            IRenderedComponent<SfToolbar> cut = RenderComponent<SfToolbar>(p => p.AddChildContent(Content()));
+            IRenderedComponent<SfToolbar> cut = Render<SfToolbar>(p => p.AddChildContent(Content()));
             WaitUntilMeasured();
             int before = SettledMeasureCalls();
 
             second = true;
-            cut.SetParametersAndRender(p => p.AddChildContent(Content()));
+            cut.Render(p => p.AddChildContent(Content()));
 
             WaitForMeasureCalls(before + 1);
         }

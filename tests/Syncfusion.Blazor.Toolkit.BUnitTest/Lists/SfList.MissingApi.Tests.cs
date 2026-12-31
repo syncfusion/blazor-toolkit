@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void EmptyTemplate_ReplacesBuiltInEmptyState()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.EmptyTemplate, builder => builder.AddMarkupContent(0, "<span data-testid='custom-empty'>None</span>")));
             Assert.Equal("None", cut.Find("[data-testid='custom-empty']").TextContent);
             Assert.Empty(cut.FindAll(".e-list-item"));
@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void LoadingTemplate_ReplacesBuiltInLoading()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.IsLoading, true)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.LoadingTemplate, builder => builder.AddMarkupContent(0, "<span data-testid='custom-loading'>Wait</span>")));
@@ -33,7 +33,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void ErrorTemplate_WinsOverLoadingTemplate()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.IsLoading, true)
                 .Add(list => list.HasError, true)
                 .Add(list => list.LoadingTemplate, builder => builder.AddMarkupContent(0, "<span data-testid='custom-loading'>Wait</span>"))
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void QueryChanged_AndPlaceholder_FollowFilterInput()
         {
             string? bound = "seed";
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" })
                 .Add(list => list.FilterBarPlaceholder, "Find")
@@ -61,7 +61,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void IgnoreCase_False_RequiresExactCase()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.IgnoreCase, false)
                 .Add(list => list.Query, "al")
@@ -72,7 +72,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void IgnoreAccent_MatchesBaseLetters()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.IgnoreAccent, true)
                 .Add(list => list.Query, "cafe")
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void KeyComparer_TreatsDistinctKeyObjectsAsEqual()
         {
-            var cut = RenderComponent<SfList<Probe>>(parameters => parameters
+            var cut = Render<SfList<Probe>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { new Probe("A", false) })
                 .Add(list => list.ItemKey, item => new KeyBox(item.Name))
@@ -111,7 +111,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void FocusAsync_SetsActiveItem_AndScrollIntoViewRejectsNull()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.InvokeAsync(() => cut.Instance.FocusAsync().AsTask());

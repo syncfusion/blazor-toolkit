@@ -8,7 +8,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void DenseNestedRows_PreserveIndentationPadding()
         {
-            var cut = RenderComponent<SfList<NestedListItem>>(parameters => parameters
+            var cut = Render<SfList<NestedListItem>>(parameters => parameters
                 .Add(list => list.Density, ListDensity.Dense)
                 .Add(list => list.DataSource, new[]
                 {

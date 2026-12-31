@@ -240,7 +240,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             Action<ListDropEventArgs<TreeRow>>? onDrop = null,
             Action<ListDroppedEventArgs<TreeRow>>? dropped = null)
         {
-            return RenderComponent<SfList<TreeRow>>(parameters =>
+            return Render<SfList<TreeRow>>(parameters =>
             {
                 parameters
                     .Add(list => list.AllowDragAndDrop, true)
