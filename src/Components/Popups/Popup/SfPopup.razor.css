@@ -237,7 +237,8 @@
 
 /*
  * Show and hide motion (Spec.md §10). popup.js sets data-e-popup-motion to "<Effect> <show|hide>", the duration and
- * delay properties, and data-e-popup-from for the start state of a show or the end state of a hide. Only opacity and
+ * delay properties, and data-e-popup-from for the start state of a show or the end state of a hide. The start state is
+ * set before the surface is revealed, so no frame shows the surface at rest before its motion. Only opacity and
  * transform move. Slide offsets are physical edges and are not mirrored in RTL.
  */
 .e-popup[data-e-popup-motion] {
@@ -253,7 +254,7 @@
 
 /* A show starts from its from-state at once; the transition runs when popup.js removes it. */
 .e-popup[data-e-popup-motion$="show"][data-e-popup-from] {
-    transition: none;
+    transition-property: none;
 }
 
 .e-popup[data-e-popup-motion^="Fade "][data-e-popup-from],

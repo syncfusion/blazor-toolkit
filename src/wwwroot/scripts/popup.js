@@ -2226,8 +2226,16 @@ export function attach(id, element, dotnet) {
     // Blazor renders the backdrop only after the first positioning result, so it can arrive after the pass that set
     // the level. Writing the level when the backdrop is inserted keeps it one level below the surface.
     state.backdropObserver = new MutationObserver(function () {
-        if (state.level && sfPopupBackdrop(element)) {
+        const backdrop = sfPopupBackdrop(element);
+        if (!backdrop) {
+            return;
+        }
+        if (state.level) {
             sfPopupWriteLevel(state);
+        }
+        // The backdrop arrives with the render that reveals the surface; it waits for the show motion too.
+        if (state.showPending) {
+            backdrop.style.visibility = 'hidden';
         }
     });
     state.backdropObserver.observe(element.parentElement, { childList: true });
@@ -2241,7 +2249,7 @@ export function attach(id, element, dotnet) {
     sfPopupSyncDocumentListeners();
 }
 
-/** Runs one positioning pass now and returns its JSON result: {"status":"ok","placement":...} or a failure status. */
+/** Starts a new open: records the element that had focus, to restore it on close. */
 export function beginOpen(id) {
     const state = sfPopupInstances.get(id);
     if (state) {
@@ -2283,8 +2291,11 @@ export function focusInitial(id, initialTarget, shouldFocus, isModal) {
     state.focusedForOpen = true;
 }
 
-/** Runs one positioning pass now and returns its JSON result: {"status":"ok","placement":...} or a failure status. */
-export function position(id, anchorElement, requestJson) {
+/**
+ * Runs one positioning pass now and returns its JSON result: {"status":"ok","placement":...} or a failure status.
+ * `showMotionJson` is set on the pass that precedes the reveal of a surface with a show motion.
+ */
+export function position(id, anchorElement, requestJson, showMotionJson) {
     const state = sfPopupInstances.get(id);
     if (!state) {
         return JSON.stringify({ status: 'failed' });
@@ -2304,6 +2315,10 @@ export function position(id, anchorElement, requestJson) {
         state.sequence = (state.sequence || 0) + 1;
         result.sequence = state.sequence;
     }
+    // A surface with a clipped anchor is revealed too, and stays invisible until its anchor is in view.
+    if (showMotionJson && (result.status === 'ok' || result.status === 'hidden')) {
+        sfPopupPrepareShow(state, JSON.parse(showMotionJson));
+    }
     sfPopupSyncModal();
     return JSON.stringify(result);
 }
@@ -2316,11 +2331,36 @@ function sfPopupClearMotion(element) {
     element.style.removeProperty('--e-popup-motion-delay');
 }
 
+function sfPopupReducedMotion() {
+    return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function sfPopupSetMotion(element, settings, phase) {
+    element.style.setProperty('--e-popup-motion-duration', settings.duration + 'ms');
+    element.style.setProperty('--e-popup-motion-delay', settings.delay + 'ms');
+    element.setAttribute('data-e-popup-motion', settings.effect + ' ' + phase);
+}
+
+/**
+ * Puts a positioned surface that is not revealed yet in the from-state of its show motion. The reveal and the
+ * `animate` call reach the browser separately, and a frame painted between them would show the surface at rest, then
+ * hide it for the motion.
+ */
+function sfPopupPrepareShow(state, settings) {
+    if (sfPopupReducedMotion()) {
+        return;
+    }
+    state.showPending = true;
+    sfPopupSetMotion(state.element, settings, 'show');
+    state.element.setAttribute('data-e-popup-from', '');
+}
+
 /**
  * Runs one show or hide motion (Spec §10) and resolves when it ends: on `transitionend`, or at
  * `Delay + Duration + 50 ms` when that event does not arrive. Effects live in SfPopup.razor.css and animate only
  * opacity and transform. With `prefers-reduced-motion: reduce` it resolves at once with no motion. A show waits until
- * Blazor has revealed the positioned surface; the hidden from-state is set before that, so there is no flash.
+ * Blazor has revealed the positioned surface; `position` set the hidden from-state before that, so there is no flash.
+ * A show that interrupts a hide continues from the values the surface has now.
  */
 export function animate(id, phase, settingsJson) {
     const state = sfPopupInstances.get(id);
@@ -2330,38 +2370,40 @@ export function animate(id, phase, settingsJson) {
     const element = state.element;
     const settings = JSON.parse(settingsJson);
     const backdrop = phase === 'show' ? sfPopupBackdrop(element) : null;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reversing = phase === 'show' && (element.getAttribute('data-e-popup-motion') || '').endsWith(' hide');
+    state.showPending = false;
+    if (sfPopupReducedMotion()) {
         sfPopupClearMotion(element);
         if (backdrop) {
             backdrop.style.visibility = '';
         }
         return Promise.resolve();
     }
-    if (phase === 'hide') {
-        const existingBackdrop = sfPopupBackdrop(element);
-        if (existingBackdrop) {
-            existingBackdrop.style.visibility = '';
-        }
-    } else if (backdrop) {
+    // A hide leaves the backdrop as it is: it is hidden only when the show it interrupts has not revealed it yet.
+    if (backdrop && !reversing) {
         backdrop.style.visibility = 'hidden';
     }
     const ticket = (state.motionTicket || 0) + 1;
     state.motionTicket = ticket;
-    element.style.setProperty('--e-popup-motion-duration', settings.duration + 'ms');
-    element.style.setProperty('--e-popup-motion-delay', settings.delay + 'ms');
-    element.setAttribute('data-e-popup-motion', settings.effect + ' ' + phase);
-    if (phase === 'show') {
+    sfPopupSetMotion(element, settings, phase);
+    if (reversing) {
+        element.removeAttribute('data-e-popup-from');
+    } else if (phase === 'show') {
         element.setAttribute('data-e-popup-from', '');
     }
+    const revealBackdrop = function () {
+        // A newer motion on this element owns the backdrop.
+        if (backdrop && state.motionTicket === ticket) {
+            backdrop.style.visibility = '';
+        }
+    };
     return new Promise(function (resolve) {
         let timer = 0;
         let backdropTimer = 0;
         const finish = function () {
             clearTimeout(timer);
             clearTimeout(backdropTimer);
-            if (backdrop) {
-                backdrop.style.visibility = '';
-            }
+            revealBackdrop();
             element.removeEventListener('transitionend', onEnd);
             // A newer motion on this element owns the attributes.
             if (state.motionTicket === ticket && phase === 'show') {
@@ -2378,14 +2420,10 @@ export function animate(id, phase, settingsJson) {
             void element.offsetWidth;
             if (phase === 'show') {
                 element.removeAttribute('data-e-popup-from');
-                if (backdrop) {
-                    if (settings.delay > 0) {
-                        backdropTimer = setTimeout(function () {
-                            backdrop.style.visibility = '';
-                        }, settings.delay);
-                    } else {
-                        backdrop.style.visibility = '';
-                    }
+                if (settings.delay > 0) {
+                    backdropTimer = setTimeout(revealBackdrop, settings.delay);
+                } else {
+                    revealBackdrop();
                 }
             } else {
                 element.setAttribute('data-e-popup-from', '');
@@ -2409,12 +2447,17 @@ export function animate(id, phase, settingsJson) {
     });
 }
 
-/** Returns the surface to its shown state after a hide motion, for a reopen without a show motion. */
+/** Returns the surface and backdrop to their shown state, for an open that runs no show motion after all. */
 export function resetMotion(id) {
     const state = sfPopupInstances.get(id);
     if (state) {
         state.motionTicket = (state.motionTicket || 0) + 1;
+        state.showPending = false;
         sfPopupClearMotion(state.element);
+        const backdrop = sfPopupBackdrop(state.element);
+        if (backdrop) {
+            backdrop.style.visibility = '';
+        }
     }
 }
 

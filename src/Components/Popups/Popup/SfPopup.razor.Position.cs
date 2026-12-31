@@ -119,7 +119,7 @@ namespace Syncfusion.Blazor.Toolkit
 
             // A null anchor element reaches popup.js as null; only Element anchors carry one.
             object anchorElement = Anchor?.Element!;
-            string? json = await InvokeAsync<string>(_popupJsModule!, _popupInProcessModule!, "position", _resolvedId, anchorElement, request).ConfigureAwait(true);
+            string? json = await InvokeAsync<string>(_popupJsModule!, _popupInProcessModule!, "position", _resolvedId, anchorElement, request, PrepareShowMotion()!).ConfigureAwait(true);
             PopupPositionResult? result = string.IsNullOrEmpty(json)
                 ? null
                 : JsonSerializer.Deserialize(json, PopupInteropJsonContext.Default.PopupPositionResult);
@@ -275,7 +275,7 @@ namespace Syncfusion.Blazor.Toolkit
             _focusAfterRenderPending = false;
             if (attached)
             {
-                _hideMotionApplied = false;
+                _motionStateHeld = false;
                 await InvokeVoidAsync(_popupJsModule, _popupInProcessModule, "detach", _resolvedId, restoreFocus).ConfigureAwait(true);
             }
         }

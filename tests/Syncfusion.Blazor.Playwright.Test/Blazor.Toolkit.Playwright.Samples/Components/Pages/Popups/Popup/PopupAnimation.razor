@@ -2,7 +2,7 @@
 
 @*
     Motion fixture for animation.spec.ts (W-POPUP-085–098). Query: show and hide (PopupAnimationEffect names),
-    duration and delay (ms), content (PopupContentMode name). #status reports events in data-log.
+    duration and delay (ms), content (PopupContentMode name), backdrop (true or false). #status reports events in data-log.
 *@
 <div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
 <div id="status" data-log="@string.Join(",", _log)"></div>
@@ -11,7 +11,7 @@
 <button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 200px; top: 200px;">Anchor</button>
 
 <SfPopup @ref="_popup" Id="pop" Anchor="@PopupAnchor.FromElement(_anchor)" Width="200px" Height="120px" AriaLabel="Animated popup"
-         ContentMode="@Content" ShowAnimation="@Motion(Show)" HideAnimation="@Motion(Hide)"
+         ContentMode="@Content" ShowBackdrop="@(Backdrop ?? false)" ShowAnimation="@Motion(Show)" HideAnimation="@Motion(Hide)"
          Opened="@(_ => _log.Add("Opened"))" Closed="@(_ => _log.Add("Closed"))">
     <div style="background: #ddd; height: 100%;">Animated</div>
 </SfPopup>
@@ -27,6 +27,7 @@
     [SupplyParameterFromQuery(Name = "duration")] public int? Duration { get; set; }
     [SupplyParameterFromQuery(Name = "delay")] public int? Delay { get; set; }
     [SupplyParameterFromQuery(Name = "content")] public string? ContentName { get; set; }
+    [SupplyParameterFromQuery(Name = "backdrop")] public bool? Backdrop { get; set; }
 
     private PopupContentMode Content => Enum.TryParse(ContentName, out PopupContentMode mode) ? mode : PopupContentMode.DestroyOnClose;
 

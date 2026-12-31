@@ -20,8 +20,11 @@ namespace Syncfusion.Blazor.Toolkit
         private int _motionTicket;
 
         /// <exclude />
-        /// <summary>Whether a hide motion ran on the attached root, which then holds its hidden end state.</summary>
-        private bool _hideMotionApplied;
+        /// <summary>
+        /// Whether the attached root holds a hidden motion state: the end state of a hide, or the start state that
+        /// popup.js set for a show before the surface was revealed.
+        /// </summary>
+        private bool _motionStateHeld;
 
         #endregion
 
@@ -38,15 +41,19 @@ namespace Syncfusion.Blazor.Toolkit
         /// A negative duration or delay is replaced by zero and logged with 7105. popup.js applies
         /// <c>prefers-reduced-motion</c> and bounds the wait.
         /// </summary>
-        private PopupAnimationSettings? ActiveMotion(PopupAnimationSettings? settings)
+        /// <param name="settings">The show or hide settings.</param>
+        /// <param name="log">Whether replaced values are logged; <see langword="false"/> when the same motion is resolved again to run it.</param>
+        private PopupAnimationSettings? ActiveMotion(PopupAnimationSettings? settings, bool log = true)
         {
             PopupAnimationSettings motion = PopupGeometry.Normalize(settings, out bool normalized);
-            if (normalized)
+            if (log && normalized)
             {
                 PopupLog.Write(Logger, PopupLog.Id.AnimationNormalized, _resolvedId, Anchor, RenderMode);
             }
 
-            PopupAnimationEffect effect = DefinedOrLogged(motion.Effect, PopupAnimationEffect.None);
+            PopupAnimationEffect effect = log
+                ? DefinedOrLogged(motion.Effect, PopupAnimationEffect.None)
+                : PopupGeometry.Defined(motion.Effect, PopupAnimationEffect.None, out _);
             bool enabled = SyncfusionService?.IsAnimationEnabled() ?? true;
             return effect == PopupAnimationEffect.None || (motion.Duration == 0 && motion.Delay == 0) || !enabled
                 ? null
@@ -61,9 +68,7 @@ namespace Syncfusion.Blazor.Toolkit
         private async Task<bool> AnimateAsync(string phase, PopupAnimationSettings motion)
         {
             int ticket = _motionTicket;
-            string settings = JsonSerializer.Serialize(
-                new PopupMotionRequest { Effect = motion.Effect.ToString(), Duration = motion.Duration, Delay = motion.Delay },
-                PopupInteropJsonContext.Default.PopupMotionRequest);
+            string settings = SerializeMotion(motion);
             try
             {
                 // The hide animation Promise must be awaited before the renderer unmounts the surface.
@@ -80,14 +85,39 @@ namespace Syncfusion.Blazor.Toolkit
         }
 
         /// <exclude />
+        private static string SerializeMotion(PopupAnimationSettings motion)
+        {
+            return JsonSerializer.Serialize(
+                new PopupMotionRequest { Effect = motion.Effect.ToString(), Duration = motion.Duration, Delay = motion.Delay },
+                PopupInteropJsonContext.Default.PopupMotionRequest);
+        }
+
+        /// <exclude />
+        /// <summary>
+        /// The show motion to send with the pass that precedes the reveal, or <see langword="null"/>. popup.js sets its
+        /// start state in that pass: the reveal and <see cref="AnimateAsync"/> reach the browser separately, and a frame
+        /// painted between them would show the surface at rest, then hide it again.
+        /// </summary>
+        private string? PrepareShowMotion()
+        {
+            if (_positioned || !_finalEventPending || ActiveMotion(ShowAnimation, log: false) is not { } show)
+            {
+                return null;
+            }
+
+            _motionStateHeld = true;
+            return SerializeMotion(show);
+        }
+
+        /// <exclude />
         /// <summary>
         /// Runs the show motion of an accepted open and returns whether <see cref="Opened"/> is still owed. Without a
-        /// show motion, a root still holding the end state of an interrupted hide is returned to its shown state.
+        /// show motion, a root still holding a hidden motion state is returned to its shown state.
         /// </summary>
         private async Task<bool> RunShowMotionAsync()
         {
-            bool reset = _hideMotionApplied && _attached;
-            _hideMotionApplied = false;
+            bool reset = _motionStateHeld && _attached;
+            _motionStateHeld = false;
             if (ActiveMotion(ShowAnimation) is { } show)
             {
                 return await AnimateAsync("show", show).ConfigureAwait(true);
@@ -114,7 +144,7 @@ namespace Syncfusion.Blazor.Toolkit
             }
 
             _hideMotion = null;
-            _hideMotionApplied = true;
+            _motionStateHeld = true;
             if (!await AnimateAsync("hide", motion).ConfigureAwait(true))
             {
                 return true;

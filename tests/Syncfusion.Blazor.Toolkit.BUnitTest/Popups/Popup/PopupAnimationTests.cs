@@ -310,5 +310,41 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Popup
             Assert.Empty(cut.FindAll(Root));
             Assert.DoesNotContain(PopupModule.Invocations, i => i.Identifier == "animate");
         }
+
+        [Fact(DisplayName = "B-POPUP-206 The pass before the reveal carries the show motion, so no frame shows the surface at rest first")]
+        public async Task FirstPass_CarriesShowMotion()
+        {
+            IRenderedComponent<SfPopup> cut = Render(false, p => p.Add(x => x.ShowAnimation, Motion(PopupAnimationEffect.Fade, 300, 2000)));
+            await cut.InvokeAsync(() => cut.Instance.ShowAsync().AsTask());
+
+            string? motion = (string?)PopupModule.Invocations["position"].First().Arguments[3];
+            Assert.Equal((string?)Assert.Single(Animations("show")).Arguments[2], motion);
+
+            // A later pass moves a surface that is already shown; it must not hide it again.
+            cut.Render(p => p.Add(x => x.OffsetX, 12));
+            Assert.Equal(2, PopupModule.Invocations["position"].Count);
+            Assert.Null(PopupModule.Invocations["position"][1].Arguments[3]);
+        }
+
+        [Fact(DisplayName = "B-POPUP-207 Without a show motion the first pass carries none")]
+        public void FirstPass_NoShowMotion()
+        {
+            Render(true, p => p.Add(x => x.HideAnimation, Motion(PopupAnimationEffect.Fade)));
+            Assert.Null(Assert.Single(PopupModule.Invocations["position"]).Arguments[3]);
+            Assert.Empty(PopupModule.Invocations["resetMotion"]);
+        }
+
+        [Fact(DisplayName = "B-POPUP-208 A show motion removed before it runs leaves the surface at rest, not in its hidden start state")]
+        public void ShowMotionRemoved_Resets()
+        {
+            JSRuntimeInvocationHandler<string> position = PopupModule.Setup<string>("position", _ => true);
+            IRenderedComponent<SfPopup> cut = Render(true, p => p.Add(x => x.ShowAnimation, Motion(PopupAnimationEffect.Fade)));
+            cut.Render(p => p.Add(x => x.ShowAnimation, Motion(PopupAnimationEffect.None)));
+            position.SetResult(PositionOk("BottomStart"));
+
+            cut.WaitForAssertion(() => Assert.Equal(Seq("Opened"), _log));
+            Assert.Empty(Animations("show"));
+            Assert.Single(PopupModule.Invocations["resetMotion"]);
+        }
     }
 }
