@@ -35,7 +35,7 @@
         legend.Instance.Position = LegendPosition.Bottom;
         legend.Instance.Alignment = Alignment.Near;
         legend.Instance.Visible = false;
-        cut.SetParametersAndRender();
+        cut.Render();
         await legend.Instance.DisposeAsync();
     }
 
@@ -93,7 +93,7 @@
         Assert.True(legendTextStyle.Instance.Opacity == 0.5, "Opacity should be 0.5");
         Assert.True(legendTextStyle.Instance.TextAlignment == Alignment.Near, "TextAlignment should be Near");
         Assert.True(legendTextStyle.Instance.TextOverflow == TextOverflow.Trim, "TextOverflow should be Trim");
-        cut.SetParametersAndRender();
+        cut.Render();
         await legendTextStyle.Instance.DisposeAsync();
     }
 }
@@ -125,7 +125,7 @@
         Assert.True(legendMargin.Instance.Right == 10);
         Assert.True(legendMargin.Instance.Top == 10);
         Assert.True(legendMargin.Instance.Bottom == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
         // legendMargin.Instance.ComponentDispose();
     }
 }
@@ -173,7 +173,7 @@
         Assert.Equal(TextWrap.Wrap, legend.TextWrap);
         Assert.Equal(60, legend.MaximumLabelWidth);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await legend.DisposeAsync();
     }
 }
@@ -209,7 +209,7 @@
         Assert.Equal(100, legend.Location.X);
         Assert.Equal(200, legend.Location.Y);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await legend.DisposeAsync();
     }
 }
@@ -242,7 +242,7 @@
         Assert.Equal("green", legend.Border.Color);
         Assert.Equal(3, legend.Border.Width);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await legend.DisposeAsync();
     }
 }
@@ -274,7 +274,7 @@
         Assert.False(cut.Instance.EnableRtl, "EnableRtl should be false");
         Assert.True(legend.IsInversed, "IsInversed should be true");
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await legend.DisposeAsync();
     }
 }

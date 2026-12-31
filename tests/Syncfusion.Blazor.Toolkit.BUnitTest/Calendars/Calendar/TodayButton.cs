@@ -9,7 +9,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: click selects today's date")]
         public void TodayButtonClick()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>();
+            var component = Render<SfCalendar<DateTime>>();
             Assert.Equal(default(DateTime), component.Instance.Value);
             var tableElement = component.Find("table");
             Assert.Equal(0, tableElement.QuerySelectorAll("td.e-selected").Length);
@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: click selects today's date (nullable)")]
         public void TodayButtonClickWithNullable()
         {
-            var component = RenderComponent<SfCalendar<DateTime?>>();
+            var component = Render<SfCalendar<DateTime?>>();
             Assert.Null(component.Instance.Value);
             var tableElement = component.Find("table");
             Assert.Equal(0, tableElement.QuerySelectorAll("td.e-selected").Length);
@@ -49,7 +49,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: click in other views navigates and selects today")]
         public void TodayButtonClickInOtherViews()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>();
+            var component = Render<SfCalendar<DateTime>>();
             Assert.Equal(default(DateTime), component.Instance.Value);
             var tableElement = component.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -89,7 +89,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: behavior when Start and Depth are Year")]
         public void TodayButtonClickWithStartAndDepthAsYear()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Year).
             Add(Cal => Cal.Depth, CalendarView.Year));
             Assert.Equal(default(DateTime), component.Instance.Value);
@@ -111,7 +111,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "TodayButton: behavior when Start and Depth are Decade")]
         public void TodayButtonClickWithStartAndDepthAsDecade()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.Start, CalendarView.Decade).
             Add(Cal => Cal.Depth, CalendarView.Decade));
             Assert.Equal(default(DateTime), component.Instance.Value);

@@ -1,0 +1,45 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+@using Microsoft.AspNetCore.Components.Web
+
+@*
+    Representative popup consumer (FEAT-0001 R13.5). It owns its trigger and widget role/ARIA;
+    SfPopup owns core focus handling, positioning, collision and stacking.
+*@
+<button type="button"
+        id="consumer-trigger"
+        data-testid="consumer-trigger"
+        aria-haspopup="@Role"
+        aria-expanded="@(Expanded ? "true" : "false")"
+        aria-controls="consumer-popup"
+        @onclick="() => _popup.ToggleAsync().AsTask()">
+    @Label
+</button>
+<SfPopup @ref="_popup" Id="consumer-popup" Visible="@Expanded" VisibleChanged="@ExpandedChanged" Role="@Role" AriaLabelledBy="consumer-trigger"
+         RenderMode="@RenderMode" HostId="@HostId" CloseOnEscape="true" DismissOnOutsideClick="true">
+    @ChildContent
+</SfPopup>
+
+@code {
+    private SfPopup _popup = default!;
+
+    /// <summary>The trigger text.</summary>
+    [Parameter] public string Label { get; set; } = "Open";
+
+    /// <summary>The role the consumer gives its popup surface.</summary>
+    [Parameter] public string Role { get; set; } = "listbox";
+
+    /// <summary>Content rendered by the consumer.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Whether the consumer's popup is open.</summary>
+    [Parameter] public bool Expanded { get; set; }
+
+    /// <summary>Told when the popup asks to change <see cref="Expanded"/>.</summary>
+    [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }
+
+    /// <summary>The DOM destination the consumer routes its popup to.</summary>
+    [Parameter] public PopupRenderMode RenderMode { get; set; }
+
+    /// <summary>The named host when <see cref="RenderMode"/> is <see cref="PopupRenderMode.Host"/>.</summary>
+    [Parameter] public string? HostId { get; set; }
+}

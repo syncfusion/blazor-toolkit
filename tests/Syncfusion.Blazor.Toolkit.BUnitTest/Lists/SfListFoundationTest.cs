@@ -15,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U001_NullDataSource_ShowsEmpty()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None));
             var empty = cut.Find("[data-testid='list-empty']");
 
@@ -31,7 +31,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void EmptyTemplate_RendersInsidePoliteStatusOutsideCollection()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.EmptyTemplate, builder => builder.AddContent(0, "Custom empty")));
             var empty = cut.Find("[data-testid='list-empty']");
 
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U002_ErrorWinsOverLoading()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.IsLoading, true)
                 .Add(list => list.HasError, true)
                 .Add(list => list.DataSource, new[] { "A" }));
@@ -57,7 +57,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U006_SelectorWinsOverField()
         {
-            var cut = RenderComponent<SfList<ListProbe>>(parameters => parameters
+            var cut = Render<SfList<ListProbe>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new ListProbe("id", "Field", "Selector") })
                 .Add(list => list.TextField, nameof(ListProbe.FieldText))
                 .Add(list => list.TextSelector, item => item.SelectorText));
@@ -67,7 +67,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U042_SingleSelect_SetsOptionRole()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             Assert.Equal("listbox", cut.Find(Root).GetAttribute("role"));
@@ -81,7 +81,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.Setup<bool>("isInteractiveTemplateClick", _ => true).SetResult(false);
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.ItemTemplate, item => builder =>
@@ -103,7 +103,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             var hitTest = module.Setup<bool>("isInteractiveTemplateClick", _ => true);
-            var host = RenderComponent<SelectionChangingHost>();
+            var host = Render<SelectionChangingHost>();
 
             Task click = host.Find("[data-testid='item-template-content']").ClickAsync(new MouseEventArgs());
             await Task.Run(() => hitTest.SetResult(false));
@@ -116,7 +116,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U061_CheckDoesNotSelect()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "A" }));
@@ -128,7 +128,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U200_FilteringOff_ShowsEveryItem()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" })
                 .Add(list => list.Query, "Alpha"));
             Assert.Empty(cut.FindAll("[data-testid='list-filter']"));
@@ -138,7 +138,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U201_QueryFiltersBeforeRender()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.Query, "be")
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" }));
@@ -148,7 +148,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U202_FilteringToNoResults_UpdatesPersistentAnnouncement()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "Apple", "Banana" }));
@@ -168,7 +168,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U211_ReorderDoesNotMutateSource()
         {
             string[] source = ["A", "B", "C"];
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, source));
@@ -184,7 +184,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             int changing = 0;
             int changed = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.SelectionChanging, _ => changing++)
@@ -208,7 +208,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void UF11_SingleEntries_KeepOneItemSet()
         {
             int changing = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" })
                 .Add(list => list.SelectionChanging, _ => changing++));
@@ -224,7 +224,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void UF4_MultiplePlainClick_TogglesWithoutModifier()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].Click();
@@ -239,7 +239,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             IEnumerable<string>? selected = null;
             IEnumerable<string>? checks = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -258,13 +258,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void UF6_UncontrolledPath_DoesNotEnumerateIncoming()
         {
             var incoming = new CountingEnumerable<string>(new[] { "C" });
-            var host = RenderComponent<UncontrolledRerenderHost>(parameters => parameters
+            var host = Render<UncontrolledRerenderHost>(parameters => parameters
                 .Add(component => component.Incoming, incoming)
                 .Add(component => component.Generation, 1));
             var list = host.FindComponent<SfList<string>>();
             list.Find(Item).Click();
             int afterClick = incoming.EnumerationCount;
-            host.SetParametersAndRender(parameters => parameters
+            host.Render(parameters => parameters
                 .Add(component => component.Incoming, incoming)
                 .Add(component => component.Generation, 2));
             Assert.Equal(afterClick, incoming.EnumerationCount);
@@ -275,7 +275,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void UF6_EquivalentReorderedKeySet_DoesNotMutateOrCallback()
         {
             var first = new CountingEnumerable<string>(new[] { "A", "B" });
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters
+            var host = Render<ControlledSelectionHost>(parameters => parameters
                 .Add(component => component.Initial, first));
             int afterLock = first.EnumerationCount;
             var reordered = new CountingEnumerable<string>(new[] { "B", "A" });
@@ -290,7 +290,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void UF6_DifferentControlledKeySet_ReplacesWithoutCallback()
         {
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters
+            var host = Render<ControlledSelectionHost>(parameters => parameters
                 .Add(component => component.Initial, new[] { "A" }));
             host.Instance.Replace(new[] { "B" });
             host.Render();
@@ -305,7 +305,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             int selectedChanged = 0;
             int valuesChanged = 0;
             int checksChanged = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -313,7 +313,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 .Add(list => list.SelectedValuesChanged, _ => valuesChanged++)
                 .Add(list => list.CheckedValues, new[] { "A" })
                 .Add(list => list.CheckedValuesChanged, _ => checksChanged++));
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(list => list.SelectedValues, new[] { "B", "A" })
                 .Add(list => list.CheckedValues, new[] { "A" }));
             Assert.Equal(0, valuesChanged);
@@ -322,7 +322,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             Assert.True(valuesChanged > 0);
             cut.Instance.ClearSelection();
             cut.Instance.SelectAll();
-            var single = RenderComponent<SfList<string>>(parameters => parameters
+            var single = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.SelectedValueChanged, _ => selectedChanged++));
@@ -335,7 +335,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.Setup<bool>("isInteractiveTemplateClick", _ => true).SetResult(true);
-            var host = RenderComponent<NestedInteractiveHost>();
+            var host = Render<NestedInteractiveHost>();
             var button = host.Find("[data-testid='nested-button']");
             var link = host.Find("[data-testid='nested-link']");
             Assert.Equal("0", button.GetAttribute("tabindex") ?? "0");
@@ -351,7 +351,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void UF12_StaticRender_DoesNotCallStorage()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            SetStaticRendererInfo();
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.Id, "static-list")
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.EnablePersistence, true)

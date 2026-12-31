@@ -201,6 +201,16 @@ namespace Blazor.Toolkit.Samples.Client.Layout
             new("Tooltip on Disabled Elements", "popups/tooltip#tooltip-on-disabled-elements"),
             new("Follow Cursor Behavior", "popups/tooltip#follow-cursor-behavior"),
 
+            new("Popup", "popups/popup"),
+            new("Default Popup", "popups/popup#default"),
+            new("Popup Position", "popups/popup#position"),
+            new("Popup Collision Handling", "popups/popup#collision-handling"),
+            new("Popup Animation", "popups/popup#animation"),
+            new("Popup Templates", "popups/popup#templates"),
+            new("Nested Popups", "popups/popup#nested-popups"),
+            new("Popup DOM Lifetime Options", "popups/popup#dom-lifetime-options"),
+            new("Popup Render Modes", "popups/popup#render-modes"),
+
             new("Dialog", "popups/dialog"),
             new("Modal Dialog", "popups/dialog#modal-dialog"),
             new("Template Dialog", "popups/dialog#template-dialog"),

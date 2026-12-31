@@ -1,7 +1,6 @@
 using Xunit;
 using Bunit;
 using Syncfusion.Blazor.Toolkit;
-using static Bunit.ComponentParameterFactory;
 using Microsoft.AspNetCore.Components.Web;
 using Syncfusion.Blazor.Toolkit;
 using Microsoft.AspNetCore.Components;
@@ -13,15 +12,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "PublicMethods: AddDatesAsync adds dates programmatically")]
         public async Task AddDateTimeMethod()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>(parameters => parameters.
+            var component = Render<SfCalendar<DateTime>>(parameters => parameters.
             Add(Cal => Cal.IsMultiSelection, true));
             var tableElement = component.Find("table");
             Assert.Null(component.Instance.Values);
             Assert.Null(tableElement.QuerySelector(".e-selected"));
-            var button = RenderComponent<SfButton>((EventCallback(nameof(SfButton.OnClick), async (MouseEventArgs args) => {
+            var button = Render<SfButton>(parameters => parameters.Add(p => p.OnClick, async (MouseEventArgs args) => {
                 await component.Instance.AddDatesAsync(new DateTime[] { new DateTime(2020, 1, 1) });
-            }))
-            );
+            }));
             var buttonElement = button.Find("button");
             buttonElement.Click();
             tableElement = null;
@@ -42,7 +40,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "PublicMethods: CurrentView toggles between views")]
         public void CurrentViewMethod()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>();
+            var component = Render<SfCalendar<DateTime>>();
             Assert.Equal("Month", component.Instance.CurrentView());
             var tableElement = component.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -57,7 +55,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "PublicMethods: NavigateAsync navigates between views")]
         public void NavigateToMethod()
         {
-            var component = RenderComponent<SfCalendar<DateTime>>();
+            var component = Render<SfCalendar<DateTime>>();
             Assert.Equal("Month", component.Instance.CurrentView());
             // Navigating to Year view
             component.Instance?.NavigateAsync(CalendarView.Year, DateTime.Now);

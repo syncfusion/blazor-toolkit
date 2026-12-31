@@ -26,7 +26,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var maxSize = 1024d; // 1 KB
             var canceled = false;
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MaxFileSize, maxSize)
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs e) =>
                 {
@@ -61,7 +61,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Arrange
             var minSize = 2048d; // 2 KB
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MinFileSize, minSize)
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs e) =>
                 {
@@ -95,7 +95,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var minSize = 1000d;
             var maxSize = 3000d;
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MinFileSize, minSize)
                 .Add(p => p.MaxFileSize, maxSize)
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs e) =>
@@ -152,7 +152,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 FilesData = new List<FileInfo> { fileWithMessages }
             };
 
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Act
             var result = await uploader.Instance.SelectedEventAsync(args);

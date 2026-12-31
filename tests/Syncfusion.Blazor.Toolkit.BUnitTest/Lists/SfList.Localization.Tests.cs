@@ -23,7 +23,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ["List_Check"] = "Cocher {0}"
             }));
 
-            var list = RenderComponent<SfList<TestItem>>(parameters => parameters
+            var list = Render<SfList<TestItem>>(parameters => parameters
                 .Add(component => component.AllowFiltering, true)
                 .Add(component => component.CheckMode, ListCheckMode.Multiple)
                 .Add(component => component.DataSource, CreateItems())
@@ -36,20 +36,20 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             list.Find("[data-testid='list-expand']").Click();
             Assert.Equal("Réduire Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
-            var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
+            var loading = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Chargement", loading.Find("[data-testid='list-loading']").TextContent);
 
-            var error = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
+            var error = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
             Assert.Equal("Erreur de chargement.", error.Find("[data-testid='list-error']").TextContent.Trim());
 
-            var empty = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.DataSource, Array.Empty<TestItem>()));
+            var empty = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.DataSource, Array.Empty<TestItem>()));
             Assert.Equal("Aucun élément.", empty.Find("[data-testid='list-empty']").TextContent.Trim());
         }
 
         [Fact]
         public void DefaultResources_PreserveExistingEnglishText()
         {
-            var list = RenderComponent<SfList<TestItem>>(parameters => parameters
+            var list = Render<SfList<TestItem>>(parameters => parameters
                 .Add(component => component.AllowFiltering, true)
                 .Add(component => component.CheckMode, ListCheckMode.Multiple)
                 .Add(component => component.DataSource, CreateItems())
@@ -60,13 +60,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             Assert.Equal("Check Parent", list.Find("[data-testid='list-checkbox']").GetAttribute("aria-label"));
             Assert.Equal("Expand Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
-            var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
+            var loading = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Loading", loading.Find("[data-testid='list-loading']").TextContent);
 
-            var error = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
+            var error = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
             Assert.Equal("The list could not be loaded.", error.Find("[data-testid='list-error']").TextContent.Trim());
 
-            var empty = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.DataSource, Array.Empty<TestItem>()));
+            var empty = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.DataSource, Array.Empty<TestItem>()));
             Assert.Equal("No items to display.", empty.Find("[data-testid='list-empty']").TextContent.Trim());
         }
 
@@ -78,7 +78,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ["List_Loading"] = string.Empty
             }));
 
-            var list = RenderComponent<SfList<TestItem>>(parameters => parameters
+            var list = Render<SfList<TestItem>>(parameters => parameters
                 .Add(component => component.AllowFiltering, true)
                 .Add(component => component.CheckMode, ListCheckMode.Multiple)
                 .Add(component => component.DataSource, CreateItems())
@@ -91,13 +91,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             list.Find("[data-testid='list-expand']").Click();
             Assert.Equal("Collapse Parent", list.Find("[data-testid='list-expand']").GetAttribute("aria-label"));
 
-            var loading = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
+            var loading = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.IsLoading, true));
             Assert.Equal("Loading", loading.Find("[data-testid='list-loading']").TextContent);
 
-            var error = RenderComponent<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
+            var error = Render<SfList<TestItem>>(parameters => parameters.Add(component => component.HasError, true));
             Assert.Equal("The list could not be loaded.", error.Find("[data-testid='list-error']").TextContent.Trim());
 
-            var custom = RenderComponent<SfList<TestItem>>(parameters => parameters
+            var custom = Render<SfList<TestItem>>(parameters => parameters
                 .Add(component => component.AllowFiltering, true)
                 .Add(component => component.FilterBarPlaceholder, "Find items")
                 .Add(component => component.EmptyTemplate, (RenderFragment)(builder => builder.AddContent(0, "Custom empty")))

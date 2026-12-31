@@ -28,7 +28,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var createdCalled = false;
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Created, (object args) =>
                 {
                     createdCalled = true;
@@ -46,14 +46,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var createdCount = 0;
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Created, (object args) =>
                 {
                     createdCount++;
                 }));
 
             // Multiple renders should not trigger Created again
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.CssClass, "new-class"));
 
             // Assert
@@ -71,7 +71,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Arrange & Act - Feature Group: Events
             var fileSelectedArgs = default(SelectedEventArgs);
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.FileSelected, (SelectedEventArgs args) =>
                 {
                     fileSelectedArgs = args;
@@ -86,7 +86,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_FileSelected_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new SelectedEventArgs
             {
                 FilesData = new List<FileInfo>
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Arrange & Act - Feature Group: Events
             var valueChangeArgs = default(UploadChangeEventArgs);
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnValueChange, (UploadChangeEventArgs args) =>
                 {
                     valueChangeArgs = args;
@@ -129,7 +129,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnValueChange_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new UploadChangeEventArgs
             {
                 Files = new List<UploadFiles>()
@@ -153,7 +153,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Arrange & Act - Feature Group: Events
             var beforeUploadArgs = default(BeforeUploadEventArgs);
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs args) =>
                 {
                     beforeUploadArgs = args;
@@ -174,7 +174,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 FilesData = new List<FileInfo>()
             };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs e) =>
                 {
                     e.Cancel = true;
@@ -198,7 +198,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 FilesData = new List<FileInfo>()
             };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.BeforeUpload, (BeforeUploadEventArgs e) =>
                 {
                     e.CustomFormData = customData;
@@ -221,7 +221,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnUploadStart_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnUploadStart, (UploadingEventArgs args) => { }));
 
             // Assert
@@ -233,7 +233,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnUploadStart_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new UploadingEventArgs
             {
                 FileData = new FileInfo { Name = "test.pdf" }
@@ -256,7 +256,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Progressing_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Progressing, (ProgressEventArgs args) => { }));
 
             // Assert
@@ -268,7 +268,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_Progressing_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new ProgressEventArgs
             {
                 Loaded = 512,
@@ -294,7 +294,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Success_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Success, (SuccessEventArgs args) => { }));
 
             // Assert
@@ -306,7 +306,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_Success_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new SuccessEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" },
@@ -331,7 +331,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnFailure_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnFailure, (FailureEventArgs args) => { }));
 
             // Assert
@@ -343,7 +343,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnFailure_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new FailureEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" }
@@ -366,7 +366,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnActionComplete_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnActionComplete, (ActionCompleteEventArgs args) => { }));
 
             // Assert
@@ -378,7 +378,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnActionComplete_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new ActionCompleteEventArgs
             {
                 FileData = new List<FileInfo>()
@@ -401,7 +401,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_BeforeRemove_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.BeforeRemove, (BeforeRemoveEventArgs args) => { }));
 
             // Assert
@@ -419,7 +419,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 FilesData = new List<FileInfo>()
             };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.BeforeRemove, (BeforeRemoveEventArgs e) =>
                 {
                     e.Cancel = true;
@@ -441,7 +441,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnRemove_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnRemove, (RemovingEventArgs args) => { }));
 
             // Assert
@@ -453,7 +453,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnRemove_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new RemovingEventArgs
             {
                 FilesData = new List<FileInfo>()
@@ -475,7 +475,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnClear_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnClear, (ClearingEventArgs args) => { }));
 
             // Assert
@@ -492,7 +492,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                 Cancel = false
             };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnClear, (ClearingEventArgs e) =>
                 {
                     e.Cancel = true;
@@ -514,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnCancel_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnCancel, (CancelEventArgs args) => { }));
 
             // Assert
@@ -526,7 +526,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnCancel_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new CancelEventArgs
             {
                 FileData = new FileInfo { Name = "test.pdf" }
@@ -549,7 +549,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Paused_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Paused, (PauseResumeEventArgs args) => { }));
 
             // Assert
@@ -561,7 +561,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_Paused_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new PauseResumeEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" },
@@ -586,7 +586,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnResume_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnResume, (PauseResumeEventArgs args) => { }));
 
             // Assert
@@ -598,7 +598,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnResume_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new PauseResumeEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" },
@@ -622,7 +622,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnChunkUploadStart_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnChunkUploadStart, (UploadingEventArgs args) => { }));
 
             // Assert
@@ -634,7 +634,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnChunkUploadStart_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new UploadingEventArgs
             {
                 FileData = new FileInfo { Name = "test.pdf" },
@@ -656,7 +656,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnChunkSuccess_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnChunkSuccess, (SuccessEventArgs args) => { }));
 
             // Assert
@@ -668,7 +668,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnChunkSuccess_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new SuccessEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" },
@@ -688,7 +688,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnChunkFailure_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnChunkFailure, (FailureEventArgs args) => { }));
 
             // Assert
@@ -700,7 +700,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnChunkFailure_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new FailureEventArgs
             {
                 File = new FileInfo { Name = "test.pdf" },
@@ -724,7 +724,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_OnFileListRender_EventCallback_IsConfigured()
         {
             // Arrange & Act - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnFileListRender, (FileListRenderingEventArgs args) => { }));
 
             // Assert
@@ -736,7 +736,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public async Task Test_OnFileListRender_JSInvokable_Method()
         {
             // Arrange - Feature Group: Events
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
             var args = new FileListRenderingEventArgs
             {
                 FileInfo = new FileInfo { Name = "test.pdf" },

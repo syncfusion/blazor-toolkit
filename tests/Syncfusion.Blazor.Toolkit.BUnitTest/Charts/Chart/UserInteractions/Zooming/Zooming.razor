@@ -119,7 +119,7 @@
         // Assert.True(!chart1.Browser.IsDevice);
         // Assert.Equal("chrome", chart1.Browser.BrowserName);
 
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public List<TrackballChartData> ChartPoints { get; set; } = new List<TrackballChartData>
@@ -209,7 +209,7 @@
         Assert.Equal("button", chartProperties._zoomSettings.AccessibilityRole);
         Assert.False(chartProperties._zoomSettings.Focusable);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await chartProperties._zoomSettings.DisposeAsync();
     }
 }

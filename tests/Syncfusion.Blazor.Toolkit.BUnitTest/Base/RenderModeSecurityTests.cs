@@ -34,7 +34,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Base
             // The base component imports base.js and tooltip.js during
             // OnAfterRenderAsync (first render). The test asserts that the
             // component renders successfully without throwing.
-            var cut = RenderComponent<SfTooltip>(p => p.Add(x => x.Content, "test"));
+            var cut = Render<SfTooltip>(p => p.Add(x => x.Content, "test"));
 
             Assert.NotNull(cut);
         }
@@ -45,7 +45,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Base
             // Spinner has no component-specific JS module, so only the base
             // import is expected from OnAfterRenderAsync. The test asserts
             // that initialization completes without throwing.
-            var cut = RenderComponent<SfSpinner>(p => p.Add(x => x.Visible, true));
+            var cut = Render<SfSpinner>(p => p.Add(x => x.Visible, true));
 
             Assert.NotNull(cut);
         }
@@ -53,7 +53,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Base
         [Fact(Timeout = 10000, DisplayName = "MS-2.10: SfUploader does not invoke JS during initialization")]
         public void SfUploader_In_StaticSSR_DoesNot_InvokeJS()
         {
-            var cut = RenderComponent<SfUploader>();
+            var cut = Render<SfUploader>();
 
             Assert.NotNull(cut);
             // SfUploader performs JS imports during OnAfterRenderAsync
@@ -69,7 +69,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Base
             // performs post-render wiring. The base component handles
             // module imports in OnAfterRenderAsync. The test asserts that
             // the component renders without throwing.
-            var cut = RenderComponent<SfNumericTextBox<double>>();
+            var cut = Render<SfNumericTextBox<double>>();
 
             Assert.NotNull(cut);
         }

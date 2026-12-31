@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ShowMethod()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                .Add(val => val.Value, new DateTime(2020, 1, 1))
                .Add(p => p.Format, "hh:mm tt") // Force 12-hour format with AM/PM
             );

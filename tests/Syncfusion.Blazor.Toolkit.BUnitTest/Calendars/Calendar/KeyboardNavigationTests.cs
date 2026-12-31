@@ -16,7 +16,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             // Set a fixed date for initial render to ensure predictable navigation
             var initialDate = new DateTime(2026, 3, 10); // A Tuesday
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Value, initialDate)
             );
 
@@ -39,7 +39,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public async Task Keyboard_HomeEnd_Navigate()
         {
             var initialDate = new DateTime(2026, 3, 15);
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Value, initialDate)
             );
 
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         {
             var initialDate = new DateTime(2026, 3, 10);
             DateTime? selectedValue = null;
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Value, initialDate)
                 .Add(p => p.ValueChange, (ChangedEventArgs<DateTime> args) =>
                 {

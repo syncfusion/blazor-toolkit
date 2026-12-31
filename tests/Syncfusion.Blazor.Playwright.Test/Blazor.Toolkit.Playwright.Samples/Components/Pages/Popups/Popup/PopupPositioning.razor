@@ -1,0 +1,152 @@
+@page "/popup/positioning"
+@using System.Globalization
+@using Syncfusion.Blazor.Toolkit
+
+@*
+    Geometry fixture for positioning.spec.ts (W-POPUP-001–046). Every input comes from the query string so one page
+    covers every scenario. The anchor sits in a 1000 x 700 stage at (ax, ay) with size (aw, ah); with clip=1 it sits
+    inside a 300 x 200 scrolling container at (cx, cy). The popup is pw x ph; w and h pass a raw CSS length (h=auto
+    lets content grow) and text replaces the content. The page reports PositionChanged in
+    data-requested and data-resolved on #status.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<div id="status" data-requested="@_requested" data-resolved="@_resolved" data-changes="@_changes"></div>
+<button id="swap-anchor" type="button" @onclick="SwapAnchor">Swap anchor</button>
+<button id="toggle" type="button" @onclick="() => _visible = !_visible">Toggle</button>
+
+<div id="stage" dir="@Dir" style="position: relative; width: 1000px; height: @(Tall ? "2400px" : "700px");">
+    @if (Clip)
+    {
+        <div id="clipper" style="position: absolute; left: @Px(Cx); top: @Px(Cy); width: 300px; height: 200px; overflow: auto;">
+            <div style="position: relative; width: 600px; height: 600px;">
+                <button id="anchor" type="button" style="@AnchorStyle">Anchor</button>
+                @Popup
+            </div>
+        </div>
+    }
+    else
+    {
+        <button id="anchor" type="button" @ref="_anchor" style="@AnchorStyle">Anchor</button>
+        <button id="anchor-2" type="button" @ref="_second" style="position: absolute; left: 600px; top: 500px; width: 80px; height: 30px;">Second</button>
+        @if (Duplicate)
+        {
+            <span class="dup">one</span><span class="dup">two</span>
+        }
+        @Popup
+    }
+</div>
+
+@code {
+    private bool _ready;
+    private bool _visible = true;
+    private bool _useSecond;
+    private ElementReference _anchor;
+    private ElementReference _second;
+    private string _requested = string.Empty;
+    private string _resolved = string.Empty;
+    private int _changes;
+
+    [SupplyParameterFromQuery] public string? Placement { get; set; }
+    [SupplyParameterFromQuery] public string? Collision { get; set; }
+    [SupplyParameterFromQuery] public string? Boundary { get; set; }
+    [SupplyParameterFromQuery(Name = "anchor")] public string? AnchorKind { get; set; }
+    [SupplyParameterFromQuery] public string? Selector { get; set; }
+    [SupplyParameterFromQuery] public string? Dir { get; set; }
+    // A query parameter that is absent is set to null, so the defaults are applied in the properties below.
+    [SupplyParameterFromQuery(Name = "ax")] public double? AxValue { get; set; }
+    [SupplyParameterFromQuery(Name = "ay")] public double? AyValue { get; set; }
+    [SupplyParameterFromQuery(Name = "aw")] public double? AwValue { get; set; }
+    [SupplyParameterFromQuery(Name = "ah")] public double? AhValue { get; set; }
+    [SupplyParameterFromQuery(Name = "pw")] public double? PwValue { get; set; }
+    [SupplyParameterFromQuery(Name = "ph")] public double? PhValue { get; set; }
+    [SupplyParameterFromQuery(Name = "ox")] public double? OxValue { get; set; }
+    [SupplyParameterFromQuery(Name = "oy")] public double? OyValue { get; set; }
+    [SupplyParameterFromQuery(Name = "distance")] public double? DistanceValue { get; set; }
+    [SupplyParameterFromQuery(Name = "cx")] public double? CxValue { get; set; }
+    [SupplyParameterFromQuery(Name = "cy")] public double? CyValue { get; set; }
+    [SupplyParameterFromQuery(Name = "px0")] public double? Px0Value { get; set; }
+    [SupplyParameterFromQuery(Name = "py0")] public double? Py0Value { get; set; }
+
+    private double Ax => AxValue ?? 400;
+    private double Ay => AyValue ?? 300;
+    private double Aw => AwValue ?? 100;
+    private double Ah => AhValue ?? 40;
+    private double Pw => PwValue ?? 160;
+    private double Ph => PhValue ?? 80;
+    private double Ox => OxValue ?? 0;
+    private double Oy => OyValue ?? 0;
+    private double Distance => DistanceValue ?? 0;
+    private double Cx => CxValue ?? 300;
+    private double Cy => CyValue ?? 200;
+    private double Px0 => Px0Value ?? 200;
+    private double Py0 => Py0Value ?? 150;
+    [SupplyParameterFromQuery] public string? MaxW { get; set; }
+    [SupplyParameterFromQuery(Name = "w")] public string? WidthValue { get; set; }
+    [SupplyParameterFromQuery(Name = "h")] public string? HeightValue { get; set; }
+    [SupplyParameterFromQuery] public string? Text { get; set; }
+    [SupplyParameterFromQuery(Name = "clip")] public int ClipValue { get; set; }
+    [SupplyParameterFromQuery(Name = "tall")] public int TallValue { get; set; }
+    [SupplyParameterFromQuery(Name = "dup")] public int DupValue { get; set; }
+
+    private bool Clip => ClipValue == 1;
+    private bool Tall => TallValue == 1;
+    private bool Duplicate => DupValue == 1;
+
+    private string AnchorStyle => $"position: absolute; left: {Px(Ax)}; top: {Px(Ay)}; width: {Px(Aw)}; height: {Px(Ah)}; padding: 0; margin: 0; border: 0;";
+
+    private static string Px(double value) => value.ToString(CultureInfo.InvariantCulture) + "px";
+
+    private PopupAnchor? ResolvedAnchor => AnchorKind switch
+    {
+        "selector" => PopupAnchor.FromSelector(Selector ?? "#anchor"),
+        "point" => PopupAnchor.FromClientPoint(Px0, Py0),
+        "rect" => PopupAnchor.FromVirtualRectangle(new PopupRectangle(Px0, Py0, Aw, 0)),
+        "viewport" => PopupAnchor.Viewport(),
+        "none" => null,
+        _ when Clip => PopupAnchor.FromSelector("#anchor"),
+        _ => PopupAnchor.FromElement(_useSecond ? _second : _anchor),
+    };
+
+    private RenderFragment Popup => @<SfPopup Visible="@(_ready && _visible)"
+                                            Anchor="@ResolvedAnchor"
+                                            Placement="@Parse(Placement, PopupPlacement.Auto)"
+                                            Collision="@Parse(Collision, PopupCollision.FlipFit)"
+                                            CollisionBoundary="@Parse(Boundary, PopupCollisionBoundary.Viewport)"
+                                            Distance="@Distance"
+                                            OffsetX="@Ox"
+                                            OffsetY="@Oy"
+                                            Width="@(WidthValue ?? Px(Pw))"
+                                            Height="@(HeightValue ?? Px(Ph))"
+                                            MaxWidth="@MaxW"
+                                            PositionChanged="@OnPositionChanged"
+                                            Style="background: #eee; padding: 0;">
+                                        <span id="popup-text" dir="auto">@(Text ?? "Popup")</span>
+                                    </SfPopup>;
+
+    private static T Parse<T>(string? value, T fallback) where T : struct, Enum
+    {
+        return Enum.TryParse(value, out T parsed) ? parsed : fallback;
+    }
+
+    private void OnPositionChanged(PopupPositionChangedEventArgs args)
+    {
+        _requested = args.RequestedPlacement.ToString();
+        _resolved = args.ResolvedPlacement.ToString();
+        _changes++;
+    }
+
+    private void SwapAnchor()
+    {
+        _useSecond = !_useSecond;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Element anchors resolve only after the first render, so the popup opens on the second.
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

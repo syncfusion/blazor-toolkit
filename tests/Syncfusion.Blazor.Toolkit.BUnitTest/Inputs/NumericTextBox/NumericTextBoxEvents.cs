@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         public async Task CreatedEventHandler()
         {
             var isCreated = false;
-            var numeric = RenderComponent<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 123).AddChildContent<SfNumericTextBox<int?>>(param => param.Add(p => p.Created, (object args) =>
+            var numeric = Render<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 123).AddChildContent<SfNumericTextBox<int?>>(param => param.Add(p => p.Created, (object args) =>
             {
                 isCreated = true;
             })));
@@ -21,7 +21,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000)]
         public async Task FocusEventHandler()
         {
-            var numeric = RenderComponent<SfNumericTextBox<double>>(param => param.Add(p => p.Value, 123)
+            var numeric = Render<SfNumericTextBox<double>>(param => param.Add(p => p.Value, 123)
             .AddChildContent<SfNumericTextBox<double>>(param => param.Add(p => p.OnFocus, (NumericFocusEventArgs<double> args) =>
             {
                 Assert.Equal("Microsoft.AspNetCore.Components.Web.FocusEventArgs", args.Event.ToString());
@@ -39,7 +39,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         public async Task BlurEventHandler()
         {
             IRenderedComponent<SfNumericTextBox<int?>> numeric = null;
-            numeric = RenderComponent<SfNumericTextBox<int?>>(param => param.Add(p => p.ID, "Blur-ID").Add(p => p.Value, 123).AddChildContent<SfNumericTextBox<int?>>(param => param.Add(p => p.OnBlur, (NumericBlurEventArgs<int?> args) =>
+            numeric = Render<SfNumericTextBox<int?>>(param => param.Add(p => p.ID, "Blur-ID").Add(p => p.Value, 123).AddChildContent<SfNumericTextBox<int?>>(param => param.Add(p => p.OnBlur, (NumericBlurEventArgs<int?> args) =>
             {
                 Assert.Equal("Microsoft.AspNetCore.Components.Web.FocusEventArgs", args.Event.ToString());
                 Assert.Equal("Blur", args.Name);
@@ -59,7 +59,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
             var Name = string.Empty;
             var PreviousValue = 0;
             var value = 0;
-            var numeric = RenderComponent<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 2024).Add(p => p.ShowClearButton, true).Add(p => p.ValueChange, (NumericTextBoxChangeEventArgs<int?> args) =>
+            var numeric = Render<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 2024).Add(p => p.ShowClearButton, true).Add(p => p.ValueChange, (NumericTextBoxChangeEventArgs<int?> args) =>
                   {
                       ChangeCount++;
                       eventType = args.Event?.ToString();
@@ -105,7 +105,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
             Assert.Equal(125, PreviousValue);
             Assert.Equal(0, value);
             //EnablePersistence with Change Event
-            numeric.SetParametersAndRender(param => param.Add(p => p.EnablePersistence, true));
+            numeric.Render(param => param.Add(p => p.EnablePersistence, true));
             inputEle.Change("25");
             await Task.Delay(100);
             Assert.Equal(5, ChangeCount);
@@ -125,7 +125,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
             var Name = string.Empty;
             var PreviousValue = 0.0;
             var value = 0.0;
-            var numeric = RenderComponent<SfNumericTextBox<double?>>(param => param
+            var numeric = Render<SfNumericTextBox<double?>>(param => param
                 .Add(p => p.Value, 2024.5)
                 .Add(p => p.ShowClearButton, true)
                 .Add(p => p.ValueChange, (NumericTextBoxChangeEventArgs<double?> args) =>
@@ -174,7 +174,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
             Assert.Equal(125.25, PreviousValue);
             Assert.Equal(0, value);
             //EnablePersistence with Change Event
-            numeric.SetParametersAndRender(param => param.Add(p => p.EnablePersistence, true));
+            numeric.Render(param => param.Add(p => p.EnablePersistence, true));
             inputEle.Change("25.5");
             await Task.Delay(100);
             Assert.Equal(5, ChangeCount);
@@ -189,7 +189,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         public async Task NativeChangeHandler()
         {
             var ChangeCount = 0;
-            var numeric = RenderComponent<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 2024).Add(p => p.ShowClearButton, true).Add(p => p.OnChange, (Microsoft.AspNetCore.Components.ChangeEventArgs args) =>
+            var numeric = Render<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 2024).Add(p => p.ShowClearButton, true).Add(p => p.OnChange, (Microsoft.AspNetCore.Components.ChangeEventArgs args) =>
                   {
                       ChangeCount++;
                   }));
@@ -208,7 +208,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
             Assert.Equal(3, ChangeCount);
             inputEle.Change("122");
             Assert.Equal(4, ChangeCount);
-            numeric.SetParametersAndRender(param => param.Add(p => p.Value, 20));
+            numeric.Render(param => param.Add(p => p.Value, 20));
             inputEle.Change("20");
             await Task.Delay(100);
             Assert.Equal(5, ChangeCount);
@@ -220,10 +220,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         {
             var changeCount = 0;
             IRenderedComponent<SfNumericTextBox<double?>> numeric = null;
-            numeric = RenderComponent<SfNumericTextBox<double?>>(param => param.Add(p => p.Value, 10).Add(p => p.ShowClearButton, true).Add(p => p.ValueChange, (NumericTextBoxChangeEventArgs<double?> args) =>
+            numeric = Render<SfNumericTextBox<double?>>(param => param.Add(p => p.Value, 10).Add(p => p.ShowClearButton, true).Add(p => p.ValueChange, (NumericTextBoxChangeEventArgs<double?> args) =>
                   {
                       changeCount++;
-                      numeric.SetParametersAndRender(param => param.Add(p => p.Value, null));
+                      numeric.Render(param => param.Add(p => p.Value, null));
                   }));
             await numeric.Instance.IncrementAsync(1);
             await Task.Delay(300);
@@ -236,7 +236,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         public async Task DestroyedHandler()
         {
             var count = 0;
-            var numeric = RenderComponent<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 123).Add(p => p.Destroyed, (object args) =>
+            var numeric = Render<SfNumericTextBox<int?>>(param => param.Add(p => p.Value, 123).Add(p => p.Destroyed, (object args) =>
             {
                 Assert.Null(args);
                 count++;

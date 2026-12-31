@@ -19,7 +19,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Charts.Chart.Rendering
         {
             // Before the fix this render fails in SetCharSizeAsync: the title renderer
             // is an unknown markup tag, so it never registers and the font key is null.
-            var cut = RenderComponent<SfChart>(parameters => parameters
+            var cut = Render<SfChart>(parameters => parameters
                 .Add(chart => chart.ID, "renderer-regression")
                 .Add(chart => chart.Title, "Renderer regression")
                 .Add(chart => chart.Width, "600")
@@ -55,7 +55,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Charts.Chart.Rendering
                 builder.CloseElement();
             };
 
-            var cut = RenderComponent<SfChart>(parameters => parameters
+            var cut = Render<SfChart>(parameters => parameters
                 .Add(chart => chart.ID, "template-regression")
                 .Add(chart => chart.Width, "600")
                 .Add(chart => chart.Height, "450")

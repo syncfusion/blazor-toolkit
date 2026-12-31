@@ -26,7 +26,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var order = new List<string>();
             var file = new FileInfo { Name = "chunked.iso", Size = 10_000_000 };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .AddChildContent<UploaderAsyncSettings>(async => async
                     .Add(a => a.SaveUrl, "/api/upload")
                     .Add(a => a.ChunkSize, 1024 * 1024))
@@ -56,7 +56,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var failed = false;
             var file = new FileInfo { Name = "retry.bin", Size = 2000000 };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.OnChunkFailure, (FailureEventArgs _) => failed = true));
 
             // Act - simulate failure then retry from canceled stage
@@ -75,7 +75,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var timeline = new List<string>();
             var file = new FileInfo { Name = "video.mp4", Size = 50_000_000 };
 
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Paused, (PauseResumeEventArgs e) => timeline.Add($"Paused@{e.ChunkIndex}"))
                 .Add(p => p.OnResume, (PauseResumeEventArgs e) => timeline.Add($"Resumed@{e.ChunkIndex}")));
 

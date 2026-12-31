@@ -15,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000, DisplayName = "Issue #82: clear button stays in the tab order")]
         public void ClearButton_IsKeyboardReachable_WhenShowClearButtonIsTrue()
         {
-            var numeric = RenderComponent<SfNumericTextBox<decimal?>>(parameters => parameters
+            var numeric = Render<SfNumericTextBox<decimal?>>(parameters => parameters
                 .Add(component => component.Value, 12.5m)
                 .Add(component => component.ShowClearButton, true));
 
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000, DisplayName = "Issue #82: spin buttons stay in the tab order")]
         public void SpinButtons_AreKeyboardReachable()
         {
-            var numeric = RenderComponent<SfNumericTextBox<decimal?>>(parameters => parameters
+            var numeric = Render<SfNumericTextBox<decimal?>>(parameters => parameters
                 .Add(component => component.Value, 12.5m)
                 .Add(component => component.ShowSpinButton, true));
 
@@ -51,7 +51,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact(Timeout = 10000, DisplayName = "Issue #82: keyboard activation clears a nullable value")]
         public async Task ClearButton_Click_ClearsNullableValue()
         {
-            var numeric = RenderComponent<SfNumericTextBox<decimal?>>(parameters => parameters
+            var numeric = Render<SfNumericTextBox<decimal?>>(parameters => parameters
                 .Add(component => component.Value, 12.5m)
                 .Add(component => component.ShowClearButton, true));
 

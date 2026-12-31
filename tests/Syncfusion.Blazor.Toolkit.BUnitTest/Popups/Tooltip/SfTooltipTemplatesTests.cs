@@ -11,7 +11,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Tooltip - ContentTemplate renders in markup")]
         public async System.Threading.Tasks.Task ContentTemplate_Renders_InMarkup()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tpl1")
                 .Add<RenderFragment>(p => p.ContentTemplate, builder =>
                 {
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Tooltip - Updating Content updates markup")]
         public async System.Threading.Tasks.Task Updating_Content_Updates_Markup()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tpl2")
                 .Add(p => p.Content, "Initial")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -41,7 +41,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             Assert.Contains("Initial", tooltip.Markup);
 
             // update content via parameters and re-render
-            tooltip.SetParametersAndRender(parameters => parameters.Add(p => p.Content, "Updated"));
+            tooltip.Render(parameters => parameters.Add(p => p.Content, "Updated"));
 
             Assert.Contains("Updated", tooltip.Markup);
         }

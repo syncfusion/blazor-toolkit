@@ -1,0 +1,143 @@
+<div class="e-popup-sample e-popup-sample-collision" data-testid="popup-sample-collision-handling">
+    <div class="e-popup-sample-controls">
+        <fieldset>
+            <legend>Collision behavior</legend>
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(collision == PopupCollision.None)"
+                        SelectedChanged="@(selected => SetCollision(selected, PopupCollision.None))">None</Button>
+                <Button Selected="@(collision == PopupCollision.Flip)"
+                        SelectedChanged="@(selected => SetCollision(selected, PopupCollision.Flip))">Flip</Button>
+                <Button Selected="@(collision == PopupCollision.Fit)"
+                        SelectedChanged="@(selected => SetCollision(selected, PopupCollision.Fit))">Fit</Button>
+                <Button Selected="@(collision == PopupCollision.FlipFit)"
+                        SelectedChanged="@(selected => SetCollision(selected, PopupCollision.FlipFit))">FlipFit</Button>
+            </SfButtonGroup>
+        </fieldset>
+        <fieldset>
+            <legend>Collision boundary</legend>
+            <SfButtonGroup Mode="SelectionMode.Single">
+                <Button Selected="@(boundary == PopupCollisionBoundary.Viewport)"
+                        SelectedChanged="@(selected => SetBoundary(selected, PopupCollisionBoundary.Viewport))">Viewport</Button>
+                <Button Selected="@(boundary == PopupCollisionBoundary.ClippingAncestors)"
+                        SelectedChanged="@(selected => SetBoundary(selected, PopupCollisionBoundary.ClippingAncestors))">Clipping ancestors</Button>
+            </SfButtonGroup>
+        </fieldset>
+    </div>
+
+    <section class="e-popup-sample-grid-demo" aria-label="Orders">
+        <div class="e-popup-sample-grid-scroll" data-testid="orders-scroll">
+            <table>
+                <caption>Recent orders</caption>
+                <thead>
+                    <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (Order order in orders)
+                    {
+                        <tr>
+                            <td data-label="Order">@order.Number</td>
+                            <td data-label="Customer">@order.Customer</td>
+                            <td data-label="Amount">@order.Amount</td>
+                            <td data-label="Status"><SfChip Text="@order.Status" ChipType="ChipType.Status" CssClass="@GetStatusClass(order.Status)" /></td>
+                            <td data-label="Actions">
+                                <SfButton id="@($"order-actions-trigger-{order.Number}")"
+                                          CssClass="e-popup-sample-order-actions-trigger"
+                                          data-testid="@(order.Number == orders[0].Number ? "sample-trigger" : null)"
+                                          aria-label="@($"More actions for order {order.Number}")"
+                                          aria-expanded="@(actionsVisible && activeOrder == order.Number ? "true" : "false")"
+                                          aria-controls="order-actions-popup"
+                                          OnClick="@(() => ToggleOrderActions(order))">
+                                    <span aria-hidden="true">⋮</span>
+                                </SfButton>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<SfPopup @bind-Visible="actionsVisible"
+         Id="order-actions-popup"
+         CssClass="e-popup-sample-order-actions"
+         Anchor="@activeAnchor"
+         Placement="PopupPlacement.BottomStart"
+         Collision="@collision"
+         CollisionBoundary="@boundary"
+         RenderMode="PopupRenderMode.Inline"
+         Width="17rem"
+         MaxHeight="min(24rem, calc(100vh - 1rem))"
+         DismissOnOutsideClick="false"
+         Role="group"
+         AriaLabel="@($"Order {activeOrder} actions")">
+    <ChildContent>
+        <div class="e-popup-sample-action-content">
+            <SfButton OnClick="@CloseOrderActions">Track shipment</SfButton>
+            <SfButton OnClick="@CloseOrderActions">Edit order</SfButton>
+            <SfButton OnClick="@CloseOrderActions">Cancel order</SfButton>
+        </div>
+    </ChildContent>
+</SfPopup>
+
+@code {
+    private sealed record Order(string Number, string Customer, string Amount, string Status);
+
+    private static readonly Order[] orders =
+    [
+        new("SO-1041", "Contoso Retail", "₹2,84,500", "Shipped"),
+        new("SO-1042", "Fabrikam Outdoor", "₹1,16,200", "Delivered"),
+        new("SO-1043", "Adventure Works", "₹4,42,750", "Shipped"),
+        new("SO-1044", "Tailspin Toys", "₹98,400", "On hold"),
+        new("SO-1045", "Coho Vineyard", "₹6,20,000", "Processing"),
+        new("SO-1046", "Northwind Labs", "₹3,75,600", "Processing"),
+    ];
+
+    private bool actionsVisible;
+    private string? activeOrder;
+    private PopupAnchor? activeAnchor;
+    private PopupCollision collision = PopupCollision.FlipFit;
+    private PopupCollisionBoundary boundary = PopupCollisionBoundary.Viewport;
+
+    private static string GetStatusClass(string status) => status switch
+    {
+        "Shipped" => "e-popup-sample-order-status-shipped",
+        "Delivered" => "e-popup-sample-order-status-delivered",
+        "On hold" => "e-popup-sample-order-status-on-hold",
+        _ => "e-popup-sample-order-status-processing",
+    };
+
+    private void CloseOrderActions()
+    {
+        actionsVisible = false;
+    }
+
+    private void ToggleOrderActions(Order order)
+    {
+        if (actionsVisible && activeOrder == order.Number)
+        {
+            actionsVisible = false;
+            return;
+        }
+
+        activeOrder = order.Number;
+        activeAnchor = PopupAnchor.FromSelector($"#order-actions-trigger-{order.Number}");
+        actionsVisible = true;
+    }
+
+    private void SetCollision(bool selected, PopupCollision value)
+    {
+        if (selected)
+        {
+            collision = value;
+        }
+    }
+
+    private void SetBoundary(bool selected, PopupCollisionBoundary value)
+    {
+        if (selected)
+        {
+            boundary = value;
+        }
+    }
+}

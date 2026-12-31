@@ -1,0 +1,52 @@
+@page "/popup/animation"
+
+@*
+    Motion fixture for animation.spec.ts (W-POPUP-085–098). Query: show and hide (PopupAnimationEffect names),
+    duration and delay (ms), content (PopupContentMode name), backdrop (true or false). #status reports events in data-log.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<div id="status" data-log="@string.Join(",", _log)"></div>
+<button id="open" type="button" @onclick="() => _popup.ShowAsync().AsTask()">Open</button>
+<button id="close" type="button" @onclick="() => _popup.HideAsync().AsTask()">Close</button>
+<button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 200px; top: 200px;">Anchor</button>
+
+<SfPopup @ref="_popup" Id="pop" Anchor="@PopupAnchor.FromElement(_anchor)" Width="200px" Height="120px" AriaLabel="Animated popup"
+         ContentMode="@Content" ShowBackdrop="@(Backdrop ?? false)" ShowAnimation="@Motion(Show)" HideAnimation="@Motion(Hide)"
+         Opened="@(_ => _log.Add("Opened"))" Closed="@(_ => _log.Add("Closed"))">
+    <div style="background: #ddd; height: 100%;">Animated</div>
+</SfPopup>
+
+@code {
+    private SfPopup _popup = default!;
+    private ElementReference _anchor;
+    private bool _ready;
+    private readonly List<string> _log = [];
+
+    [SupplyParameterFromQuery(Name = "show")] public string? Show { get; set; }
+    [SupplyParameterFromQuery(Name = "hide")] public string? Hide { get; set; }
+    [SupplyParameterFromQuery(Name = "duration")] public int? Duration { get; set; }
+    [SupplyParameterFromQuery(Name = "delay")] public int? Delay { get; set; }
+    [SupplyParameterFromQuery(Name = "content")] public string? ContentName { get; set; }
+    [SupplyParameterFromQuery(Name = "backdrop")] public bool? Backdrop { get; set; }
+
+    private PopupContentMode Content => Enum.TryParse(ContentName, out PopupContentMode mode) ? mode : PopupContentMode.DestroyOnClose;
+
+    private PopupAnimationSettings Motion(string? effect)
+    {
+        return new PopupAnimationSettings
+        {
+            Effect = Enum.TryParse(effect, out PopupAnimationEffect value) ? value : PopupAnimationEffect.None,
+            Duration = Duration ?? 300,
+            Delay = Delay ?? 0,
+        };
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

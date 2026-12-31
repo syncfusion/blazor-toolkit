@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void Default_Render_Has_Input_And_No_Expanded_Aria()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>();
+            var timeInstance = Render<SfTimePicker<DateTime?>>();
             var input = timeInstance.Find("input");
             var aria = input.GetAttribute("aria-expanded");
             Assert.True(string.IsNullOrEmpty(aria) || aria == "false");
@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ShowPopupAsync_Sets_AriaExpanded()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>();
+            var timeInstance = Render<SfTimePicker<DateTime?>>();
             await timeInstance.Instance.ShowPopupAsync();
             timeInstance.Render();
             var input = timeInstance.Find("input");
@@ -38,7 +38,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             {
                 CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
                 var formats = new[] { "HH:mm", "H:mm" };
-                var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+                var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                     .Add(p => p.InputFormats, formats)
                 );
 
@@ -59,7 +59,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void Mask_EnableMask_Prevents_Invalid_Characters()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.EnableMask, true)
             );
             var input = timeInstance.Find("input");
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void Step_Generates_Correct_List_Size()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Step, 15)
             );
             // Trigger list generation
@@ -87,7 +87,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         {
             var min = new DateTime(2024, 1, 1, 09, 0, 0);
             var max = new DateTime(2024, 1, 1, 17, 0, 0);
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Min, min)
                 .Add(p => p.Max, max)
                 .Add(p => p.Step, 30)
@@ -100,7 +100,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictMode_With_Invalid_Format_Resets_Value()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.StrictMode, true)
                 .Add(p => p.Format, "HH:mm:ss")
                 .Add(p => p.Value, null)
@@ -120,7 +120,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void AllowEdit_False_Prevents_Typing()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.AllowEdit, false)
             );
 
@@ -136,7 +136,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void Readonly_Prevents_Popup_Open()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Readonly, true)
             );
 
@@ -154,7 +154,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var formats = new[] { "HH:mm", "H:m", "h:mm tt" };
             var initialValue = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 12, 30, 00);
 
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Value, initialValue)
                 .Add(p => p.InputFormats, formats)
             );
@@ -170,7 +170,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void Disabled_Component_Ignores_Interactions()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Disabled, true)
             );
 
@@ -185,12 +185,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ShowClearButton_Clears_Value()
         {
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.ShowClearButton, true)
                 .Add(p => p.Value, new DateTime(2024, 1, 1, 14, 30, 0))
             );
 
-            timeInstance.SetParametersAndRender(parameters => parameters
+            timeInstance.Render(parameters => parameters
                 .Add(p => p.Value, null)
             );
 
@@ -204,7 +204,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var minTime = new DateTime(today.Year, today.Month, today.Day, 08, 00, 00);
             var maxTime = new DateTime(today.Year, today.Month, today.Day, 16, 00, 00);
             var initialValue = new DateTime(today.Year, today.Month, today.Day, 08, 00, 00);
-            var timeInstance = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var timeInstance = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.StrictMode, true)
                 .Add(p => p.Min, minTime)
                 .Add(p => p.Max, maxTime)

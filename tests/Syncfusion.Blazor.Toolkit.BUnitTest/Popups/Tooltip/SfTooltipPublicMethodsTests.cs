@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string HIDETOOLTIP = "hideTooltip";
             JSInterop.Setup<string>(HIDETOOLTIP, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "CloseTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -30,7 +30,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESH = "refresh";
             JSInterop.Setup<string>(REFRESH, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "ref1")
                 .Add(p => p.Content, "RefTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESHPOSITION = "refreshPosition";
             JSInterop.Setup<string>(REFRESHPOSITION, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".my-target")
                 .Add(p => p.Content, "PosTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESHPOSITION = "refreshPosition";
             JSInterop.Setup<string>(REFRESHPOSITION, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".my-target")
                 .Add(p => p.Content, "PosTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));

@@ -1,0 +1,69 @@
+@page "/popup/theme"
+
+@*
+    Theme, size, direction and isolation fixture for theme.spec.ts (W-POPUP-099–112). Query: width (PopupWidthMode
+    name), w (explicit Width), minw, maxh, long=1 (long and mixed-direction content), dir=rtl, mode
+    (Inline|DocumentBody|Host), focus=1 (focusable root). The popup opens on #open.
+*@
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+<SfPopupHost Id="body" RenderToBody="true" />
+<button id="open" type="button" @onclick="() => _popup.ShowAsync().AsTask()">Open</button>
+
+@* Same class names outside the component: Popup CSS must not reach them (W-POPUP-111–112). *@
+<div id="foreign-root" class="e-popup">Foreign root</div>
+<div id="foreign-content" class="e-popup-content">Foreign content</div>
+
+<div dir="@(Dir ?? "ltr")" style="position: relative;">
+    <div id="named-host-wrap"><SfPopupHost Id="named" /></div>
+    <button id="anchor" type="button" @ref="_anchor" style="position: absolute; left: 120px; top: 80px; width: 240px; height: 32px;">Anchor</button>
+    <SfPopup @ref="_popup" Id="pop" Anchor="@PopupAnchor.FromElement(_anchor)" Placement="PopupPlacement.BottomStart"
+             WidthMode="@Width" Width="@ExplicitWidth" MinWidth="@MinWidth" MaxHeight="@MaxHeight"
+             RenderMode="@Mode" HostId="@(Mode == PopupRenderMode.Host ? "named" : null)"
+             HtmlAttributes="@(Focusable == 1 ? new Dictionary<string, object> { ["tabindex"] = "-1" } : null)"
+             AriaLabel="Themed popup">
+        <HeaderTemplate>Header</HeaderTemplate>
+        <ContentTemplate>
+            @if (Long == 1)
+            {
+                <p id="long">Supercalifragilisticexpialidocious_without_any_break_opportunity_at_all_in_this_word and English with עברית ממש ארוכה and more English after it.</p>
+                @for (int i = 0; i < 12; i++)
+                {
+                    <p>Line @i of long content.</p>
+                }
+            }
+            else
+            {
+                <span id="short">Hi</span>
+            }
+        </ContentTemplate>
+        <FooterTemplate><button id="action" type="button">Action</button></FooterTemplate>
+    </SfPopup>
+</div>
+
+@code {
+    private SfPopup _popup = default!;
+    private ElementReference _anchor;
+    private bool _ready;
+
+    [SupplyParameterFromQuery(Name = "width")] public string? WidthName { get; set; }
+    [SupplyParameterFromQuery(Name = "w")] public string? ExplicitWidth { get; set; }
+    [SupplyParameterFromQuery(Name = "minw")] public string? MinWidth { get; set; }
+    [SupplyParameterFromQuery(Name = "maxh")] public string? MaxHeight { get; set; }
+    [SupplyParameterFromQuery(Name = "long")] public int? Long { get; set; }
+    [SupplyParameterFromQuery(Name = "dir")] public string? Dir { get; set; }
+    [SupplyParameterFromQuery(Name = "mode")] public string? ModeName { get; set; }
+    [SupplyParameterFromQuery(Name = "focus")] public int? Focusable { get; set; }
+
+    private PopupWidthMode Width => Enum.TryParse(WidthName, out PopupWidthMode value) ? value : PopupWidthMode.Intrinsic;
+
+    private PopupRenderMode Mode => Enum.TryParse(ModeName, out PopupRenderMode value) ? value : PopupRenderMode.Inline;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

@@ -57,7 +57,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
 
         private IRenderedComponent<SfCard> RenderCard(Action<ComponentParameterCollectionBuilder<SfCard>>? configure = null)
         {
-            return RenderComponent<SfCard>(configure ?? (_ => { }));
+            return Render<SfCard>(configure ?? (_ => { }));
         }
 
         private IRenderedComponent<SfCard> RenderWith(params RenderFragment[] regions)
@@ -175,9 +175,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "V-CARD-013 Multiple cards render independently")]
         public void B014_MultipleIndependent()
         {
-            IRenderedComponent<ComponentBase> cut = RenderComponent<TwoCards>();
+            IRenderedComponent<ComponentBase> cut = Render<TwoCards>();
 
-            IRefreshableElementCollection<IElement> cards = cut.FindAll(Root);
+            IReadOnlyList<IElement> cards = cut.FindAll(Root);
             Assert.Equal(2, cards.Count);
             Assert.Contains("e-card-outlined", cards[0].ClassList);
             Assert.DoesNotContain("e-card-outlined", cards[1].ClassList);
@@ -217,7 +217,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "B-CARD-084 SfCardSeparator renders with role=separator")]
         public void B091_SeparatorRole()
         {
-            IElement separator = RenderComponent<SfCardSeparator>().Find("[data-testid='card-separator']");
+            IElement separator = Render<SfCardSeparator>().Find("[data-testid='card-separator']");
 
             Assert.Equal("separator", separator.GetAttribute("role"));
             Assert.Contains("e-card-separator", separator.ClassList);
@@ -418,7 +418,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.ChildContent, Region<SfCardContent>("first")));
             Assert.Equal("first", cut.Find("[data-testid='card-content']").TextContent);
 
-            cut.SetParametersAndRender(p => p.Add(c => c.ChildContent, Region<SfCardContent>("second")));
+            cut.Render(p => p.Add(c => c.ChildContent, Region<SfCardContent>("second")));
 
             Assert.Equal("second", cut.Find("[data-testid='card-content']").TextContent);
         }
@@ -461,7 +461,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.Variant, CardVariant.Outlined));
             Assert.Contains("e-card-outlined", cut.Find(Root).ClassList);
 
-            cut.SetParametersAndRender(p => p.Add(c => c.Variant, CardVariant.Elevated));
+            cut.Render(p => p.Add(c => c.Variant, CardVariant.Elevated));
 
             Assert.Contains("e-card-elevated", cut.Find(Root).ClassList);
             Assert.DoesNotContain("e-card-outlined", cut.Find(Root).ClassList);
@@ -495,7 +495,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B037_RuntimeOrientation()
         {
             IRenderedComponent<SfCard> cut = RenderCard();
-            cut.SetParametersAndRender(p => p.Add(c => c.Orientation, CardOrientation.Horizontal));
+            cut.Render(p => p.Add(c => c.Orientation, CardOrientation.Horizontal));
 
             Assert.Contains("e-card-horizontal", cut.Find(Root).ClassList);
         }
@@ -657,7 +657,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "P-CARD-008 Arbitrary HTML attributes rendered")]
         public void B052_ArbitraryAttributes()
         {
-            IRenderedComponent<SfCard> cut = RenderComponent<SfCard>(p => p.AddUnmatched("data-anything", "yes").AddUnmatched("lang", "en"));
+            IRenderedComponent<SfCard> cut = Render<SfCard>(p => p.AddUnmatched("data-anything", "yes").AddUnmatched("lang", "en"));
             IElement card = cut.Find(Root);
 
             Assert.Equal("yes", card.GetAttribute("data-anything"));
@@ -712,8 +712,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard();
             string first = cut.Find(Root).Id;
 
-            cut.SetParametersAndRender(p => p.Add(c => c.Square, true));
-            cut.SetParametersAndRender(p => p.Add(c => c.Hoverable, true));
+            cut.Render(p => p.Add(c => c.Square, true));
+            cut.Render(p => p.Add(c => c.Hoverable, true));
 
             Assert.False(string.IsNullOrWhiteSpace(first));
             Assert.Equal(first, cut.Find(Root).Id);
@@ -758,7 +758,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
 
         private static IRenderedComponent<SfCardMedia> RenderMedia(BunitTestContext ctx, Action<ComponentParameterCollectionBuilder<SfCardMedia>> configure)
         {
-            return ctx.RenderComponent<SfCardMedia>(configure);
+            return ctx.Render<SfCardMedia>(configure);
         }
 
         [Fact(DisplayName = "B-CARD-099 SfCardMedia renders ImageUrl with Alt text")]
@@ -889,7 +889,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B060_LoadingToLoaded()
         {
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.IsLoading, true));
-            cut.SetParametersAndRender(p => p.Add(c => c.IsLoading, false));
+            cut.Render(p => p.Add(c => c.IsLoading, false));
 
             IElement card = cut.Find(Root);
             Assert.DoesNotContain("e-card-loading", card.ClassList);
@@ -900,7 +900,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B061_LoadedToLoading()
         {
             IRenderedComponent<SfCard> cut = RenderCard();
-            cut.SetParametersAndRender(p => p.Add(c => c.IsLoading, true));
+            cut.Render(p => p.Add(c => c.IsLoading, true));
 
             IElement card = cut.Find(Root);
             Assert.Contains("e-card-loading", card.ClassList);
@@ -911,7 +911,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B064_ClickableToNonClickable()
         {
             IRenderedComponent<SfCard> cut = ClickableCard(_ => { });
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, false));
+            cut.Render(p => p.Add(c => c.IsClickable, false));
 
             IElement card = cut.Find(Root);
             Assert.Null(card.GetAttribute("role"));
@@ -923,7 +923,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B065_NonClickableToClickable()
         {
             IRenderedComponent<SfCard> cut = RenderCard();
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, true));
+            cut.Render(p => p.Add(c => c.IsClickable, true));
 
             IElement card = cut.Find(Root);
             Assert.Equal("button", card.GetAttribute("role"));
@@ -934,7 +934,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B066_VerticalToHorizontal()
         {
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.Orientation, CardOrientation.Vertical));
-            cut.SetParametersAndRender(p => p.Add(c => c.Orientation, CardOrientation.Horizontal));
+            cut.Render(p => p.Add(c => c.Orientation, CardOrientation.Horizontal));
 
             Assert.Contains("e-card-horizontal", cut.Find(Root).ClassList);
         }
@@ -943,7 +943,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B067_HorizontalToVertical()
         {
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.Orientation, CardOrientation.Horizontal));
-            cut.SetParametersAndRender(p => p.Add(c => c.Orientation, CardOrientation.Vertical));
+            cut.Render(p => p.Add(c => c.Orientation, CardOrientation.Vertical));
 
             Assert.DoesNotContain("e-card-horizontal", cut.Find(Root).ClassList);
         }
@@ -952,7 +952,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B068_RuntimeContent()
         {
             IRenderedComponent<SfCard> cut = RenderWith(Region<SfCardHeader>("one"));
-            cut.SetParametersAndRender(p => p.Add(c => c.ChildContent, Compose(Region<SfCardHeader>("two"), Region<SfCardFooter>("end"))));
+            cut.Render(p => p.Add(c => c.ChildContent, Compose(Region<SfCardHeader>("two"), Region<SfCardFooter>("end"))));
 
             Assert.Equal("two", cut.Find("[data-testid='card-header']").TextContent);
             Assert.Equal([Header, Footer], ChildIds(cut));
@@ -962,7 +962,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         public void B069_RuntimeActions()
         {
             IRenderedComponent<SfCard> cut = RenderWith(Region<SfCardActions>("Buy"));
-            cut.SetParametersAndRender(p => p.Add(c => c.ChildContent, Region<SfCardActions>("Cancel")));
+            cut.Render(p => p.Add(c => c.ChildContent, Region<SfCardActions>("Cancel")));
 
             Assert.Equal("Cancel", cut.Find("[data-testid='card-actions']").TextContent);
         }
@@ -972,7 +972,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         {
             IRenderedComponent<SfCard> cut = RenderCard();
 
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(c => c.Elevation, 4)
                 .Add(c => c.Square, true)
                 .Add(c => c.Hoverable, true)
@@ -984,7 +984,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             Assert.Contains("e-card-hoverable", card.ClassList);
             Assert.Equal("false", card.GetAttribute("data-content-padding"));
 
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(c => c.Elevation, 1)
                 .Add(c => c.Square, false)
                 .Add(c => c.Hoverable, false)
@@ -1113,7 +1113,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
                 .Add(c => c.ChildContent, Region<SfCardActions>("Buy")));
             Assert.True(cut.Find("[data-testid='card-actions']").HasAttribute("inert"));
 
-            cut.SetParametersAndRender(p => p.Add(c => c.IsLoading, false));
+            cut.Render(p => p.Add(c => c.IsLoading, false));
             Assert.False(cut.Find("[data-testid='card-actions']").HasAttribute("inert"));
         }
 
@@ -1202,7 +1202,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
 
             Assert.Equal("polite", card.GetAttribute("aria-live"));
 
-            cut.SetParametersAndRender(p => p.Add(c => c.Square, true));
+            cut.Render(p => p.Add(c => c.Square, true));
             card = cut.Find(Root);
             Assert.Equal("Named", card.GetAttribute("aria-label"));
             Assert.Equal("polite", card.GetAttribute("aria-live"));

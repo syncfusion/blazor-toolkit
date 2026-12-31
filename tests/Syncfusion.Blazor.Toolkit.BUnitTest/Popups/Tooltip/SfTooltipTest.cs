@@ -11,11 +11,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - with dynamic Target property - Task ID: BLAZ-17016")]
         public void DynamicTarget()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Target, "#btn").Add(p => p.Content, "Check"));
             Assert.Contains("#btn", tooltip.Instance.Target);
             Assert.Contains("Check", tooltip.Instance.Content);
-            tooltip.SetParametersAndRender(("Target", "#btn1"), ("Content", "Hello"));
+            tooltip.RenderWithParameters(("Target", "#btn1"), ("Content", "Hello"));
             Assert.Contains("#btn1", tooltip.Instance.Target);
             Assert.Contains("Hello", tooltip.Instance.Content);
         }
@@ -23,7 +23,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Initial DOM Rendering")]
         public void ComponentRendering()
         {
-            var tooltip = RenderComponent<SfTooltip>();
+            var tooltip = Render<SfTooltip>();
             var rootEle = tooltip.Find(".e-tooltip");
             Assert.Contains("e-control", rootEle.ClassName);
             Assert.Contains("e-lib", rootEle.ClassName);
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - CssClass value testing")]
         public async Task CssClass()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                     parameters.Add(p => p.Target, ".TooltipTarget").Add(p => p.CssClass, "Custom").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var tooltipEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -43,7 +43,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                 {
                     Assert.Contains("Custom", tooltip.Find(".e-tooltip-wrap").ClassList);
                 });
-            tooltip.SetParametersAndRender(("CssClass", "dynamicClass"));
+            tooltip.RenderWithParameters(("CssClass", "dynamicClass"));
             await tooltip.InvokeAsync(async () =>
             {
                 var buttonElem = tooltip.Find("button");
@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - ShowTipPointer testing")]
         public async Task ShowTipPointeProperty()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                     parameters.Add(p => p.Target, ".TooltipTarget").Add(p => p.ShowTipPointer, false).Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                   Assert.True(tooltip.Find(".e-tooltip-wrap").QuerySelector(".e-arrow-tip") == null);
                   Assert.True(!tooltip.Instance.ShowTipPointer);
               });
-            tooltip.SetParametersAndRender(("ShowTipPointer", true));
+            tooltip.RenderWithParameters(("ShowTipPointer", true));
             await tooltip.InvokeAsync(async () =>
             {
                 var buttonElem = tooltip.Find("button");
@@ -86,7 +86,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - Height value testing")]
         public async Task TooltipHeight()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Height, "40").Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -98,7 +98,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                   Assert.Contains("40", tooltip.Instance.Height);
                   Assert.Contains("height: 40px", tooltip.Find(".e-tooltip-wrap").GetAttribute("style"));
               });
-            tooltip.SetParametersAndRender(("Height", "1000px"));
+            tooltip.RenderWithParameters(("Height", "1000px"));
             await tooltip.InvokeAsync(async () =>
             {
                 var buttonElem = tooltip.Find("button");
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - Width value testing")]
         public async Task TooltipWidth()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Width, "200px").Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -127,7 +127,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                   Assert.Contains("width: 200px", tooltip.Find(".e-tooltip-wrap").GetAttribute("style"));
               });
             string styleValue = rootEle.GetAttribute("style");
-            tooltip.SetParametersAndRender(("Width", "1000px"));
+            tooltip.RenderWithParameters(("Width", "1000px"));
             await tooltip.InvokeAsync(async () =>
             {
                 await tooltip.Instance.OpenAsync();
@@ -142,7 +142,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - OpenDelay testing")]
         public async Task OpenDelay()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.OpenDelay, 3000).Add(p => p.OpensOn, "Click").Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -154,7 +154,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
               {
                   Assert.Contains("e-popup-open", tooltip.Find(".e-tooltip-wrap").ClassList);
               });
-            tooltip.SetParametersAndRender(("OpenDelay", 0.0));
+            tooltip.RenderWithParameters(("OpenDelay", 0.0));
             await tooltip.InvokeAsync(async () =>
             {
                 await tooltip.Instance.OpenAsync();
@@ -169,7 +169,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - CloseDelay testing")]
         public async Task CloseDelay()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.OpenDelay, 3000).Add(p => p.CloseDelay, 3000).Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -190,7 +190,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
              {
                  Assert.True(tooltip.Find(".e-tooltip-wrap") == null);
              });
-            tooltip.SetParametersAndRender(("CloseDelay", 0.0));
+            tooltip.RenderWithParameters(("CloseDelay", 0.0));
             await tooltip.Instance.OpenAsync();
             await tooltip.InvokeAsync(async () =>
             {
@@ -205,7 +205,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - IsSticky testing")]
         public async Task TooltipIsSticky()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.IsSticky, true).Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").Add(p => p.Animation, new AnimationModel() { Open = new TooltipAnimationSettings { Effect = Effect.ZoomIn }, Close = new TooltipAnimationSettings { Effect = Effect.ZoomOut } }).AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -221,7 +221,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - sticky close testing")]
         public async Task TooltipIsStickyClose()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(p => p.IsSticky, true).AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip")));
             var rootEle = tooltip.Find(".e-tooltip");
             await tooltip.InvokeAsync(async () =>
@@ -234,7 +234,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                   tooltip.Find(".e-tooltip-wrap").QuerySelector(".e-tooltip-close").Click();
                   Assert.True(tooltip.Find(".e-tooltip-wrap") == null);
               });
-            tooltip.SetParametersAndRender(("IsSticky", false));
+            tooltip.RenderWithParameters(("IsSticky", false));
             await tooltip.InvokeAsync(async () =>
             {
                 var buttonElem = tooltip.Find("button");
@@ -249,14 +249,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties testing - WindowCollision, TipPointerPosition")]
         public void WindowCollision()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(p => p.WindowCollision, true).Add(p => p.TipPointerPosition, TipPointerPosition.Start).AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip")));
             Assert.Contains(".e-btn", tooltip.Instance.Target);
             Assert.Contains("Check", tooltip.Instance.Content);
             Assert.True(tooltip.Instance.WindowCollision == true);
             Assert.True(tooltip.Instance.ShowTipPointer == true);
             Assert.True(tooltip.Instance.TipPointerPosition == TipPointerPosition.Start);
-            tooltip.SetParametersAndRender(("WindowCollision", false), ("TipPointerPosition", TipPointerPosition.End));
+            tooltip.RenderWithParameters(("WindowCollision", false), ("TipPointerPosition", TipPointerPosition.End));
             Assert.True(!tooltip.Instance.WindowCollision);
             Assert.True(tooltip.Instance.TipPointerPosition == TipPointerPosition.End);
         }
@@ -264,13 +264,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Properties - offset value testing")]
         public async Task Offset()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(p => p.OffsetX, 30).Add(p => p.OffsetY, 30).AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip")));
             Assert.Contains(".e-btn", tooltip.Instance.Target);
             Assert.Contains("Check", tooltip.Instance.Content);
             Assert.True(tooltip.Instance.OffsetX == 30);
             Assert.True(tooltip.Instance.OffsetY == 30);
-            tooltip.SetParametersAndRender(("OffsetX", 3000.0), ("OffsetY", 3000.0));
+            tooltip.RenderWithParameters(("OffsetX", 3000.0), ("OffsetY", 3000.0));
             await tooltip.InvokeAsync(async () =>
             {
                 await tooltip.Instance.OpenAsync();
@@ -286,11 +286,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Property testing - OpensOn")]
         public async Task OpensOn()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.OpensOn, "Hover").Add(p => p.Target, ".TooltipTarget").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "TooltipTarget")));
             var rootEle = tooltip.Find(".e-tooltip");
             Assert.Contains("Hover", tooltip.Instance.OpensOn);
-            tooltip.SetParametersAndRender(("OpensOn", "Click"));
+            tooltip.RenderWithParameters(("OpensOn", "Click"));
             Assert.Contains("Click", tooltip.Instance.OpensOn);
             await tooltip.InvokeAsync(async () =>
             {
@@ -306,12 +306,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Property testing - Position")]
         public async Task TooltipPosition()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(p => p.Position, Position.BottomLeft).Add(s => s.Colliding, (e) =>
                    {
                        Assert.Equal("TopLeft", e.CollidedPosition);
                    }).AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip")));
-            tooltip.SetParametersAndRender(("Position", Position.TopLeft));
+            tooltip.RenderWithParameters(("Position", Position.TopLeft));
             await tooltip.InvokeAsync(async () =>
             {
                 await tooltip.Instance.OpenAsync();
@@ -322,16 +322,16 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - with dynamic animation")]
         public void DynamicAnimation()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                    parameters.Add(p => p.Animation, new AnimationModel() { Open = new TooltipAnimationSettings { Effect = Effect.ZoomIn }, Close = new TooltipAnimationSettings { Effect = Effect.ZoomOut } }));
-            tooltip.SetParametersAndRender(("Animation", new AnimationModel() { Open = new TooltipAnimationSettings { Effect = Effect.FadeIn }, Close = new TooltipAnimationSettings { Effect = Effect.FadeOut } }));
+            tooltip.RenderWithParameters(("Animation", new AnimationModel() { Open = new TooltipAnimationSettings { Effect = Effect.FadeIn }, Close = new TooltipAnimationSettings { Effect = Effect.FadeOut } }));
         }
 
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Events - OnRender Event testing")]
         public async Task OnRenderEvent()
         {
             var onbeforerendercount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnRender, () =>
                  {
                      onbeforerendercount++;
@@ -351,7 +351,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task Created()
         {
             var createdeventcount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Created, () =>
                  {
                      createdeventcount++;
@@ -363,7 +363,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task Collision()
         {
             var collisioneventcount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(s => s.Position, Position.RightBottom).Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Colliding, (e) =>
                  {
                      Assert.Equal("RightBottom", e.CollidedPosition);
@@ -383,7 +383,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task BeforeOpen()
         {
             var onbeforeopencount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnOpen, () =>
                  {
                      onbeforeopencount++;
@@ -402,7 +402,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task Open()
         {
             var onafteropencount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Opened, () =>
                  {
                      onafteropencount++;
@@ -422,7 +422,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task Close()
         {
             var onbeforeclose = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnClose, () =>
                  {
                      onbeforeclose++;
@@ -450,7 +450,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task Closed()
         {
             var onafterclose = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Closed, () =>
                  {
                      onafterclose++;
@@ -478,7 +478,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task DestroyedEvent()
         {
             var destroyedcount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                             parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Destroyed, () =>
                             {
                                 destroyedcount++;
@@ -508,7 +508,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
                 IsInteracted = true,
                 Type = null,
             };
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                      parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnOpen, (TooltipEventArgs args) =>
                      {
                          Assert.False(args.Cancel);
@@ -528,7 +528,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - TooltipTemplates testing")]
         public void TooltipTemplates()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.ContentTemplate, (RenderFragment)(b => b.AddContent(0, "tooltip shows")))
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "ShowTooltip"))
@@ -541,7 +541,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - OnClose Event testing")]
         public async Task OnClose()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnClose, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -552,7 +552,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - TriggerClosed Event testing")]
         public async Task TriggerClosed()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Closed, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -563,7 +563,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - OnRender Event testing")]
         public async Task OnRender()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnRender, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -574,7 +574,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Colliding Event testing")]
         public async Task Colliding()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Colliding, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -585,7 +585,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - OnOpen Event testing")]
         public async Task OnOpen()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnOpen, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -597,7 +597,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Opened Event testing")]
         public async Task Opened()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.Opened, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -608,7 +608,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - Methods testing")]
         public async Task Methods()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip")));
             await tooltip.Instance.CreateTooltipAsync(true);
             await tooltip.Instance.OpenAsync();
@@ -621,7 +621,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - PreventRender testing")]
         public async Task PreventRender()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                  parameters.Add(p => p.Target, ".e-btn").Add(p => p.Content, "Check").Add(s => s.OnRender, (TooltipEventArgs args) =>
                  {
                      Assert.NotNull(args);
@@ -633,11 +633,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - DynamicProperty testing")]
         public async Task DynamicProperty()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters =>
+            var tooltip = Render<SfTooltip>(parameters =>
                     parameters.Add(p => p.Target, ".TooltipTarget").Add(p => p.Container, ".Custom").Add(p => p.MouseTrail, true).Add(p => p.Content, "Check").AddChildContent<SfButton>(field => field.Add(p => p.Content, "ShowTooltip").Add(p => p.CssClass, "Custom")));
             var tooltipEle = tooltip.Find(".e-tooltip");
             Assert.True(tooltip.Instance.Container == ".Custom");
-            tooltip.SetParametersAndRender(("Container", ".dynamicClass"), ("MouseTrail", false), ("Animation", null));
+            tooltip.RenderWithParameters(("Container", ".dynamicClass"), ("MouseTrail", false), ("Animation", null));
             Assert.True(tooltip.Instance.Container == ".dynamicClass");
             Assert.False(tooltip.Instance.MouseTrail);
         }

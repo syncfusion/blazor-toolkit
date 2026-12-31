@@ -15,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T020_DataBound_NoValueField_UsesRovingTabIndex()
         {
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.DataSource, new[]
                 {
                     new KeyboardRow("A"),
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("focus", _ => true);
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[]
                 {
@@ -68,7 +68,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("focus", _ => true);
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.GroupField, "Group")
                 .Add(list => list.TextSelector, item => item.Text)
                 .Add(list => list.ItemKey, item => item.Text)
@@ -114,7 +114,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T020_DataBound_DirectFocus_UpdatesActiveRowWithoutSelecting()
         {
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[]
                 {
@@ -140,7 +140,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T043_Blur_ClearsFocusedClassAndRetainsActiveTabStop()
         {
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[]
                 {
@@ -163,7 +163,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task T043_DragReorder_BlurOfReusedRowClearsFocusedClassAndRetainsActiveTabStop()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" }));
@@ -196,7 +196,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T043_BlankRootPointerDown_ClearsFocusedClassAndRetainsActiveTabStop()
         {
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[]
                 {
@@ -222,7 +222,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void T020_SingleMode_ArrowDown_SelectsActiveItem()
         {
             IEnumerable<KeyboardRow>? selected = null;
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[]
                 {
@@ -242,7 +242,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("focus", _ => true).SetVoidResult();
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[]
                 {
@@ -270,7 +270,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("focus", _ => true).SetVoidResult();
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { new KeyboardRow("A") }));
 
@@ -285,7 +285,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T021_AltArrowReorder_AnnouncesMovedItemAndPosition()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "A", "B", "C" }));
@@ -315,7 +315,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void T020_MultipleMode_ShiftArrowDown_ExtendsSelection()
         {
             IEnumerable<KeyboardRow>? selected = null;
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[]
                 {
@@ -336,7 +336,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T020_MultipleMode_ActiveFocusIsDistinctFromSelection_AndActivationKeepsSelectedClass()
         {
-            var cut = RenderComponent<SfList<KeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<KeyboardRow>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[]
                 {
@@ -367,7 +367,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             IEnumerable<string>? selected = null;
             IEnumerable<string>? checks = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -383,7 +383,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T020_CheckMode_RowSpaceAnnouncesState_WithoutNativeCheckboxAnnouncement()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" }));
 
@@ -408,7 +408,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void T020_NoCheckMode_SpaceActivatesActiveItem()
         {
             string? selected = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.CheckMode, ListCheckMode.None)
                 .Add(list => list.DataSource, new[] { "A", "B" })
@@ -423,7 +423,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T020_Checkbox_ArrowDownMovesActiveRow()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
@@ -573,7 +573,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             NestedKeyboardRow parent = new("Parent", new NestedKeyboardRow("Child"));
             int changeCount = 0;
-            var cut = RenderComponent<SfList<NestedKeyboardRow>>(parameters => parameters
+            var cut = Render<SfList<NestedKeyboardRow>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { parent })
                 .Add(list => list.TextSelector, item => item.Text)
@@ -595,7 +595,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void T022_FlatList_RetainsListboxSemantics()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
             Assert.Equal("listbox", cut.Find(Root).GetAttribute("role"));
@@ -611,7 +611,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.Setup<bool>("isRtl", _ => true).SetResult(true);
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
             cut.Find(Root).KeyDown(new KeyboardEventArgs { Key = "ArrowRight" });
@@ -628,7 +628,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             IEnumerable<string>? checks = null;
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("preventSpaceScroll", _ => true).SetVoidResult();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.CheckedValuesChanged, value =>
@@ -657,7 +657,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             var module = JSInterop.SetupModule("./_content/Syncfusion.Blazor.Toolkit/scripts/list.js");
             module.SetupVoid("preventSpaceScroll", _ => true)
                 .SetException(new JSDisconnectedException("The circuit is reconnecting."));
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
 
@@ -673,7 +673,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         {
             int changeCount = 0;
             IEnumerable<string>? checks = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.CheckedValuesChanged, value =>
@@ -695,7 +695,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
         private IRenderedComponent<SfList<NestedKeyboardRow>> RenderNestedList(NestedKeyboardRow parent)
         {
-            return RenderComponent<SfList<NestedKeyboardRow>>(parameters => parameters
+            return Render<SfList<NestedKeyboardRow>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { parent })
                 .Add(list => list.TextSelector, item => item.Text)
                 .Add(list => list.ChildItemsSelector, item => item.Children));

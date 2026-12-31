@@ -33,7 +33,7 @@
         Assert.True(svg1.TextContent == "Monday\n    ");
         var svg2 = cut.Find("#container0_AxisLabel_6");
         Assert.True(svg2.TextContent == "Monday\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -80,7 +80,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 5);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo1
     {
@@ -135,7 +135,7 @@
         Assert.True(svg1.TextContent == "Monday, Monday\n    ");
         var svg2 = cut.Find("#container0_AxisLabel_6");
         Assert.True(svg2.TextContent == "Monday, Monday\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo2
     {
@@ -197,7 +197,7 @@
         Assert.True(svg1.TextContent == "0\n    ");
         var svg2 = cut.Find("#container1_AxisLabel_6");
         Assert.True(svg2.TextContent == "Monday, Monday\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo3
     {
@@ -259,7 +259,7 @@
         Assert.True(svg1.TextContent == "Monday\n    ");
         var svg2 = cut.Find("#container1_AxisLabel_6");
         Assert.True(svg2.TextContent == "Monday\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo4
     {
@@ -325,7 +325,7 @@
         Assert.True(svg1.TextContent == "Monday\n    ");
         var svg2 = cut.Find("#container2_AxisLabel_0");
         Assert.True(svg2.TextContent == "30\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo5
     {
@@ -389,7 +389,7 @@
         await Task.Delay(200);
         var svg1 = cut.Find("#container2_AxisLabel_0");
         Assert.True(svg1.TextContent == "30\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo6
     {
@@ -453,7 +453,7 @@
         await Task.Delay(200);
         var svg1 = cut.Find("#container2_AxisLabel_0");
         Assert.True(svg1.TextContent == "30\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo7
     {
@@ -521,7 +521,7 @@
         Assert.True(svg1.TextContent == "Monday, Monday\n    ");
         var svg2 = cut.Find("#container2_AxisLabel_0");
         Assert.True(svg2.TextContent == "Monday, Monday\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo8
     {
@@ -570,7 +570,7 @@
         Assert.True(svg.ChildElementCount == 9);
         var svg1 = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg1.ChildElementCount == 0);       
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo9
     {
@@ -619,7 +619,7 @@
         Assert.True(svg.ChildElementCount == 9);
         var svg1 = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg1.ChildElementCount == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo10
     {
@@ -668,7 +668,7 @@
         Assert.True(svg.ChildElementCount == 9);
         var svg1 = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg1.ChildElementCount == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo11
     {

@@ -1,0 +1,24 @@
+@page "/popup/static"
+@attribute [ExcludeFromInteractiveRouting]
+
+@*
+    Static SSR fixture (no interactive render mode) for render-modes.spec.ts and destinations.spec.ts. Query: mode
+    (Inline, DocumentBody), bodyhost=1 adds the body host.
+*@
+<p id="static-page">Static page</p>
+<div data-testid="inline-parent">
+    <SfPopup Visible="true" RenderMode="@(Enum.TryParse(Mode, out PopupRenderMode mode) ? mode : PopupRenderMode.Inline)" AriaLabel="Static popup">
+        Static content
+    </SfPopup>
+</div>
+@if (BodyHost)
+{
+    <div data-testid="body-wrap"><SfPopupHost Id="body" RenderToBody="true" /></div>
+}
+
+@code {
+    [SupplyParameterFromQuery] public string? Mode { get; set; }
+    [SupplyParameterFromQuery(Name = "bodyhost")] public int? BodyHostValue { get; set; }
+
+    private bool BodyHost => BodyHostValue == 1;
+}

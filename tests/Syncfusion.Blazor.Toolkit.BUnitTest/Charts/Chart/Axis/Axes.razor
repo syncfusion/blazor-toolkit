@@ -31,7 +31,7 @@
         Assert.True(axis.ChildNodes.Length == 2);
         var axis1 = cut.Find("#containerAxisLine_1");
         Assert.True(Convert.ToDouble(axis1.GetAttribute("d").Split(" ")[5]) - (Convert.ToDouble(axis1.GetAttribute("d").Split(" ")[2])) == 300);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -67,7 +67,7 @@
         Assert.True(axis.ChildNodes.Length == 2);
         var axis1 = cut.Find("#containerAxisLine_0");
         //Assert.True(Convert.ToDouble(axis1.GetAttribute("d").Split(" ")[4]) - (Convert.ToDouble(axis1.GetAttribute("d").Split(" ")[1])) == 350);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -103,7 +103,7 @@
         var axis = cut.Find("#container_ChartAreaBorder");
         Assert.True(axis.GetAttribute("y") == "10");
         Assert.True(axis.GetAttribute("x") == "26.5");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -139,7 +139,7 @@
         var axisLine = cut.Find("#containerAxisLine_1");
         Assert.True(area.GetAttribute("x") == cut.Find("#containerAxisLine_0").GetAttribute("d").Split(" ")[1]);
         Assert.True(Convert.ToDouble(area.GetAttribute("height")) == (Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[5]) - Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[2])));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -175,7 +175,7 @@
         var axisLine = cut.Find("#containerAxisLine_1");
         Assert.True(area.GetAttribute("x") == cut.Find("#containerAxisLine_0").GetAttribute("d").Split(" ")[1]);
         Assert.True(Convert.ToDouble(area.GetAttribute("height")) == (Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[5]) - Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[2])));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -219,7 +219,7 @@
         Assert.True(svg1.GetAttribute("stroke") == "#0D97D4");
         Assert.True(svg1.GetAttribute("stroke-width") == "3");
         Assert.True(svg1.GetAttribute("stroke-dasharray") == "3,2");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -271,7 +271,7 @@
         var svg3 = cut.Find("#container_MajorTickLine_1_0");
         Assert.True(svg3.GetAttribute("stroke") == "#C2C924");
         Assert.True(svg3.GetAttribute("stroke-width") == "1.5");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -1969,7 +1969,7 @@
         var text4 = cut.Find("#container0_AxisLabel_4");
         var height = cut.Find("#container_ChartAreaBorder");
         Assert.True(Convert.ToDouble(height.GetAttribute("height")) < 250);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo20
     {
@@ -2022,7 +2022,7 @@
         await Task.Delay(200);
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(Convert.ToDouble(text.GetAttribute("height")) < 250);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo21
     {
@@ -2080,7 +2080,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo22
     {
@@ -2137,7 +2137,7 @@
         await Task.Delay(200);
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.GetAttribute("transform") == "");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo23
     {
@@ -2193,7 +2193,7 @@
         await Task.Delay(200);
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.GetAttribute("transform") == "");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo24
     {
@@ -2251,7 +2251,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo25
     {
@@ -2309,7 +2309,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo26
     {
@@ -2367,7 +2367,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo27
     {
@@ -2425,7 +2425,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo28
     {
@@ -2482,7 +2482,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo29
     {
@@ -2540,7 +2540,7 @@
         var text = cut.Find("#container0_AxisLabel_0");
         Assert.True(text.TextContent.IndexOf("...") < 1);
         Assert.True(text.TextContent.Split("...").Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo30
     {
@@ -2614,7 +2614,7 @@
         Assert.True(temp2 == 657.3 || temp2 == 677);
         var temp3 = Convert.ToDouble(border.GetAttribute("height"));
         Assert.True(temp3 == 350.45 || temp3 == 350);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo31
     {
@@ -2681,7 +2681,7 @@
         Assert.True(temp2 == 710.4 || temp2 == 720);
         var temp3 = Convert.ToDouble(border.GetAttribute("height"));
         Assert.True(temp3 == 350.45 || temp3 == 350);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo32
     {
@@ -2746,7 +2746,7 @@
         Assert.True(temp2 == 657.3 || temp2 == 677);
         var temp3 = Convert.ToDouble(border.GetAttribute("height"));
         Assert.True(temp3 == 397.15 || temp3 == 396);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo33
     {
@@ -2799,7 +2799,7 @@
         Assert.True(insideGroup.ChildElementCount == 2);
         Assert.True(outsideGroup.ChildElementCount == 2);
         Assert.True(xAxisInside.ChildElementCount == 0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo34
     {
@@ -2855,7 +2855,7 @@
         Assert.True(outsideGroup.ChildElementCount == 2);
         Assert.True(yAxisInside.ChildElementCount == 12);
         Assert.True(Convert.ToInt32(yLine.GetAttribute("d").Split(" ")[1]) == (Convert.ToInt32(chartarea.GetAttribute("x"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo35
     {
@@ -2912,7 +2912,7 @@
         Assert.True(xAxisInside.ChildElementCount == 11);
         Assert.True(xLine.Id == "containerAxisLine_0");
         Assert.True(yLine.Id == "containerAxisLine_1");
-    cut.SetParametersAndRender();
+    cut.Render();
     }
     public class SalesInfo36
     {
@@ -2964,7 +2964,7 @@
         }
         catch{}
         Assert.True(xline == null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo37
     {
@@ -3017,7 +3017,7 @@
         }
         catch{}
         Assert.True(yline == null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo38
     {
@@ -3066,7 +3066,7 @@
         var yline = cut.Find("#containerAxisLine_1");
         Assert.True((yline.GetAttribute("d").Split(" ")[1] == "411.25" || yline.GetAttribute("d").Split(" ")[1] == "400") &&
             (yline.GetAttribute("d").Split(" ")[4] == "411.25" || yline.GetAttribute("d").Split(" ")[4] == "400"));
-        cut.SetParametersAndRender();
+        cut.Render();
         }
     public class SalesInfo39
     {
@@ -3115,7 +3115,7 @@
         var yline = cut.Find("#containerAxisLine_1");
         Assert.True((yline.GetAttribute("d").Split(" ")[1] == "411.25" || yline.GetAttribute("d").Split(" ")[1] == "400") &&
            (yline.GetAttribute("d").Split(" ")[4] == "411.25" || yline.GetAttribute("d").Split(" ")[4] == "400"));
-    cut.SetParametersAndRender();
+    cut.Render();
        }
     public class SalesInfo40
     {
@@ -3162,7 +3162,7 @@
         await Task.Delay(200);
         var yline = cut.Find("#containerAxisLine_1");
         Assert.True(yline.GetAttribute("d").Split(" ")[1] == "411.25" && yline.GetAttribute("d").Split(" ")[4] == "411.25");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo41
     {
@@ -3211,7 +3211,7 @@
         await Task.Delay(200);
         var yline = cut.Find("#containerAxisLine_1");
         Assert.True(yline.GetAttribute("d").Split(" ")[1] == "405.47311681671476" && yline.GetAttribute("d").Split(" ")[4] == "405.47311681671476");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo42
     {
@@ -3261,7 +3261,7 @@
         Console.WriteLine(xline.GetAttribute("d").Split(" ")[2]);
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(xline.GetAttribute("d").Split(" ")[2] == "269.73499999999996" && xline.GetAttribute("d").Split(" ")[5] == "269.73499999999996");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo43
     {
@@ -3310,7 +3310,7 @@
         await Task.Delay(200);
         var yline = cut.Find("#containerAxisLine_1");
         Assert.True(yline.GetAttribute("d").Split(" ")[1] == "405.47311681671476" && yline.GetAttribute("d").Split(" ")[4] == "405.47311681671476");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo44
     {
@@ -3372,7 +3372,7 @@
         Assert.True(yline.GetAttribute("d").Split(" ")[1] == "382.97311681671476" && xline.GetAttribute("d").Split(" ")[4] == "767.5");
         Assert.True(majortickY.GetAttribute("d").Split(" ")[1] == "383.47311681671476" && majortickY.GetAttribute("d").Split(" ")[2] == "407.15");
         Assert.True(minortickY.GetAttribute("d").Split(" ")[1] == "382.97311681671476" && minortickX.GetAttribute("d").Split(" ")[2] == "184.52L");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo45
     {
@@ -3434,7 +3434,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True((Convert.ToDouble(yline1.GetAttribute("d").Split(" ")[4]) == (Convert.ToDouble(chartarea.GetAttribute("x")) + Convert.ToInt32(chartarea.GetAttribute("width")))));
         Assert.True((xline.GetAttribute("d").Split(" ")[5] == "381.04999999999995"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo46
     {
@@ -3501,7 +3501,7 @@
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True((line1.GetAttribute("d").Split(" ")[1] == "32.5" && line1.GetAttribute("d").Split(" ")[4] == "790"));
         Assert.True(line2.GetAttribute("d").Split(" ")[2] == "10");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo47
     {
@@ -3553,7 +3553,7 @@
         var text1 = cut.Find("#container1_AxisLabel_1");
         Assert.True(text1.TextContent == "4.6\n    ");
         var zoom = cut.FindComponent<ChartZoomSettings>();
-        cut.SetParametersAndRender();
+        cut.Render();
         await zoom.Instance.DisposeAsync();
     }
     public class SalesInfo48
@@ -3610,7 +3610,7 @@
         Assert.True(text.TextContent == "4.5\n    ");
         var text1 = cut.Find("#container1_AxisLabel_1");
         Assert.True(text1.TextContent == "9.5\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo49
     {
@@ -3670,7 +3670,7 @@
         Assert.True(gridLineElement.GetAttribute("d") == "M 43 311L 490 311 M 43 291L 490 291 " || gridLineElement.GetAttribute("d") == "M 42 61L 490 61 M 42 81L 490 81 ");
         var gridLineElement1 = cut.Find("#container_MinorGridLine_1_4");
         Assert.True(gridLineElement1.GetAttribute("d") == "M 43 76L 490 76 M 43 56L 490 56 " || gridLineElement1.GetAttribute("d") == "M 42 297L 490 297 M 42 317L 490 317 ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo50
     {
@@ -3730,7 +3730,7 @@
         Assert.True(text.InnerHtml == "60%\n    ");
         var text1 = cut.Find("#container1_AxisLabel_2");
         Assert.True(text1.InnerHtml == "100%\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo51
     {
@@ -3918,7 +3918,7 @@
         axis.Instance.StartFromZero = false;
         axis.Instance.TabIndex = 1;
         Assert.True(axis.Instance != null);
-        cut.SetParametersAndRender();
+        cut.Render();
         // await axis.Instance.DisposeAsync();
     }
 
@@ -4008,7 +4008,7 @@
         axisLabelChange = false;
         majorGridLinesChange = false;
         axisTitleChange = false;
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(200);
         text = cut.Find("#container0_AxisLabel_0");
         Assert.Equal("36px", text.GetAttribute("font-size"));

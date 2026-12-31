@@ -15,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DefaultInitialize()
         {
-            var TimePicker = RenderComponent<SfTimePicker<DateTime>>();
+            var TimePicker = Render<SfTimePicker<DateTime>>();
             var inputElement = TimePicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Contains("e-time-wrapper", parentContainer.ClassName);
@@ -30,7 +30,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DefaultInitializeWithNullable()
         {
-            var TimePicker = RenderComponent<SfTimePicker<DateTime?>>();
+            var TimePicker = Render<SfTimePicker<DateTime?>>();
             var inputElement = TimePicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Contains("e-time-wrapper", parentContainer.ClassName);
@@ -45,7 +45,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DefaultValue()
         {
-            var TimePicker = RenderComponent<SfTimePicker<DateTime>>();
+            var TimePicker = Render<SfTimePicker<DateTime>>();
             Assert.Equal(default(DateTime), TimePicker.Instance.Value);
             Assert.Null(TimePicker.Instance.CssClass);
             Assert.False(TimePicker.Instance.EnablePersistence);
@@ -72,7 +72,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DefaultValueWithNullable()
         {
-            var TimePicker = RenderComponent<SfTimePicker<DateTime?>>();
+            var TimePicker = Render<SfTimePicker<DateTime?>>();
             Assert.Null(TimePicker.Instance.Value);
             Assert.Null(TimePicker.Instance.CssClass);
             Assert.False(TimePicker.Instance.EnablePersistence);
@@ -99,7 +99,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task PredefinedValue()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(val => val.Value, new DateTime(2020, 1, 1))
                 .Add(p => p.Format, "h:mm tt"));
             Assert.Equal(new DateTime(2020, 1, 1), Timepicker.Instance.Value);
@@ -135,7 +135,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("12:30 AM", selectedLi[0].TextContent.Replace("\n", String.Empty).Replace('\u202F', ' ').Trim());
             Assert.Equal("12:30 AM", selectedLi[0].GetAttribute("data-value").Replace('\u202F', ' ').Trim());
             // Dynamically changing value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 00, 00, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 00, 00, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 00, 00, 00), Timepicker.Instance.Value);
             // Checking value selected in the popup
             await Timepicker.Instance.ShowPopupAsync();
@@ -156,7 +156,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task PredefinedValueWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(val => val.Value, new DateTime(2020, 1, 1))
                 .Add(p => p.Format, "h:mm tt"));
             Assert.Equal(new DateTime(2020, 1, 1), Timepicker.Instance.Value);
@@ -192,7 +192,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("12:30 AM", selectedLi[0].TextContent.Replace("\n", String.Empty).Replace('\u202F', ' ').Trim());
             Assert.Equal("12:30 AM", selectedLi[0].GetAttribute("data-value").Replace('\u202F', ' ').Trim());
             // Dynamically changing value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 00, 00, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 00, 00, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 00, 00, 00), Timepicker.Instance.Value);
             // Checking value selected in the popup
             await Timepicker.Instance.ShowPopupAsync();
@@ -213,7 +213,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task CssClass()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters =>
             parameters.Add(timepicker => timepicker.CssClass, "class1"));
             // Checking cssclass added in wrapper
             var inputElement = Timepicker.Find("input");
@@ -226,7 +226,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Contains("e-timepicker", popupEle.ClassName);
             Assert.Contains("class1", popupEle.ClassName);
             // Dynamically changing cssclass and checking class added in wrapper
-            Timepicker.SetParametersAndRender(("CssClass", "class2"));
+            Timepicker.RenderWithParameters(("CssClass", "class2"));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.DoesNotContain("class1", parentContainer.ClassName);
@@ -244,7 +244,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task CssClassWithHyphen()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.CssClass, "custom-class"));
             // Checking cssclass added in wrapper
             var inputElement = Timepicker.Find("input");
@@ -257,7 +257,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Contains("e-timepicker", popupEle.ClassName);
             Assert.Contains("custom-class", popupEle.ClassName);
             // Dynamically changing cssclass and checking class added in wrapper
-            Timepicker.SetParametersAndRender(("CssClass", "custom-test-class"));
+            Timepicker.RenderWithParameters(("CssClass", "custom-test-class"));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.DoesNotContain("custom-class", parentContainer.ClassName);
@@ -273,7 +273,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task CssClassWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters =>
             parameters.Add(timepicker => timepicker.CssClass, "class1"));
             // Checking cssclass added in wrapper
             var inputElement = Timepicker.Find("input");
@@ -286,7 +286,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Contains("e-timepicker", popupEle.ClassName);
             Assert.Contains("class1", popupEle.ClassName);
             // Dynamically changing cssclass and checking class added in wrapper
-            Timepicker.SetParametersAndRender(("CssClass", "class2"));
+            Timepicker.RenderWithParameters(("CssClass", "class2"));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.DoesNotContain("class1", parentContainer.ClassName);
@@ -303,7 +303,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task Enabled()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters =>
             parameters.Add(timepicker => timepicker.Disabled, true));
             // Checking e-disabled class added to the wrapper
             Assert.True(Timepicker.Instance.Disabled);
@@ -323,7 +323,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
                 isPopupOpen = false;
             }
             Assert.False(isPopupOpen);
-            Timepicker.SetParametersAndRender(("Disabled", false));
+            Timepicker.RenderWithParameters(("Disabled", false));
             // Checking e-disabled class not added to the wrapper
             Assert.False(Timepicker.Instance.Disabled);
             inputElement = Timepicker.Find("input");
@@ -336,7 +336,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task EnabledWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters =>
             parameters.Add(timepicker => timepicker.Disabled, true));
             // Checking e-disabled class added to the wrapper
             Assert.True(Timepicker.Instance.Disabled);
@@ -356,7 +356,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
                 isPopupOpen = false;
             }
             Assert.False(isPopupOpen);
-            Timepicker.SetParametersAndRender(("Disabled", false));
+            Timepicker.RenderWithParameters(("Disabled", false));
             // Checking e-disabled class not added to the wrapper
             Assert.False(Timepicker.Instance.Disabled);
             inputElement = Timepicker.Find("input");
@@ -370,7 +370,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void FloatlabelType()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.FloatLabelType, FloatLabelType.Auto)
             .Add(calendar => calendar.Placeholder, "Enter Time"));
             // Checking floatinput class added to input
@@ -385,7 +385,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             inputElement.Focus();
             floatingElement = parentContainer.QuerySelector(".e-float-text");
             Assert.Contains("e-label-top", floatingElement.ClassName);
-            Timepicker.SetParametersAndRender(("FloatLabelType", FloatLabelType.Always));
+            Timepicker.RenderWithParameters(("FloatLabelType", FloatLabelType.Always));
             // Checking floatinput class added to input
             Assert.Equal(FloatLabelType.Always, Timepicker.Instance.FloatLabelType);
             inputElement = Timepicker.Find("input");
@@ -396,7 +396,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.NotNull(floatingElement);
             floatingElement = parentContainer.QuerySelector(".e-float-text");
             Assert.Contains("e-label-top", floatingElement.ClassName);
-            Timepicker.SetParametersAndRender(("FloatLabelType", FloatLabelType.Never));
+            Timepicker.RenderWithParameters(("FloatLabelType", FloatLabelType.Never));
             // Checking floatinput class not added to input
             Assert.Equal(FloatLabelType.Never, Timepicker.Instance.FloatLabelType);
             inputElement = Timepicker.Find("input");
@@ -406,7 +406,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task FloatlabelTypeWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.FloatLabelType, FloatLabelType.Auto)
             .Add(calendar => calendar.Placeholder, "Enter Time"));
             // Checking floatinput class added to input
@@ -419,13 +419,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             // Checking label bottom and label top class when focusing
             Assert.Contains("e-label-bottom", floatingElement.ClassName);
             inputElement.Focus();
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2021, 3, 3, 11, 15, 0)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2021, 3, 3, 11, 15, 0)));
             await Task.Delay(20);
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             floatingElement = parentContainer.QuerySelector(".e-float-text");
             Assert.Contains("e-label-top", floatingElement.ClassName);
-            Timepicker.SetParametersAndRender(("FloatLabelType", FloatLabelType.Always));
+            Timepicker.RenderWithParameters(("FloatLabelType", FloatLabelType.Always));
             // Checking floatinput class added to input
             Assert.Equal(FloatLabelType.Always, Timepicker.Instance.FloatLabelType);
             inputElement = Timepicker.Find("input");
@@ -436,7 +436,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.NotNull(floatingElement);
             floatingElement = parentContainer.QuerySelector(".e-float-text");
             Assert.Contains("e-label-top", floatingElement.ClassName);
-            Timepicker.SetParametersAndRender(("FloatLabelType", FloatLabelType.Never));
+            Timepicker.RenderWithParameters(("FloatLabelType", FloatLabelType.Never));
             // Checking floatinput class not added to input
             Assert.Equal(FloatLabelType.Never, Timepicker.Instance.FloatLabelType);
             inputElement = Timepicker.Find("input");
@@ -446,7 +446,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DateFormat()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.Format, "HH:mm"));
             // Checking formatted value added to input
             Assert.Equal("HH:mm", Timepicker.Instance.Format);
@@ -454,17 +454,17 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var inputValue = inputElement.GetAttribute("value");
             Assert.Equal("00:00", inputValue);
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender(("Format", "hh:mm"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00", inputValue.Replace('\u202F', ' ').Trim());
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender(("Format", "hh:mm:ss"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm:ss"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00:00", inputValue.Replace('\u202F', ' ').Trim());
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender(("Format", "hh:mm tt"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm tt"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00 AM", inputValue.Replace('\u202F', ' ').Trim());
@@ -472,7 +472,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void DateFormatWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.Format, "HH:mm")
             .Add(calendar => calendar.Value, new DateTime(2020, 1, 1)));
             // Checking formatted value added to input
@@ -481,17 +481,17 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var inputValue = inputElement.GetAttribute("value");
             Assert.Equal("00:00", inputValue);
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Format", "hh:mm"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00", inputValue.Replace('\u202F', ' ').Trim());
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Format", "hh:mm:ss"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm:ss"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00:00", inputValue.Replace('\u202F', ' ').Trim());
             // Dynamically changing format and check formatted value added to input
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Format", "hh:mm tt"));
+            Timepicker.RenderWithParameters(("Format", "hh:mm tt"));
             inputElement = Timepicker.Find("input");
             inputValue = inputElement.GetAttribute("value");
             Assert.Equal("12:00 AM", inputValue.Replace('\u202F', ' ').Trim());
@@ -499,7 +499,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void HtmlAttributes()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.HtmlAttributes, new Dictionary<string, object>() {
                 {"name", "timevalue" },
                 {"class", "custom-timepicker" },
@@ -512,7 +512,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("true", inputElement.GetAttribute("required"));
             Assert.Equal("timevalue", inputElement.GetAttribute("name"));
             // Dynamically changing HTML attributes and checking attributes added to the input element
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("HtmlAttributes", new Dictionary<string, object>() {
+            Timepicker.RenderWithParameters(("HtmlAttributes", new Dictionary<string, object>() {
                 {"name", "timevalue_1" },
                 {"class", "custom-timepicker_1" },
                 {"required", "false" }
@@ -526,7 +526,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void HtmlAttributesWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.HtmlAttributes, new Dictionary<string, object>() {
                 {"name", "timevalue" },
                 {"class", "custom-timepicker" },
@@ -539,7 +539,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("true", inputElement.GetAttribute("required"));
             Assert.Equal("timevalue", inputElement.GetAttribute("name"));
             // Dynamically changing HTML attributes and checking attributes added to the input element
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("HtmlAttributes", new Dictionary<string, object>() {
+            Timepicker.RenderWithParameters(("HtmlAttributes", new Dictionary<string, object>() {
                 {"name", "timevalue_1" },
                 {"class", "custom-timepicker_1" },
                 {"required", "false" }
@@ -553,13 +553,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ID()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.ID, "timeid"));
             // Checking ID updated to the input element
             var inputElement = Timepicker.Find("input");
             Assert.Equal("timeid", Timepicker.Instance.ID);
             Assert.Equal("timeid", inputElement.GetAttribute("id"));
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("ID", "timeid1"));
+            Timepicker.RenderWithParameters(("ID", "timeid1"));
             // Dynamically changing ID and checking changed ID updated to the input element
             inputElement = Timepicker.Find("input");
             Assert.Equal("timeid1", Timepicker.Instance.ID);
@@ -568,14 +568,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void IDwithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.ID, "timeid"));
             // Checking ID updated to the input element
             var inputElement = Timepicker.Find("input");
             Assert.Equal("timeid", Timepicker.Instance.ID);
             Assert.Equal("timeid", inputElement.GetAttribute("id"));
             // Dynamically changing ID and checking changed ID updated to the input element
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("ID", "timeid1"));
+            Timepicker.RenderWithParameters(("ID", "timeid1"));
             inputElement = Timepicker.Find("input");
             Assert.Equal("timeid1", Timepicker.Instance.ID);
             Assert.Equal("timeid1", inputElement.GetAttribute("id"));
@@ -583,23 +583,23 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void MaxValue()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 09, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking input element value less than Max value
-            Timepicker.SetParametersAndRender(("Max", new DateTime(2020, 1, 1, 10, 30, 00)));
+            Timepicker.RenderWithParameters(("Max", new DateTime(2020, 1, 1, 10, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 10, 30, 00), Timepicker.Instance.Max);
             var inputElement = Timepicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Equal("9:30 AM", inputElement.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
             // Checking e-error class added to wrapper when value greater than Max value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.Equal("11:30 AM", inputElement.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", parentContainer.ClassName);
             // Dynamically changing Max property
-            Timepicker.SetParametersAndRender(("Max", new DateTime(2020, 1, 1, 15, 30, 00)));
+            Timepicker.RenderWithParameters(("Max", new DateTime(2020, 1, 1, 15, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 15, 30, 00), Timepicker.Instance.Max);
             // Checking e-error class not added when extending max value greater than value
             inputElement = Timepicker.Find("input");
@@ -610,23 +610,23 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void MaxValueWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 09, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking input element value less than Max value
-            Timepicker.SetParametersAndRender(("Max", new DateTime(2020, 1, 1, 10, 30, 00)));
+            Timepicker.RenderWithParameters(("Max", new DateTime(2020, 1, 1, 10, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 10, 30, 00), Timepicker.Instance.Max);
             var inputElement = Timepicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Equal("9:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             // Checking e-error class added to wrapper when value greater than Max value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.Equal("11:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", parentContainer.ClassName);
             // Dynamically changing Max property
-            Timepicker.SetParametersAndRender(("Max", new DateTime(2020, 1, 1, 15, 30, 00)));
+            Timepicker.RenderWithParameters(("Max", new DateTime(2020, 1, 1, 15, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 15, 30, 00), Timepicker.Instance.Max);
             // Checking e-error class not added when extending max value greater than value
             inputElement = Timepicker.Find("input");
@@ -637,23 +637,23 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void MinValue()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 09, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking input element value lesser than Min value
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 08, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 08, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 08, 30, 00), Timepicker.Instance.Min);
             var inputElement = Timepicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Equal("9:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             // Checking e-error class added to wrapper when value less than Min value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 07, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 07, 30, 00)));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.Equal("7:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", parentContainer.ClassName);
             // Dynamically changing Max property
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 06, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 06, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 06, 30, 00), Timepicker.Instance.Min);
             // Checking e-error class not added when lowering min value lesser than value
             inputElement = Timepicker.Find("input");
@@ -664,23 +664,23 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void MinValueWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 09, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking input element value greater than Max value
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 08, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 08, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 08, 30, 00), Timepicker.Instance.Min);
             var inputElement = Timepicker.Find("input");
             var parentContainer = inputElement.ParentElement;
             Assert.Equal("9:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             // Checking e-error class added to wrapper when value less than Min value
-            Timepicker.SetParametersAndRender(("Value", new DateTime(2020, 1, 1, 07, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 07, 30, 00)));
             inputElement = Timepicker.Find("input");
             parentContainer = inputElement.ParentElement;
             Assert.Equal("7:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", parentContainer.ClassName);
             // Dynamically changing Max property
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 06, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 06, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 06, 30, 00), Timepicker.Instance.Min);
             // Checking e-error class not added when lowering min value lesser than value
             inputElement = Timepicker.Find("input");
@@ -692,14 +692,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void PlaceHolder()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.Placeholder, "Enter Time value"));
             // Checking Placeholder value
             Assert.Equal("Enter Time value", Timepicker.Instance.Placeholder);
             var inputElement = Timepicker.Find("input");
             Assert.Equal("Enter Time value", inputElement.GetAttribute("placeholder"));
             // Dynamically changing placeholder value
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("Placeholder", "Choose Time"));
+            Timepicker.RenderWithParameters(("Placeholder", "Choose Time"));
             Assert.Equal("Choose Time", Timepicker.Instance.Placeholder);
             inputElement = Timepicker.Find("input");
             Assert.Equal("Choose Time", inputElement.GetAttribute("placeholder"));
@@ -707,14 +707,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void PlaceHolderWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.Placeholder, "Enter Time value"));
             // Checking Placeholder value
             Assert.Equal("Enter Time value", Timepicker.Instance.Placeholder);
             var inputElement = Timepicker.Find("input");
             Assert.Equal("Enter Time value", inputElement.GetAttribute("placeholder"));
             // Dynamically changing placeholder value
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Placeholder", "Choose Time"));
+            Timepicker.RenderWithParameters(("Placeholder", "Choose Time"));
             Assert.Equal("Choose Time", Timepicker.Instance.Placeholder);
             inputElement = Timepicker.Find("input");
             Assert.Equal("Choose Time", inputElement.GetAttribute("placeholder"));
@@ -722,7 +722,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task Readonly()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.Readonly, true));
             // Checking readonly attribute added to input element
             Assert.True(Timepicker.Instance.Readonly);
@@ -742,7 +742,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             }
             Assert.False(isPopupOpen);
             // Dynamically changing readonly to false
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("ReadOnly", false));
+            Timepicker.RenderWithParameters(("Readonly", false));
             Assert.False(Timepicker.Instance.Readonly);
             inputElement = Timepicker.Find("input");
             Assert.False(inputElement.HasAttribute("readonly"));
@@ -762,7 +762,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ReadonlyWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.Readonly, true));
             // Checking readonly attribute added to input element
             Assert.True(Timepicker.Instance.Readonly);
@@ -782,7 +782,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             }
             Assert.False(isPopupOpen);
             // Dynamically changing readonly to false
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("ReadOnly", false));
+            Timepicker.RenderWithParameters(("Readonly", false));
             Assert.False(Timepicker.Instance.Readonly);
             inputElement = Timepicker.Find("input");
             Assert.False(inputElement.HasAttribute("readonly"));
@@ -802,7 +802,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ShowClearbutton()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
             .Add(calendar => calendar.ShowClearButton, true));
             Assert.True(Timepicker.Instance.ShowClearButton);
             // Checking clear icon present inside input container
@@ -812,7 +812,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var ClearIcon = parentContainer.QuerySelectorAll(".e-close");
             Assert.True(ClearIcon.Length > 0);
             // Dynamically disabling clear button
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("ShowClearButton", false));
+            Timepicker.RenderWithParameters(("ShowClearButton", false));
             Assert.False(Timepicker.Instance.ShowClearButton);
             inputElement = Timepicker.Find("input");
             inputElement.Focus();
@@ -829,7 +829,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             }
             Assert.True(isClearIconRendered);
             // Dynamically enabling clear button
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("ShowClearButton", true));
+            Timepicker.RenderWithParameters(("ShowClearButton", true));
             Assert.True(Timepicker.Instance.ShowClearButton);
             // Checking clear icon present inside input container
             inputElement = Timepicker.Find("input");
@@ -841,7 +841,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async void ShowClearbuttonWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.ShowClearButton, true)
             .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 12, 30, 00)));
             Assert.True(Timepicker.Instance.ShowClearButton);
@@ -857,7 +857,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             inputElement = Timepicker.Find("input");
             Assert.Null(inputElement.GetAttribute("value"));
             // Dynamically disabling clear button
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("ShowClearButton", false));
+            Timepicker.RenderWithParameters(("ShowClearButton", false));
             Assert.False(Timepicker.Instance.ShowClearButton);
             inputElement = Timepicker.Find("input");
             inputElement.Focus();
@@ -874,7 +874,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             }
             Assert.True(isClearIconRendered);
             // Dynamically enabling clear button
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("ShowClearButton", true));
+            Timepicker.RenderWithParameters(("ShowClearButton", true));
             Assert.True(Timepicker.Instance.ShowClearButton);
             // Checking clear icon present inside input container
             inputElement = Timepicker.Find("input");
@@ -886,7 +886,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task Step()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(calendar => calendar.Step, 60)
                 .Add(p => p.Format, "h:mm tt"));
             Assert.Equal(60, Timepicker.Instance.Step);
@@ -904,7 +904,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             // Closing the popup
             await Timepicker.Instance.HidePopupAsync();
             // Dynamically changing step value
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("Step", 90));
+            Timepicker.RenderWithParameters(("Step", 90));
             // Opening popup to check li created based on step.
             await Timepicker.Instance.ShowPopupAsync();
             popupEle = Timepicker.Find(".e-popup-wrapper");
@@ -921,7 +921,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task StepWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(calendar => calendar.Step, 60)
                 .Add(p => p.Format, "h:mm tt"));
             Assert.Equal(60, Timepicker.Instance.Step);
@@ -939,7 +939,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             // Closing the popup
             await Timepicker.Instance.HidePopupAsync();
             // Dynamically changing step value
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Step", 90));
+            Timepicker.RenderWithParameters(("Step", 90));
             // Opening popup to check li created based on step.
             await Timepicker.Instance.ShowPopupAsync();
             popupEle = Timepicker.Find(".e-popup-wrapper");
@@ -956,14 +956,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task StrictMode()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(calendar => calendar.StrictMode, true)
                 .Add(p => p.Format, "h:mm tt"));
             Assert.True(Timepicker.Instance.StrictMode);
             var containEle = Timepicker.Find("input").ParentElement;
             Assert.DoesNotContain("e-error", containEle.ClassName);
             Assert.Contains("12:00 AM", Timepicker.Find("input").GetAttribute("value").Replace('\u202F', ' ').Trim());
-            Timepicker.SetParametersAndRender(("StrictMode", false));
+            Timepicker.RenderWithParameters(("StrictMode", false));
             await Timepicker.Instance.ShowPopupAsync();
             Assert.False(Timepicker.Instance.StrictMode);
             containEle = Timepicker.Find("input").ParentElement;
@@ -973,12 +973,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictModeWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
             .Add(calendar => calendar.StrictMode, true));
             Assert.True(Timepicker.Instance.StrictMode);
             var containEle = Timepicker.Find("input").ParentElement;
             Assert.DoesNotContain("e-error", containEle.ClassName);
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("StrictMode", false));
+            Timepicker.RenderWithParameters(("StrictMode", false));
             Assert.False(Timepicker.Instance.StrictMode);
             containEle = Timepicker.Find("input").ParentElement;
             Assert.DoesNotContain("e-error", containEle.ClassName);
@@ -987,7 +987,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictModeMinMax()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.StrictMode, true)
             .Add(p => p.Min, new DateTime(2020, 1, 3, 08, 30, 00))
@@ -1001,7 +1001,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictModeMinMaxWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.StrictMode, true)
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
@@ -1015,7 +1015,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictModeMinGreaterthanMax()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 07, 30, 00))
             .Add(p => p.StrictMode, true)
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
@@ -1027,7 +1027,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var inputEle = Timepicker.Find("input");
             Assert.Equal("7:30 AM", inputEle.GetAttribute("value").Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", inputEle.ParentElement.ClassName);
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 07, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 07, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 07, 30, 00), Timepicker.Instance.Min);
             inputEle = Timepicker.Find("input");
             Assert.Equal("7:30 AM", inputEle.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
@@ -1036,7 +1036,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void StrictModeMinGreaterthanMaxWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 07, 30, 00))
             .Add(p => p.StrictMode, true)
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
@@ -1048,7 +1048,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var inputEle = Timepicker.Find("input");
             Assert.Equal("7:30 AM", inputEle.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
             Assert.Contains("e-error", inputEle.ParentElement.ClassName);
-            Timepicker.SetParametersAndRender(("Min", new DateTime(2020, 1, 1, 07, 30, 00)));
+            Timepicker.RenderWithParameters(("Min", new DateTime(2020, 1, 1, 07, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 07, 30, 00), Timepicker.Instance.Min);
             inputEle = Timepicker.Find("input");
             Assert.Equal("7:30 AM", inputEle.GetAttribute("value")?.Replace('\u202F', ' ')?.Trim());
@@ -1058,11 +1058,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void TabIndex()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters =>
             parameters.Add(calendar => calendar.TabIndex, 1));
             var inputElement = Timepicker.Find("input");
             Assert.Equal("1", inputElement.GetAttribute("tabindex"));
-            Timepicker.SetParametersAndRender(("TabIndex", 2));
+            Timepicker.RenderWithParameters(("TabIndex", 2));
             inputElement = Timepicker.Find("input");
             Assert.NotEqual("1", inputElement.GetAttribute("tabindex"));
             Assert.Equal("2", inputElement.GetAttribute("tabindex"));
@@ -1071,11 +1071,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void TabIndexWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters =>
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters =>
             parameters.Add(calendar => calendar.TabIndex, 1));
             var inputElement = Timepicker.Find("input");
             Assert.Equal("1", inputElement.GetAttribute("tabindex"));
-            Timepicker.SetParametersAndRender(("TabIndex", 2));
+            Timepicker.RenderWithParameters(("TabIndex", 2));
             inputElement = Timepicker.Find("input");
             Assert.NotEqual("1", inputElement.GetAttribute("tabindex"));
             Assert.Equal("2", inputElement.GetAttribute("tabindex"));
@@ -1083,7 +1083,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task Value()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 01, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking value added to input element
@@ -1106,7 +1106,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("1:30 AM", selectedLi[0].GetAttribute("data-value")?.Replace('\u202F', ' ')?.Trim());
             await Timepicker.Instance.HidePopupAsync();
             // Dynamically changing value and checking value added to the input element
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("Value", new DateTime(2020, 1, 1, 02, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 02, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 02, 30, 00), Timepicker.Instance.Value);
             inputElement = Timepicker.Find("input");
             Assert.Equal("2:30 AM", inputElement.GetAttribute("value")?.Replace('\u202F', ' ')?.Trim());
@@ -1128,7 +1128,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ValueWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 01, 30, 00))
                 .Add(p => p.Format, "h:mm tt"));
             // Checking value added to input element
@@ -1151,7 +1151,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             Assert.Equal("1:30 AM", selectedLi[0].GetAttribute("data-value")?.Replace('\u202F', ' ').Trim());
             await Timepicker.Instance.HidePopupAsync();
             // Dynamically changing value and checking value added to the input element
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(("Value", new DateTime(2020, 1, 1, 02, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 02, 30, 00)));
             Assert.Equal(new DateTime(2020, 1, 1, 02, 30, 00), Timepicker.Instance.Value);
             inputElement = Timepicker.Find("input");
             Assert.Equal("2:30 AM", inputElement.GetAttribute("value").Replace('\u202F', ' ').Trim());
@@ -1173,7 +1173,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ValueLessThanMinMaxRange()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1187,7 +1187,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ValueLessThanMinMaxRangeWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1201,7 +1201,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ValueGreaterThanMinMaxRange()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 11, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1215,7 +1215,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void ValueGreaterThanMinMaxRangeWithNullable()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 11, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1230,7 +1230,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithRangeExceeded()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 07, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1256,7 +1256,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithRangeLesser()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 11, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00))
@@ -1282,7 +1282,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithValueEqualToMax()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 01, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Format, "h:mm tt"));
@@ -1307,7 +1307,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithValueEqualToMin()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Format, "h:mm tt"));
@@ -1332,7 +1332,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithValueEqualToMinAndMax()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 01, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
@@ -1358,7 +1358,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task OpenPopupWithMaxLessThanMin()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
             .Add(p => p.Max, new DateTime(2020, 1, 1, 07, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00)));
             var inputEle = Timepicker.Find("input");
@@ -1376,7 +1376,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 1000000)]
         public async Task KeyboardActions()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1426,7 +1426,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ClickingTimeIcon()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1442,7 +1442,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task TimeIconHandler()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1462,7 +1462,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         public async Task HidePopup()
         {
             var dummy = new Dictionary<string, object>();
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1481,7 +1481,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public void UpdateChildProperties()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH//mm//")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1496,7 +1496,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         public async Task UpdateFieldSetStatus()
         {
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.Step, 60)
            .Add(p => p.Value, TimeValue)
@@ -1515,7 +1515,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         {
             var attributes = new Dictionary<string, object> { {  "value",  "TestValue" } , { "tabindex", "5" } , { "readonly", "true" } , { "disabled", "true" } , { "max", "2024-08-09" } , { "min", "2023-08-09" } , { "step", "10" } };
             var dummy = new Dictionary<string, object>();
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime>>(param => param
            .Add(p => p.Format, "HH:mm")
            .Add(p => p.HtmlAttributes, attributes)
             );
@@ -1615,7 +1615,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         //[Fact(Timeout = 10000)]
         //public void TimePickerMaskPlaceholder()
         //{
-        //    var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+        //    var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
         //        .Add(calendar => calendar.Value, new DateTime(2020, 1, 1, 01, 30, 00))
         //        .Add(p => p.EnableMask, true)
         //        .Add(p => p.Width, "100px")
@@ -1701,7 +1701,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task FocusOutHandler()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00)));
@@ -1718,7 +1718,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task ChangeHandler()
         {
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var Timepicker = Render<SfTimePicker<DateTime?>>(param => param
             .Add(p => p.Value, new DateTime(2020, 1, 1, 00, 30, 00))
             .Add(p => p.Min, new DateTime(2020, 1, 1, 08, 30, 00))
             .Add(p => p.Max, new DateTime(2020, 1, 1, 10, 30, 00)));
@@ -1733,7 +1733,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         [Fact(Timeout = 10000)]
         public async Task AriaControlsMatchesPopupId()
         {
-            var Calendar = RenderComponent<SfTimePicker<DateTime?>>(parameters =>
+            var Calendar = Render<SfTimePicker<DateTime?>>(parameters =>
             parameters.Add(Cal => Cal.ID, "TimePicker"));
             await Calendar.Instance.ShowPopupAsync();
             var popupEle = Calendar.Find(".e-popup");
@@ -1749,7 +1749,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         public async Task TimePicker_KindStaysLocal_OnSelection()
         {
             var Val = new DateTime(2022, 3, 1, 10, 0, 0, DateTimeKind.Local);
-            var dateInstance = RenderComponent<SfTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, Val)
                 .Add(p => p.Format, "hh:mm tt") // Force 12-hour format with AM/PM
             );
@@ -1780,13 +1780,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         {
             var first = new DateTime(2020, 1, 1, 9, 0, 0);
             var second = new DateTime(2020, 1, 1, 14, 30, 0);
-            var cut = RenderComponent<SfTimePicker<DateTime>>(p => p
+            var cut = Render<SfTimePicker<DateTime>>(p => p
                 .Add(x => x.Value, first)
                 .Add(x => x.Format, "h:mm tt")
             );
             var input = cut.Find("input");
             Assert.Equal("9:00 AM", input.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
-            cut.SetParametersAndRender(("Value", second));
+            cut.RenderWithParameters(("Value", second));
             input = cut.Find("input");
             Assert.Equal("2:30 PM", input.GetAttribute("value")?.Replace('\u202F', ' ').Trim());
         }
@@ -1795,7 +1795,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         public async System.Threading.Tasks.Task ShowPopupAsync_InvokesJs_And_RendersPopup()
         {
             JSInterop.SetupVoid("renderPopup", _ => true);
-            var cut = RenderComponent<SfTimePicker<DateTime>>(p => p
+            var cut = Render<SfTimePicker<DateTime>>(p => p
                 .Add(x => x.Value, new DateTime(2020, 1, 1, 9, 0, 0))
                 .Add(x => x.Format, "h:mm tt")
             );
@@ -1812,7 +1812,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         {
             var min = new DateTime(2020, 1, 1, 08, 00, 00);
             var max = new DateTime(2020, 1, 1, 18, 00, 00);
-            var cut = RenderComponent<SfTimePicker<DateTime>>(p => p
+            var cut = Render<SfTimePicker<DateTime>>(p => p
                 .Add(x => x.AllowEdit, true)
                 .Add(x => x.Value, new DateTime(2020, 1, 1, 10, 30, 00))
                 .Add(x => x.Min, min)

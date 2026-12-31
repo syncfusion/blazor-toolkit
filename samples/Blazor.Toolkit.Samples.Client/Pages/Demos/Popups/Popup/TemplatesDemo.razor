@@ -1,0 +1,74 @@
+<div class="e-popup-sample e-popup-sample-templates" data-testid="popup-sample-templates">
+    <div class="e-popup-sample-dashboard-bar">
+        <span class="e-popup-sample-dashboard-title">Support cases</span>
+        <SfButton id="support-profile-trigger"
+                  CssClass="e-popup-sample-avatar-button"
+                  data-testid="sample-trigger"
+                  aria-label="Open Alex Morgan's profile"
+                  aria-expanded="@(profileVisible ? "true" : "false")"
+                  aria-controls="@(profileVisible ? "support-profile-popup" : null)"
+                  OnClick="@(() => profileVisible = !profileVisible)">
+            <span class="e-popup-sample-avatar" aria-hidden="true">AM</span>
+        </SfButton>
+    </div>
+    <div class="e-popup-sample-case-grid" role="table" aria-label="Support cases">
+        <div role="row" class="e-popup-sample-case-grid-header">
+            <span role="columnheader">Case</span>
+            <span role="columnheader">Status</span>
+        </div>
+        <div role="row">
+            <span role="cell">#4821 · Invoice export</span>
+            <span role="cell">High</span>
+        </div>
+        <div role="row">
+            <span role="cell">#4817 · Workspace access</span>
+            <span role="cell">Normal</span>
+        </div>
+        <div role="row">
+            <span role="cell">#4809 · Password reset</span>
+            <span role="cell">Normal</span>
+        </div>
+    </div>
+</div>
+
+<SfPopup @bind-Visible="profileVisible"
+         Id="support-profile-popup"
+         CssClass="e-popup-sample-profile"
+         Anchor="@PopupAnchor.FromSelector("#support-profile-trigger")"
+         Placement="PopupPlacement.BottomEnd"
+         Width="30rem"
+         MaxWidth="calc(100vw - 1rem)"
+         HeaderTemplate="@ProfileHeader"
+         ContentTemplate="@ProfileBody"
+         AriaLabelledBy="profile-title">
+</SfPopup>
+
+@code {
+    private bool profileVisible;
+
+    private RenderFragment ProfileHeader => @<div class="e-popup-sample-profile-header">
+        <div class="e-popup-sample-profile-heading">
+            <img class="e-popup-sample-profile-image"
+                 src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80"
+                 alt="" />
+            <div class="e-popup-sample-profile-identity">
+                <h3 id="profile-title">Alex Morgan</h3>
+                <SfChip Text="Available" ChipType="ChipType.Status" />
+            </div>
+        </div>
+        <SfButton CssClass="e-popup-sample-profile-close"
+                  IconCss="e-icons e-close"
+                  aria-label="Close profile"
+                  OnClick="@(() => profileVisible = false)" />
+    </div>;
+
+    private RenderFragment ProfileBody => @<div class="e-popup-sample-profile-body">
+        <hr class="e-popup-sample-profile-divider" />
+        <dl>
+            <dt>Email</dt><dd>alex.morgan@example.test</dd>
+            <dt>Phone</dt><dd>(555) 014-2180</dd>
+            <dt>Team</dt><dd>Customer Success · 4 years</dd>
+            <dt>Availability</dt><dd>Taking new support cases</dd>
+        </dl>
+    </div>;
+}

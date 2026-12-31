@@ -29,7 +29,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg.GetAttribute("fill") == "Green");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData
     {
@@ -79,7 +79,7 @@
         var svg = Convert.ToDouble(cut.Find("#container1_AxisLabel_4").GetAttribute("y"));
         var series0 = chartobj._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(svg < series0);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData2
     {
@@ -126,7 +126,7 @@
         var cut = fixture3.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
         Assert.True(cut.Find("#container_Series_0_Point_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData3
     {
@@ -169,7 +169,7 @@
         await Task.Delay(200);
         var svg = chartobj1._visibleSeriesRenderers[0].Points[2].Regions[0].Y;
         Assert.True(svg < 23);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData4
     {
@@ -217,7 +217,7 @@
         var cut = fixture5.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
         Assert.True(cut.Find("#container_Series_0_Point_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData5
     {
@@ -265,7 +265,7 @@
         var cut = fixture6.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
         Assert.True(cut.Find("#container_Series_0_Point_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData6
     {
@@ -313,7 +313,7 @@
         var cut = fixture7.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
         Assert.True(cut.Find("#container_Series_0_Point_0") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData7
     {
@@ -366,7 +366,7 @@
         await Task.Delay(200);
         Assert.True(cut.Find("#container_Series_0_Point_1").GetAttribute("fill") == "Red");
         Assert.True(cut.Find("#container_Series_1_Point_1").GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData8
     {
@@ -423,7 +423,7 @@
         Assert.True(cut.Find("#container0_AxisLabel_2").TextContent == "2002\n    ");
         Assert.True(cut.Find("#container0_AxisLabel_1").TextContent == "2001\n    ");
         Assert.True(cut.Find("#container0_AxisLabel_0").TextContent == "2000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData9
     {
@@ -484,7 +484,7 @@
         await Task.Delay(200);
         var axislabels = cut.Find("#container0_AxisLabel_3");
         Assert.True(axislabels.TextContent == "80\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData10
     {
@@ -546,7 +546,7 @@
         var svg = cut.Find("#container_ChartAreaBorder");
         var svg1 = Convert.ToDouble(cut.Find("#container2_AxisLabel_0").GetAttribute("x"));
         Assert.True((Convert.ToDouble(svg.GetAttribute("x")) + Convert.ToDouble(svg.GetAttribute("width"))) > svg1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData11
     {
@@ -645,7 +645,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg.GetAttribute("fill") == "Green");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData12
     {
@@ -748,7 +748,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_2");
         Assert.True(svg.GetAttribute("fill") == "Brown");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData13
     {
@@ -861,7 +861,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerSeriesGroup0");
         Assert.True(svg.ChildNodes.Length == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData14
     {
@@ -922,7 +922,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj2._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabely1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData15
     {
@@ -978,7 +978,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj3._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabely1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData16
     {
@@ -1035,7 +1035,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj4._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabely1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData17
     {
@@ -1091,7 +1091,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj5._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         //Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData18
     {
@@ -1144,7 +1144,7 @@
         var labelHeight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var points1 = chartobj6._visibleSeriesRenderers[0].Points[1].Regions[0];
         Assert.True((labely + labelHeight / 2) < (points1.Y + points1.Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData19
     {
@@ -1197,7 +1197,7 @@
         await Task.Delay(200);
         Assert.True(chartobj7._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj7._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData20
     {
@@ -1249,7 +1249,7 @@
         await Task.Delay(200);
         Assert.True(chartobj8._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Vertical");
         Assert.True(chartobj8._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Horizontal");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData21
     {
@@ -1304,7 +1304,7 @@
         //var datalabels = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_2").GetAttribute("y"));
         //var points = chartobj9._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         //Assert.True(datalabels > points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData22
     {
@@ -1359,7 +1359,7 @@
         var datalabels = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var points = chartobj10._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabels < points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData23
     {
@@ -1415,7 +1415,7 @@
         var points = chartobj11._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         var points1 = chartobj11._visibleSeriesRenderers[0].Points[2].Regions[0].Height;
         Assert.True(datalabels > (points - points1 / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData24
     {
@@ -1470,7 +1470,7 @@
         var datalabels = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var points = chartobj12._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabels > points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ScatterData25
     {
@@ -1556,7 +1556,7 @@
         SeriesBorderColor = "green";
         SeriesBorderWidth = 3;
         SeriesDashArray = "3, 2";
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(250);
         var updatedPoint = cut.Find("#container_Series_0_Point_1");
         Assert.NotNull(updatedPoint);
@@ -1569,6 +1569,6 @@
         Assert.Equal("3, 2", updatedRenderer.DashArray);
         Assert.Equal("purple", updatedPoint.GetAttribute("fill"));
         Assert.Equal("0.5", updatedPoint.GetAttribute("opacity"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }

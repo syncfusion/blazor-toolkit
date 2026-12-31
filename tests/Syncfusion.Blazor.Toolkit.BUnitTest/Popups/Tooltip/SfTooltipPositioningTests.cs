@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESHPOSITION = "refreshPosition";
             JSInterop.Setup<string>(REFRESHPOSITION, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "pos1")
                 .Add(p => p.Content, "PosTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESHPOSITION = "refreshPosition";
             JSInterop.Setup<string>(REFRESHPOSITION, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "pos2")
                 .Add(p => p.Container, "#app")
                 .Add(p => p.Content, "ContainerTest")

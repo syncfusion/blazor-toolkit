@@ -69,7 +69,7 @@
         Assert.True(elements.ChildElementCount == 8);
         var lastLabel = cut.Find("#container_Series_0_DataLabelPoint_7_Label_0");
         Assert.True(lastLabel.TextContent.Contains("N/S", StringComparison.OrdinalIgnoreCase));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class StPrVision_Dashboard_BarChartData

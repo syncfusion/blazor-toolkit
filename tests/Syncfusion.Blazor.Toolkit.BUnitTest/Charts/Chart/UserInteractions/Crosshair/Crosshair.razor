@@ -58,7 +58,7 @@
         CrosshairMoveEventArgs crosshairArgs = new CrosshairMoveEventArgs { AxisInfo = axisInfo };
         cut.Instance.OnCrosshairMove.Invoke(crosshairArgs);
         Assert.True(axisInfo != null);
-        cut.SetParametersAndRender();
+        cut.Render();
         await crosshairLine.Instance.DisposeAsync();
         await crosshairTooltip.Instance.DisposeAsync();
         await crosshairSettings.Instance.DisposeAsync();

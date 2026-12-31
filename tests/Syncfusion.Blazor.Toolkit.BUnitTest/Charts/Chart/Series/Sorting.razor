@@ -41,7 +41,7 @@
         await Task.Delay(200);
         var point = cut.Find("#container_Series_0_Point_0_Symbol");
         Assert.True(point.GetAttribute("aria-label") == "March 8: 85, Column Series");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ColumnData
     {
@@ -91,7 +91,7 @@
         await Task.Delay(200);
         var point = cut.Find("#container_Series_0_Point_0_Symbol");
         Assert.True(point.GetAttribute("aria-label") == "2010: 85, Column Series");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ColumnData1
     {
@@ -143,7 +143,7 @@
         await Task.Delay(200);
         var point = cut.Find("#container_Series_0_Point_0_Symbol");
         Assert.True(point.GetAttribute("aria-label") == "30/03/2006: -65, Column Series");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ColumnData2
     {
@@ -206,7 +206,7 @@
         Assert.True(point1.GetAttribute("data-point") == "0,50,#09AF74,Column,1,,,,True,0,Series,XY,Circle,,/Column Series/,True,,False,1,PrimaryXAxis,PrimaryYAxis,,,0,5,Gap,True,True,1");
         var point2 = cut.Find("#container_Series_0_Point_0");
         Assert.True(point2.GetAttribute("data-point") == "0,85,#6200EE,Column,0,,,,True,0,Series,XY,Circle,,/Column Series/,True,,False,1,PrimaryXAxis,PrimaryYAxis,,,0,5,Gap,True,True,1");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ColumnData3
     {
@@ -259,7 +259,7 @@
         await Task.Delay(200);
         var point = cut.Find("#container_Series_0_Point_0");
         Assert.True(point.GetAttribute("data-point") == "0,-65,#6200EE,Bubble,0,,,,True,0,Series,XY,Circle,,/Bubble Series/,True,,False,1,PrimaryXAxis,PrimaryYAxis,,,0,5,Gap,True,True,1");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData
     {
@@ -326,7 +326,7 @@
         await Task.Delay(200);
         var point = cut.Find("#container_Series_0_Point_0");
         Assert.True(point.GetAttribute("aria-label") == "Aus:20°F, ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
      public class ChartData
         {
@@ -396,7 +396,7 @@
         Assert.True(point.GetAttribute("aria-label") == "Aus:20°F, ");
         var sorting = cut.FindComponent<ChartSorting>();
         sorting.Instance.SetSortKeyAndDirection("X", ListSortDirection.Descending);
-        cut.SetParametersAndRender();
+        cut.Render();
         sorting.Instance.ClearSortKey();
     }
     public class ChartData1

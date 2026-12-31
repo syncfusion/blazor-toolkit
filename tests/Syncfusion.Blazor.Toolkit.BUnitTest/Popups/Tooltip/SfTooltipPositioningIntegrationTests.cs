@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         {
             const string WIREEVENTS = "wireEvents";
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "PlacementTest")
                 .Add(p => p.Position, Position.RightBottom)
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public async Task TriggerBeforeCollisionEvent_OnlyOnce()
         {
             var callCount = 0;
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "CollisionTest")
                 .Add(s => s.Colliding, (TooltipEventArgs e) =>

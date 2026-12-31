@@ -1,0 +1,20 @@
+@page "/popup/fixture"
+@using Syncfusion.Blazor.Toolkit
+
+@* Browser fixture for the SfPopup Playwright specs (W-POPUP-*). Scenarios are added step by step. *@
+<h1>Popup fixture</h1>
+
+<div data-testid="fixture-ready" data-ready="@(_ready ? "true" : "false")"></div>
+
+@code {
+    private bool _ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+    }
+}

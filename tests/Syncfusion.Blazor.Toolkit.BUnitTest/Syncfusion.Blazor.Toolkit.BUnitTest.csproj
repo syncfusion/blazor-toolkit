@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -15,9 +15,15 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="bunit" Version="1.10.14" />
-	<PackageReference Include="bunit.web.testcomponents" Version="1.10.14" />
-	<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.1.0" />
+    <Compile Remove="Base/SfFixture.cs" />
+    <Content Remove="Charts/Chart/**/*.razor;Popups/Tooltip/Samples/TooltipEvent.razor;Popups/Tooltip/Samples/TooltipMethod.razor" />
+    <Content Include="Charts/Chart/CRBugIssues/Chart984438.razor;Charts/Chart/CRBugIssues/ChartWithRender.razor" />
+    <None Include="Base/SfFixture.cs;Charts/Chart/**/*.razor;Popups/Tooltip/Samples/TooltipEvent.razor;Popups/Tooltip/Samples/TooltipMethod.razor" Exclude="Charts/Chart/CRBugIssues/Chart984438.razor;Charts/Chart/CRBugIssues/ChartWithRender.razor" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="bunit" Version="2.15.2" />
+	<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
 	<PackageReference Include="xunit" Version="2.4.2" />
 	<PackageReference Include="xunit.runner.visualstudio" Version="2.4.2" />
 	<PackageReference Include="coverlet.collector" Version="6.0.0" />

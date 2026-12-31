@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             int openCount = 0;
             int blurCount = 0;
             int changeCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.Created, (object args) => {
                 createCount++;
                 Assert.Equal(1, createCount);
@@ -49,7 +49,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task PreventOpenEvent()
         {
             int openCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.OnOpen, (PopupObjectArgs args) => {
                 openCount++;
                 Assert.Equal(1, openCount);
@@ -66,7 +66,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task NavigatedEvent()
         {
             int navigateCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.Navigated, (NavigatedEventArgs args) => {
                 navigateCount++;
                 Assert.Equal(1, navigateCount);
@@ -99,7 +99,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task RenderDayCellEvent()
         {
             int dayCell = 27;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.DayCellRendering, (RenderDayCellEventArgs args) => {
                 Assert.False(args.IsDisabled);
                 Assert.False(args.IsOutOfRange);
@@ -123,7 +123,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "PreventCloseEvent - Prevents popup close when OnClose sets Cancel")]
         public async Task PreventCloseEvent()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.OnClose, (PopupObjectArgs args) => {
                 args.Cancel = true;
             }));
@@ -139,7 +139,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task ClearedEvent()
         {
             var clearCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p=>p.ShowClearButton, true).Add(p => p.Value, new DateTime(2021, 3, 5))
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p=>p.ShowClearButton, true).Add(p => p.Value, new DateTime(2021, 3, 5))
             .Add(p => p.Cleared, (ClearedEventArgs args) => {
                 clearCount++;
                 Assert.Equal(1, clearCount);
@@ -164,11 +164,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
             int changeCount = 0;
             DateTime? dateVal = new DateTime(2021, 3, 5);
             IRenderedComponent<SfDatePicker<DateTime?>>? dateInstance = null;
-            dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, dateVal).Add(p => p.ValueChanged, (DateTime? value) => { dateVal = value; })
+            dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Value, dateVal).Add(p => p.ValueChanged, (DateTime? value) => { dateVal = value; })
             .Add(p => p.ValueChange, (ChangedEventArgs<DateTime?> args) => {
                 changeCount++;
                 dateVal = null;
-                dateInstance?.SetParametersAndRender(("Value", null));
+                dateInstance?.RenderWithParameters(("Value", null));
             }));
             var inputElement = dateInstance.Find("input");
             await dateInstance.Instance.ShowPopupAsync();
@@ -201,7 +201,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public async Task FocusEvent()
         {
             int focusCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.OnFocus, (Syncfusion.Blazor.Toolkit.FocusEventArgs args) => {
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.OnFocus, (Syncfusion.Blazor.Toolkit.FocusEventArgs args) => {
                 focusCount++;
             }));
             var inputElement = dateInstance.Find("input");
@@ -213,7 +213,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         public void CreatedEvent()
         {
             int createdCount = 0;
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>(param => param.Add(p => p.Created, (object args) => {
+            var dateInstance = Render<SfDatePicker<DateTime?>>(param => param.Add(p => p.Created, (object args) => {
                 createdCount++;
             }));
             Assert.Equal(1, createdCount);
@@ -222,7 +222,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DatePicker
         [Fact(Timeout = 10000, DisplayName = "FocusAsyncMethod - Calls FocusAsync JS interop")]
         public async Task FocusAsyncMethod()
         {
-            var dateInstance = RenderComponent<SfDatePicker<DateTime?>>();
+            var dateInstance = Render<SfDatePicker<DateTime?>>();
             await dateInstance.Instance.FocusAsync();
             // JSInterop verification would happen here in a real environment
         }

@@ -1,0 +1,55 @@
+@namespace Syncfusion.Blazor.Toolkit
+@inherits SfBaseComponent
+
+@if (_mounted)
+{
+    <SfThemeRoot />
+}
+@if (_renderInline)
+{
+    @Surface
+}
+else if (_renderAtHost)
+{
+    @((RenderFragment)RenderPortal)
+}
+
+@code {
+    /// <exclude />
+    /// <summary>The popup root and slots. Rendered inline, or by the selected <see cref="SfPopupHost"/>.</summary>
+    private RenderFragment Surface => @<CascadingValue Value="this" IsFixed="true">
+    @if (_renderBackdrop)
+    {
+        @* The backdrop remains outside the focus scope and receives the level below its popup surface. *@
+        <div @key="BackdropKey" class="e-popup-backdrop" data-testid="popup-backdrop" aria-hidden="true"></div>
+    }
+    <div @key="this"
+                                            @ref="_rootElement"
+                                            @attributes="_attributes"
+                                            class="@_rootClass"
+                                            style="@_rootStyle"
+                                            data-testid="popup-root"
+                                            hidden="@_hiddenAttribute"
+                                            inert="@_hiddenAttribute">
+        @if (HeaderTemplate is not null)
+        {
+            <div class="e-popup-header" data-testid="popup-header">@HeaderTemplate</div>
+        }
+        @if (ContentTemplate is not null)
+        {
+            <div class="e-popup-content" data-testid="popup-content">@ContentTemplate</div>
+        }
+        else if (ChildContent is not null)
+        {
+            <div class="e-popup-content" data-testid="popup-content">@ChildContent</div>
+        }
+        @if (FooterTemplate is not null)
+        {
+            <div class="e-popup-footer" data-testid="popup-footer">@FooterTemplate</div>
+        }
+    </div>
+    </CascadingValue>;
+
+    /// <exclude />
+    private string BackdropKey => _resolvedId + "-backdrop";
+}

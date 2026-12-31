@@ -1,0 +1,278 @@
+@using Microsoft.AspNetCore.Components
+@using Syncfusion.Blazor.Toolkit
+
+<div class="e-popup-playground playground-demo">
+    <SfSidebar Id="popup-playground-properties"
+               @bind-IsOpen="_propertiesOpen"
+               Mode="SidebarMode.Shrink"
+               Position="SidebarPosition.End"
+               Responsive="true"
+               Fixed="false"
+               Width="min(360px, 55vw)"
+               AriaLabel="Popup playground properties">
+        <HeaderTemplate>
+            <h6 class="e-popup-playground-properties-title">Popup properties</h6>
+        </HeaderTemplate>
+        <ChildContent>
+            <div class="e-popup-playground-properties">
+                <section class="e-popup-playground-group" aria-labelledby="popup-playground-anchor-heading">
+                    <h4 id="popup-playground-anchor-heading">Anchor and placement</h4>
+                    <div class="e-popup-playground-control">
+                        <label for="popup-playground-anchor">Anchor type</label>
+                        <select id="popup-playground-anchor" @bind="_anchorMode">
+                            @foreach (AnchorMode mode in Enum.GetValues<AnchorMode>())
+                            {
+                                <option value="@mode">@AnchorModeLabel(mode)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="e-popup-playground-control">
+                        <label for="popup-playground-placement">Placement</label>
+                        <select id="popup-playground-placement" @bind="_placement">
+                            @foreach (PopupPlacement placement in Enum.GetValues<PopupPlacement>())
+                            {
+                                <option value="@placement">@placement</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="e-popup-playground-control">
+                        <label for="popup-playground-width-mode">Width mode</label>
+                        <select id="popup-playground-width-mode"
+                                @bind="_widthMode">
+                            @foreach (PopupWidthMode widthMode in Enum.GetValues<PopupWidthMode>())
+                            {
+                                <option value="@widthMode">@widthMode</option>
+                            }
+                        </select>
+                    </div>
+                </section>
+
+                <section class="e-popup-playground-group" aria-labelledby="popup-playground-animation-heading">
+                    <h4 id="popup-playground-animation-heading">Animation</h4>
+                    <div class="e-popup-playground-control">
+                        <label for="popup-playground-show-effect">Show effect</label>
+                        <select id="popup-playground-show-effect" @bind="_showEffect">
+                            @foreach (PopupAnimationEffect effect in Enum.GetValues<PopupAnimationEffect>())
+                            {
+                                <option value="@effect">@effect</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="e-popup-playground-timing">
+                        <div class="e-popup-playground-control">
+                            <label for="popup-playground-show-duration">Show duration (ms)</label>
+                            <SfNumericTextBox TValue="int?"
+                                              ID="popup-playground-show-duration"
+                                              @bind-Value="_showDuration"
+                                              Min="0"
+                                              Step="50"
+                                              Width="100%" />
+                        </div>
+                        <div class="e-popup-playground-control">
+                            <label for="popup-playground-show-delay">Show delay (ms)</label>
+                            <SfNumericTextBox TValue="int?"
+                                              ID="popup-playground-show-delay"
+                                              @bind-Value="_showDelay"
+                                              Min="0"
+                                              Step="50"
+                                              Width="100%" />
+                        </div>
+                    </div>
+                    <div class="e-popup-playground-control">
+                        <label for="popup-playground-hide-effect">Hide effect</label>
+                        <select id="popup-playground-hide-effect" @bind="_hideEffect">
+                            @foreach (PopupAnimationEffect effect in Enum.GetValues<PopupAnimationEffect>())
+                            {
+                                <option value="@effect">@effect</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="e-popup-playground-timing">
+                        <div class="e-popup-playground-control">
+                            <label for="popup-playground-hide-duration">Hide duration (ms)</label>
+                            <SfNumericTextBox TValue="int?"
+                                              ID="popup-playground-hide-duration"
+                                              @bind-Value="_hideDuration"
+                                              Min="0"
+                                              Step="50"
+                                              Width="100%" />
+                        </div>
+                        <div class="e-popup-playground-control">
+                            <label for="popup-playground-hide-delay">Hide delay (ms)</label>
+                            <SfNumericTextBox TValue="int?"
+                                              ID="popup-playground-hide-delay"
+                                              @bind-Value="_hideDelay"
+                                              Min="0"
+                                              Step="50"
+                                              Width="100%" />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="e-popup-playground-group" aria-labelledby="popup-playground-templates-heading">
+                    <h4 id="popup-playground-templates-heading">Templates</h4>
+                    <div class="e-popup-playground-checkboxes">
+                        <SfCheckBox TChecked="bool" @bind-Checked="_includeHeaderTemplate" Label="HeaderTemplate" />
+                        <SfCheckBox TChecked="bool" @bind-Checked="_includeContentTemplate" Label="ContentTemplate" />
+                        <SfCheckBox TChecked="bool" @bind-Checked="_includeFooterTemplate" Label="FooterTemplate" />
+                    </div>
+                    @if (!_includeHeaderTemplate && !_includeContentTemplate && !_includeFooterTemplate)
+                    {
+                        <p class="e-popup-playground-hint">With all templates off, the popup displays its ChildContent fallback.</p>
+                    }
+                </section>
+
+                <section class="e-popup-playground-group" aria-labelledby="popup-playground-dismissal-heading">
+                    <h4 id="popup-playground-dismissal-heading">Dismissal</h4>
+                    <div class="e-popup-playground-checkboxes">
+                        <SfCheckBox TChecked="bool" @bind-Checked="_closeOnEscape" Label="Close on Escape" />
+                        <SfCheckBox TChecked="bool" @bind-Checked="_dismissOnOutsideClick" Label="Dismiss on outside click" />
+                        <SfCheckBox TChecked="bool" @bind-Checked="_showBackdrop" Label="Show backdrop" />
+                    </div>
+                </section>
+            </div>
+        </ChildContent>
+        <TargetContent>
+            <div class="e-popup-playground-preview-pane">
+                <div class="e-popup-playground-toolbar">
+                    <h3 class="e-popup-playground-toolbar-title">Popup API playground</h3>
+                    <SfButton CssClass="e-flat e-popup-playground-settings"
+                              IconCss="sb-icons e-settings"
+                              aria-label="@(_propertiesOpen ? "Hide Popup properties" : "Show Popup properties")"
+                              aria-controls="popup-playground-properties"
+                              aria-expanded="@(_propertiesOpen ? "true" : "false")"
+                              OnClick="ToggleProperties" />
+                </div>
+
+                <div class="e-popup-playground-preview">
+                    <SfButton id="popup-playground-trigger"
+                              CssClass="e-primary e-popup-playground-trigger"
+                              aria-expanded="@(_popupVisible ? "true" : "false")"
+                              aria-controls="popup-playground-preview"
+                              OnClick="OpenPopup">
+                        Open popup
+                    </SfButton>
+                </div>
+
+                <SfPopup Id="popup-playground-preview"
+                         CssClass="e-popup-playground-popup"
+                         Visible="@_popupVisible"
+                         VisibleChanged="OnPopupVisibleChanged"
+                         Anchor="@CurrentAnchor"
+                         Placement="@_placement"
+                         WidthMode="@_widthMode"
+                         CloseOnEscape="@_closeOnEscape"
+                         DismissOnOutsideClick="@_dismissOnOutsideClick"
+                         ShowBackdrop="@_showBackdrop"
+                         ShowAnimation="@ShowAnimation"
+                         HideAnimation="@HideAnimation"
+                         HeaderTemplate="@EffectiveHeaderTemplate"
+                         ContentTemplate="@EffectiveContentTemplate"
+                         FooterTemplate="@EffectiveFooterTemplate"
+                         ChildContent="@EffectiveChildContent"
+                         AriaLabel="Popup playground preview" />
+            </div>
+        </TargetContent>
+    </SfSidebar>
+</div>
+
+@code {
+    private enum AnchorMode
+    {
+        Element,
+        Viewport,
+    }
+
+    private bool _propertiesOpen = true;
+    private bool _popupVisible;
+    private bool _includeHeaderTemplate = true;
+    private bool _includeContentTemplate = true;
+    private bool _includeFooterTemplate = true;
+    private bool _closeOnEscape = true;
+    private bool _dismissOnOutsideClick;
+    private string _employeeName = string.Empty;
+    private string _employeeSurname = string.Empty;
+    private int? _showDuration = 180;
+    private int? _showDelay;
+    private int? _hideDuration = 180;
+    private int? _hideDelay;
+    private AnchorMode _anchorMode = AnchorMode.Viewport;
+    private PopupPlacement _placement = PopupPlacement.Center;
+    private PopupWidthMode _widthMode = PopupWidthMode.Intrinsic;
+    private PopupAnimationEffect _showEffect = PopupAnimationEffect.Fade;
+    private PopupAnimationEffect _hideEffect = PopupAnimationEffect.Fade;
+    private bool _showBackdrop = false;
+
+    private PopupAnchor CurrentAnchor => _anchorMode == AnchorMode.Viewport
+        ? PopupAnchor.Viewport()
+        : PopupAnchor.FromSelector("#popup-playground-trigger");
+
+    private PopupAnimationSettings ShowAnimation => new()
+    {
+        Effect = _showEffect,
+        Duration = Math.Max(0, _showDuration ?? 0),
+        Delay = Math.Max(0, _showDelay ?? 0),
+    };
+
+    private PopupAnimationSettings HideAnimation => new()
+    {
+        Effect = _hideEffect,
+        Duration = Math.Max(0, _hideDuration ?? 0),
+        Delay = Math.Max(0, _hideDelay ?? 0),
+    };
+
+    private RenderFragment? EffectiveHeaderTemplate => _includeHeaderTemplate ? HeaderTemplateContent : null;
+
+    private RenderFragment? EffectiveContentTemplate => _includeContentTemplate ? ContentTemplateContent : null;
+
+    private RenderFragment? EffectiveFooterTemplate => _includeFooterTemplate ? FooterTemplateContent : null;
+
+    private RenderFragment? EffectiveChildContent =>
+        !_includeHeaderTemplate && !_includeContentTemplate && !_includeFooterTemplate
+            ? ChildContentFallback
+            : null;
+
+    private RenderFragment HeaderTemplateContent => @<div class="e-popup-playground-template-header">
+        <h3 id="popup-playground-title">Employee edit</h3>
+        <SfButton CssClass="e-popup-playground-template-close"
+                  IconCss="e-icons e-close"
+                  aria-label="Close employee edit"
+                  OnClick="ClosePopup" />
+    </div>;
+
+    private RenderFragment ContentTemplateContent => @<div class="e-popup-playground-content">
+        <div class="e-popup-playground-control">
+            <label for="popup-playground-preview-name">Name</label>
+            <SfTextBox ID="popup-playground-preview-name"
+                       @bind-Value="_employeeName"
+                       Placeholder="Enter name..."
+                       Width="100%" />
+        </div>
+        <div class="e-popup-playground-control">
+            <label for="popup-playground-preview-surname">Surname</label>
+            <SfTextBox ID="popup-playground-preview-surname"
+                       @bind-Value="_employeeSurname"
+                       Placeholder="Enter surname..."
+                       Width="100%" />
+        </div>
+    </div>;
+
+    private RenderFragment ChildContentFallback => @<p class="e-popup-playground-fallback">Employee record preview.</p>;
+
+    private RenderFragment FooterTemplateContent => @<div class="e-popup-playground-template-footer">
+        <SfButton CssClass="e-primary" OnClick="SaveChanges">Save Changes</SfButton>
+    </div>;
+
+    private static string AnchorModeLabel(AnchorMode mode) =>
+        mode == AnchorMode.Viewport ? "Viewport" : "Element";
+
+    private void ToggleProperties() => _propertiesOpen = !_propertiesOpen;
+
+    private void OpenPopup() => _popupVisible = true;
+
+    private void ClosePopup() => _popupVisible = false;
+
+    private void SaveChanges() => _popupVisible = false;
+
+    private void OnPopupVisibleChanged(bool visible) => _popupVisible = visible;
+}

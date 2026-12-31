@@ -11,8 +11,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         public void CreatedEvent()
         {
             var count = 0;
-            var textArea = RenderComponent<SfTextArea>();
-            textArea.SetParametersAndRender((events => events.Add(e => e.Created, (object args) =>
+            var textArea = Render<SfTextArea>();
+            textArea.Render((events => events.Add(e => e.Created, (object args) =>
             {
                 count++;
                 Assert.NotNull("Create event is triggered, when render the component");
@@ -27,8 +27,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
             bool isDynamicChange = false;
             bool isClearChange = false;
             var count = 0;
-            var textArea = RenderComponent<SfTextArea>();
-            textArea.SetParametersAndRender((events => events.Add(e=>e.ValueChange, (TextAreaValueChangeEventArgs args) =>
+            var textArea = Render<SfTextArea>();
+            textArea.Render((events => events.Add(e=>e.ValueChange, (TextAreaValueChangeEventArgs args) =>
             {
                 if (isDynamicChange)
                 {
@@ -51,14 +51,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
             ));
             var containerEle = textArea.Find("textarea").ParentElement;
             isDynamicChange = true;
-            textArea.SetParametersAndRender(("Value", "Test"));
+            textArea.RenderWithParameters(("Value", "Test"));
 
             Assert.Equal(1, count);
             Assert.Equal("Test", textArea.Instance.Value);
             var textAreaElement = textArea.Find("textarea");
             Assert.Equal("Test", textAreaElement.GetAttribute("value"));
 
-            textArea.SetParametersAndRender(("ShowClearButton", true));
+            textArea.RenderWithParameters(("ShowClearButton", true));
             containerEle = textArea.Find("textarea").ParentElement;
             Assert.NotNull(containerEle);
             Assert.True(containerEle.Children.Length > 1);
@@ -75,9 +75,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000, DisplayName = "OnChange Event Trigger")]
         public async Task InputChangeHandler()
         {
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always).Add(p => p.EnablePersistence, true));
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always).Add(p => p.EnablePersistence, true));
             var textAreaElement = textArea.Find("textarea");
-            textArea.SetParametersAndRender((events => events.Add(e => e.OnChange, async (ChangeEventArgs args) =>
+            textArea.Render((events => events.Add(e => e.OnChange, async (ChangeEventArgs args) =>
             {
                 Assert.Equal("Syncfusion TextArea", args.Value);
             })));
@@ -87,8 +87,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000, DisplayName = "OnInput Event Trigger")]
         public async Task InputHandler()
         {
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always));
-            textArea.SetParametersAndRender((events => events.Add(e => e.OnInput, async (TextAreaInputEventArgs args) =>
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always));
+            textArea.Render((events => events.Add(e => e.OnInput, async (TextAreaInputEventArgs args) =>
             {
                 Assert.Null(args.PreviousValue);
                 Assert.Equal("Syncfusion", args.Value);
@@ -100,8 +100,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000, DisplayName = "Clear button clears value")]
         public async Task InvokeClearBtnEventHandler()
         {
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.Value, "InvokeClearBtnEvent").Add(p => p.ShowClearButton, true));
-            textArea.SetParametersAndRender((events => events.Add(e => e.OnInput, async (TextAreaInputEventArgs args) =>
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.Value, "InvokeClearBtnEvent").Add(p => p.ShowClearButton, true));
+            textArea.Render((events => events.Add(e => e.OnInput, async (TextAreaInputEventArgs args) =>
             {
                 Assert.Null(args.Value);
             })));
@@ -114,8 +114,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000, DisplayName = "Destroyed fires on dispose")]
         public async Task DestroyedHandler()
         {
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always));
-            textArea.SetParametersAndRender((events => events.Add(e => e.Destroyed, async (Object args) =>
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.FloatLabelType, FloatLabelType.Always));
+            textArea.Render((events => events.Add(e => e.Destroyed, async (Object args) =>
             {
                 Assert.Null(args);
             })));
@@ -125,8 +125,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         [Fact(Timeout = 10000, DisplayName = "Focus and blur toggle focus class")]
         public async Task FocusAndBlur()
         {
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.Value, "Syncfusion").Add(p => p.FloatLabelType, FloatLabelType.Always));
-            textArea.SetParametersAndRender((events => events.Add(e => e.OnFocus, async (TextAreaFocusInEventArgs args) =>
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Sample-TextID").Add(p => p.Value, "Syncfusion").Add(p => p.FloatLabelType, FloatLabelType.Always));
+            textArea.Render((events => events.Add(e => e.OnFocus, async (TextAreaFocusInEventArgs args) =>
             {
                 Assert.Equal("Syncfusion", args.Value);
             })));
@@ -138,7 +138,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
             Assert.NotNull(containerEle);
             Assert.Contains("e-input-focus", containerEle.ClassName);
 
-            textArea.SetParametersAndRender((events => events.Add(e => e.OnBlur, async (TextAreaFocusOutEventArgs args) =>
+            textArea.Render((events => events.Add(e => e.OnBlur, async (TextAreaFocusOutEventArgs args) =>
             {
                 Assert.Equal("Syncfusion", args.Value);
             })));
@@ -156,7 +156,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextArea
         {
             Dictionary<string, object> htmlAttributes = new Dictionary<string, object>() { { "name", "textarea" } };
             Dictionary<string, object> inputAttributes = new Dictionary<string, object>() { { "Value", "Forms Component" } };
-            var textArea = RenderComponent<SfTextArea>(parameter => parameter.Add(p => p.ID, "Multiline-ID").Add(p => p.HtmlAttributes, htmlAttributes).Add(p => p.TabIndex, 0));
+            var textArea = Render<SfTextArea>(parameter => parameter.Add(p => p.ID, "Multiline-ID").Add(p => p.HtmlAttributes, htmlAttributes).Add(p => p.TabIndex, 0));
             var textAreaEle = textArea.Find("textarea");
             var PersistData = await textArea.Instance.GetPersistDataAsync();
             Assert.Null(PersistData);

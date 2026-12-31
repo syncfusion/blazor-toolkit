@@ -40,7 +40,7 @@
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
         var series3 = cut.Find("#container_Series_2_Point_1");
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData
     {
@@ -96,7 +96,7 @@
         await Task.Delay(200);
         var points = chartobj._visibleSeriesRenderers[0].Points[0].Percentage;
         Assert.True(points == 32.41);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData1
     {
@@ -151,7 +151,7 @@
         await Task.Delay(200);
         var series1 = cut.Find("#container_Series_0_Point_4");
         Assert.True(series1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData2
     {
@@ -211,7 +211,7 @@
         Assert.True(series0 == 192.61607142857153);
         var series2 = Convert.ToDouble(cut.Find("#container_Series_2_Point_0").GetAttribute("d").Split(" ")[2]);
         Assert.True(series2 == 192.61607142857153);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData3
     {
@@ -263,7 +263,7 @@
         Assert.True(series0 == 192.61607142857153);
         var series2 = Convert.ToDouble(cut.Find("#container_Series_2_Point_0").GetAttribute("d").Split(" ")[2]);
         Assert.True(series2 == 192.61607142857153);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData4
     {
@@ -311,7 +311,7 @@
         var label = Convert.ToDouble(cut.Find("#container1_AxisLabel_3").GetAttribute("y"));
         var points = chartobj1._visibleSeriesRenderers[0].Points[1].Regions[0].Y;
         Assert.True(label > points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData5
     {
@@ -366,7 +366,7 @@
         var points = chartobj2._visibleSeriesRenderers[0].Points[2].Regions[0].Y;
         var Points2 = chartobj2._visibleSeriesRenderers[1].Points[2].Regions[0];
         Assert.True(points != (Points2.Height + Points2.Y));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData6
     {
@@ -421,7 +421,7 @@
         var legends = cut.Find("#container_chart_legend_element").GetAttribute("x");
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(legends == "304.125");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData7
     {
@@ -479,7 +479,7 @@
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
         var series3 = cut.Find("#container_Series_2_Point_1");
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData8
     {
@@ -537,7 +537,7 @@
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
         var series3 = cut.Find("#container_Series_2_Point_1");
         Assert.True(series1.GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData9
     {
@@ -607,7 +607,7 @@
         Assert.True(series2.GetAttribute("fill") == "rgba(135,206,235,1)");
         var series3 = cut.Find("#container_Series_2_Point_1");
         Assert.True(series3.GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData10
     {
@@ -676,7 +676,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_2_Point_6_TextShape_6").GetAttribute("x"));
         var pointy1 = chartobj3._visibleSeriesRenderers[2].Points[6].Regions[0].X;
         Assert.True(datalabely1 == (pointy1 + 5));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData11
     {
@@ -745,7 +745,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_2_Point_6_TextShape_6").GetAttribute("x"));
         var pointy1 = chartobj4._visibleSeriesRenderers[2].Points[6].Regions[0].X;
         Assert.True(datalabely1 == (pointy1 + 5));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData12
     {
@@ -814,7 +814,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj5._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData13
     {
@@ -883,7 +883,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj6._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData14
     {
@@ -951,7 +951,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj7._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData15
     {
@@ -1019,7 +1019,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj8._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData16
     {
@@ -1087,7 +1087,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj9._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData17
     {
@@ -1155,7 +1155,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj10._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData18
     {
@@ -1223,7 +1223,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj11._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData19
     {
@@ -1291,7 +1291,7 @@
         var datalabely1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointy1 = chartobj12._visibleSeriesRenderers[0].Points[0].Regions[0].X;
         Assert.True(datalabely1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData20
     {
@@ -1357,7 +1357,7 @@
         var datalabelHeight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var points = chartobj13._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabely < points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData21
     {
@@ -1422,7 +1422,7 @@
         var datalabelHeight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var points = chartobj14._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabely < points);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData22
     {
@@ -1486,7 +1486,7 @@
         await Task.Delay(200);
         var elements = cut.Find("#container_Series_0_Point_4_Text_0");
         Assert.True(elements.GetAttribute("fill") == "white");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData23
     {
@@ -1550,7 +1550,7 @@
         await Task.Delay(200);
         var elements = cut.Find("#container_Series_0_Point_4_Text_0");
         Assert.True(elements.GetAttribute("fill") == "black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData24
     {
@@ -1616,7 +1616,7 @@
         await Task.Delay(200);
         var elements = cut.Find("#container_Series_0_Point_4_Text_0");
         Assert.True(elements.GetAttribute("fill") == "black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData25
     {
@@ -1682,7 +1682,7 @@
         await Task.Delay(200);
         var elements = cut.Find("#container_Series_0_Point_2");
         Assert.True(elements.GetAttribute("fill") == "Brown");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData26
     {
@@ -1755,7 +1755,7 @@
         var datalabelX1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointX1 = chartobj15._visibleSeriesRenderers[0].Points[0].SymbolLocations[0].X;
         Assert.True(datalabelX < pointX);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData27
     {
@@ -1817,7 +1817,7 @@
         var datalabelX1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointX1 = chartobj16._visibleSeriesRenderers[0].Points[0].SymbolLocations[0].X;
         Assert.True(datalabelX > pointX);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData28
     {
@@ -1879,7 +1879,7 @@
         var datalabelX1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_0_TextShape_0").GetAttribute("x"));
         var pointX1 = chartobj17._visibleSeriesRenderers[0].Points[0].SymbolLocations[0].X;
         Assert.True(datalabelX < pointX);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData29
     {
@@ -1943,7 +1943,7 @@
         var points1 = chartobj18._visibleSeriesRenderers[0].Points[0];
         var pointX1 = points1.Regions[0].X + points1.Regions[0].Width;
         Assert.True(datalabelX > pointX);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BarData30
     {
@@ -1999,7 +1999,7 @@
         await Task.Delay(200);
         Assert.True(chartobj19._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj19._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData31
     {
@@ -2052,7 +2052,7 @@
         await Task.Delay(200);
         Assert.True(chartobj20._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj20._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData32
     {
@@ -2111,7 +2111,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_Text_0").GetAttribute("y"));
         var pointy1 = chartobj21._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData33
     {
@@ -2170,7 +2170,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_Text_0").GetAttribute("y"));
         var pointy1 = chartobj22._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabelY1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData34
     {
@@ -2229,7 +2229,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_Text_0").GetAttribute("y"));
         var pointy1 = chartobj23._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData35
     {
@@ -2288,7 +2288,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_Text_0").GetAttribute("y"));
         var pointy1 = chartobj24._visibleSeriesRenderers[0].Points[1].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData36
     {
@@ -2344,7 +2344,7 @@
         var datalabelY = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var pointy = chartobj25._visibleSeriesRenderers[0].Points[2];
         Assert.True(datalabelY > (pointy.SymbolLocations[0].Y + pointy.Regions[0].Height / 2));        
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData37
     {

@@ -4,6 +4,13 @@ Notable changes to the **Syncfusion® Toolkit for Blazor**, with historical summ
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Historical version labels are preserved as published; see the [development guide](https://github.com/syncfusion/blazor-toolkit/blob/main/.github/DEVELOPMENT.md#versioning-and-evidence-status) for versioning and compatibility guidance.
 
+## [Unreleased]
+
+### New Components
+
+- **Popup Component** - Added `SfPopup` and `SfPopupHost`, the shared popup foundation: anchor-based placement with flip and fit collision handling, inline, host and document-body destinations, shared layering with topmost Escape and outside-press dismissal, optional backdrop, show and hide animation, content lifetime options, and RTL support. Existing Dialog, Tooltip and picker components are unchanged.
+- **Popup fix** - An `SfPopup` with a `ShowAnimation` no longer flickers while it opens: the surface and the backdrop stay hidden until the motion starts, also with a long `Delay`.
+
 ## [2.0.2] - 2026-12-03
 
 ### New Components

@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U004_EmptySequence_ShowsEmpty()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.DataSource, Array.Empty<string>()));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.DataSource, Array.Empty<string>()));
             Assert.NotNull(cut.Find("[data-testid='list-empty']"));
         }
 
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U016_TextSelector_Wins()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("Field", "Selector", false, "g", null) })
                 .Add(list => list.TextField, nameof(Person.Text))
                 .Add(list => list.TextSelector, item => item.Alt));
@@ -42,28 +42,28 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U017_DenseClass()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.Density, ListDensity.Dense).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.Density, ListDensity.Dense).Add(list => list.DataSource, new[] { "A" }));
             Assert.Contains("e-list-dense", cut.Find(Root).ClassName);
         }
 
         [Fact]
         public void U018_ComfortableIsDefault()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "A" }));
             Assert.DoesNotContain("e-list-dense", cut.Find(Root).ClassName);
         }
 
         [Fact]
         public void U019_CssClass_Appended()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.CssClass, "mine").Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.CssClass, "mine").Add(list => list.DataSource, new[] { "A" }));
             Assert.Contains("mine", cut.Find(Root).ClassName);
         }
 
         [Fact]
         public void U020_AdditionalAttributes_Splatted()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A" })
                 .AddUnmatched("data-extra", "yes"));
             Assert.Equal("yes", cut.Find(Root).GetAttribute("data-extra"));
@@ -72,7 +72,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U021_TextField_Renders()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("Field", "Alt", false, "g", "icon") })
                 .Add(list => list.TextField, nameof(Person.Text)));
             Assert.Equal("Field", cut.Find("[data-testid='list-item-text']").TextContent);
@@ -81,7 +81,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U022_ItemTemplate_OverridesChrome()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.ItemTemplate, item => builder => builder.AddMarkupContent(0, "<em data-testid='custom'>" + item + "</em>")));
             Assert.NotNull(cut.Find("[data-testid='custom']"));
@@ -91,7 +91,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U023_GroupTemplate_Renders()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, "North", null) })
                 .Add(list => list.GroupField, nameof(Person.Group))
                 .Add(list => list.GroupTemplate, group => builder => builder.AddMarkupContent(0, "<span data-testid='list-group'>" + group + "</span>")));
@@ -101,7 +101,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void GroupTemplate_PreservesSubheaderClassAndAccessibleRelationship()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, "North", null) })
                 .Add(list => list.GroupField, nameof(Person.Group))
                 .Add(list => list.GroupTemplate, group => builder =>
@@ -120,7 +120,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U024_HeaderAndFooterTemplates()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.HeaderTemplate, builder => builder.AddMarkupContent(0, "<span>H</span>"))
                 .Add(list => list.FooterTemplate, builder => builder.AddMarkupContent(0, "<span>F</span>")));
@@ -131,7 +131,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U026_IconSelector_WinsOverField()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, "g", "field-icon") })
                 .Add(list => list.IconField, nameof(Person.Icon))
                 .Add(list => list.IconSelector, _ => "selector-icon"));
@@ -142,7 +142,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U036_GroupField_Groups()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, "One", null), new Person("B", "B", false, "One", null), new Person("C", "C", false, "Two", null) })
                 .Add(list => list.GroupField, nameof(Person.Group)));
             Assert.Equal(2, cut.FindAll("[data-testid='list-group']").Count);
@@ -151,7 +151,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void GroupedList_ExposesNamedGroups()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource,
                     new[] { new Person("A", "A", false, "One", null), new Person("B", "B", false, "Two", null) })
                 .Add(list => list.GroupField, nameof(Person.Group)));
@@ -183,7 +183,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 new("F", "F", false, "Recent", null)
             ];
 
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, people)
                 .Add(list => list.GroupField, nameof(Person.Group)));
 
@@ -201,7 +201,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U037_ChildSelector_Wins()
         {
             var parent = new Person("Parent", "P", false, null, null) { Children = new[] { new Person("Child", "C", false, null, null) } };
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { parent })
                 .Add(list => list.ChildItemsField, "Missing")
                 .Add(list => list.ChildItemsSelector, item => item.Children));
@@ -211,7 +211,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U039_DuplicateKeys_LastWins()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("First", "F", false, null, null), new Person("Second", "S", false, null, null) })
                 .Add(list => list.ItemKey, _ => "same"));
             Assert.Equal(1, cut.FindAll(ItemSelector).Count);
@@ -221,21 +221,24 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U040_TextIsEncoded()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "<b>x</b>" }));
-            Assert.DoesNotContain("<b>", cut.Markup);
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "<b>x</b>" }));
+            AngleSharp.Dom.IElement text = cut.Find("[data-testid='list-item-text']");
+            Assert.Equal("<b>x</b>", text.TextContent);
+            Assert.Empty(text.QuerySelectorAll("b"));
+            Assert.Contains("&lt;b&gt;", cut.Markup, StringComparison.Ordinal);
         }
 
         [Fact]
         public void U084_EmptyCssClass_IsSafe()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.CssClass, " ").Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.CssClass, " ").Add(list => list.DataSource, new[] { "A" }));
             Assert.NotNull(cut.Find(Root));
         }
 
         [Fact]
         public void U085_HeightApplied()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.Height, "120px").Add(list => list.MaxHeight, "240px"));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.Height, "120px").Add(list => list.MaxHeight, "240px"));
             string? style = cut.Find(Root).GetAttribute("style");
             Assert.Contains("120px", style);
             Assert.Contains("240px", style);
@@ -244,11 +247,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void Height_ExpandedDataSource_RootRemainsScrollable()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.Height, "120px")
                 .Add(list => list.DataSource, new[] { "Initial" }));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(list => list.Height, "120px")
                 .Add(list => list.DataSource, Enumerable.Range(0, 20).Select(index => "Item " + index).ToArray()));
 
@@ -259,7 +262,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void MaxHeight_RootRemainsScrollable()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.MaxHeight, "120px"));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.MaxHeight, "120px"));
 
             Assert.Contains("overflow:auto;", cut.Find(Root).GetAttribute("style") ?? string.Empty);
         }
@@ -267,7 +270,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void NoHeight_RootHasNoInlineStyle()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.DataSource, new[] { "A" }));
 
             Assert.Null(cut.Find(Root).GetAttribute("style"));
         }
@@ -275,14 +278,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U086_DisabledRoot()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.Disabled, true).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.Disabled, true).Add(list => list.DataSource, new[] { "A" }));
             Assert.Equal("true", cut.Find(Root).GetAttribute("aria-disabled"));
         }
 
         [Fact]
         public void U087_AriaNames()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.AriaLabel, "People").Add(list => list.AriaLabelledBy, "label-1"));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.AriaLabel, "People").Add(list => list.AriaLabelledBy, "label-1"));
             Assert.Equal("People", cut.Find(Root).GetAttribute("aria-label"));
             Assert.Equal("label-1", cut.Find(Root).GetAttribute("aria-labelledby"));
         }
@@ -290,7 +293,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U089_ValueSelector_Wins()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, null, null), new Person("B", "B", false, null, null) })
                 .Add(list => list.ValueField, nameof(Person.Text))
@@ -302,7 +305,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U091_DisabledSelector_Wins()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", false, null, null) })
                 .Add(list => list.DisabledField, nameof(Person.Disabled))
                 .Add(list => list.DisabledSelector, _ => true));
@@ -312,15 +315,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U094_SuppliedId_Preserved()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.Id, "people"));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.Id, "people"));
             Assert.Equal("people", cut.Find(Root).GetAttribute("id"));
         }
 
         [Fact]
         public void U096_GeneratedIds_Unique()
         {
-            var first = RenderComponent<SfList<string>>();
-            var second = RenderComponent<SfList<string>>();
+            var first = Render<SfList<string>>();
+            var second = Render<SfList<string>>();
             Assert.NotEqual(first.Find(Root).GetAttribute("id"), second.Find(Root).GetAttribute("id"));
         }
 
@@ -333,7 +336,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U115_None_RoleList()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "A" }));
             Assert.Equal("list", cut.Find(Root).GetAttribute("role"));
@@ -343,14 +346,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U116_Single_RoleListbox()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Single).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Single).Add(list => list.DataSource, new[] { "A" }));
             Assert.Equal("listbox", cut.Find(Root).GetAttribute("role"));
         }
 
         [Fact]
         public void U117_Multiple_Multiselectable()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Multiple).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Multiple).Add(list => list.DataSource, new[] { "A" }));
             Assert.Equal("true", cut.Find(Root).GetAttribute("aria-multiselectable"));
         }
 
@@ -359,7 +362,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U119_AriaSelected()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Single).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.SelectionMode, ListSelectionMode.Single).Add(list => list.DataSource, new[] { "A" }));
             cut.Find(ItemSelector).Click();
             Assert.Equal("true", cut.Find(ItemSelector).GetAttribute("aria-selected"));
         }
@@ -367,7 +370,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U120_AriaDisabled()
         {
-            var cut = RenderComponent<SfList<Person>>(parameters => parameters
+            var cut = Render<SfList<Person>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { new Person("A", "A", true, null, null) })
                 .Add(list => list.DisabledSelector, item => item.Disabled));
             Assert.Equal("true", cut.Find(ItemSelector).GetAttribute("aria-disabled"));
@@ -376,7 +379,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U122_AriaChecked()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.CheckMode, ListCheckMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A" }));
             cut.Find("[data-testid='list-checkbox']").Change(true);
@@ -386,7 +389,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U123_RovingTabindex()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             var items = cut.FindAll(ItemSelector);
@@ -397,7 +400,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U124_AriaBusy()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters.Add(list => list.IsLoading, true).Add(list => list.DataSource, new[] { "A" }));
+            var cut = Render<SfList<string>>(parameters => parameters.Add(list => list.IsLoading, true).Add(list => list.DataSource, new[] { "A" }));
             Assert.Equal("true", cut.Find(Root).GetAttribute("aria-busy"));
             Assert.Empty(cut.FindAll(ItemSelector));
         }
@@ -405,14 +408,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U125_EmptyStringFromResources()
         {
-            var cut = RenderComponent<SfList<string>>();
+            var cut = Render<SfList<string>>();
             Assert.False(string.IsNullOrWhiteSpace(cut.Find("[data-testid='list-empty']").TextContent));
         }
 
         [Fact]
         public void U041_None_HasNoAriaSelected()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "A" }));
             Assert.Null(cut.Find(ItemSelector).GetAttribute("aria-selected"));

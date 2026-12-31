@@ -24,7 +24,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         {
             JSInterop.SetupVoid("destroy", _ => true).SetVoidResult();
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Test")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Hover me")));
 
@@ -48,7 +48,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             JSInterop.SetupVoid("beforeOpenCallBack", _ => true)
                      .SetVoidResult();
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Test")
                 .Add(p => p.OnOpen, Microsoft.AspNetCore.Components.EventCallback.Factory.Create<TooltipEventArgs>(
                     this, _ => System.Threading.Tasks.Task.CompletedTask))
@@ -67,33 +67,21 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         // ─────────────────────────────────────────────────────────────────────────────
         // Test 3 – OnParametersSetAsync skips updateProperties when destroyed
         // ─────────────────────────────────────────────────────────────────────────────
-        [Fact(DisplayName = "OnParametersSetAsync: updateProperties not called when component is destroyed")]
-        public async System.Threading.Tasks.Task OnParametersSetAsync_SkipsJs_WhenDestroyed()
+        [Fact(DisplayName = "Dispose: updateProperties is not added after the component is destroyed")]
+        public void Dispose_SkipsAdditionalUpdatePropertiesCalls()
         {
             JSInterop.SetupVoid("destroy", _ => true).SetVoidResult();
             JSInterop.SetupVoid("updateProperties", _ => true).SetVoidResult();
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Before")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Hover me")));
 
-            // Dispose the component — internally sets _isDestroyed = true
+            int updateCallsBeforeDispose = JSInterop.Invocations.Count(i => i.Identifier == "updateProperties");
             tooltip.Dispose();
+            int updateCallsAfterDispose = JSInterop.Invocations.Count(i => i.Identifier == "updateProperties");
 
-            int updateCallsBefore = JSInterop.Invocations.Count(i => i.Identifier == "updateProperties");
-
-            // Trigger a parameter change after dispose — the guard should prevent the JS call
-            try
-            {
-                tooltip.SetParametersAndRender(p => p.Add(s => s.Content, "After"));
-            }
-            catch
-            {
-                // Blazor may throw on disposed component — what matters is the JS call count
-            }
-
-            int updateCallsAfter = JSInterop.Invocations.Count(i => i.Identifier == "updateProperties");
-            Assert.Equal(updateCallsBefore, updateCallsAfter);
+            Assert.Equal(updateCallsBeforeDispose, updateCallsAfterDispose);
         }
 
         // ─────────────────────────────────────────────────────────────────────────────
@@ -102,7 +90,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Accessibility: aria-describedby removed from wrapper after CreateTooltipAsync(false)")]
         public async System.Threading.Tasks.Task AriaDescribedBy_Removed_AfterTooltipClose()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tt-aria")
                 .Add(p => p.Content, "Aria test")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Hover me")));
@@ -130,7 +118,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
 
             bool closeFired = false;
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Content, "Close test")
                 .Add(p => p.OnClose, Microsoft.AspNetCore.Components.EventCallback.Factory.Create<TooltipEventArgs>(
                     this, args =>

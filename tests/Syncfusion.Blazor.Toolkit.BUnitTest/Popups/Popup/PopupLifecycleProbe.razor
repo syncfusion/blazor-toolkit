@@ -1,0 +1,27 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+@implements IDisposable
+
+<span data-testid="probe">probe</span>
+
+@code {
+    /// <summary>Counts initialization and disposal of this probe.</summary>
+    [Parameter, EditorRequired] public LifecycleCounter Counter { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        Counter.Initialized++;
+    }
+
+    public void Dispose()
+    {
+        Counter.Disposed++;
+    }
+
+    /// <summary>Initialization and disposal counts.</summary>
+    public sealed class LifecycleCounter
+    {
+        public int Initialized { get; set; }
+
+        public int Disposed { get; set; }
+    }
+}

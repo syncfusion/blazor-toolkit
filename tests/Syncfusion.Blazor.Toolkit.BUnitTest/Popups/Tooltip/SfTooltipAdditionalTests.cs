@@ -12,7 +12,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         public void AdditionalAttributes_AreRenderedOnWrapper()
         {
             var attrs = new Dictionary<string, object>() { { "data-test", "tooltip-1" }, { "aria-label", "help" } };
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tt1")
                 .Add(p => p.HtmlAttributes, attrs)
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "ShowTooltip")));
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             // Arrange JSInterop to capture the invocation
             JSInterop.Setup<string>(SHOWTOOLTIP, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "Check")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "ShowTooltip")));
@@ -48,7 +48,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(Timeout = 10000, DisplayName = "Tooltip - dynamic wrapper has role attribute")]
         public async Task DynamicWrapper_HasRole()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "tt2")
                 .Add(p => p.Content, "Hello")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "ShowTooltip")));

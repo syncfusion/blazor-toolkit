@@ -59,7 +59,7 @@
         Assert.True(legendShape2.GetAttribute("stroke-dasharray") == "5");
         var legendShape3 = cut.Find("#container_Series_2");
         Assert.True(legendShape3.GetAttribute("stroke-dasharray") == "5");
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public string Width { get; set; } = "90%";
@@ -155,7 +155,7 @@
         var cut = sfFixture1.GetComponentUnderTest<SfChart>();
         var legendShape = cut.Find("#container_chart_legend_shape_0");
         Assert.True(legendShape.GetAttribute("stroke-dasharray") == "");
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public List<SplineChartData> SplineData = new List<SplineChartData>
@@ -204,7 +204,7 @@
         var cut = sfFixture2.GetComponentUnderTest<SfChart>();
         var legendShape = cut.Find("#container_chart_legend_shape_0");
         Assert.True(legendShape.GetAttribute("stroke-dasharray") == "");
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public List<StackedAreaChartData> ChartPoints { get; set; } = new List<StackedAreaChartData>
@@ -269,7 +269,7 @@
             Type = "mousedown",
         };
         chart3.OnZoomingMouseDown(mouseEventArgs, false);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public void LegendClickEvent(LegendClickEventArgs args)
     {

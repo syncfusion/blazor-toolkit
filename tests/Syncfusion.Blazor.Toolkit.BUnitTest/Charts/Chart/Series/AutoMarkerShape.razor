@@ -54,7 +54,7 @@
         Assert.True(series1.GetAttribute("data-point").Contains("Triangle"), series.GetAttribute("data-point"));
         var series2 = cut.Find("#containerSeriesGroup2");
         Assert.True(series2.GetAttribute("data-point").Contains("Diamond"), series.GetAttribute("data-point"));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData
     {
@@ -122,7 +122,7 @@
         Assert.True(series1.GetAttribute("d") == "M 50.150000000000006 82.30208333333334 L 55.150000000000006 72.30208333333334 L 60.150000000000006 82.30208333333334 L 50.150000000000006 82.30208333333334 z");
         var series2 = cut.Find("#container_Series_2_Point_0_Symbol");
         Assert.True(series2.GetAttribute("d") == "M 50.150000000000006 324.66874999999993 L 55.150000000000006 319.66874999999993 L 60.150000000000006 324.66874999999993 L 55.150000000000006 329.66874999999993 L 50.150000000000006 324.66874999999993 z");
-        cut.SetParametersAndRender();     
+        cut.Render();     
     }
     public class ChartData1
     {

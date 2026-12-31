@@ -1,0 +1,94 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+
+@*
+    Parent for SfPopup visibility tests. In controlled mode it binds VisibleChanged and applies the requested
+    value only when ApplyRequests is true; every event the popup raises is appended to Log in order.
+*@
+@if (Controlled)
+{
+    <SfPopup @ref="Popup"
+             Visible="@Visible"
+             VisibleChanged="@OnVisibleChanged"
+             AriaLabel="@Revision"
+             Opening="@(e => OnOpening(e))"
+             Opened="@(_ => Log.Add("Opened"))"
+             Closing="@(e => OnClosing(e))"
+             Closed="@(e => Log.Add("Closed:" + e.Reason))">
+        Body
+    </SfPopup>
+}
+else
+{
+    <SfPopup @ref="Popup"
+             Visible="@Visible"
+             AriaLabel="@Revision"
+             Opening="@(e => OnOpening(e))"
+             Opened="@(_ => Log.Add("Opened"))"
+             Closing="@(e => OnClosing(e))"
+             Closed="@(e => Log.Add("Closed:" + e.Reason))">
+        Body
+    </SfPopup>
+}
+
+@code {
+    /// <summary>Whether VisibleChanged is bound.</summary>
+    [Parameter] public bool Controlled { get; set; }
+
+    /// <summary>The value passed to the popup's Visible parameter.</summary>
+    [Parameter] public bool Visible { get; set; }
+
+    /// <summary>Whether the parent applies a requested value (controlled mode).</summary>
+    [Parameter] public bool ApplyRequests { get; set; } = true;
+
+    /// <summary>Changed by tests to re-render the parent without changing Visible.</summary>
+    [Parameter] public string Revision { get; set; } = "popup";
+
+    /// <summary>Sets Cancel on the next Opening.</summary>
+    [Parameter] public bool CancelOpening { get; set; }
+
+    /// <summary>Sets Cancel on the next Closing.</summary>
+    [Parameter] public bool CancelClosing { get; set; }
+
+    /// <summary>Thrown from Opening when set.</summary>
+    [Parameter] public Exception? OpeningException { get; set; }
+
+    /// <summary>Awaited by VisibleChanged before it returns, when set.</summary>
+    [Parameter] public Task? VisibleChangedGate { get; set; }
+
+    /// <summary>The rendered popup.</summary>
+    public SfPopup Popup { get; private set; } = default!;
+
+    /// <summary>Events and callbacks in the order they happened.</summary>
+    public List<string> Log { get; } = [];
+
+    private async Task OnVisibleChanged(bool value)
+    {
+        Log.Add("VisibleChanged:" + value);
+        if (VisibleChangedGate is not null)
+        {
+            await VisibleChangedGate;
+        }
+
+        if (ApplyRequests)
+        {
+            Visible = value;
+        }
+    }
+
+    private void OnOpening(PopupOpeningEventArgs args)
+    {
+        Log.Add("Opening");
+        if (OpeningException is not null)
+        {
+            throw OpeningException;
+        }
+
+        args.Cancel = CancelOpening;
+    }
+
+    private void OnClosing(PopupClosingEventArgs args)
+    {
+        Log.Add("Closing:" + args.Reason);
+        args.Cancel = CancelClosing;
+    }
+}

@@ -73,7 +73,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 283.5px; top: 399.75px; pointer-events: bounding-box; cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 348px; top: 399.75px; pointer-events: bounding-box; cursor: default; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData
@@ -141,7 +141,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 545.25px; top: 233.79999999999998px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 545.25px; top: 257.4px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -189,7 +189,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 18px; top: 233.79999999999998px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 18px; top: 257.4px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -237,7 +237,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 278.5px; top: 51.7px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 328px; top: 51.7px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -287,7 +287,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 552.25px; top: 27.999999999999996px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 508px; top: 59.60000000000001px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -333,7 +333,7 @@
         Assert.True(templateCollection.Children[0].Id == "container_chart_legend_template_2");
         Assert.True(templateCollection.Children[1].Id == "container_chart_legend_template_1");
         Assert.True(templateCollection.Children[2].Id == "container_chart_legend_template_0");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -381,7 +381,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 62.25px; top: 416.15px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 111.75px; top: 416.15px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -429,7 +429,7 @@
         Assert.True(legendTemplate1.GetAttribute("style") == "position: absolute; visibility: hidden; left: 494.75px; top: 416.15px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
         var legendTemplate2 = cut.Find("#container_chart_legend_template_2");
         Assert.True(legendTemplate2.GetAttribute("style") == "position: absolute; visibility: hidden; left: 544.25px; top: 416.15px; pointer-events: bounding-box; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -472,6 +472,6 @@
         await Task.Delay(200);
         var element = cut.Find("#container_chart_legend_element");
         Assert.True(element.GetAttribute("fill") == "red");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }

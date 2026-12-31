@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.NumericTextBox
         [Fact]
         public void NullPlaceholder_RendersWithoutAnAttributeAndKeepsNullStorage()
         {
-            var cut = RenderComponent<SfNumericTextBox<decimal?>>(parameters => parameters
+            var cut = Render<SfNumericTextBox<decimal?>>(parameters => parameters
                 .Add(component => component.Placeholder, (string?)null)
                 .Add(component => component.InputAttributes, (Dictionary<string, object>?)null));
 

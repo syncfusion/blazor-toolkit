@@ -41,7 +41,7 @@
         var point = cut.Find("#container_Series_0_Point_0_Symbol");
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(point.GetAttribute("d") == "M 41.74166666666666 165.225 L 61.74166666666666 185.225 M 41.74166666666666 185.225 L 61.74166666666666 165.225");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ColumnData
     {

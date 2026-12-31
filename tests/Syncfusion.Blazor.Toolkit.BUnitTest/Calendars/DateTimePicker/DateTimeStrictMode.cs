@@ -45,11 +45,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void DefaultStrictMode()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>();
+            var dateInstance = Render<SfDateTimePicker<DateTime>>();
             Assert.False(dateInstance.Instance.StrictMode);
             var containEle = dateInstance.Find("input").ParentElement;
             Assert.Contains("e-error", containEle.ClassName);
-            dateInstance.SetParametersAndRender(("StrictMode", true));
+            dateInstance.RenderWithParameters(("StrictMode", true));
             Assert.True(dateInstance.Instance.StrictMode);
             containEle = dateInstance.Find("input").ParentElement;
             Assert.DoesNotContain("e-error", containEle.ClassName);
@@ -57,7 +57,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode true with min and max as same value")]
         public void StrictModeMinMax()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, DateTime.Now).Add(p => p.StrictMode, true).Add(p => p.Min, new DateTime(2017, 3, 3)).Add(p => p.Max, new DateTime(2017, 3, 3)));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, DateTime.Now).Add(p => p.StrictMode, true).Add(p => p.Min, new DateTime(2017, 3, 3)).Add(p => p.Max, new DateTime(2017, 3, 3)));
             Assert.Equal(new DateTime(2017, 3, 3), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             Assert.Equal("3/3/2017 12:00 AM", inputEle.GetAttribute("value").Replace('\u202F', ' ').Trim());
@@ -65,20 +65,20 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode true with min greater than max")]
         public void StrictModeMinGreaterthanMax()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.StrictMode, true).Add(p => p.Min, new DateTime(2017, 3, 4)).Add(p => p.Max, new DateTime(2017, 3, 3)));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.StrictMode, true).Add(p => p.Min, new DateTime(2017, 3, 4)).Add(p => p.Max, new DateTime(2017, 3, 3)));
             Assert.Equal(new DateTime(2017, 3, 3), dateInstance.Instance.Value);
             Assert.Equal(new DateTime(2017, 3, 4), dateInstance.Instance.Min);
             Assert.Equal(new DateTime(2017, 3, 3), dateInstance.Instance.Max);
             var inputEle = dateInstance.Find("input");
             Assert.Equal("3/3/2017 12:00 AM", inputEle.GetAttribute("value"));
-            dateInstance.SetParametersAndRender(("Min", new DateTime(2017, 3, 3)));
+            dateInstance.RenderWithParameters(("Min", new DateTime(2017, 3, 3)));
             Assert.Equal(new DateTime(2017, 3, 3), dateInstance.Instance.Min);
 
         }
         [Fact(Timeout = 10000, DisplayName = "strictMode with value higher than the max value test case")]
         public void ValueHigherThanMax()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(9999, 4, 4)).Add(p => p.StrictMode, true));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(9999, 4, 4)).Add(p => p.StrictMode, true));
             Assert.Equal(new DateTime(2099, 12, 31, 23, 59, 59), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             Assert.Equal("12/31/2099 11:59 PM", inputEle.GetAttribute("value").Replace('\u202F', ' ').Trim());
@@ -86,7 +86,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode test case with value lower than the min value test case")]
         public void ValueLowerThanMax()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(1111, 1, 1)).Add(p => p.StrictMode, true).Add(p => p.Format, "M/d/yyyy"));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(1111, 1, 1)).Add(p => p.StrictMode, true).Add(p => p.Format, "M/d/yyyy"));
             Assert.Equal(new DateTime(1900, 01, 01), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             Assert.Equal("1/1/1900", inputEle.GetAttribute("value"));
@@ -94,7 +94,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode with value out of min and max  test case")]
         public void MinMaxValueBind()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.StrictMode, true).Add(p => p.Format, "M/d/yyyy").
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.StrictMode, true).Add(p => p.Format, "M/d/yyyy").
             Add(p => p.Min, new DateTime(2017, 4, 4)).Add(p => p.Max, new DateTime(2017, 6, 6)));
             Assert.Equal(new DateTime(2017, 4, 4), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
@@ -105,7 +105,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode  false with value higher than the max value test case")]
         public void HigherThanMax()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(9999, 4, 4)).Add(p => p.StrictMode, false));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(9999, 4, 4)).Add(p => p.StrictMode, false));
             Assert.Equal(new DateTime(9999, 4, 4), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             var containEle = inputEle.ParentElement;
@@ -115,7 +115,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode false test case with value lower than the min value test case")]
         public void LowerThanMin()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(1111, 1, 1)).Add(p => p.StrictMode, false));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(1111, 1, 1)).Add(p => p.StrictMode, false));
             Assert.Equal(new DateTime(1111, 1, 1), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             var containEle = inputEle.ParentElement;
@@ -126,7 +126,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000, DisplayName = "strictMode false test case with value lower than the min value test case")]
         public void MaxMinStrictMode()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.Min, new DateTime(2017, 4, 4)).Add(p => p.Max, new DateTime(2017, 6, 6)).Add(p => p.StrictMode, false));
+            var dateInstance = Render<SfDateTimePicker<DateTime>>(param => param.Add(p => p.Value, new DateTime(2017, 3, 3)).Add(p => p.Min, new DateTime(2017, 4, 4)).Add(p => p.Max, new DateTime(2017, 6, 6)).Add(p => p.StrictMode, false));
             Assert.Equal(new DateTime(2017, 3, 3), dateInstance.Instance.Value);
             var inputEle = dateInstance.Find("input");
             var containEle = inputEle.ParentElement;

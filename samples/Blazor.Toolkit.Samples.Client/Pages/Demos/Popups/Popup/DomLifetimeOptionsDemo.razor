@@ -1,0 +1,51 @@
+<div class="e-popup-sample e-popup-sample-lifetime" data-testid="popup-sample-dom-lifetime-options">
+    <div class="e-popup-sample-controls e-popup-sample-lifetime-controls">
+        <span class="e-popup-sample-control-label">Rendering strategy</span>
+        <SfButtonGroup Mode="SelectionMode.Single">
+            <Button Selected="@(selectedContentMode == PopupContentMode.DestroyOnClose)"
+                    SelectedChanged="@(selected => SetContentMode(selected, PopupContentMode.DestroyOnClose))">Destroy on close</Button>
+            <Button Selected="@(selectedContentMode == PopupContentMode.KeepMounted)"
+                    SelectedChanged="@(selected => SetContentMode(selected, PopupContentMode.KeepMounted))">Keep mounted</Button>
+            <Button Selected="@(selectedContentMode == PopupContentMode.Lazy)"
+                    SelectedChanged="@(selected => SetContentMode(selected, PopupContentMode.Lazy))">Lazy rendering</Button>
+        </SfButtonGroup>
+    </div>
+
+    <div class="e-popup-sample-dashboard-bar">
+        <span class="e-popup-sample-dashboard-title">India sales · Revenue by metro area</span>
+        <SfButton id="sales-filter-trigger"
+                  CssClass="e-popup-sample-trigger"
+                  data-testid="sample-trigger"
+                  aria-expanded="@(filtersVisible ? "true" : "false")"
+                  aria-controls="@(filtersVisible ? "sales-filters-popup" : null)"
+                  OnClick="@(() => filtersVisible = !filtersVisible)">
+            @(filtersVisible ? "Close filters" : "Edit report filters")
+        </SfButton>
+    </div>
+</div>
+
+<SfPopup @bind-Visible="filtersVisible"
+         Id="sales-filters-popup"
+         CssClass="e-popup-sample-filters"
+         Anchor="@PopupAnchor.FromSelector("#sales-filter-trigger")"
+         RenderMode="PopupRenderMode.Inline"
+         ContentMode="@selectedContentMode"
+         AriaLabel="Report filters"
+         Placement="PopupPlacement.BottomEnd">
+    <ChildContent>
+        <IndiaSalesFilterPanel />
+    </ChildContent>
+</SfPopup>
+
+@code {
+    private bool filtersVisible;
+    private PopupContentMode selectedContentMode = PopupContentMode.DestroyOnClose;
+
+    private void SetContentMode(bool selected, PopupContentMode mode)
+    {
+        if (selected)
+        {
+            selectedContentMode = mode;
+        }
+    }
+}

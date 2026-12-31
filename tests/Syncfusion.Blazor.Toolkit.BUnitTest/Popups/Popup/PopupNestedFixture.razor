@@ -1,0 +1,52 @@
+@namespace Syncfusion.Blazor.Toolkit.Tests.Popup
+
+@*
+    A parent popup with two child popups declared in its content, and a sibling popup outside it. Every popup is
+    bound, so the fixture applies each VisibleChanged; all events go to Log as "<name>:<event>".
+*@
+<SfPopup @ref="Parent" Id="parent" @bind-Visible="ParentVisible" ContentMode="@ParentContent"
+         Closing="@(e => { Log.Add("parent:Closing:" + e.Reason); e.Cancel = CancelParentClosing; })" Closed="@(e => Log.Add("parent:Closed:" + e.Reason))">
+    <SfPopup @ref="First" Id="first" @bind-Visible="FirstVisible"
+             Closing="@(e => Log.Add("first:Closing:" + e.Reason))" Closed="@(e => Log.Add("first:Closed:" + e.Reason))">
+        <SfPopup @ref="Grandchild" Id="grandchild" @bind-Visible="GrandchildVisible"
+                 Closing="@(e => Log.Add("grandchild:Closing:" + e.Reason))" Closed="@(e => Log.Add("grandchild:Closed:" + e.Reason))">
+            Grandchild
+        </SfPopup>
+    </SfPopup>
+    <SfPopup @ref="Second" Id="second" @bind-Visible="SecondVisible"
+             Closing="@(e => Log.Add("second:Closing:" + e.Reason))" Closed="@(e => Log.Add("second:Closed:" + e.Reason))">
+        Second
+    </SfPopup>
+</SfPopup>
+<SfPopup @ref="Sibling" Id="sibling" @bind-Visible="SiblingVisible"
+         Closed="@(e => Log.Add("sibling:Closed:" + e.Reason))">
+    Sibling
+</SfPopup>
+
+@code {
+    [Parameter] public PopupContentMode ParentContent { get; set; }
+
+    [Parameter] public bool CancelParentClosing { get; set; }
+
+    public bool ParentVisible { get; set; }
+
+    public bool FirstVisible { get; set; }
+
+    public bool GrandchildVisible { get; set; }
+
+    public bool SecondVisible { get; set; }
+
+    public bool SiblingVisible { get; set; }
+
+    public SfPopup Parent { get; private set; } = default!;
+
+    public SfPopup First { get; private set; } = default!;
+
+    public SfPopup Grandchild { get; private set; } = default!;
+
+    public SfPopup Second { get; private set; } = default!;
+
+    public SfPopup Sibling { get; private set; } = default!;
+
+    public List<string> Log { get; } = [];
+}

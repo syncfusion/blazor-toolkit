@@ -18,7 +18,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="UI Rendering")]
         public void Basic_UI_Rendering()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[0].ParentElement.ParentElement.ClassList.Contains("e-checkbox-wrapper"));
             Assert.True(inputElement[0].ClassList.Contains("e-checkbox"));
@@ -35,7 +35,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Checked")]
         public void Basic_Checked()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.False(inputElement[0].NextElementSibling.ClassList.Contains("e-check"));
             inputElement[0].Click();
@@ -55,7 +55,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         {
             var attributes = new Dictionary<string, object> { { "id", "custom-box" } };
 
-            var renderedComponent = RenderComponent<SfCheckBox<bool>>(componentParameters => componentParameters
+            var renderedComponent = Render<SfCheckBox<bool>>(componentParameters => componentParameters
                 .Add(component => component.Label, "Consent")
                 .Add(component => component.HtmlAttributes, attributes));
 
@@ -75,7 +75,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName = "EnableTriState")]
         public void EnableTriState()
         {
-            var renderedComponent = RenderComponent<Inderminate>();
+            var renderedComponent = Render<Inderminate>();
             var inputElement = renderedComponent.FindAll("input", true);
 
             inputElement[3].Click();
@@ -95,7 +95,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two way binding - Null Binding")]
         public void Two_Way_Binding_Null_Binding()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input.e-checkbox", true);
             Assert.True(inputElement[4].NextElementSibling.ClassList.Contains("e-check"));
             inputElement[4].Click();
@@ -109,7 +109,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two way Binding")]
         public void Two_Way_Binding()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[3].NextElementSibling.ClassList.Contains("e-check"));
             inputElement[3].Click();
@@ -121,7 +121,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Two way Null Binding")]
         public void Two_Way_Null_Binding()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[5].NextElementSibling.ClassList.Contains("e-check"));
             inputElement[5].Click();
@@ -133,7 +133,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Default Label")]
         public void Default_Label()
         {
-            var renderedComponent = RenderComponent<Label>();
+            var renderedComponent = Render<Label>();
             var inputElement = renderedComponent.FindAll("input", true);
             Assert.Equal("Checked as True", inputElement[0].NextElementSibling.NextElementSibling.TextContent.Trim());
         }
@@ -143,7 +143,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Custom Label")]
         public void Custom_Label()
         {
-            var renderedComponent = RenderComponent<Label>();
+            var renderedComponent = Render<Label>();
             var inputElement = renderedComponent.FindAll("input", true);
             Assert.Equal("custom", inputElement[2].ParentElement.GetAttribute("for"));
             Assert.Equal("custom", inputElement[2].Id);
@@ -154,7 +154,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Label Position")]
         public void Label_Position()
         {
-            var renderedComponent = RenderComponent<Label>();
+            var renderedComponent = Render<Label>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[0].ParentElement.Children[2].ClassList.Contains("e-label"));
             Assert.True(inputElement[1].ParentElement.Children[1].ClassList.Contains("e-label"));   
@@ -165,7 +165,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName = "Label formatting preserves inline markup")]
         public void SfCheckBox_LabelFormatting()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll(".e-checkbox-wrapper",true);
             Assert.Equal("B",inputElement[5].NextElementSibling.Children[0].TagName);
         }
@@ -175,7 +175,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(DisplayName= "ChildContent renders anchor elements inside SfCheckBox")]
         public void SfCheckBox_ChildContent_RendersAnchor()
         {
-            var renderedComponent = RenderComponent<ContentRendering>();
+            var renderedComponent = Render<ContentRendering>();
             var anchorElem = renderedComponent.FindAll("a.agreement-link",true);
             Assert.Equal("terms and conditions",anchorElem[0].TextContent.Trim());
         }
@@ -189,7 +189,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Events - ValueChange")]
         public void Events_ValueChange()
         {
-            var renderedComponent = RenderComponent<Event>();
+            var renderedComponent = Render<Event>();
             var checkboxElement = renderedComponent.FindAll("input",true);
             Assert.Equal("Checkbox state is: false", checkboxElement[1].NextElementSibling.NextElementSibling.TextContent.Trim());
             checkboxElement[1].Click();
@@ -202,12 +202,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         {
             var callCount = 0;
 
-            var renderedComponent = RenderComponent<SfCheckBox<bool>>(componentParameters => componentParameters
+            var renderedComponent = Render<SfCheckBox<bool>>(componentParameters => componentParameters
                 .Add(component => component.Created, EventCallback.Factory.Create<object>(this, _ => callCount++)));
 
             renderedComponent.WaitForAssertion(() => Assert.Equal(1, callCount));
 
-            renderedComponent.SetParametersAndRender(componentParameters => componentParameters.Add(component => component.Label, "Updated"));
+            renderedComponent.Render(componentParameters => componentParameters.Add(component => component.Label, "Updated"));
             Assert.Equal(1, callCount);
         }
 
@@ -217,7 +217,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         {
             var changes = new List<bool>();
 
-            var renderedComponent = RenderComponent<SfCheckBox<bool?>>(componentParameters => componentParameters
+            var renderedComponent = Render<SfCheckBox<bool?>>(componentParameters => componentParameters
                 .Add(component => component.EnableTriState, true)
                 .Add(component => component.Checked, true)
                 .Add(component => component.IndeterminateChanged, EventCallback.Factory.Create<bool>(this, (bool value) => changes.Add(value))));
@@ -237,7 +237,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         {
             var changes = new List<bool>();
 
-            var renderedComponent = RenderComponent<SfCheckBox<bool>>(componentParameters => componentParameters
+            var renderedComponent = Render<SfCheckBox<bool>>(componentParameters => componentParameters
                 .Add(component => component.Indeterminate, true)
                 .Add(component => component.IndeterminateChanged, EventCallback.Factory.Create<bool>(this, (bool value) => changes.Add(value))));
 
@@ -255,10 +255,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges_Disabled")]
         public void PropertyChanges_Disabled()
         {
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[2].ParentElement.ParentElement.ClassList.Contains("e-checkbox-disabled"));
-            renderedComponent.SetParametersAndRender((nameof(Variants.disabled),false));
+            renderedComponent.RenderWithParameters((nameof(Variants.disabled),false));
             Assert.False(inputElement[2].ParentElement.ParentElement.ClassList.Contains("e-checkbox-disabled"));
         }
 
@@ -267,9 +267,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges_Checked")]
         public void PropertyChanges_Checked()
         {
-            var renderedComponent = RenderComponent<Default>();
+            var renderedComponent = Render<Default>();
             var inputElement = renderedComponent.FindAll("input",true);
-            renderedComponent.SetParametersAndRender((nameof(Default.IsChecked),true));
+            renderedComponent.RenderWithParameters((nameof(Default.IsChecked),true));
             Assert.True(inputElement[0].NextElementSibling.ClassList.Contains("e-check"));  
         }
 
@@ -278,13 +278,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges_Indeterminate")]
         public void PropertyChanges_Indeterminate()
         {
-            var renderedComponent = RenderComponent<Inderminate>();
+            var renderedComponent = Render<Inderminate>();
             var inputElement = renderedComponent.FindAll("input",true);            
-            renderedComponent.SetParametersAndRender((nameof(Inderminate.IsChcked),true));
+            renderedComponent.RenderWithParameters((nameof(Inderminate.IsChcked),true));
             inputElement[1].Click();
             Assert.True(inputElement[1].NextElementSibling.ClassList.Contains("e-check"));
             Assert.NotEqual("mixed",inputElement[1].ParentElement.ParentElement.GetAttribute("aria-checked"));
-            renderedComponent.SetParametersAndRender((nameof(Inderminate.IsChcked),false));
+            renderedComponent.RenderWithParameters((nameof(Inderminate.IsChcked),false));
             inputElement[1].Click();
             Assert.False(inputElement[1].NextElementSibling.ClassList.Contains("e-check"));
         }
@@ -295,7 +295,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL_Enabled_AddsClass()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input", true);
             Assert.True(inputElement[1].ParentElement.ParentElement.ClassList.Contains("e-rtl"));
         }
@@ -304,7 +304,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         public void RTL_Disabled_RemovesClass()
         {
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = false })));
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input", true);
             Assert.False(inputElement[1].ParentElement.ParentElement.ClassList.Contains("e-rtl"));
         }
@@ -314,10 +314,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="PropertyChanges_CSSClass")]
         public void PropertyChanges_CSSClass()
         {
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.Equal("e-checkbox-wrapper e-wrapper e-custom1 e-custom2",inputElement[0].ParentElement.ParentElement.ClassName);
-            renderedComponent.SetParametersAndRender((nameof(Variants.cssClass),"e-custom3 e-custom4"));
+            renderedComponent.RenderWithParameters((nameof(Variants.cssClass),"e-custom3 e-custom4"));
             Assert.Equal("e-checkbox-wrapper e-wrapper e-custom3 e-custom4",inputElement[0].ParentElement.ParentElement.ClassName);
         }
 
@@ -330,7 +330,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size Small")]
         public void Size_Small()
         {
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[3].ParentElement.ParentElement.ClassList.Contains("e-small"));
         }
@@ -339,7 +339,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size Bigger")]
         public void Size_Bigger()
         {
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.True(inputElement[4].ParentElement.ParentElement.ClassList.Contains("e-bigger")); 
         }
@@ -348,7 +348,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Size Bigger Small")]
         public void Size_BiggerSmall()
         {
-            var renderedComponent = RenderComponent<Variants>();
+            var renderedComponent = Render<Variants>();
             var inputElement = renderedComponent.FindAll("input",true);
             Assert.Equal("e-checkbox-wrapper e-wrapper e-bigger e-small",inputElement[5].ParentElement.ParentElement.ClassName);
             inputElement[7].Click();
@@ -359,7 +359,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Form - Model and Validation Message")]
         public void Model_Validation_Message()
         {
-            var renderedComponent = RenderComponent<FormCheck>();
+            var renderedComponent = Render<FormCheck>();
             var inputElement = renderedComponent.FindAll("input",true);
             var formElements =renderedComponent.FindAll("form",true);
             Assert.Null(formElements[1].QuerySelector("div.validation-message"));
@@ -375,7 +375,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Form - Model and Validation Summary")]
         public void Model_Validation_Summary()
         {
-            var renderedComponent = RenderComponent<FormCheck>();
+            var renderedComponent = Render<FormCheck>();
             var inputElement = renderedComponent.FindAll("input",true);
             var formElements =renderedComponent.FindAll("form",true);
             Assert.Null(formElements[2].QuerySelector("div.validation-message"));
@@ -391,7 +391,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Form - Edit Context and Validation Message")]
         public void EditContext_Validation_Message()
         {
-            var renderedComponent = RenderComponent<FormCheck>();
+            var renderedComponent = Render<FormCheck>();
             var inputElement = renderedComponent.FindAll("input",true);
             var formElements =renderedComponent.FindAll("form",true);
             Assert.Null(formElements[3].QuerySelector("div.validation-message"));
@@ -407,7 +407,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs
         [Fact(Timeout = 10000, DisplayName="Form - Edit Context and Validation Summary")]
         public void EditContext_Validation_Summary()
         {
-            var renderedComponent = RenderComponent<FormCheck>();
+            var renderedComponent = Render<FormCheck>();
             var inputElement = renderedComponent.FindAll("input",true);
             var formElements =renderedComponent.FindAll("form",true);
             Assert.Null(formElements[4].QuerySelector("div.validation-message"));

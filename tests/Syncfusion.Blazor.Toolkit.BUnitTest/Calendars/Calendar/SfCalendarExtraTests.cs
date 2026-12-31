@@ -12,7 +12,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "NavigateAsync: null date throws ArgumentNullException")]
         public async Task NavigateAsync_NullDate_Throws()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime?>>();
+            var calendar = Render<SfCalendar<DateTime?>>();
             await Assert.ThrowsAsync<ArgumentNullException>(async () =>
             {
                 await calendar.Instance.NavigateAsync(CalendarView.Month, null);
@@ -22,7 +22,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "NavigateAsync: invalid view throws ArgumentOutOfRangeException")]
         public async Task NavigateAsync_InvalidView_Throws()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>();
+            var calendar = Render<SfCalendar<DateTime>>();
             await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
             {
                 await calendar.Instance.NavigateAsync((CalendarView)999, DateTime.Now);
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "AddDatesAsync: null input is no-op")]
         public async Task AddDatesAsync_Null_NoOp()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.IsMultiSelection, true)
                           .Add(p => p.Values, new DateTime[] { new DateTime(2020,1,1) })
             );
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public async Task AddDatesAsync_Duplicates_Prevented()
         {
             var initial = new DateTime[] { new DateTime(2020,1,1) };
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.IsMultiSelection, true)
                           .Add(p => p.Values, initial)
             );
@@ -59,7 +59,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public async Task RemoveDatesAsync_Empty_NoOp()
         {
             var initial = new DateTime[] { new DateTime(2020,1,1), new DateTime(2020,1,2) };
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.IsMultiSelection, true)
                           .Add(p => p.Values, initial)
             );
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "IsMultiSelection=false causes Add/Remove to no-op")]
         public async Task MultiSelectionFalse_NoOp()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.IsMultiSelection, false)
                           .Add(p => p.Values, new DateTime[] { new DateTime(2020,1,1) })
             );
@@ -84,7 +84,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Min>Max sets e-overlay class on root")]
         public void MinGreaterThanMax_SetsOverlay()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.Min, new DateTime(2021,1,1))
                           .Add(p => p.Max, new DateTime(2020,1,1))
             );
@@ -96,7 +96,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Day cells include ARIA attributes")]
         public void DayCells_IncludeAriaAttributes()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>();
+            var calendar = Render<SfCalendar<DateTime>>();
             var tableElement = calendar.Find("table");
             var firstCell = tableElement.QuerySelector("td");
             Assert.NotNull(firstCell);
@@ -110,7 +110,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public void HtmlAttributes_ClassMerged()
         {
             var htmlAttr = new System.Collections.Generic.Dictionary<string, object>() { { "data-test", "1" } };
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.CssClass, "base-class")
                           .Add(p => p.HtmlAttributes, htmlAttr)
             );
@@ -124,7 +124,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public void HtmlAttributes_ClassValue_AppliedCorrectly()
         {
             var htmlAttr = new Dictionary<string, object>() { { "class", "custom-cal" } };
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.HtmlAttributes, htmlAttr)
             );
             var tableElement = calendar.Find("table");
@@ -137,7 +137,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public void HtmlAttributes_TitleValue_AppliedCorrectly()
         {
             var htmlAttr = new Dictionary<string, object>() { { "title", "Calendar title" } };
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.HtmlAttributes, htmlAttr)
             );
             var tableElement = calendar.Find("table");

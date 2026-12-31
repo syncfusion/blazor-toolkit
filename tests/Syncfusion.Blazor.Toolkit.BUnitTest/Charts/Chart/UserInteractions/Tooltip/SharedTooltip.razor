@@ -113,7 +113,7 @@
         ClientXY changedTouches = mouseEventArgs.ChangedTouches;
         Assert.Equal(100, changedTouches.ClientX);
         Assert.Equal(100, changedTouches.ClientY);
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public List<TrackballChartData> ChartPoints { get; set; } = new List<TrackballChartData>
@@ -198,7 +198,7 @@
         };
         chart2.OnChartMouseClick(mouseEventArgs);
         Assert.True(isPointClicked2);
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     void PointClickEvent2(PointEventArgs args)
@@ -281,7 +281,7 @@
 
         chart3.OnZoomingMouseMove(mouseEventArgs);
         Assert.True(true);
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
 }

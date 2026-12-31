@@ -13,7 +13,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string REFRESHPOSITION = "refreshPosition";
             JSInterop.Setup<string>(REFRESHPOSITION, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "dpos1")
                 .Add(p => p.Target, ".my-target")
                 .Add(p => p.Content, "PosArgTest")
@@ -29,7 +29,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
         [Fact(DisplayName = "Tooltip - CreateTooltip(false) removes wrapper from markup")]
         public async System.Threading.Tasks.Task CreateTooltip_Removes_Wrapper()
         {
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "dpos2")
                 .Add(p => p.Content, "Removable")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));

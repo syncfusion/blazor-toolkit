@@ -1,0 +1,38 @@
+@* The filter values are local to this instance, so the content lifetime decides whether they survive a close. *@
+<div class="e-popup-sample-filter-panel">
+    <label for="sales-filter-city">City</label>
+    <select id="sales-filter-city" @bind="city">
+        @foreach (string option in cities)
+        {
+            <option value="@option">@option</option>
+        }
+    </select>
+
+    <label for="sales-filter-revenue">Revenue band</label>
+    <select id="sales-filter-revenue" @bind="revenueBand">
+        @foreach (string option in revenueBands)
+        {
+            <option value="@option">@option</option>
+        }
+    </select>
+
+    <label for="sales-filter-period">Reporting period</label>
+    <select id="sales-filter-period" @bind="period">
+        @foreach (string option in periods)
+        {
+            <option value="@option">@option</option>
+        }
+    </select>
+
+    <p class="e-popup-sample-note" data-testid="current-filters">Showing @city · @revenueBand · @period</p>
+</div>
+
+@code {
+    private static readonly string[] cities = ["Mumbai", "Delhi", "Bengaluru", "Chennai", "Hyderabad", "Kolkata"];
+    private static readonly string[] revenueBands = ["Up to ₹10 lakh", "₹10 lakh – ₹1 crore", "Above ₹1 crore"];
+    private static readonly string[] periods = ["Q1 FY 2025–26 (Apr–Jun)", "Q2 FY 2025–26 (Jul–Sep)", "Q3 FY 2025–26 (Oct–Dec)"];
+
+    private string city = "Delhi";
+    private string revenueBand = revenueBands[0];
+    private string period = periods[0];
+}

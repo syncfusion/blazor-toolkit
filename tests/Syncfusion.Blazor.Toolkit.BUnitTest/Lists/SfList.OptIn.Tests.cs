@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void FilteringAndDragEnabledInitially_RendersDataSourceItems()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" }));
@@ -40,7 +40,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
 
                 return Task.CompletedTask;
             };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta", "Gamma" })
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering)));
@@ -67,7 +67,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 args.Cancel = true;
                 return Task.CompletedTask;
             };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, source)
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering)));
@@ -76,7 +76,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             cut.WaitForAssertion(() => Assert.Equal(source, cut.FindAll("[data-testid='list-item-text']")
                 .Select(item => item.TextContent).ToArray()));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, source)
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering))
@@ -89,7 +89,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public async Task Filtering_NoncanceledQueryWithoutResult_UsesBuiltInFiltering()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta", "Gamma" })
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, _ => Task.CompletedTask)));
@@ -127,7 +127,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ]),
                 new("Europe", [new("France", null), new("Germany", null)])
             ];
-            var cut = RenderComponent<SfList<FilterNode>>(parameters =>
+            var cut = Render<SfList<FilterNode>>(parameters =>
             {
                 parameters.Add(list => list.AllowFiltering, true)
                     .Add(list => list.DataSource, source)
@@ -189,7 +189,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 args.Result = new[] { "Beta", "Missing" };
                 return Task.CompletedTask;
             };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta", "Gamma" })
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering)));
@@ -219,12 +219,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 args.Result = new[] { "Beta" };
                 return Task.CompletedTask;
             };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" })
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering)));
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.Query, "a"));
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.Query, "b"));
+            cut.Render(parameters => parameters.Add(list => list.Query, "a"));
+            cut.Render(parameters => parameters.Add(list => list.Query, "b"));
             first.SetResult();
             cut.WaitForAssertion(() => Assert.Equal("Beta", cut.Find("[data-testid='list-item-text']").TextContent));
         }
@@ -245,13 +245,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 args.Result = new[] { "Beta" };
                 return Task.CompletedTask;
             };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.Query, "a")
                 .Add(list => list.DataSource, new List<string> { "Alpha" })
                 .Add(list => list.Filtering, EventCallback.Factory.Create<ListFilteringEventArgs<string>>(this, filtering)));
 
-            cut.SetParametersAndRender(parameters => parameters
+            cut.Render(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.Query, "a")
                 .Add(list => list.DataSource, new List<string> { "Beta" }));
@@ -261,7 +261,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             staleFilter.SetResult();
             cut.WaitForAssertion(() => Assert.Equal("Beta", cut.Find("[data-testid='list-item-text']").TextContent));
 
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.SortOrder, ListSortOrder.Ascending));
+            cut.Render(parameters => parameters.Add(list => list.SortOrder, ListSortOrder.Ascending));
 
             Assert.Equal(2, calls);
         }
@@ -269,7 +269,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void UF2_FilterOff_DoesNotHide()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, false)
                 .Add(list => list.Query, "Alpha")
                 .Add(list => list.DataSource, new[] { "Alpha", "Beta" }));
@@ -280,7 +280,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void UF8_StaticRender_DoesNotReadStorage()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            SetStaticRendererInfo();
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.Id, "persist")
                 .Add(list => list.EnablePersistence, true)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
@@ -307,7 +308,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
             module.Setup<string?>("getLocalStorageItem", _ => true).SetResult("{\"selected\":[\"B\"],\"checked\":[],\"expanded\":[],\"focused\":\"B\"}");
             int changed = 0;
             var incoming = new CountingEnumerable<string>(new[] { "A" });
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.Id, "persist")
                 .Add(list => list.EnablePersistence, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
@@ -316,14 +317,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 .Add(list => list.SelectionChanged, _ => changed++));
             Assert.NotEmpty(StorageCalls());
             Assert.Equal(0, changed);
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.SelectedValues, incoming));
+            cut.Render(parameters => parameters.Add(list => list.SelectedValues, incoming));
             Assert.Equal(0, incoming.EnumerationCount);
         }
 
         [Fact]
         public void U202_CustomFilter_DropsUnknown()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowFiltering, true)
                 .Add(list => list.Query, "a")
                 .Add(list => list.DataSource, new[] { "Alpha" })
@@ -339,7 +340,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U203_SortNone_PreservesOrder()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SortOrder, ListSortOrder.None)
                 .Add(list => list.DataSource, new[] { "b", "a" }));
             Assert.Equal(new[] { "b", "a" }, cut.FindAll("[data-testid='list-item-text']").Select(node => node.TextContent).ToArray());
@@ -348,7 +349,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U204_Ascending_StableWithinGroup()
         {
-            var cut = RenderComponent<SfList<Row>>(parameters => parameters
+            var cut = Render<SfList<Row>>(parameters => parameters
                 .Add(list => list.SortOrder, ListSortOrder.Ascending)
                 .Add(list => list.DataSource, new[] { new Row("b", "G"), new Row("a", "G"), new Row("c", "H") })
                 .Add(list => list.TextSelector, item => item.Name)
@@ -363,7 +364,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U210_DragOff_IgnoresAltArrow()
         {
             string[] source = ["A", "B"];
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, false)
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, source));
@@ -376,7 +377,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U212_DropOnDisabled_DoesNotRaiseDropped()
         {
             int dropped = 0;
-            var cut = RenderComponent<SfList<Probe>>(parameters => parameters
+            var cut = Render<SfList<Probe>>(parameters => parameters
                 .Add(list => list.AllowDragAndDrop, true)
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { new Probe("A", false), new Probe("B", true) })
@@ -390,7 +391,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U214_MissingId_SkipsStorage()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.EnablePersistence, true)
                 .Add(list => list.DataSource, new[] { "A" }));
             Assert.Empty(StorageCalls());

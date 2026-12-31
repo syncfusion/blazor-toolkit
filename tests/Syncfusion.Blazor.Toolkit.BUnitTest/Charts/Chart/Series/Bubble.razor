@@ -34,7 +34,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg.GetAttribute("fill") == "Green");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData
     {
@@ -85,7 +85,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_1");
         Assert.True(Convert.ToDouble(svg.GetAttribute("opacity")) == 0.5);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData1
     {
@@ -185,7 +185,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_2");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData3
     {
@@ -239,7 +239,7 @@
         var svg = cut.Find("#container1_AxisLabel_4");
         var axislabel = chartobj1._visibleSeriesRenderers[0];
         Assert.True((Convert.ToDouble(svg.GetAttribute("y"))) < (axislabel.Points[6].SymbolLocations[0].Y));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData4
     {
@@ -293,7 +293,7 @@
         Assert.True(svg.ChildElementCount == 2);
         var svg1 = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData5
     {
@@ -338,7 +338,7 @@
         Assert.True(svg.ChildElementCount == 2);
         var svg1 = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData6
     {
@@ -383,7 +383,7 @@
         var radius = Convert.ToDouble(svg.GetAttribute("rx"));
         //Assert.True(Convert.ToDouble(svg.GetAttribute("rx")));
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData7
     {
@@ -428,7 +428,7 @@
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg != null);
         Assert.True(Convert.ToDouble(svg.GetAttribute("rx")) > 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData8
     {
@@ -482,7 +482,7 @@
         Assert.True(axislabel.TextContent == "USA\n    ");
         var axisStart = cut.Find("#containerAxisLine_0");
         Assert.True((Convert.ToDouble(axislabel.GetAttribute("x"))) > (Convert.ToDouble(axisStart.GetAttribute("d").Split(" ")[1])));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData9
     {
@@ -537,7 +537,7 @@
         Assert.True(axislabel.TextContent == "USA\n    ");
         var axisStart = cut.Find("#containerAxisLine_0");
         Assert.True((Convert.ToDouble(axislabel.GetAttribute("x"))) < (Convert.ToDouble(axisStart.GetAttribute("d").Split(" ")[1])));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData10
     {
@@ -589,7 +589,7 @@
         Assert.True(svg != null);
         var axislabel = cut.Find("#container0_AxisLabel_0");
         Assert.True(axislabel.TextContent == "2000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData11
     {
@@ -645,7 +645,7 @@
         Assert.True(svg.GetAttribute("fill") == "Red");
         var svg1 = cut.Find("#container_Series_1_Point_1");
         Assert.True(svg1.GetAttribute("fill") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData12
     {
@@ -701,7 +701,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_1");
         Assert.True(svg.GetAttribute("fill") == "Red");        
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData13
     {
@@ -754,7 +754,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container1_AxisLabel_1");
         Assert.True(svg.TextContent == "10\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData14
     {
@@ -807,7 +807,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg.TextContent == "100\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData15
     {
@@ -860,7 +860,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg.GetAttribute("stroke-width") == "2");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData16
     {
@@ -914,7 +914,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0");
         Assert.True(svg.GetAttribute("fill") == "#00bdae");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData17
     {
@@ -977,7 +977,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_10");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData18
     {
@@ -1035,7 +1035,7 @@
         var point = cut.Find("#container_Series_0_Point_1");
         var labelText = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True(((Convert.ToDouble(point.GetAttribute("cy"))) - (Convert.ToDouble(point.GetAttribute("ry"))) > (Convert.ToDouble(labelText.GetAttribute("y")))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData19
     {
@@ -1094,7 +1094,7 @@
         var point = cut.Find("#container_Series_0_Point_1");
         var labelText = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True(((Convert.ToDouble(point.GetAttribute("cy"))) - (Convert.ToDouble(point.GetAttribute("ry"))) > (Convert.ToDouble(labelText.GetAttribute("y")))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData20
     {
@@ -1152,7 +1152,7 @@
         var point = cut.Find("#container_Series_0_Point_1");
         var labelText = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True((Convert.ToDouble(point.GetAttribute("cx"))) != (Convert.ToDouble(labelText.GetAttribute("x"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData21
     {
@@ -1209,7 +1209,7 @@
         var point = cut.Find("#container_Series_0_Point_1");
         var labelText = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True(((Convert.ToDouble(point.GetAttribute("cy"))) + (Convert.ToDouble(point.GetAttribute("ry"))) < (Convert.ToDouble(labelText.GetAttribute("y")))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData22
     {
@@ -1269,7 +1269,7 @@
         var point = cut.Find("#container_Series_0_Point_1");
         var labelText = cut.Find("#container_Series_0_Point_1_Text_0");
         Assert.True(((Convert.ToDouble(point.GetAttribute("cy"))) + (Convert.ToDouble(point.GetAttribute("ry"))) < (Convert.ToDouble(labelText.GetAttribute("y")))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData23
     {
@@ -1329,7 +1329,7 @@
         Assert.True(legendelement.TagName == "ellipse");
         Assert.True(legendelement.GetAttribute("rx") == "5");
         Assert.True(legendelement.GetAttribute("ry") == "5");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData24
     {
@@ -1421,7 +1421,7 @@
         var series0 = chartobj3._visibleSeriesRenderers[0];
         var series1 = chartobj3._visibleSeriesRenderers[1];
         //var cliprect0 = series0.
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData25
     {
@@ -1487,7 +1487,7 @@
         Assert.True(svg1 != null);
         var svg2 = cut.Find("#container_Series_2_Point_0");
         Assert.True(svg2 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData26
     {
@@ -1542,7 +1542,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj4._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData27
     {
@@ -1602,7 +1602,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj5._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData28
     {
@@ -1663,7 +1663,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj6._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData29
     {
@@ -1724,7 +1724,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointy1 = chartobj7._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 > pointy1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData30
     {
@@ -1782,7 +1782,7 @@
         var labelheight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var pointy1 = chartobj8._visibleSeriesRenderers[0].Points[1];
         Assert.True((labelY + labelheight / 2) == (pointy1.Regions[0].Y + pointy1.Regions[0].Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData31
     {
@@ -1839,7 +1839,7 @@
         await Task.Delay(200);
         Assert.True(chartobj10._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj10._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData32
     {
@@ -1892,7 +1892,7 @@
         await Task.Delay(200);
         Assert.True(chartobj11._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Vertical");
         Assert.True(chartobj11._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Horizontal");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData33
     {
@@ -1949,7 +1949,7 @@
         var datalabel = cut.Find("#container_Series_0_Point_2_Text_0");
         var point = chartobj12._visibleSeriesRenderers[0].Points[2];
         Assert.True((Convert.ToDouble(datalabel.GetAttribute("y"))) < (point.SymbolLocations[0].Y));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData34
     {
@@ -2007,7 +2007,7 @@
         var datalabel = cut.Find("#container_Series_0_Point_2_Text_0");
         var point = chartobj13._visibleSeriesRenderers[0].Points[2];
         Assert.True((Convert.ToDouble(datalabel.GetAttribute("y"))) < (point.SymbolLocations[0].Y));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData35
     {
@@ -2065,7 +2065,7 @@
         var datalabel = cut.Find("#container_Series_0_Point_2_Text_0");
         var point = chartobj14._visibleSeriesRenderers[0].Points[2];
         Assert.True((Convert.ToDouble(datalabel.GetAttribute("y"))) < (point.SymbolLocations[0].Y - point.Regions[0].Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData36
     {
@@ -2122,7 +2122,7 @@
         var datalabel = cut.Find("#container_Series_0_Point_2_Text_0");
         var point = chartobj15._visibleSeriesRenderers[0].Points[2];
         Assert.True((Convert.ToDouble(datalabel.GetAttribute("y"))) < (point.SymbolLocations[0].Y));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class BubbleData37
     {
@@ -2217,7 +2217,7 @@
     {
         var cut = fixture3.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     private static List<string> countries = new List<string> { "South Korea", "India", "Germany", "Italy", "Russia" };
     private static Random randomNum = new Random();
@@ -2248,7 +2248,7 @@
     {
         var cut = fixture40.GetComponentUnderTest<SfChart>();
         await Task.Delay(200);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     private static List<DateTime> Dates = new List<DateTime> { new DateTime(2005, 01, 01), new DateTime(2006, 01, 01), 
         new DateTime(2007, 01, 01), new DateTime(2008, 01, 01), new DateTime(2009, 01, 01), new DateTime(2010, 01, 01), new DateTime(2011, 01, 01) };
@@ -2309,7 +2309,7 @@
         Assert.True(svg != null);
         var axislabel = cut.Find("#container0_AxisLabel_0");
         Assert.True(axislabel.TextContent == "2000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 }
 
@@ -2359,7 +2359,7 @@
         SeriesBorderWidth = 3;
         SeriesDashArray = "3, 2";
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(250);
 
         var updatedPoint = cut.Find("#container_Series_0_Point_1");
@@ -2372,7 +2372,7 @@
         Assert.Equal(3, seriesRenderer.Series.Border.Width);
         Assert.Equal("3, 2", seriesRenderer.Series.DashArray);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartBubbleData
     {

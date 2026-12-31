@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string SHOWTOOLTIP = "showTooltip";
             JSInterop.Setup<string>(SHOWTOOLTIP, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "OpenArgTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -51,7 +51,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             const string HIDETOOLTIP = "hideTooltip";
             JSInterop.Setup<string>(HIDETOOLTIP, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.Target, ".e-btn")
                 .Add(p => p.Content, "CloseArgTest")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));
@@ -90,7 +90,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Tooltip
             JSInterop.Setup<string>(CONTENTUPDATED, _ => true).SetResult(string.Empty);
             JSInterop.Setup<string>(BEFORERENDERCALLBACK, _ => true).SetResult(string.Empty);
 
-            var tooltip = RenderComponent<SfTooltip>(parameters => parameters
+            var tooltip = Render<SfTooltip>(parameters => parameters
                 .Add(p => p.ID, "content-updated")
                 .Add(p => p.Content, "CUpdated")
                 .AddChildContent<SfButton>(b => b.Add(p => p.Content, "Show")));

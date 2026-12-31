@@ -321,7 +321,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Charts.Chart.Rendering
         {
             using var context = new BunitTestContext();
             ChartBrowserInterop.Setup(context.JSInterop);
-            var cut = context.RenderComponent<SfChart>(parameters => parameters
+            var cut = context.Render<SfChart>(parameters => parameters
                 .Add(chart => chart.ID, "nullable-font")
                 .Add(chart => chart.Width, "600")
                 .Add(chart => chart.Height, "450")

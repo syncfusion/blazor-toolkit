@@ -60,7 +60,7 @@
         Assert.True(series3 == 5);
         var series4 = cut.Find("#container_Series_3").GetAttribute("d").Split("L").Length;
         Assert.True(series4 == 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -140,7 +140,7 @@
         Assert.True(series3 == 5);
         var series4 = cut.Find("#container_Series_3").GetAttribute("d").Split("L").Length;
         Assert.True(series4 == 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo1
     {

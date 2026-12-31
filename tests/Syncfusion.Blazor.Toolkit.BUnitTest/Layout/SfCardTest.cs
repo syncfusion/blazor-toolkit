@@ -39,7 +39,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
 
         private IRenderedComponent<SfCard> RenderCard(Action<ComponentParameterCollectionBuilder<SfCard>>? configure = null)
         {
-            return RenderComponent<SfCard>(configure ?? (_ => { }));
+            return Render<SfCard>(configure ?? (_ => { }));
         }
 
         private const string CardScript = "./_content/Syncfusion.Blazor.Toolkit/scripts/card.js";
@@ -86,7 +86,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard();
             string first = cut.Find(Root).Id;
 
-            cut.SetParametersAndRender(p => p.Add(c => c.Hoverable, true));
+            cut.Render(p => p.Add(c => c.Hoverable, true));
 
             Assert.Equal(first, cut.Find(Root).Id);
         }
@@ -217,7 +217,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IElement card = RenderCard(p => p
                 .Add(c => c.Width, "10px;background:url(https://example.com/x.png)")
                 .Add(c => c.Height, "200px")).Find(Root);
-            IElement media = RenderComponent<SfCardMedia>(p => p
+            IElement media = Render<SfCardMedia>(p => p
                 .Add(c => c.Height, "10px;position:fixed")).Find("[data-testid='card-media']");
 
             Assert.Equal("height:200px;", card.GetAttribute("style"));
@@ -267,7 +267,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "U-CARD-013 Media renders the image with its alt text, default height and cover fit")]
         public void Media_RendersImageWithAlt()
         {
-            IRenderedComponent<SfCardMedia> cut = RenderComponent<SfCardMedia>(p => p
+            IRenderedComponent<SfCardMedia> cut = Render<SfCardMedia>(p => p
                 .Add(c => c.ImageUrl, "/img/shoe.png")
                 .Add(c => c.Alt, "Trail Runner"));
 
@@ -281,7 +281,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "Media without Alt renders an empty alt so the image is decorative, not unnamed")]
         public void Media_WithoutAlt_RendersEmptyAlt()
         {
-            IElement image = RenderComponent<SfCardMedia>(p => p.Add(c => c.ImageUrl, "x.png")).Find("img");
+            IElement image = Render<SfCardMedia>(p => p.Add(c => c.ImageUrl, "x.png")).Find("img");
 
             Assert.True(image.HasAttribute("alt"));
             Assert.Equal(string.Empty, image.GetAttribute("alt"));
@@ -293,7 +293,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [InlineData(CardMediaFit.Fill, "object-fit:fill;")]
         public void Media_ObjectFit_MapsToCss(CardMediaFit fit, string expected)
         {
-            IElement image = RenderComponent<SfCardMedia>(p => p
+            IElement image = Render<SfCardMedia>(p => p
                 .Add(c => c.ImageUrl, "x.png")
                 .Add(c => c.ObjectFit, fit)).Find("img");
 
@@ -303,7 +303,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "Media with CardMediaFit.None opts out of the stretch rule")]
         public void Media_FitNone_OptsOutOfStretch()
         {
-            IElement image = RenderComponent<SfCardMedia>(p => p
+            IElement image = Render<SfCardMedia>(p => p
                 .Add(c => c.ImageUrl, "x.png")
                 .Add(c => c.ObjectFit, CardMediaFit.None)).Find("img");
 
@@ -314,7 +314,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "U-CARD-020 Media renders custom ChildContent when no ImageUrl is given")]
         public void Media_CustomChildContent_Renders()
         {
-            IRenderedComponent<SfCardMedia> cut = RenderComponent<SfCardMedia>(p => p
+            IRenderedComponent<SfCardMedia> cut = Render<SfCardMedia>(p => p
                 .Add(c => c.ChildContent, (RenderFragment)(b => b.AddMarkupContent(0, "<span id='cover'>cover</span>"))));
 
             Assert.Empty(cut.FindAll("img"));
@@ -384,9 +384,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard();
             Assert.Empty(module.Invocations);
 
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, true));
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, false));
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, true));
+            cut.Render(p => p.Add(c => c.IsClickable, true));
+            cut.Render(p => p.Add(c => c.IsClickable, false));
+            cut.Render(p => p.Add(c => c.IsClickable, true));
 
             Assert.Single(module.Invocations, i => i.Identifier == "initialize");
         }
@@ -532,7 +532,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "Region components keep a user class and merge HtmlAttributes")]
         public void Regions_MergeUserClassAndAttributes()
         {
-            IElement content = RenderComponent<SfCardContent>(p => p
+            IElement content = Render<SfCardContent>(p => p
                 .Add(c => c.CssClass, "extra")
                 .Add(c => c.HtmlAttributes, new Dictionary<string, object> { ["class"] = "user", ["data-x"] = "1" }))
                 .Find("[data-testid='card-content']");
@@ -572,7 +572,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
         [Fact(DisplayName = "I-CARD-001 Multiple cards in a list keep unique ids")]
         public void MultipleCards_HaveUniqueIds()
         {
-            IRenderedComponent<ComponentBase> cut = RenderComponent<CardList>();
+            IRenderedComponent<ComponentBase> cut = Render<CardList>();
 
             string[] ids = cut.FindAll(Root).Select(c => c.Id).ToArray();
             Assert.Equal(5, ids.Length);
@@ -585,8 +585,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard();
             Assert.Empty(cut.Find(Root).Children);
 
-            Assert.Empty(RenderComponent<SfCardHeader>().Find("[data-testid='card-header']").Children);
-            Assert.Empty(RenderComponent<SfCardMedia>().Find("[data-testid='card-media']").Children);
+            Assert.Empty(Render<SfCardHeader>().Find("[data-testid='card-header']").Children);
+            Assert.Empty(Render<SfCardMedia>().Find("[data-testid='card-media']").Children);
         }
 
         [Fact(DisplayName = "I-CARD-003 Parameter churn re-renders without stale classes")]
@@ -597,7 +597,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
                 .Add(c => c.Square, true)
                 .Add(c => c.Hoverable, true));
 
-            cut.SetParametersAndRender(p => p
+            cut.Render(p => p
                 .Add(c => c.Variant, CardVariant.Flat)
                 .Add(c => c.Square, false)
                 .Add(c => c.Hoverable, false));
@@ -617,7 +617,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             cut.Find(Root).Click();
             Assert.Equal(0, count);
 
-            cut.SetParametersAndRender(p => p.Add(c => c.IsLoading, false));
+            cut.Render(p => p.Add(c => c.IsLoading, false));
             IElement card = cut.Find(Root);
             Assert.Null(card.GetAttribute("aria-busy"));
             Assert.DoesNotContain("e-card-loading", card.ClassList);
@@ -632,7 +632,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Layout
             IRenderedComponent<SfCard> cut = RenderCard(p => p.Add(c => c.IsClickable, true));
             Assert.Equal("button", cut.Find(Root).GetAttribute("role"));
 
-            cut.SetParametersAndRender(p => p.Add(c => c.IsClickable, false));
+            cut.Render(p => p.Add(c => c.IsClickable, false));
 
             IElement card = cut.Find(Root);
             Assert.Null(card.GetAttribute("role"));

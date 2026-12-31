@@ -14,7 +14,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Default property values")]
         public void DefaultValue()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             Assert.False(component.Instance.AllowDragging);
             Assert.True(component.Instance.CloseOnEscape);
             Assert.Equal(string.Empty, component.Instance.CssClass);
@@ -33,7 +33,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Root and content element availability without configuration")]
         public void WithoutConfig()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             var dialogElement = component.Find(".e-dialog");
             Assert.NotNull(dialogElement);
             var contentElement = component.Find(".e-dlg-content");
@@ -47,7 +47,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Root element initial classes")]
         public void RootClass()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             Task.Delay(5000);
             var dialogElement = component.Find(".e-dialog");
             Assert.Contains("e-lib", dialogElement.ClassName);
@@ -58,7 +58,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Root element static attributes testing")]
         public void RootAttributes()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             var dialogElement = component.Find(".e-dialog");
             Assert.Equal("dialog", dialogElement.GetAttribute("role"));
         }
@@ -66,7 +66,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "CssClass testing")]
         public void CssClass()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.CssClass, "CustomCss"));
+            var component = Render<SfDialog>(options => options.Add(p => p.CssClass, "CustomCss"));
             var dialogElement = component.Find(".e-dialog");
             Assert.Contains("CustomCss", dialogElement.ClassName);
         }
@@ -74,7 +74,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Width testing")]
         public void Width()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Width, "250px"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Width, "250px"));
             var dialogElement = component.Find(".e-dialog");
             var style = dialogElement.ComputeCurrentStyle().GetWidth();
             style.Equals("250px");
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Height testing")]
         public void Height()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Height, "250px"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Height, "250px"));
             var dialogElement = component.Find(".e-dialog");
             var style = dialogElement.ComputeCurrentStyle().GetHeight();
             style.Equals("250px");
@@ -92,7 +92,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "MinHeight testing")]
         public void MinHeight()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.MinHeight, "300px"));
+            var component = Render<SfDialog>(options => options.Add(p => p.MinHeight, "300px"));
             var dialogElement = component.Find(".e-dialog");
             var style = dialogElement.ComputeCurrentStyle().GetMinHeight();
             style.Equals("300px");
@@ -101,7 +101,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "ZIndex testing")]
         public void Zindex()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.ZIndex, 1003));
+            var component = Render<SfDialog>(options => options.Add(p => p.ZIndex, 1003));
             var dialogElement = component.Find(".e-dialog");
             var style = dialogElement.ComputeCurrentStyle().GetZIndex();
             style.Equals(1003);
@@ -110,7 +110,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "IsModal as true testing")]
         public void IsModalAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.IsModal, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.IsModal, true));
             var dialogElement = component.Find(".e-dialog");
             Assert.Equal("true", dialogElement.GetAttribute("aria-modal"));
             Assert.Contains("e-dlg-modal", dialogElement.ClassName);
@@ -121,7 +121,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "IsModal as false testing")]
         public void IsModalAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.IsModal, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.IsModal, false));
             var dialogElement = component.Find(".e-dialog");
             Assert.NotEqual("true", dialogElement.GetAttribute("aria-modal"));
             Assert.DoesNotContain("e-dlg-modal", dialogElement.ClassName);
@@ -132,7 +132,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "EnableResize as true testing")]
         public void EnableResizeAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.EnableResize, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.EnableResize, true));
             var dialogElement = component.Find(".e-dialog");
             Assert.Contains("e-dlg-resizable", dialogElement.ClassName);
         }
@@ -140,7 +140,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "EnableResize as false testing")]
         public void EnableResizeAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.EnableResize, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.EnableResize, false));
             var dialogElement = component.Find(".e-dialog");
             Assert.DoesNotContain("e-dlg-resizable", dialogElement.ClassName);
         }
@@ -148,7 +148,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "AllowDragging as true testing")]
         public void AllowDraggingAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowDragging, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowDragging, true));
             var dialogElement = component.Find(".e-dialog");
             Assert.True(component.Instance.AllowDragging);
         }
@@ -156,7 +156,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "AllowDragging as false testing")]
         public void AllowDraggingAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowDragging, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowDragging, false));
             var dialogElement = component.Find(".e-dialog");
             Assert.False(component.Instance.AllowDragging);
         }
@@ -164,7 +164,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "CloseOnEscape as true testing")]
         public async void CloseOnEscapeAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.CloseOnEscape, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.CloseOnEscape, true));
             var keyboardArgs = new KeyboardEventArgs { Key = "esc", Code = "ESC" };
             await component.Instance.CloseDialogAsync(keyboardArgs);
         }
@@ -172,7 +172,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "CloseOnEscape as false testing")]
         public async void CloseOnEscapeAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.CloseOnEscape, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.CloseOnEscape, false));
             var keyboardArgs = new KeyboardEventArgs { Key = "esc", Code = "ESC" };
             await component.Instance.CloseDialogAsync(keyboardArgs);
         }
@@ -180,7 +180,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Visible as true testing")]
         public async void VisibleAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Visible, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.Visible, true));
             await Task.Delay(10);
             Assert.True(component.Instance.Visible);
         }
@@ -188,7 +188,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Visible as false testing")]
         public async void VisibleAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Visible, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.Visible, false));
             await Task.Delay(10);
             Assert.False(component.Instance.Visible);
         }
@@ -196,7 +196,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "AllowPrerender as true testing")]
         public async void AllowPrerenderAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).Add(p => p.Visible, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).Add(p => p.Visible, false));
             var dialogElement = component.Find(".e-dialog");
             Assert.NotNull(dialogElement);
         }
@@ -204,7 +204,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "AllowPrerender as false testing")]
         public async void AllowPrerenderAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, false).Add(p => p.Visible, false));
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, false).Add(p => p.Visible, false));
             await Task.Delay(10);
             Assert.False(component.Instance.AllowPrerender);
         }
@@ -215,7 +215,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
             var htmlAttributes = new Dictionary<string, object>() {
                 {"aria-label", "Dialog" }, { "title", "Dialog"}
             };
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.HtmlAttributes, htmlAttributes));
+            var component = Render<SfDialog>(options => options.Add(p => p.HtmlAttributes, htmlAttributes));
             await Task.Delay(10);
             var dialogElement = component.Find(".e-dialog");
             Assert.Equal("Dialog", dialogElement.GetAttribute("aria-label"));
@@ -226,7 +226,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         public async void ResizeHandles()
         {
             ResizeDirection[] dialogResizeDirections = new ResizeDirection[] { ResizeDirection.SouthEast };
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.ResizeHandles, dialogResizeDirections));
+            var component = Render<SfDialog>(options => options.Add(p => p.ResizeHandles, dialogResizeDirections));
             await Task.Delay(10);
             var dialogElement = component.Find(".e-dialog");
             var node = dialogElement.QuerySelectorAll(".e-resize-handle");
@@ -235,28 +235,28 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Target default value testing")]
         public void TargetDefaultValue()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             Assert.Null(component.Instance.Target);
         }
 
         [Fact(Timeout = 10000, DisplayName = "Target as custom value testing")]
         public void TargetAsCustom()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Target, "#MyTarget"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Target, "#MyTarget"));
             Assert.Equal("#MyTarget", component.Instance.Target);
         }
 
         [Fact(Timeout = 10000, DisplayName = "Target as document.body testing")]
         public void TargetAsBody()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Target, "document.body"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Target, "document.body"));
             Assert.Equal("document.body", component.Instance.Target);
         }
 
         [Fact(Timeout = 10000, DisplayName = "ID testing")]
         public void IdTest()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.ID, "MyDialog"));
+            var component = Render<SfDialog>(options => options.Add(p => p.ID, "MyDialog"));
             var dialogElement = component.Find(".e-dialog");
             Assert.Equal("MyDialog", dialogElement.GetAttribute("id"));
         }
@@ -264,7 +264,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "ShowCloseIcon without header text testing")]
         public void ShowCloseIconWithoutHeaderText()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.ShowCloseIcon, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.ShowCloseIcon, true));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = headerWrapper.QuerySelector("button");
@@ -289,7 +289,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "ShowCloseIcon with header text testing")]
         public void ShowCloseIconWithHeaderText()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.ShowCloseIcon, true).Add(p => p.Header, "My Header"));
+            var component = Render<SfDialog>(options => options.Add(p => p.ShowCloseIcon, true).Add(p => p.Header, "My Header"));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = component.Find(".e-dlg-header-content button");
@@ -315,7 +315,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Header as empty string testing")]
         public void HeaderAsEmptyString()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Header, ""));
+            var component = Render<SfDialog>(options => options.Add(p => p.Header, ""));
             var dialogElement = component.Find(".e-dialog");
             Assert.NotNull(dialogElement);
             var headerWrapper = dialogElement.QuerySelector(".e-dlg-header-content");
@@ -331,7 +331,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Header as text testing")]
         public void HeaderAsText()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Header, "My Header"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Header, "My Header"));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = headerWrapper.QuerySelector(".e-dlg-header-content button");
@@ -346,7 +346,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Header as html testing")]
         public void HeaderAsHtml()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Header, "<span>My Header</span>"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Header, "<span>My Header</span>"));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = headerWrapper.QuerySelector(".e-dlg-header-content button");
@@ -361,7 +361,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Header Template as 'Text' testing")]
         public void HeaderTemplateAsText()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Header, "My Header")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Header, "My Header")));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = headerWrapper.QuerySelector(".e-dlg-header-content button");
@@ -376,7 +376,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Header Template as 'HTML' testing")]
         public void HeaderTemplateAsHtml()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Header, "<span>My Header</span>")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Header, "<span>My Header</span>")));
             var headerWrapper = component.Find(".e-dlg-header-content");
             Assert.NotNull(headerWrapper);
             var closeButton = headerWrapper.QuerySelector(".e-dlg-header-content button");
@@ -393,7 +393,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Content property")]
         public void Content()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Content, "My Content"));
+            var component = Render<SfDialog>(options => options.Add(p => p.Content, "My Content"));
             var contentElement = component.Find(".e-dlg-content");
             Assert.NotNull(contentElement);
             Assert.Contains("My Content", contentElement.InnerHtml);
@@ -402,7 +402,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Content as empty string")]
         public void ContentAsEmptyString()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.Content, ""));
+            var component = Render<SfDialog>(options => options.Add(p => p.Content, ""));
             var dialogElement = component.Find(".e-dialog");
             Assert.NotNull(dialogElement);
             var contentElement = dialogElement.QuerySelector(".e-dlg-content");
@@ -412,7 +412,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "String content without tag helper")]
         public void ContentWithoutTagHelper()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent("My Content"));
+            var component = Render<SfDialog>(options => options.AddChildContent("My Content"));
             var contentElement = component.Find(".e-dlg-content");
             Assert.NotNull(contentElement);
             Assert.Contains("My Content", contentElement.InnerHtml);
@@ -421,7 +421,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Element content without tag helper")]
         public void ElementContentWithoutTagHelper()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent("<p>My Content</p>"));
+            var component = Render<SfDialog>(options => options.AddChildContent("<p>My Content</p>"));
             var contentElement = component.Find(".e-dlg-content");
             Assert.NotNull(contentElement);
             Assert.Contains("<p>My Content</p>", contentElement.InnerHtml);
@@ -430,7 +430,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Content Template as 'Text' testing")]
         public void ContentTemplateAsText()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Content, "My Content")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Content, "My Content")));
             var contentElement = component.Find(".e-dlg-content");
             Assert.NotNull(contentElement);
             Assert.Contains("My Content", contentElement.InnerHtml);
@@ -439,7 +439,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Content Template as 'HTML' testing")]
         public void ContentTemplateAsHtml()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Content, "<p>My Content</p>")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.Content, "<p>My Content</p>")));
             var contentElement = component.Find(".e-dlg-content");
             Assert.NotNull(contentElement);
             Assert.Contains("<p>My Content</p>", contentElement.InnerHtml);
@@ -448,7 +448,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "FooterTemplate as empty string testing")]
         public void FooterTemplateAsEmptyString()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.FooterTemplate, ""));
+            var component = Render<SfDialog>(options => options.Add(p => p.FooterTemplate, ""));
             var dialogElement = component.Find(".e-dialog");
             Assert.NotNull(dialogElement);
             var footerElement = dialogElement.QuerySelector(".e-footer-content");
@@ -460,7 +460,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "FooterTemplate as text testing")]
         public void FooterTemplateAsText()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.FooterTemplate, "Click Me"));
+            var component = Render<SfDialog>(options => options.Add(p => p.FooterTemplate, "Click Me"));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
             var buttonElement = footerElement.QuerySelector("button");
@@ -471,7 +471,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "FooterTemplate as HTML testing")]
         public void FooterTemplateAsHtml()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.FooterTemplate, "Click Me"));
+            var component = Render<SfDialog>(options => options.Add(p => p.FooterTemplate, "Click Me"));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
             var buttonElement = footerElement.QuerySelector("button");
@@ -482,7 +482,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "FooterTemplates as 'Text' testing")]
         public void FooterTemplatesAsText()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.FooterTemplate, "Click Me")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.FooterTemplate, "Click Me")));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
             var buttonElement = footerElement.QuerySelector("button");
@@ -493,7 +493,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "FooterTemplates as 'HTML' testing")]
         public void FooterTemplatesAsHtml()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.FooterTemplate, "<button>Click Me</button>")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogTemplates>(p => p.Add(i => i.FooterTemplate, "<button>Click Me</button>")));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
             var buttonElement = footerElement.QuerySelector("button");
@@ -504,7 +504,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "AnimationSettings default API values")]
         public void AnimationDefaultAPIValue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogAnimationSettings>());
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogAnimationSettings>());
             var animate = component.FindComponent<DialogAnimationSettings>();
             Assert.Equal(0, animate.Instance.Delay);
             Assert.Equal(400, animate.Instance.Duration);
@@ -514,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "PositionData default API values")]
         public void PositionDefaultAPIValue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogPositionData>(param => param.Add(p => p.X, "10000").Add(p => p.Y, "10000")));
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogPositionData>(param => param.Add(p => p.X, "10000").Add(p => p.Y, "10000")));
             var posData = component.FindComponent<DialogPositionData>();
             Assert.NotNull(posData.Instance.X);
             Assert.NotNull(posData.Instance.Y);
@@ -523,7 +523,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Default API value testing")]
         public void DialogButtonDefaultAPIValue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>()));
             var btnRef = component.FindComponent<DialogButton>();
             Assert.Null(btnRef.Instance.Content);
@@ -539,7 +539,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Default button testing")]
         public void DialogButtonDefaultButton()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content"))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -560,7 +560,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Normal button testing")]
         public void DialogButtonNormalButton()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsPrimary, false))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -578,7 +578,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Primary button testing")]
         public void DialogButtonPrimaryButton()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsPrimary, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -596,7 +596,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IsPrimary as false testing")]
         public void DialogButtonIsPrimaryAsFalseButton()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsPrimary, false))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -614,7 +614,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Button type as 'Submit' testing")]
         public void ButtonTypeSubmit()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.Type, ButtonType.Submit))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -632,7 +632,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Button type as 'Reset' testing")]
         public void ButtonTypeReset()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.Type, ButtonType.Reset))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -650,7 +650,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Button type as 'Button' testing")]
         public void ButtonTypeButton()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.Type, ButtonType.Button))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -668,7 +668,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - CssClass testing")]
         public void ButtonCssClass()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.CssClass, "MyClass"))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -687,7 +687,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Primary button CssClass testing")]
         public void PrimaryButtonCssClass()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.CssClass, "MyClass").Add(i => i.IsPrimary, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -706,7 +706,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Disabled as 'true' testing")]
         public void DisabledAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.Disabled, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -718,7 +718,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - Disabled as 'false' testing")]
         public void DisabledAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.Disabled, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -730,7 +730,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - EnableRtl as 'true' testing")]
         public void DialogButtonEnableRtlAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content"))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -747,7 +747,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - EnableRtl as 'false' testing")]
         public void DialogButtonEnableRtlAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content"))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -764,7 +764,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IconCss testing")]
         public void IconCss()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IconCss, "MyIconClass"))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -787,7 +787,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IconPosition as 'Left' testing")]
         public void IconPositionAsLeft()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IconCss, "MyIconClass").Add(i => i.IconPosition, IconPosition.Left))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -812,7 +812,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IconPosition as 'Right' testing")]
         public void IconPositionAsRight()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IconCss, "MyIconClass").Add(i => i.IconPosition, IconPosition.Right))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -837,7 +837,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IconPosition as 'Top' testing")]
         public void IconPositionAsTop()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IconCss, "MyIconClass").Add(i => i.IconPosition, IconPosition.Top))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -862,7 +862,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IconPosition as 'Bottom' testing")]
         public void IconPositionAsBottom()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IconCss, "MyIconClass").Add(i => i.IconPosition, IconPosition.Bottom))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -887,7 +887,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IsToggle as true testing")]
         public void IsToggleAsTrue()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -899,7 +899,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "DialogButton - IsToggle as false testing")]
         public void IsToggleAsFalse()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, false))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -911,7 +911,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "GetButtonItems method with single item testing")]
         public void GetButtonItemsWithSingleItem()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content1").Add(i => i.IsPrimary, true))));
             IList<DialogButton>? buttonItems = component.Instance.GetButtonItems();
             Assert.Single(buttonItems!);
@@ -920,7 +920,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "GetButtonItems method with multiple item testing")]
         public void GetButtonItemsWithMultipleItem()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content1").Add(i => i.IsPrimary, true)).AddChildContent<DialogButton>(a =>
                 a.Add(i => i.Content, "My Content2"))));
             IList<DialogButton>? buttonItems = component.Instance.GetButtonItems();
@@ -930,7 +930,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "GetButton method without buttons testing")]
         public void GetButtonWithoutButtons()
         {
-            var component = RenderComponent<SfDialog>();
+            var component = Render<SfDialog>();
             Assert.Null(component.Instance.GetButton(0));
         }
 
@@ -938,7 +938,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         public void GetButtonWithButtons()
         {
             var htmlAttributes = new Dictionary<string, object>();
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                 p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content1")
                 .Add(i => i.IsPrimary, true)).AddChildContent<DialogButton>(a => a
                 .Add(i => i.IsFlat, true)
@@ -955,7 +955,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Created Events testing")]
         public async Task CreatedEvents()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Created, () =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Created, () =>
             {
                 Assert.NotNull("Created event is triggered");
             }));
@@ -965,18 +965,18 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         public async Task VisibleChangedEvents()
         {
             bool isVisible = true;
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.Visible, isVisible).Add(p => p.VisibleChanged, () =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.Visible, isVisible).Add(p => p.VisibleChanged, () =>
             {
                 Assert.NotNull("VisibleChanged event is triggered");
             }));
             await Task.Delay(100);
-            component.SetParametersAndRender(p => p.Add(p2 => p2.Visible, false));
+            component.Render(p => p.Add(p2 => p2.Visible, false));
         }
 
         [Fact(Timeout = 10000, DisplayName = "Destroyed Events testing")]
         public async Task DestroyedEvents()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Destroyed, () =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Destroyed, () =>
             {
                 Assert.NotNull("Destroyed event is triggered");
             }));
@@ -985,7 +985,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "OnOpen Events testing")]
         public async Task OnOpenEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOpen, (BeforeOpenEventArgs args) =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOpen, (BeforeOpenEventArgs args) =>
             {
                 Assert.NotNull("OnOpen event is triggered");
             }));
@@ -995,7 +995,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Opened Events testing")]
         public async Task OpenedEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Opened, (OpenEventArgs args) =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Opened, (OpenEventArgs args) =>
             {
                 Assert.NotNull("Opened event is triggered");
             }));
@@ -1005,7 +1005,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "OnClose Events testing")]
         public async Task OnCloseEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnClose, (BeforeCloseEventArgs args) =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnClose, (BeforeCloseEventArgs args) =>
             {
                 Assert.NotNull("OnClose event is triggered");
             }));
@@ -1017,7 +1017,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "Closed Events testing")]
         public async Task ClosedEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Closed, (CloseEventArgs args) =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.Closed, (CloseEventArgs args) =>
             {
                 Assert.NotNull("Closed event is triggered");
             }));
@@ -1029,7 +1029,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "OnOverlayModalClick Events testing")]
         public async Task OnOverlayModalClickEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOverlayModalClick, (OverlayModalClickEventArgs args) =>
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOverlayModalClick, (OverlayModalClickEventArgs args) =>
             {
                 Assert.NotNull("OnOverlayModalClick event is triggered");
             }));
@@ -1085,7 +1085,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task ShowAsync()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(i => i.AllowPrerender, false)
+            var component = Render<SfDialog>(options => options.Add(i => i.AllowPrerender, false)
             .Add(p => p.Visible, false)
             .Add(p => p.IsModal, true));
             await component.Instance.ShowAsync(true);
@@ -1095,7 +1095,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task OpenEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1105,7 +1105,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task CloseEvent()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1115,7 +1115,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task DragEvents()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1131,7 +1131,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task ResizeEvents()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1147,7 +1147,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task CloseDialog()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1161,7 +1161,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task GetDimension()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1173,7 +1173,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task HideAsync()
         {
-            var component = RenderComponent<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
+            var component = Render<SfDialog>(options => options.AddChildContent<DialogButtons>(p =>
                p.AddChildContent<DialogButton>(a => a.Add(i => i.Content, "My Content").Add(i => i.IsToggle, true))));
             var footerElement = component.Find(".e-footer-content");
             Assert.NotNull(footerElement);
@@ -1187,7 +1187,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000)]
         public async Task CloseIconClick()
         {
-            var component = RenderComponent<SfDialog>(param => param
+            var component = Render<SfDialog>(param => param
             .Add(p => p.Target, "#target").Add(p => p.Width, "300px")
             .Add(p => p.Visible, true).Add(p => p.ShowCloseIcon, true)
             .Add(p => p.AllowPrerender, true).Add(p => p.IsModal, true)
@@ -1323,15 +1323,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
             using var context = new Bunit.TestContext();
             context.Services.AddSingleton<SfDialogService>();
             context.Services.AddLocalization();
-            var component = context.RenderComponent<SfDialogProvider>();
+            var component = context.Render<SfDialogProvider>();
         }
 
         [Fact(Timeout = 10000, DisplayName = "VisibleChanged callback invoked on parameter update")]
         public void VisibleChangedInvokedOnParameterChange()
         {
             bool? received = null;
-            var component = RenderComponent<SfDialog>(parameters => parameters.Add(p => p.Visible, true).Add(p => p.VisibleChanged, (Action<bool>)(v => received = v)));
-            component.SetParametersAndRender(p => p.Add(p2 => p2.Visible, false));
+            var component = Render<SfDialog>(parameters => parameters.Add(p => p.Visible, true).Add(p => p.VisibleChanged, (Action<bool>)(v => received = v)));
+            component.Render(p => p.Add(p2 => p2.Visible, false));
             Assert.True(received.HasValue);
             Assert.False(received.Value);
         }
@@ -1340,7 +1340,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         public async Task OverlayClickInvokesHandler()
         {
             var called = 0;
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOverlayModalClick, (OverlayModalClickEventArgs args) => { called++; }));
+            var component = Render<SfDialog>(options => options.Add(p => p.AllowPrerender, true).Add(p => p.IsModal, true).Add(p => p.OnOverlayModalClick, (OverlayModalClickEventArgs args) => { called++; }));
             var dialogElement = component.Find(".e-dialog");
             // ensure modal overlay exists
             Assert.Equal("true", dialogElement.GetAttribute("aria-modal"));
@@ -1354,7 +1354,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Dialog
         [Fact(Timeout = 10000, DisplayName = "CloseOnEscape triggers CloseDialog without error")]
         public async Task CloseOnEscapeTriggersCloseDialog()
         {
-            var component = RenderComponent<SfDialog>(options => options.Add(p => p.CloseOnEscape, true).Add(p => p.Visible, true).Add(p => p.AllowPrerender, true));
+            var component = Render<SfDialog>(options => options.Add(p => p.CloseOnEscape, true).Add(p => p.Visible, true).Add(p => p.AllowPrerender, true));
             var keyboardArgs = new KeyboardEventArgs { Key = "Escape", Code = "Escape" };
             await component.Instance.CloseDialogAsync(keyboardArgs);
             Assert.NotNull(component.Instance);

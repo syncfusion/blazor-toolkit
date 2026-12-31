@@ -11,7 +11,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
         {
             bool isCreated = false;
             var CreatedCount = 0;
-            var TimePicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var TimePicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(p => p.Created, () =>
                 {
                     isCreated = true;
@@ -28,7 +28,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var SelectedCount = 0;
             var SelectedEventDate = default(DateTime);
 
-            var TimePicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var TimePicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(p => p.Selected, (SelectedEventArgs<DateTime> args) =>
                 {
                     SelectedEventDate = args.Value;
@@ -57,11 +57,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             var SelectedCount = 0;
             var SelectedEventDate = default(DateTime);
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>();
+            var Timepicker = Render<SfTimePicker<DateTime>>();
             Assert.False(IsSelectedTriggered);
             Assert.Equal(0, SelectedCount);
 
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(parameters => parameters
+            Timepicker.Render(parameters => parameters
                 .Add(p => p.Selected, (SelectedEventArgs<DateTime> args) =>
                 {
                     SelectedEventDate = args.Value;
@@ -90,7 +90,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsChangeTriggered = false;
             int ChangeCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime>>(parameters => parameters
                 .Add(e => e.ValueChange, (ChangeEventArgs<DateTime> args) => // use component's ChangeEventArgs
                 {
                     IsChangeTriggered = true;
@@ -118,7 +118,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
 
             // Dynamically change value property should not trigger ValueChange
             IsChangeTriggered = false;
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
             Assert.False(IsChangeTriggered);
             Assert.Equal(1, ChangeCount);
         }
@@ -129,11 +129,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsChangeTriggered = false;
             int ChangeCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime>>();
+            var Timepicker = Render<SfTimePicker<DateTime>>();
             Assert.False(IsChangeTriggered);
             Assert.Equal(0, ChangeCount);
 
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(parameters => parameters
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.ValueChange, (ChangeEventArgs<DateTime> args) => // use component's ChangeEventArgs
                 {
                     IsChangeTriggered = true;
@@ -159,7 +159,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
 
             // Dynamically change value property should not trigger ValueChange
             IsChangeTriggered = false;
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime>>(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
+            Timepicker.RenderWithParameters(("Value", new DateTime(2020, 1, 1, 11, 30, 00)));
             await Task.Delay(300);
             Assert.False(IsChangeTriggered);
             Assert.Equal(1, ChangeCount);
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsClearedTriggered = false;
             int ClearCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(e => e.Cleared, (ClearedEventArgs args) => // use component's ClearedEventArgs
                 {
                     IsClearedTriggered = true;
@@ -204,11 +204,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsClearedTriggered = false;
             int ClearCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
             Assert.False(IsClearedTriggered);
             Assert.Equal(0, ClearCount);
 
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.Cleared, (ClearedEventArgs args) => // use component's ClearedEventArgs
                 {
                     IsClearedTriggered = true;
@@ -241,7 +241,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsFocusTriggered = false;
             int FocusCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(e => e.OnFocus, (FocusEventArgs args) => // use component's FocusEventArgs
                 {
                     IsFocusTriggered = true;
@@ -261,8 +261,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsFocusTriggered = false;
             int FocusCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.OnFocus, (FocusEventArgs args) => // use component's FocusEventArgs
                 {
                     IsFocusTriggered = true;
@@ -282,7 +282,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsCloseTriggered = false;
             int CloseCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(e => e.OnClose, (PopupEventArgs args) => // use component's PopupEventArgs
                 {
                     IsCloseTriggered = true;
@@ -302,8 +302,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsCloseTriggered = false;
             int CloseCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.OnClose, (PopupEventArgs args) => // use component's PopupEventArgs
                 {
                     IsCloseTriggered = true;
@@ -323,7 +323,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsOpenTriggered = false;
             int OpenCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(e => e.OnOpen, (PopupEventArgs args) => // use component's PopupEventArgs
                 {
                     IsOpenTriggered = true;
@@ -342,8 +342,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsOpenTriggered = false;
             int OpenCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.OnOpen, (PopupEventArgs args) => // use component's PopupEventArgs
                 {
                     IsOpenTriggered = true;
@@ -362,7 +362,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsItemRendered = false;
             int ItemCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>(parameters => parameters
                 .Add(e => e.OnItemRender, (ItemEventArgs<DateTime?> args) =>
                 {
                     IsItemRendered = true;
@@ -380,8 +380,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsItemRendered = false;
             int ItemCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.OnItemRender, (ItemEventArgs<DateTime?> args) =>
                 {
                     IsItemRendered = true;
@@ -402,8 +402,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.TimePicker
             bool IsItemRendered = true;
             int ItemCount = 0;
 
-            var Timepicker = RenderComponent<SfTimePicker<DateTime?>>();
-            Timepicker.SetParametersAndRender<SfTimePicker<DateTime?>>(parameters => parameters
+            var Timepicker = Render<SfTimePicker<DateTime?>>();
+            Timepicker.Render(parameters => parameters
                 .Add(e => e.Destroyed, (object args) =>
                 {
                     IsItemRendered = false;

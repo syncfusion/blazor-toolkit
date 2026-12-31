@@ -12,7 +12,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U043_Multiple_SelectsMany()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].Click();
@@ -24,7 +24,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U044_SelectedValue_BindUpdates()
         {
             string? bound = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.SelectedValueChanged, value => bound = value));
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U045_SelectedValues_SnapshotsInput()
         {
             var source = new List<string> { "A" };
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.SelectedValues, source));
@@ -49,7 +49,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U046_ChangingRunsBeforeCommit()
         {
             var order = new List<string>();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.SelectionChanging, _ => order.Add("changing"))
@@ -62,7 +62,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U047_CancelBlocksChanged()
         {
             int changed = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.SelectionChanging, args => args.Cancel = true)
@@ -75,7 +75,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U049_DisabledNeverSelected()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.DisabledSelector, _ => true));
@@ -86,7 +86,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U050_ShiftRange_SkipsDisabled()
         {
-            var cut = RenderComponent<SfList<Probe>>(parameters => parameters
+            var cut = Render<SfList<Probe>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { new Probe("A", false), new Probe("B", true), new Probe("C", false) })
                 .Add(list => list.TextSelector, item => item.Name)
@@ -101,7 +101,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U051_CtrlTogglesOnlyInMultiple()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].Click(new MouseEventArgs { CtrlKey = true });
@@ -112,14 +112,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U052_SelectAll_OnlyMultiple()
         {
-            var multiple = RenderComponent<SfList<string>>(parameters => parameters
+            var multiple = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, new[] { "A", "B" })
                 .Add(list => list.DisabledSelector, item => item == "B"));
             multiple.Instance.SelectAll();
             Assert.Equal("true", multiple.FindAll(Item)[0].GetAttribute("aria-selected"));
             Assert.NotEqual("true", multiple.FindAll(Item)[1].GetAttribute("aria-selected"));
-            var single = RenderComponent<SfList<string>>(parameters => parameters
+            var single = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" }));
             single.Instance.SelectAll();
@@ -142,7 +142,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                 ]),
                 new NestedProbe("P2", false, [])
             };
-            var cut = RenderComponent<SfList<NestedProbe>>(parameters => parameters
+            var cut = Render<SfList<NestedProbe>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, source)
                 .Add(list => list.TextSelector, item => item.Name)
@@ -170,7 +170,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
                     ])
                 ])
             };
-            var cut = RenderComponent<SfList<NestedProbe>>(parameters => parameters
+            var cut = Render<SfList<NestedProbe>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Multiple)
                 .Add(list => list.DataSource, source)
                 .Add(list => list.TextSelector, item => item.Name)
@@ -186,7 +186,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U053_ClearSelection_NoOpWhenNone()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.None)
                 .Add(list => list.DataSource, new[] { "A" }));
             cut.Instance.ClearSelection();
@@ -196,7 +196,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U054_ControlledValue_NotOverwritten()
         {
-            var host = RenderComponent<ControlledSelectionHost>(parameters => parameters.Add(component => component.Initial, new[] { "A" }));
+            var host = Render<ControlledSelectionHost>(parameters => parameters.Add(component => component.Initial, new[] { "A" }));
             host.FindAll(Item)[1].Click();
             Assert.Equal(1, host.Instance.BindCount);
             Assert.Equal("true", host.FindAll(Item)[0].GetAttribute("aria-selected"));
@@ -206,20 +206,20 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         [Fact]
         public void U055_SelectionSurvivesRefreshByKey()
         {
-            var cut = RenderComponent<SfList<Probe>>(parameters => parameters
+            var cut = Render<SfList<Probe>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { new Probe("A", false) })
                 .Add(list => list.ItemKey, item => item.Name)
                 .Add(list => list.TextSelector, item => item.Name));
             cut.Find(Item).Click();
-            cut.SetParametersAndRender(parameters => parameters.Add(list => list.DataSource, new[] { new Probe("A", false) }));
+            cut.Render(parameters => parameters.Add(list => list.DataSource, new[] { new Probe("A", false) }));
             Assert.Equal("true", cut.Find(Item).GetAttribute("aria-selected"));
         }
 
         [Fact]
         public void U056_SingleClearsOnlyThroughApi()
         {
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A", "B" }));
             cut.FindAll(Item)[0].Click();
@@ -233,7 +233,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U057_OnItemClick_IncludesItem()
         {
             string? seen = null;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.OnItemClick, args => seen = args.Item));
             cut.Find(Item).Click();
@@ -244,7 +244,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U059_LoadingSuppressesActivation()
         {
             int clicks = 0;
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.IsLoading, true)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.OnItemClick, _ => clicks++));
@@ -256,7 +256,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Lists
         public void U060_EventOrder()
         {
             var order = new List<string>();
-            var cut = RenderComponent<SfList<string>>(parameters => parameters
+            var cut = Render<SfList<string>>(parameters => parameters
                 .Add(list => list.SelectionMode, ListSelectionMode.Single)
                 .Add(list => list.DataSource, new[] { "A" })
                 .Add(list => list.SelectionChanging, _ => order.Add("changing"))

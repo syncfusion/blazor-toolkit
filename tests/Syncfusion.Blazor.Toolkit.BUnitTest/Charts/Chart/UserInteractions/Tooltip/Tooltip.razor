@@ -39,7 +39,7 @@
         Assert.True(tooltipTextStyle.Instance.GetFontFamily(cut.Instance._chartThemeStyle) == "Aerial");
         Assert.True(tooltipTextStyle.Instance.GetFontWeight(cut.Instance._chartThemeStyle) == "600");
         Assert.True(tooltipTextStyle.Instance.Color == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
         await tooltipTextStyle.Instance.DisposeAsync();
     }
     public class Data
@@ -98,7 +98,7 @@
         Assert.True(tooltip.Instance.Border == border);
         Assert.True(tooltip.Instance.ShowNearestPoint == false);
         Assert.True(tooltip.Instance.EnableTextWrap == false);
-        cut.SetParametersAndRender();
+        cut.Render();
         await tooltip.Instance.DisposeAsync();
     }
     public class Data2
@@ -150,7 +150,7 @@
         ITooltipRenderEventArgs eventArgs = new ITooltipRenderEventArgs() { Data = pointInfo, Point = new object(), Series = new object(), HeaderText = "Header", Text = "Tooltip Text" };
         await cut.InvokeAsync(() => chartRef.TooltipEventTriggeredAsync(eventArgs));
         Assert.Equal("TooltipRender", eventName);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public void TooltipEventTrigger(TooltipRenderEventArgs args)
     {

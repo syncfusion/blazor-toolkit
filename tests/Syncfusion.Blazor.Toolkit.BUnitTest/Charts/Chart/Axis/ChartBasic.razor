@@ -45,7 +45,7 @@
         Assert.True(chartMargin.Instance.Left == 5);
         Assert.True(chartMargin.Instance.Right == 5);
         await chartMargin.Instance.DisposeAsync();
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SalesInfo
     {
@@ -102,7 +102,7 @@
         Assert.True(subTitle.GetAttribute("font-family") == "Arial");
         Assert.True(subTitle.GetAttribute("font-size") == "18px");
         var area = cut.FindComponent<ChartArea>();
-        cut.SetParametersAndRender();
+        cut.Render();
         await area.Instance.DisposeAsync();
     }
 
@@ -203,7 +203,7 @@
             Assert.Equal("400", border.GetAttribute("height"));
             Assert.Equal("Medal Details", cut.Find("#container_ChartTitle").TextContent.Trim());
         });
-        cut.SetParametersAndRender(parameters =>
+        cut.Render(parameters =>
         {
             parameters.Add(p => p.Title, "Chart Title");
             parameters.Add(p => p.IsTransposed, true);
@@ -341,7 +341,7 @@
         SeriesBorderWidth = 3;
         SeriesDashArray = "5, 5";
 
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(250);
 
         var updatedPoint = cut.Find("#container_Series_0");
@@ -354,7 +354,7 @@
         Assert.Equal(3, seriesRenderer.Series.Border.Width);
         Assert.Equal("5, 5", seriesRenderer.Series.DashArray);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
 
     public class ChartData

@@ -1,0 +1,127 @@
+@page "/popups/popup"
+@inherits TocPublishingComponentBase
+@using Blazor.Toolkit.Samples.Client.Pages.Demos.Popups.Popup
+
+<PageTitle>Blazor Popup Demo | Syncfusion Toolkit</PageTitle>
+
+<Description>
+    <Header>
+        <h1 id="blazor-toolkit-popup-component">Blazor Toolkit Popup Component</h1>
+    </Header>
+    <Content>
+        The Popup component positions floating content relative to an element, point or viewport. Configure placement, collision handling, animations, templates, dismissal and render destination to fit your scenario.
+    </Content>
+</Description>
+
+<Description>
+    <Content>
+        Bind <code>Visible</code> to control visibility, set <code>Anchor</code> and <code>Placement</code> to position the popup, and use <code>CloseOnEscape</code> for keyboard dismissal.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(DefaultDemo)" SourceFile="/Pages/Demos/Popups/Popup/DefaultDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="position">Position</h2>
+    </Header>
+    <Content>
+        Use <code>Placement</code> to position the popup above, below, beside or centered on its anchor, with automatic placement when needed.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(PositionDemo)" SourceFile="/Pages/Demos/Popups/Popup/PositionDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="collision-handling">Collision Handling</h2>
+    </Header>
+    <Content>
+        Set <code>Collision</code> and <code>CollisionBoundary</code> to keep order actions inside the viewport or a clipping ancestor.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(CollisionHandlingDemo)" SourceFile="/Pages/Demos/Popups/Popup/CollisionHandlingDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="animation">Animation</h2>
+    </Header>
+    <Content>
+        Configure independent entry and exit transitions with <code>ShowAnimation</code> and <code>HideAnimation</code>.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(AnimationDemo)" SourceFile="/Pages/Demos/Popups/Popup/AnimationDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="templates">Templates</h2>
+    </Header>
+    <Content>
+        Compose a profile popup with <code>HeaderTemplate</code> and <code>ContentTemplate</code>, and provide an accessible name for the popup.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(TemplatesDemo)" SourceFile="/Pages/Demos/Popups/Popup/TemplatesDemo.razor" IsFullWidth="true" />
+
+<Description>
+    <Header>
+        <h2 id="nested-popups">Nested Popups</h2>
+    </Header>
+    <Content>
+        Combine parent and child popups with nested <code>Visible</code> bindings and <code>DocumentBody</code> rendering.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(NestedPopupsDemo)" SourceFile="/Pages/Demos/Popups/Popup/NestedPopupsDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="dom-lifetime-options">DOM Lifetime Options</h2>
+    </Header>
+    <Content>
+        Compare <code>DestroyOnClose</code>, <code>KeepMounted</code> and <code>Lazy</code> values to control popup DOM lifetime.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(DomLifetimeOptionsDemo)" SourceFile="/Pages/Demos/Popups/Popup/DomLifetimeOptionsDemo.razor" />
+
+<Description>
+    <Header>
+        <h2 id="render-modes">Render Modes</h2>
+    </Header>
+    <Content>
+        Compare <code>Inline</code>, <code>Host</code> and <code>DocumentBody</code> destinations to see where the popup is rendered in the document.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(RenderModesDemo)" SourceFile="/Pages/Demos/Popups/Popup/RenderModesDemo.razor" />
+
+<Description>
+    <Content>
+        <NoteSection Heading="Setup">
+            <Content>
+                <span>Register the Toolkit services with <code>builder.Services.AddSyncfusionBlazorToolkit()</code> in <code>Program.cs</code>. For <code>DocumentBody</code>, add exactly one <code>&lt;SfPopupHost RenderToBody="true" /&gt;</code> to each Blazor root (e.g. <code>App.razor</code>). For <code>Host</code>, add a local <code>&lt;SfPopupHost Id="..." /&gt;</code> and set <code>HostId</code> on the popup to match that host's <code>Id</code>.</span>
+            </Content>
+        </NoteSection>
+    </Content>
+</Description>
+
+<Description>
+    <Header>
+        <h2 id="popup-playground">Popup playground</h2>
+    </Header>
+    <Content>
+        Explore Popup placement, anchor types, width modes, render destinations, animations, dismissal, and optional templates. Adjust the settings to update the live preview and see how each API changes the popup.
+    </Content>
+</Description>
+<CodePreview PreviewComponent="typeof(PlaygroundDemo)" SourceFile="/Pages/Demos/Popups/Popup/PlaygroundDemo.razor" IsFullWidth="true" />
+
+@code {
+    private static readonly IReadOnlyList<RightToc.TocItem> TocItemsList = new RightToc.TocItem[]
+    {
+        new("position", "Position"),
+        new("collision-handling", "Collision Handling"),
+        new("animation", "Animation"),
+        new("templates", "Templates"),
+        new("nested-popups", "Nested Popups"),
+        new("dom-lifetime-options", "DOM Lifetime Options"),
+        new("render-modes", "Render Modes"),
+        new("popup-playground", "Popup playground"),
+    };
+
+    protected override IReadOnlyList<RightToc.TocItem> TocItems => TocItemsList;
+}

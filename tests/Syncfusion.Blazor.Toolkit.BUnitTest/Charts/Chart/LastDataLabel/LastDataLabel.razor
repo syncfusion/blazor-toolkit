@@ -62,11 +62,11 @@
         Assert.True(lastLabel.TextContent.Contains("45%"));
 
         showLabel = false;
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(200);
         Assert.Empty(cut.FindAll("Container_LastDataLabel_0"));
         showLabel = true;
-        cut.SetParametersAndRender();
+        cut.Render();
         await Task.Delay(200);
         lastLabel = cut.Find("#Container_LastDataLabel_0");
         Assert.True(lastLabel.TextContent.Contains("45%"));

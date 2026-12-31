@@ -11,7 +11,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void StrictMode_Reverts_Invalid_Value()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.StrictMode, true)
             );
 
@@ -26,7 +26,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void Keyboard_Navigation_Enter_Selects_Item()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>();
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>();
             // This is a behavioral test scaffold; exact key simulation depends on test utils
             Assert.NotNull(dateInstance.Markup);
         }
@@ -36,7 +36,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         {
             var minTime = new DateTime(2024, 1, 1, 09, 0, 0);
             var maxTime = new DateTime(2024, 1, 1, 17, 0, 0);
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.MinTime, minTime)
                 .Add(p => p.MaxTime, maxTime)
             );
@@ -52,12 +52,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             var max = new DateTime(2024, 1, 31, 23, 59, 59);
             var outsideValue = new DateTime(2023, 12, 31, 12, 0, 0);
 
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Min, min)
                 .Add(p => p.Max, max)
             );
 
-            dateInstance.SetParametersAndRender(parameters => parameters
+            dateInstance.Render(parameters => parameters
                 .Add(p => p.Value, outsideValue)
             );
 
@@ -68,7 +68,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void AllowEdit_False_Disables_Typing()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.AllowEdit, false)
             );
 
@@ -83,7 +83,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void Readonly_Prevents_Interaction()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Readonly, true)
             );
 
@@ -96,7 +96,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public void ScrollTo_Set_In_Time_Popup()
         {
             var scrollTime = new DateTime(2024, 1, 1, 14, 30, 0);
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.ScrollTo, scrollTime)
             );
 
@@ -108,7 +108,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         {
             // Test DST transition - March and November in many regions
             var dstTransitionDate = new DateTime(2024, 3, 10, 2, 30, 0); // US DST start
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Value, dstTransitionDate)
             );
 
@@ -119,7 +119,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public void Disabled_Prevents_Value_Changes()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.Disabled, true)
             );
 
@@ -135,12 +135,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public void ShowClearButton_With_Value_Cleared()
         {
             var initialValue = new DateTime(2024, 1, 15, 14, 30, 0);
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(parameters => parameters
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(parameters => parameters
                 .Add(p => p.ShowClearButton, true)
                 .Add(p => p.Value, initialValue)
             );
 
-            dateInstance.SetParametersAndRender(parameters => parameters
+            dateInstance.Render(parameters => parameters
                 .Add(p => p.Value, null)
             );
 

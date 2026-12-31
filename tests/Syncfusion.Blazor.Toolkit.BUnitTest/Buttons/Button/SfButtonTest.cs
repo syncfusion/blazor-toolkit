@@ -21,7 +21,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "No Text")]
         public void ButtonWithNoText()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.Find("button");
             var buttonText = buttonElement.TextContent.Trim();
             Assert.Equal("", buttonText);
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Text")]
         public void ButtonTextThroughApi()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[1];
             var buttonText = buttonElement.TextContent.Trim();
             Assert.Equal("Button", buttonText);
@@ -43,7 +43,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Text as child content")]
         public void ButtonTextThroughChildContent()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[2];
             var buttonText = buttonElement.TextContent.Trim();
             Assert.Equal("Child Content", buttonText);
@@ -54,7 +54,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Text as html element")]
         public void ButtonTextThroughHTMLChildContent()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[3];
             var buttonText = buttonElement.Children[0].OuterHtml;
             Assert.Equal("<div> ChildContent Button</div>", buttonText);
@@ -65,7 +65,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default")]
         public void DefaultButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.Find("button");            
             Assert.Contains("e-btn", buttonElement.ClassList);
             Assert.Contains("e-control", buttonElement.ClassList);
@@ -77,7 +77,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void DefaultButton_RendersRootCssAndAriaDisabled()
         {
             // Test Group: Initial Rendering
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Default"));
 
             var buttonElement = renderedComponent.Find("button");
@@ -96,7 +96,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Submit")]
         public void SubmitButton()
         {
-            var renderedComponent = RenderComponent<AttributesAndTypes>();
+            var renderedComponent = Render<AttributesAndTypes>();
             var buttonElement = renderedComponent.FindAll("button")[0];            
             Assert.Equal("Button tooltip", buttonElement.GetAttribute("title"));
         }
@@ -106,7 +106,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default button type is button")]
         public void DefaultButtonType_IsButton()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Default Type"));
 
             var buttonElement = renderedComponent.Find("button");
@@ -118,7 +118,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Submit button type")]
         public void SubmitButtonType_IsSubmit()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Type, ButtonType.Submit)
                 .Add(component => component.Content, "Submit"));
 
@@ -131,7 +131,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Reset button type")]
         public void ResetButtonType_IsReset()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Type, ButtonType.Reset)
                 .Add(component => component.Content, "Reset"));
 
@@ -144,7 +144,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "aria-label")]
         public void aria_label()
         {
-            var renderedComponent = RenderComponent<AttributesAndTypes>();
+            var renderedComponent = Render<AttributesAndTypes>();
             var buttonElement = renderedComponent.FindAll("button")[0];
             Assert.Equal("Button", buttonElement.GetAttribute("aria-label"));
         }
@@ -155,7 +155,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void IconCSS()
         {
             string IconCss = "e-icons e-play";
-            var renderedComponent = RenderComponent<IconBtn>((nameof(IconBtn.IconCssClass), IconCss));
+            var renderedComponent = RenderWithParameters<IconBtn>((nameof(IconBtn.IconCssClass), IconCss));
             var buttonElement = renderedComponent.FindAll("button")[0];
             Assert.Contains(IconCss, buttonElement.Children[0].ClassName) ;
         }
@@ -165,7 +165,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon Position Top")]
         public void IconTop()
         {
-            var renderedComponent = RenderComponent<ButtonIconPosition>();
+            var renderedComponent = Render<ButtonIconPosition>();
             var buttonElement = renderedComponent.FindAll("button")[2];
             Assert.Contains("e-icon-top", buttonElement.Children[0].ClassList);
         }
@@ -175,7 +175,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon Position Bottom")]
         public void IconBottom()
         {
-            var renderedComponent = RenderComponent<ButtonIconPosition>();
+            var renderedComponent = Render<ButtonIconPosition>();
             var buttonElement = renderedComponent.FindAll("button")[3];
             Assert.Contains("e-icon-bottom", buttonElement.Children[0].ClassList);
         }
@@ -185,7 +185,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void ToggleButton_Click_TogglesAriaPressed()
         {
             // Test Group: API Names
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IsToggle, true)
                 .Add(component => component.Content, "Toggle Me"));
 
@@ -204,7 +204,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void IconOnlyButton_AddsIconBtnClass()
         {
             // Test Group: API Names
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IconCss, "e-icons e-play"));
 
             var buttonElement = renderedComponent.Find("button");
@@ -220,7 +220,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default Toggle")]
         public void DefaultToggle()
         {
-            var renderedComponent = RenderComponent<DefaultToggleBtn>();
+            var renderedComponent = Render<DefaultToggleBtn>();
             var buttonElements = renderedComponent.FindAll("button", true);
             buttonElements[0].Click();
             Assert.Equal(true, buttonElements[0].ClassList.Contains("e-active"));
@@ -233,7 +233,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default Disable")]
         public void DefaultDisabled()
         {
-            var renderedComponent = RenderComponent<DefaultDisabledBtn>();
+            var renderedComponent = Render<DefaultDisabledBtn>();
             var buttonElement = renderedComponent.FindAll("button")[1];
             bool disabled = buttonElement.IsDisabled();
             Assert.True(disabled, "Button element is not disabled");
@@ -244,7 +244,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default Enable")]
         public void DefaulEnable()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[1];
             bool enabled = buttonElement.IsDisabled();
             Assert.False(enabled, "Button element is not enabled");
@@ -257,7 +257,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         {
             bool rtl_set = true;
             Services.AddScoped(_ => new SyncfusionBlazorToolkitService(Options.Create(new GlobalOptions { EnableRtl = true })));
-            var renderedComponent = RenderComponent<AttributesAndTypes>((nameof(AttributesAndTypes.enableRTL), rtl_set));
+            var renderedComponent = RenderWithParameters<AttributesAndTypes>((nameof(AttributesAndTypes.enableRTL), rtl_set));
             var buttonElement = renderedComponent.FindAll("button")[1];
             Assert.Contains("e-rtl", buttonElement.ClassList);
 
@@ -268,7 +268,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void IsPrimary()
         {
             bool primary_set = true;
-            var renderedComponent = RenderComponent<DefaultBtn>((nameof(DefaultBtn.Primary),primary_set));
+            var renderedComponent = RenderWithParameters<DefaultBtn>((nameof(DefaultBtn.Primary),primary_set));
             var buttonElement = renderedComponent.FindAll("button")[1];
             Assert.Contains("e-primary", buttonElement.ClassList);
         }
@@ -278,7 +278,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(DisplayName = "Disabled attribute updated correctly in OnAfterRenderAsync")]
         public void DisabledAttribute()
         {
-            var renderedComponent = RenderComponent<IconBtn>();
+            var renderedComponent = Render<IconBtn>();
             var buttonElements = renderedComponent.FindAll("button.e-btn");
             Assert.True(buttonElements[1].IsDisabled());
             Assert.False(buttonElements[2].IsDisabled());
@@ -290,7 +290,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public async Task InitializationBinding()
         {
             var initialization = new TaskCompletionSource<bool>();
-            var renderedComponent = RenderComponent<Regression>(parameters => parameters
+            var renderedComponent = Render<Regression>(parameters => parameters
                 .Add(component => component.InitializationTask, initialization.Task));
             var button = renderedComponent.FindComponent<SfButton>();
             Assert.False(button.Find(".d-inline").IsDisabled());
@@ -320,7 +320,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
             var factory = new EventCallbackFactory();
             var clicked = false;
 
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Click")
                 .Add(component => component.OnClick, factory.Create<MouseEventArgs>(this, _ => clicked = true)));
 
@@ -334,7 +334,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "On Created")]
         public void OnCreated()
         {
-           var renderedComponent = RenderComponent<EventButton>();
+           var renderedComponent = Render<EventButton>();
            var buttonElement = renderedComponent.Find("button");
            var buttonText = buttonElement.TextContent.Trim();
            Assert.Equal("Created", buttonText);
@@ -345,7 +345,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "On Clicked")]
         public void OnClick()
         {            
-            var renderedComponent = RenderComponent<EventButton>();
+            var renderedComponent = Render<EventButton>();
             var buttonElements = renderedComponent.FindAll("button", true);
             var buttonText = buttonElements[1].TextContent.Trim();
             Assert.Equal("Click", buttonText);
@@ -366,7 +366,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "On KeyDown")]
         public void OnKeyDown()
         {
-            var renderedComponent = RenderComponent<EventButton>();
+            var renderedComponent = Render<EventButton>();
             var buttonElements = renderedComponent.FindAll("button", true);
             var buttonText = buttonElements[2].TextContent.Trim();
             Assert.Equal("KeyDown", buttonText);
@@ -386,7 +386,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void AdditionalAttributes_MergeWithGeneratedClasses()
         {
             // Test Group: Further Customization
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Custom")
                 .AddUnmatched("class", "user-class")
                 .AddUnmatched("data-testid", "custom-button"));
@@ -402,7 +402,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Primary")]
         public void PrimaryButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[7];            
             Assert.Contains("e-primary", buttonElement.ClassList);
         }
@@ -412,7 +412,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Success")]
         public void SuccessButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[2];            
             Assert.Contains("e-success", buttonElement.ClassList);
         }
@@ -422,7 +422,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Info")]
         public void InfoButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[3];            
             Assert.Contains("e-info", buttonElement.ClassList);
         }
@@ -432,7 +432,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Warning")]
         public void WarningButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[9];            
             Assert.Contains("e-warning", buttonElement.ClassList);
         }
@@ -442,7 +442,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Danger")]
         public void DangerButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[5];            
             Assert.Contains("e-danger", buttonElement.ClassList);
         }
@@ -452,7 +452,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Warning Outline")]
         public void WarningOutlineButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[9];            
             Assert.Contains("e-outline", buttonElement.ClassList);
             Assert.Contains("e-warning", buttonElement.ClassList);
@@ -463,7 +463,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Round")]
         public void RoundButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[10];            
             Assert.Contains("e-round", buttonElement.ClassList);
         }
@@ -473,7 +473,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Primary Round button")]
         public void PrimaryRoundButton()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>();
+            var renderedComponent = Render<DefaultBtn>();
             var buttonElement = renderedComponent.FindAll("button")[11];            
             Assert.Contains("e-round", buttonElement.ClassList);
             Assert.Contains("e-primary", buttonElement.ClassList);
@@ -488,7 +488,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Aria-disabled attribute for disabled button")]
         public void Accessibility_AriaDisabledAttribute_WhenDisabled()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Disabled, true)
                 .Add(component => component.Content, "Disabled"));
 
@@ -501,7 +501,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Aria-disabled attribute for enabled button")]
         public void Accessibility_AriaDisabledAttribute_WhenEnabled()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Disabled, false)
                 .Add(component => component.Content, "Enabled"));
 
@@ -514,7 +514,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon has aria-hidden attribute")]
         public void Accessibility_IconHasAriaHidden()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IconCss, "e-icons e-settings")
                 .Add(component => component.Content, "Settings"));
 
@@ -534,7 +534,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
             try
             {
                 Trace.Listeners.Add(textWriterListener);
-                var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+                var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                     .Add(component => component.IconCss, "e-icons e-warning")
                 );
                 // OnParametersSet runs during render; capture Debug output
@@ -559,7 +559,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Non-toggle button without aria-pressed")]
         public void Accessibility_NonToggleButton_NoAriaPressed()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IsToggle, false)
                 .Add(component => component.Content, "Normal Button"));
 
@@ -572,7 +572,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Toggle button multiple state changes")]
         public void Accessibility_ToggleButton_MultipleStateChanges()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IsToggle, true)
                 .Add(component => component.Content, "Multi-Toggle"));
 
@@ -611,7 +611,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void ContentRendering_ContentRendersWhenChildContentIsNull()
         {
             // Arrange
-            var renderedComponent = RenderComponent<SfButton>(parameters => parameters
+            var renderedComponent = Render<SfButton>(parameters => parameters
                 .Add(p => p.Content, "Content Parameter")
             // No ChildContent added
             );
@@ -626,7 +626,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         public void ContentRendering_ChildContentOverridesContent()
         {
             // Arrange
-            var renderedComponent = RenderComponent<SfButton>(parameters => parameters
+            var renderedComponent = Render<SfButton>(parameters => parameters
                 .Add(p => p.Content, "Content Parameter")
                 .AddChildContent("<span>Child Content</span>")
             );
@@ -646,7 +646,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Empty content when no Content or ChildContent")]
         public void ContentRendering_EmptyContentWhenBothNull()
         {
-            var renderedComponent = RenderComponent<SfButton>();
+            var renderedComponent = Render<SfButton>();
             
             var buttonElement = renderedComponent.Find("button");
             var textContent = buttonElement.TextContent.Trim();
@@ -661,7 +661,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon position left - icon before content")]
         public void IconPosition_Left_IconBeforeContent()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Save")
                 .Add(component => component.IconCss, "e-icons e-save")
                 .Add(component => component.IconPosition, IconPosition.Left));
@@ -677,7 +677,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon position right - icon after content")]
         public void IconPosition_Right_IconAfterContent()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Next")
                 .Add(component => component.IconCss, "e-icons e-arrow-right")
                 .Add(component => component.IconPosition, IconPosition.Right));
@@ -693,7 +693,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon position top - has correct CSS class")]
         public void IconPosition_Top_HasCorrectCssClass()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Upload")
                 .Add(component => component.IconCss, "e-icons e-upload")
                 .Add(component => component.IconPosition, IconPosition.Top));
@@ -707,7 +707,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon position bottom - has correct CSS class")]
         public void IconPosition_Bottom_HasCorrectCssClass()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Download")
                 .Add(component => component.IconCss, "e-icons e-download")
                 .Add(component => component.IconPosition, IconPosition.Bottom));
@@ -728,7 +728,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
             var factory = new EventCallbackFactory();
             var clickCount = 0;
 
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Disabled, true)
                 .Add(component => component.Content, "Disabled")
                 .Add(component => component.OnClick, factory.Create<MouseEventArgs>(this, _ => clickCount++)));
@@ -744,7 +744,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Disabled attribute present when Disabled=true")]
         public void DisabledState_HasDisabledAttribute()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Disabled, true));
 
             var buttonElement = renderedComponent.Find("button");
@@ -756,7 +756,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Disabled attribute absent when Disabled=false")]
         public void DisabledState_NoDisabledAttribute_WhenEnabled()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Disabled, false));
 
             var buttonElement = renderedComponent.Find("button");
@@ -772,13 +772,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Content parameter update")]
         public void ParameterUpdate_Content_UpdatesButtonText()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.Content, "Initial"));
 
             var buttonElement = renderedComponent.Find("button");
             Assert.Equal("Initial", buttonElement.TextContent);
 
-            renderedComponent.SetParametersAndRender(componentParameters => componentParameters
+            renderedComponent.Render(componentParameters => componentParameters
                 .Add(component => component.Content, "Updated"));
 
             buttonElement = renderedComponent.Find("button");
@@ -790,7 +790,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "IconCss clear removes icon")]
         public void ParameterUpdate_IconCss_RemovesIconWhenCleared()
         {
-            var renderedComponent = RenderComponent<SfButton>(componentParameters => componentParameters
+            var renderedComponent = Render<SfButton>(componentParameters => componentParameters
                 .Add(component => component.IconCss, "e-icons e-save")
                 .Add(component => component.Content, "Save"));
 
@@ -799,7 +799,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
             Assert.NotEmpty(iconSpans);
 
             // Clear IconCss
-            renderedComponent.SetParametersAndRender(componentParameters => componentParameters
+            renderedComponent.Render(componentParameters => componentParameters
                 .Add(component => component.IconCss, string.Empty)
                 .Add(component => component.Content, "Save"));
 
@@ -817,8 +817,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "IsPrimary")]
         public void PropertyChange_IsPrimary()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>((nameof(DefaultBtn.Primary),true));
-            renderedComponent.SetParametersAndRender((nameof(DefaultBtn.Primary), false));
+            var renderedComponent = RenderWithParameters<DefaultBtn>((nameof(DefaultBtn.Primary),true));
+            renderedComponent.RenderWithParameters((nameof(DefaultBtn.Primary), false));
             var buttonElement = renderedComponent.FindAll("button")[1];
             Assert.False(buttonElement.ClassList.Contains("e-primary"));
         }
@@ -828,8 +828,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "CssClass for Single class")]
         public void PropertyChange_CssClass_Single()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>((nameof(DefaultBtn.ClassName), "e-warning"));
-            renderedComponent.SetParametersAndRender((nameof(DefaultBtn.ClassName), "e-danger"));
+            var renderedComponent = RenderWithParameters<DefaultBtn>((nameof(DefaultBtn.ClassName), "e-warning"));
+            renderedComponent.RenderWithParameters((nameof(DefaultBtn.ClassName), "e-danger"));
             var buttonElement = renderedComponent.FindAll("button")[4];
             Assert.Contains("e-danger", buttonElement.ClassList);
         }
@@ -839,8 +839,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "CssClass for multiple class")]
         public void PropertyChange_CssClass_multiple()
         {
-            var renderedComponent = RenderComponent<DefaultBtn>((nameof(DefaultBtn.ClassName), "e-outline e-info"));
-            renderedComponent.SetParametersAndRender((nameof(DefaultBtn.ClassName), "e-flat e-warning"));
+            var renderedComponent = RenderWithParameters<DefaultBtn>((nameof(DefaultBtn.ClassName), "e-outline e-info"));
+            renderedComponent.RenderWithParameters((nameof(DefaultBtn.ClassName), "e-flat e-warning"));
             var buttonElement = renderedComponent.FindAll("button")[8];
             Assert.Contains("e-flat", buttonElement.ClassList);
             Assert.Contains("e-warning", buttonElement.ClassList);
@@ -851,8 +851,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Icon CSS")]
         public void PropertyChange_IconCSS()
         {
-            var renderedComponent = RenderComponent<IconBtn>((nameof(IconBtn.IconCssClass), "e-icons e-play"));
-            renderedComponent.SetParametersAndRender((nameof(IconBtn.IconCssClass), "e-icons e-pause"));
+            var renderedComponent = RenderWithParameters<IconBtn>((nameof(IconBtn.IconCssClass), "e-icons e-play"));
+            renderedComponent.RenderWithParameters((nameof(IconBtn.IconCssClass), "e-icons e-pause"));
             var buttonElement = renderedComponent.FindAll("button")[0];
             Assert.Contains("e-pause", buttonElement.Children[0].ClassName);
         }
@@ -862,8 +862,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "ButtonIconPosition - Right")]
         public void PropertyChange_IconRight()
         {
-            var renderedComponent = RenderComponent<ButtonIconPosition>((nameof(ButtonIconPosition.IconcssPosition),IconPosition.Left));
-            renderedComponent.SetParametersAndRender((nameof(ButtonIconPosition.IconcssPosition),IconPosition.Right));
+            var renderedComponent = RenderWithParameters<ButtonIconPosition>((nameof(ButtonIconPosition.IconcssPosition),IconPosition.Left));
+            renderedComponent.RenderWithParameters((nameof(ButtonIconPosition.IconcssPosition),IconPosition.Right));
             var buttonElement = renderedComponent.FindAll("button")[0];
 
             Assert.Contains("e-icon-right", buttonElement.Children[0].ClassName);
@@ -874,8 +874,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Default Disable")]
         public void PropertyChange_DefaultDisabled()
         {
-            var renderedComponent = RenderComponent<DefaultDisabledBtn>((nameof(DefaultDisabledBtn.Disabled),true));
-            renderedComponent.SetParametersAndRender((nameof(DefaultDisabledBtn.Disabled), false));
+            var renderedComponent = RenderWithParameters<DefaultDisabledBtn>((nameof(DefaultDisabledBtn.Disabled),true));
+            renderedComponent.RenderWithParameters((nameof(DefaultDisabledBtn.Disabled), false));
             var buttonElement = renderedComponent.FindAll("button")[0];
             bool disabled = buttonElement.IsDisabled();
             Assert.False(disabled, "Button element is in disabled state");
@@ -886,7 +886,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "aria-label for single value")]
         public void PropertyChange_aria_label_SingleValue()
         {
-            var renderedComponent = RenderComponent<AttributesAndTypes>();
+            var renderedComponent = Render<AttributesAndTypes>();
             var buttonElement = renderedComponent.FindAll("button")[0];
             buttonElement.SetAttribute("aria-label", "Syncfusion");
             Assert.Equal("Syncfusion", buttonElement.GetAttribute("aria-label"));
@@ -897,7 +897,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "title for multiple value")]
         public void PropertyChange_title_MultipleValue()
         {
-            var renderedComponent = RenderComponent<AttributesAndTypes>();
+            var renderedComponent = Render<AttributesAndTypes>();
             var buttonElement = renderedComponent.FindAll("button")[0];
             buttonElement.SetAttribute("type", "button");
             buttonElement.SetAttribute("title", "Blazor Button");
@@ -910,8 +910,8 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Buttons
         [Fact(Timeout = 10000, DisplayName = "Enable RTL")]
         public void PropertyChanges_EnableRTL()
         {
-            var renderedComponent = RenderComponent<AttributesAndTypes>((nameof(AttributesAndTypes.enableRTL), true));
-            renderedComponent.SetParametersAndRender((nameof(AttributesAndTypes.enableRTL), false));
+            var renderedComponent = RenderWithParameters<AttributesAndTypes>((nameof(AttributesAndTypes.enableRTL), true));
+            renderedComponent.RenderWithParameters((nameof(AttributesAndTypes.enableRTL), false));
             var buttonElement = renderedComponent.FindAll("button")[1];
             Assert.False(buttonElement.ClassList.Contains("e-rtl"));
         }

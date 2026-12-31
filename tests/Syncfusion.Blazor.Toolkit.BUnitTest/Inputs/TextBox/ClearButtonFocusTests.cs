@@ -12,7 +12,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000)]
         public void ClearButton_IsFocusable_WhenValueExists ()
         {
-            var cut = RenderComponent<SfTextBox>(p => p
+            var cut = Render<SfTextBox>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, "hello"));
 
@@ -28,7 +28,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000)]
         public void ClearButton_IsFocusable_AfterClearAndReentry()
         {
-            var cut = RenderComponent<SfTextBox>(p => p
+            var cut = Render<SfTextBox>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, "first"));
 
@@ -46,7 +46,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
         [Fact(Timeout = 10000)]
         public async Task ClearButton_MouseDown_ClearsValueAndRestoresInputFocus()
         {
-            var cut = RenderComponent<SfTextBox>(p => p
+            var cut = Render<SfTextBox>(p => p
                 .Add(x => x.ShowClearButton, true)
                 .Add(x => x.Value, "hello"));
 
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.TextBox
             var callbackEntered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var callbackCanFinish = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var focusCount = 0;
-            var cut = RenderComponent<SfTextBox>(p => p.Add(x => x.OnFocus,
+            var cut = Render<SfTextBox>(p => p.Add(x => x.OnFocus,
                 EventCallback.Factory.Create<FocusInEventArgs>(this, async _ =>
                 {
                     if (Interlocked.Increment(ref focusCount) == 1)

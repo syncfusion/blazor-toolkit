@@ -37,7 +37,7 @@
         Assert.True(striplineelement != null);
         var striplineelement1 = cut.Find("#container_stripline_Over_rect_PrimaryXAxis_0");
         Assert.True(striplineelement1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData
     {
@@ -94,7 +94,7 @@
         Assert.True(striplineelement != null);
         var striplineelement1 = cut.Find("#container_stripline_Behind_rect_PrimaryYAxis_0");
         Assert.True(striplineelement1 != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData1
     {
@@ -153,7 +153,7 @@
         var striplineelement1 = cut.Find("#container_stripline_Behind_rect_PrimaryXAxis_1");
         Assert.True(striplineelement1.GetAttribute("width") == "117.08888888888887");
         Assert.True(striplineelement1.GetAttribute("x") == "355.82222222222225");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData2
     {
@@ -223,7 +223,7 @@
         Assert.True(striplineelement2.GetAttribute("y") == "309.745");
         Assert.True(striplineelement2.GetAttribute("width") == "520.9");
         Assert.True(striplineelement2.GetAttribute("x") == "69.1");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData3
     {
@@ -278,7 +278,7 @@
         //Assert.True(striplineelement != null);
         var striplineelement1 = cut.Find("#container_stripline_Behind_rect_PrimaryYAxis_1");
         //Assert.True(striplineelement1.GetAttribute("stroke-dasharray") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData4
     {
@@ -337,7 +337,7 @@
         var striplineElement3 = cut.Find("#container_stripline_Behind_rect_PrimaryYAxis_0");
         Assert.True(striplineElement2.GetAttribute("width") == "520.9");
         Assert.True(striplineElement3.GetAttribute("stroke-dasharray") == null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData5
     {
@@ -394,7 +394,7 @@
         Assert.True(cut.Find("#container_stripline_Behind_rect_PrimaryXAxis_0").GetAttribute("stroke") == "Blue");
         Assert.True(cut.Find("#container_stripline_Behind_rect_PrimaryXAxis_0").GetAttribute("opacity") == "0.5");
         Assert.True(cut.Find("#container_stripline_Behind_rect_PrimaryXAxis_0").GetAttribute("stroke-width") == "4");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData6
     {
@@ -460,7 +460,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 10);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("height")) == 333.05);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("width")) == 289.3888888888889);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData7
     {
@@ -523,7 +523,7 @@
         //Assert.True(striplineelement.GetAttribute("stroke-width") == "1");
         //Assert.True(striplineelement.GetAttribute("d") != null);
         //Assert.True(striplineelement.GetAttribute("stroke") == "#808080");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData8
     {
@@ -580,7 +580,7 @@
         await Task.Delay(200);
         var striplineelement = cut.Find("#container_stripline_Behind_path_PrimaryXAxis_0");
         Assert.True(striplineelement != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData9
     {
@@ -646,7 +646,7 @@
         var striplineelement = cut.Find("#container_stripline_Behind_path_PrimaryXAxis_1");
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(striplineelement.GetAttribute("d") == "M590 10 L590 393.05");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData10
     {
@@ -713,7 +713,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 92.8742583295299);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData11
     {
@@ -780,7 +780,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 7.887950707439526);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData12
     {
@@ -852,7 +852,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("width")) == 100.25330899132817);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData13
     {
@@ -918,7 +918,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 7.6335006846188955);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData14
     {
@@ -983,7 +983,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 7.6335006846188955);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData15
     {
@@ -1050,7 +1050,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 7.6335006846188955);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);  
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData16
     {
@@ -1116,7 +1116,7 @@
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("width")) == 154.70561387494294);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("x")) == 32.5);
         Assert.True(Convert.ToDouble(striplineelement.GetAttribute("y")) == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData17
     {
@@ -1177,7 +1177,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "249.00555555555556");
         Assert.True((striplineelement.GetAttribute("height")) == "82.32222222222221");
         Assert.True((striplineelement.GetAttribute("width")) == "88.02631578947368");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData27
     {
@@ -1274,7 +1274,7 @@
         Assert.True(Convert.ToDouble(striplineelementY1.GetAttribute("width")) == 557.5);
         Assert.True(striplineelementY1.GetAttribute("fill") == "#808080");
         Assert.True(striplineelementY1.GetAttribute("stroke-width") == "1");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData28
     {
@@ -1328,7 +1328,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "43.2");
         Assert.True((striplineelement.GetAttribute("height")) == "370.45");
         Assert.True((striplineelement.GetAttribute("width")) == "92.91666666666667");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData29
     {
@@ -1385,7 +1385,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "43.2");
         Assert.True((striplineelement.GetAttribute("height")) == "370.45");
         Assert.True((striplineelement.GetAttribute("width")) == "92.8742583295299");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData30
     {
@@ -1440,7 +1440,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "125.52222222222218");
         Assert.True((striplineelement.GetAttribute("height")) == "82.32222222222221");
         Assert.True((striplineelement.GetAttribute("width")) == "117.3684210526316");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData31
     {
@@ -1508,7 +1508,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "117.28999999999996");
         Assert.True((striplineelement.GetAttribute("height")) == "148.18");
         Assert.True((striplineelement.GetAttribute("width")) == "105.5");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData32
     {
@@ -1568,7 +1568,7 @@
         Assert.True((striplineelement.GetAttribute("y")) == "207.8444444444444");
         Assert.True((striplineelement.GetAttribute("height")) == "102.90277777777779");
         Assert.True((striplineelement.GetAttribute("width")) == "140.78947368421052");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData33
     {
@@ -1640,7 +1640,7 @@
         }
         catch {}
         Assert.True(striplineelement != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData34
     {
@@ -1701,7 +1701,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 182.11874999999998);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("height")) == 138.91875);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("width")) == 55.75);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData35
     {
@@ -1784,7 +1784,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 176.825);
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Middle");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,443.46875000000006,176.825)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData36
     {
@@ -1865,7 +1865,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 43.2);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("height")) == 267.25);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("width")) == 101.58749999999999);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData37
     {
@@ -1944,7 +1944,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 43.2);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("height")) == 267.25);
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("width")) == 101.58749999999999);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData38
     {
@@ -2026,7 +2026,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Middle");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,443.46875000000006,176.825)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData39
     {
@@ -2107,7 +2107,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "End");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,398.67500000000007,48.19999999999999)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData40
     {
@@ -2188,7 +2188,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Middle");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,398.67500000000007,176.825)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData41
     {
@@ -2269,7 +2269,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Start");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,398.67500000000007,305.45)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData42
     {
@@ -2350,7 +2350,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Start");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,443.46875000000006,305.45)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData43
     {
@@ -2431,7 +2431,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Middle");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,443.46875000000006,176.825)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData44
     {
@@ -2512,7 +2512,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "End");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,443.46875000000006,48.19999999999999)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData45
     {
@@ -2593,7 +2593,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "End");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,488.26250000000005,48.19999999999999)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData46
     {
@@ -2674,7 +2674,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Middle");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,488.26250000000005,176.825)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData47
     {
@@ -2755,7 +2755,7 @@
         Assert.True((striplineelement1.GetAttribute("fill")) == "#616161");
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "Start");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-90,488.26250000000005,305.45)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData48
     {
@@ -2829,7 +2829,7 @@
         Assert.True(Convert.ToDouble(striplineelement1.GetAttribute("y")) == 94.275);
         Assert.True((striplineelement1.GetAttribute("text-anchor")) == "End");
         Assert.True((striplineelement1.GetAttribute("transform")) == "rotate(-30,585,94.275)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData49
     {
@@ -2891,7 +2891,7 @@
         Assert.True(striplineelement.TextContent == "Category Axis Over\n    ");
         var striplineelement1 = cut.Find("#container_stripline_Behind_text_PrimaryXAxis_0");
         Assert.True(striplineelement1.TextContent == "Category Axis Behind\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData50
     {
@@ -2955,7 +2955,7 @@
         Assert.True(striplineelement.TextContent == "Date time Axis Over\n    ");
         var striplineelement1 = cut.Find("#container_stripline_Behind_text_PrimaryXAxis_0");
         Assert.True(striplineelement1.TextContent == "Date time Axis Behind\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class ChartData51
     {
@@ -3016,7 +3016,7 @@
         Assert.Contains("700", striplineTextElement.GetAttribute("font-weight"), StringComparison.OrdinalIgnoreCase);
         Assert.Equal("purple", striplineTextElement.GetAttribute("fill"));
         
-        cut.SetParametersAndRender();
+        cut.Render();
         await striplineTextStyle.Instance.DisposeAsync();
         await stripline.Instance.DisposeAsync();
     }
@@ -3074,7 +3074,7 @@
         var striplineelement1 = cut.Find("#container_stripline_Over_rect_PrimaryXAxis_0");
         Assert.True(striplineelement1 != null);
         visible = false;
-        cut.SetParametersAndRender();
+        cut.Render();
         Assert.Empty(cut.FindAll("#container_stripline_Behind_rect_PrimaryXAxis_0"));
         Assert.Empty(cut.FindAll("#container_stripline_Over_rect_PrimaryXAxis_0"));
     }

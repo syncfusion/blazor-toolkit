@@ -49,7 +49,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             int focusCount = 0;
             int openCount = 0;
             int changeCount = 0;
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.Created, (object args) =>
                 {
@@ -95,7 +95,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public async Task PreventOpenEvent()
         {
             int openCount = 0;
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.OnOpen, (PopupObjectArgs args) =>
                 {
@@ -115,7 +115,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public async Task NavigatedEvent()
         {
             int navigateCount = 0;
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.Navigated, (NavigatedEventArgs args) =>
                 {
@@ -152,7 +152,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public async Task RenderDayCellEvent()
         {
             int dayCell = 27;
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.DayCellRendering, (RenderDayCellEventArgs args) =>
                 {
@@ -179,7 +179,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         [Fact(Timeout = 10000)]
         public async Task PreventCloseEvent()
         {
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.OnClose, (PopupObjectArgs args) =>
                 {
@@ -198,7 +198,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
         public async Task ClearedEvent()
         {
             var clearCount = 0;
-            var dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            var dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.ShowClearButton, true)
                 .Add(p => p.Value, new DateTime(2021, 3, 5))
                 .Add(p => p.Cleared, (ClearedEventArgs args) =>
@@ -227,14 +227,14 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.DateTimePicker
             int changeCount = 0;
             DateTime? dateVal = new DateTime(2021, 3, 5);
             IRenderedComponent<SfDateTimePicker<DateTime?>> dateInstance = null;
-            dateInstance = RenderComponent<SfDateTimePicker<DateTime?>>(param => param
+            dateInstance = Render<SfDateTimePicker<DateTime?>>(param => param
                 .Add(p => p.Value, dateVal)
                 .Add(p => p.ValueChanged, (DateTime? value) => { dateVal = value; })
                 .Add(p => p.ValueChange, (ChangedEventArgs<DateTime?> args) =>
                 {
                     changeCount++;
                     dateVal = null;
-                    dateInstance.SetParametersAndRender(("Value", (DateTime?)null));
+                    dateInstance.RenderWithParameters(("Value", (DateTime?)null));
                 })
             );
             var inputEle = dateInstance.Find("input");

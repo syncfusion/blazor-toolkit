@@ -164,7 +164,7 @@
 @if (IsMobile || IsTablet)
 {
     <div class="mobile-sidebar-backdrop @(OverlayLeftIsOpen ? "open" : string.Empty)" @onclick="OnLeftSidebarClose"></div>
-    <aside id="leftSidebar" class="mobile-sidebar @(OverlayLeftIsOpen ? "open" : string.Empty) @(IsRtl ? "rtl" : string.Empty)" aria-hidden="@(!OverlayLeftIsOpen).ToString().ToLower()">
+    <aside id="leftSidebar" class="mobile-sidebar @(OverlayLeftIsOpen ? "open" : string.Empty) @(IsRtl ? "rtl" : string.Empty)" aria-hidden="@(!OverlayLeftIsOpen ? "true" : "false")">
         <div class="e-top-sidebar">
             <div style="display: flex;">
                 <LayoutActionButtons SourceUrl="https://gitea.syncfusion.com/essential-studio/blazor-toolkit" IsDarkTheme="IsDarkTheme" OnToggleTheme="@(v => ToggleTheme(v))" />
@@ -178,6 +178,7 @@
 }
 
 <Syncfusion.Blazor.Toolkit.SfDialogProvider/>
+<Syncfusion.Blazor.Toolkit.SfPopupHost Id="popup-document-body" RenderToBody="true" />
 
 @if (PreferencesPopupOpen)
 {

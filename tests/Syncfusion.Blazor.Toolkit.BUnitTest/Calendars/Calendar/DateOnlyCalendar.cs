@@ -10,7 +10,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Initialization: DateOnly default structure")]
         public void DefaultInitialize()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly>>();
+            var calendar = Render<SfCalendar<DateOnly>>();
             var tableElement = calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-calendar", parentContainer?.ClassName);
@@ -35,10 +35,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Min: DateOnly - disables dates before Min")]
         public void MinValue()
         {
-            var component = RenderComponent<SfCalendar<DateOnly>>(parameters =>
+            var component = Render<SfCalendar<DateOnly>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateOnly(2020, 1, 1)));
             Assert.Equal(new DateTime(1900, 1, 1), component.Instance.Min);
-            component.SetParametersAndRender(("Min", new DateTime(2020, 1, 1)));
+            component.RenderWithParameters(("Min", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), component.Instance.Min);
             var tableElement = component.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -57,9 +57,9 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Max: DateOnly - disables dates after Max")]
         public void MaxValue()
         {
-            var Calendar = RenderComponent<SfCalendar<DateOnly>>(parameters =>
+            var Calendar = Render<SfCalendar<DateOnly>>(parameters =>
             parameters.Add(calendar => calendar.Value, new DateOnly(2020, 1, 1)));
-            Calendar.SetParametersAndRender(("Max", new DateTime(2020, 1, 1)));
+            Calendar.RenderWithParameters(("Max", new DateTime(2020, 1, 1)));
             Assert.Equal(new DateTime(2020, 1, 1), Calendar.Instance.Max);
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -78,7 +78,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Navigation: DateOnly current month to next month")]
         public void CurrentMonthToNextMonthNavigation()
         {
-            var component = RenderComponent<SfCalendar<DateOnly>>(parameters => parameters.
+            var component = Render<SfCalendar<DateOnly>>(parameters => parameters.
             Add(Calendar => Calendar.Value, new DateOnly(1900, 1, 1)));
             var tableElement = component.Find("table");
             Assert.Equal("Month", component.Instance.CurrentView());
@@ -104,7 +104,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "CurrentView: DateOnly toggles views")]
         public void CurrentViewMethod()
         {
-            var Calendar = RenderComponent<SfCalendar<DateOnly>>();
+            var Calendar = Render<SfCalendar<DateOnly>>();
             Assert.Equal("Month", Calendar.Instance.CurrentView());
             var tableElement = Calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
@@ -119,7 +119,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Initialization: DateOnly nullable default structure")]
         public void DefaultInitializeWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly?>>();
+            var calendar = Render<SfCalendar<DateOnly?>>();
             var tableElement = calendar.Find("table");
             var parentContainer = tableElement?.ParentElement?.ParentElement;
             Assert.Contains("e-calendar", parentContainer?.ClassName);
@@ -144,7 +144,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Properties: DateOnly default values")]
         public void DefaultValue()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly>>();
+            var calendar = Render<SfCalendar<DateOnly>>();
             Assert.Equal(default(DateOnly), calendar.Instance.Value);
             Assert.Null(calendar.Instance.CssClass);
             Assert.False(calendar.Instance.EnablePersistence);
@@ -157,7 +157,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Properties: DateOnly nullable default values")]
         public void DefaultValueWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly?>>();
+            var calendar = Render<SfCalendar<DateOnly?>>();
             Assert.Null(calendar.Instance.Value);
             Assert.Null(calendar.Instance.Values);
             Assert.Null(calendar.Instance.CssClass);
@@ -171,7 +171,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Value: DateOnly predefined selection")]
         public void PredefinedValue()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly>>(parameters =>
+            var calendar = Render<SfCalendar<DateOnly>>(parameters =>
                 parameters.Add(val => val.Value, new DateOnly(2020, 1, 1))
             );
             Assert.Equal(new DateOnly(2020, 1, 1), calendar.Instance.Value);
@@ -180,7 +180,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(1, selectedCell.Length);
             Assert.Equal("1", selectedCell?[0].FirstElementChild?.TextContent);
             Assert.Equal(new DateOnly(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Value", new DateOnly(2020, 1, 2)));
+            calendar.RenderWithParameters(("Value", new DateOnly(2020, 1, 2)));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(1, selectedCell.Length);
@@ -191,7 +191,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "Value: DateOnly predefined selection with nullable")]
         public void PredefinedValueWithNullable()
         {
-            var calendar = RenderComponent<SfCalendar<DateOnly?>>(parameters =>
+            var calendar = Render<SfCalendar<DateOnly?>>(parameters =>
                 parameters.Add(val => val.Value, new DateOnly(2020, 1, 1))
             );
             Assert.Equal(new DateOnly(2020, 1, 1), calendar.Instance.Value);
@@ -200,7 +200,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             Assert.Equal(1, selectedCell.Length);
             Assert.Equal("1", selectedCell?[0].FirstElementChild?.TextContent);
             Assert.Equal(new DateOnly(2020, 1, 1).ToString("dddd, MMMM d, yyyy"), selectedCell?[0].FirstElementChild?.GetAttribute("title"));
-            calendar.SetParametersAndRender(("Value", new DateOnly(2020, 1, 2)));
+            calendar.RenderWithParameters(("Value", new DateOnly(2020, 1, 2)));
             tableElement = calendar.Find("table");
             selectedCell = tableElement.QuerySelectorAll(".e-selected");
             Assert.Equal(1, selectedCell.Length);

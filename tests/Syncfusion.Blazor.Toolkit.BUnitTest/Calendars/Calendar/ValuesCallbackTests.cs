@@ -15,7 +15,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         public async Task ValuesChanged_Invoked_OnProgrammaticUpdate()
         {
             DateTime[]? changedValues = null;
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.IsMultiSelection, true)
                           .Add(p => p.ValuesChanged, EventCallback.Factory.Create<DateTime[]>(this, (v) => changedValues = v))
             );
@@ -32,7 +32,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "DayHeaderFormat: Wide format adds e-calendar-day-header-lg")]
         public void DayHeaderFormat_Wide_AddsClass()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.DayHeaderFormat, DayHeaderFormats.Wide)
             );
 
@@ -44,7 +44,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
         [Fact(Timeout = 10000, DisplayName = "WeekNumber: true adds e-week-number class")]
         public void WeekNumber_True_AddsClass()
         {
-            var calendar = RenderComponent<SfCalendar<DateTime>>(parameters =>
+            var calendar = Render<SfCalendar<DateTime>>(parameters =>
                 parameters.Add(p => p.WeekNumber, true)
             );
 
@@ -59,7 +59,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             // US culture defaults to Sunday (0)
             using (new CultureHelper(new CultureInfo("en-US")))
             {
-                var calendar = RenderComponent<SfCalendar<DateTime>>();
+                var calendar = Render<SfCalendar<DateTime>>();
                 // In en-US, Sunday is FirstDayOfWeek
                 // We check the first header cell in the table
                 var firstHeader = calendar.Find("th");
@@ -70,7 +70,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Calendars.Calendar
             // FR culture defaults to Monday (1)
             using (new CultureHelper(new CultureInfo("fr-FR")))
             {
-                var calendar = RenderComponent<SfCalendar<DateTime>>();
+                var calendar = Render<SfCalendar<DateTime>>();
                 var firstHeader = calendar.Find("th");
                 // Monday in French is Lundi, abbreviation starts with 'L'
                 Assert.True(firstHeader.TextContent.Contains("L", StringComparison.OrdinalIgnoreCase));

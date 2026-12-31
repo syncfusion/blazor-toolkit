@@ -86,7 +86,7 @@
         Assert.Equal("Arial", chartTitleStyle.Instance.FontFamily);
         Assert.Equal("red", chartTitleStyle.Instance.Color);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         chartTitleStyle.Dispose();
     }
 
@@ -100,7 +100,7 @@
         Assert.Equal(50, chartTitleStyle1.Instance.X);
         Assert.Equal(100, chartTitleStyle1.Instance.Y);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         chartTitleStyle1.Dispose();
     }
 
@@ -114,7 +114,7 @@
         Assert.Equal("heading", chartTitleStyle2.Instance.AccessibilityRole);
         Assert.False(chartTitleStyle2.Instance.Focusable);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         chartTitleStyle2.Dispose();
     }
 }

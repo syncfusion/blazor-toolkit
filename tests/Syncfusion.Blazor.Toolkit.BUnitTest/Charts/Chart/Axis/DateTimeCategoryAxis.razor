@@ -32,7 +32,7 @@
         //ChartSeries ser = chartobj.se;
         //var svg = cut.Find("#containerAxisLabels0");
         //Assert.True(svg.ChildNodes.Length == 11);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData
     {
@@ -79,7 +79,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_AxisLabel_0");
         Assert.True(svg.TextContent == "June 11\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData1
     {
@@ -131,7 +131,7 @@
             Assert.Equal(2, svg.ChildNodes.Length);
             Assert.Equal("12:00 AM", svg.ChildNodes[0].TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData2
     {
@@ -180,7 +180,7 @@
             Assert.Equal(2, svg.ChildNodes.Length);
             Assert.Equal("3:00:00 AM", svg.ChildNodes[0].TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData3
     {
@@ -228,7 +228,7 @@
             Assert.Equal(2, svg.ChildNodes.Length);
             Assert.Equal("3:00 AM", svg.ChildNodes[0].TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData4
     {
@@ -277,7 +277,7 @@
             Assert.Equal(2, svg.ChildNodes.Length);
             Assert.Equal("3:10:10 AM", svg.ChildNodes[0].TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData5
     {
@@ -324,7 +324,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 3);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData6
     {
@@ -380,7 +380,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 4);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData8
     {
@@ -453,7 +453,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 4);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData10
     {
@@ -526,7 +526,7 @@
         var axisLine = cut.Find("#containerAxisLine_0");
         Assert.True(Convert.ToDouble(svg.GetAttribute("x")) == (Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[1])));
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData12
     {
@@ -597,7 +597,7 @@
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildNodes.Length == 4);
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData14
     {
@@ -669,7 +669,7 @@
         var axisLine = cut.Find("#containerAxisLine_0");
         Assert.True(Convert.ToDouble(svg.GetAttribute("y")) == (Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[2])));
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData16
     {
@@ -741,7 +741,7 @@
         Assert.True(svg.ChildNodes.Length == 6);
         Assert.True(svg.ChildNodes[0].TextContent == "3/17/2000\n    ");
 
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData18
     {
@@ -811,7 +811,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container0_AxisLabel_0");
         var axis = cut.Find("#containerAxisLine_0");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData20
     {
@@ -884,7 +884,7 @@
         var firstlabel = cut.Find("#container0_AxisLabel_0");
         var lastlabel = cut.Find("#container0_AxisLabel_5");
         Assert.True(Convert.ToDouble(firstlabel.GetAttribute("Y")) == (Convert.ToDouble((svg.GetAttribute("Y") + (Convert.ToDouble(svg.GetAttribute("Height")))))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData22
     {
@@ -958,7 +958,7 @@
         var firstlabel = cut.Find("#container0_AxisLabel_0");
         var lastlabel = cut.Find("#container0_AxisLabel_5");
         Assert.True(Convert.ToDouble(firstlabel.GetAttribute("X")) == (Convert.ToDouble(svg.GetAttribute("X"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData24
     {
@@ -1030,7 +1030,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildElementCount == 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData26
     {
@@ -1102,7 +1102,7 @@
         var label = cut.Find("#container0_AxisLabel_5");
         var svg = cut.Find("#container_ChartAreaBorder");
         Assert.True(Convert.ToDouble(label.GetAttribute("x")) > (Convert.ToDouble(svg.GetAttribute("x"))));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData28
     {
@@ -1173,7 +1173,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels0");
         Assert.True(label.ChildElementCount == 2);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData30
     {
@@ -1244,7 +1244,7 @@
         await Task.Delay(200);
         var path = cut.Find("#container_MinorGridLine_0_0").GetAttribute("d");
         //Assert.True(path.match);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData32
     {
@@ -1315,7 +1315,7 @@
         await Task.Delay(200);
         var path = cut.Find("#container_MinorGridLine_0_0").GetAttribute("d");
         //Assert.True(path.match);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData34
     {
@@ -1397,7 +1397,7 @@
         scrollbarSettingsRange.Instance.SetMinMax("2", "25");
         Assert.True(scrollbarSettingsRange.Instance.Maximum == "25");
         Assert.True(scrollbarSettingsRange.Instance.Minimum == "2");
-        cut.SetParametersAndRender();
+        cut.Render();
         scrollbarSettingsRange.Instance.ComponentDispose();
     }
     public class DateTimeData36
@@ -1470,7 +1470,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#containerAxisLabels0");
         Assert.True(svg.ChildElementCount == 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData38
     {
@@ -1544,7 +1544,7 @@
         var axisLine = cut.Find("#containerAxisLine_0");
         //Assert.True(Convert.ToDouble(svg.GetAttribute("X")) > (Convert.ToDouble(axisLine.GetAttribute("X1"))));
         //Assert.True(3 == 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData40
     {
@@ -1616,7 +1616,7 @@
         var svg = cut.Find("#containerAxisLabels0");
 
         Assert.True(svg.ChildElementCount == 1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData42
     {
@@ -1681,7 +1681,7 @@
         var svg = cut.Find("#container0_AxisLabel_0");
         var axisLine = cut.Find("#containerAxisLine_0");
         Assert.True(Convert.ToDouble(svg.GetAttribute("y")) > (Convert.ToDouble(axisLine.GetAttribute("d").Split(" ")[1])));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData44
     {
@@ -1744,7 +1744,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels1").ChildNodes[0];
         Assert.True(label.TextContent == "October 2\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData46
     {
@@ -1810,7 +1810,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels1").ChildNodes[0];
         Assert.True(label.TextContent == "10/2/2017\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData48
     {
@@ -1877,7 +1877,7 @@
             var label = cut.Find("#containerAxisLabels1").ChildNodes[0];
             Assert.Equal("1:02 AM", label.TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData50
     {
@@ -1944,7 +1944,7 @@
             var label = cut.Find("#containerAxisLabels1").ChildNodes[0];
             Assert.Equal("2:02:12 AM", label.TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData52
     {
@@ -2011,7 +2011,7 @@
             var label = cut.Find("#containerAxisLabels1").ChildNodes[0];
             Assert.Equal("2:02:12 AM", label.TextContent.Trim());
         });
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData54
     {
@@ -2084,7 +2084,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels0").ChildNodes[0];
         //Assert.True(label.TextContent == "\n    2:02:12 AM\n    \n");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public DateTime country = new DateTime(2017, 10, 02, 03, 02, 12);
     public class DateTimeData56
@@ -2151,7 +2151,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels0").ChildNodes[0];
         //Assert.True(label.TextContent == "\n    2:02:12 AM\n    \n");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData57
     {
@@ -2206,7 +2206,7 @@
         await Task.Delay(200);
         var label = cut.Find("#containerAxisLabels0").ChildNodes[0];
         //Assert.True(label.TextContent == "\n    2:02:12 AM\n    \n");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData58
     {
@@ -2263,7 +2263,7 @@
         var label = cut.Find("#containerAxisLabels0");
         Assert.True(label.ChildElementCount == 4);
         Assert.True(label.ChildNodes[0].TextContent == "3/18/2000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData59
     {
@@ -2319,7 +2319,7 @@
         var label = cut.Find("#containerAxisLabels0");
         Assert.True(label.ChildElementCount == 6);
         Assert.True(label.ChildNodes[0].TextContent == "3/21/2000\n    ");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData60
     {
@@ -2386,7 +2386,7 @@
         var label = cut.Find("#containerAxisLabels0");
         //Assert.True(label.ChildElementCount == 5);
         //Assert.True(label.ChildNodes[0].TextContent == "\n    21-Mar-00\n    \n");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData61
     {
@@ -2452,7 +2452,7 @@
 
         var labels = cut.Find("#container0_AxisLabel_1");
         Assert.True(labels.ChildElementCount == 2);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData63
     {
@@ -2507,7 +2507,7 @@
 
         var labels = cut.Find("#container0_AxisLabel_1");
         Assert.True(labels.ChildElementCount == 2);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData64
     {
@@ -2562,7 +2562,7 @@
 
         var labels = cut.Find("#container0_AxisLabel_1");
         Assert.True(labels.ChildElementCount == 2);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class DateTimeData65
     {
@@ -2617,7 +2617,7 @@
         Assert.Equal(IntervalType.Months, primaryXAxis.IntervalType);
         Assert.Equal("MMM yyyy", primaryXAxis.LabelFormat);
 
-        cut.SetParametersAndRender();
+        cut.Render();
         // primaryXAxis.ComponentDispose();
     }
 

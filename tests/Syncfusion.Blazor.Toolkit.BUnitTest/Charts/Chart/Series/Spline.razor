@@ -29,7 +29,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg.GetAttribute("stroke") == "Green");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData
     {
@@ -79,7 +79,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_0_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData1
     {
@@ -141,7 +141,7 @@
         var legendshape = cut.Find("#container_chart_legend_shape_0");
         Assert.True(legendshape.GetAttribute("stroke") == "Blue");
         Assert.True(legendshape.GetAttribute("d") != null);
-        cut.SetParametersAndRender();
+        cut.Render();
 
     }
     public class SplineData2
@@ -196,7 +196,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_1_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData3
     {
@@ -246,7 +246,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0_Point_1_Symbol");
         Assert.True(svg.GetAttribute("fill") == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData4
     {
@@ -297,7 +297,7 @@
         var svg = cut.Find("#container_Series_0").GetAttribute("d").LastIndexOf("M");
         // Note: Values may vary slightly depending on screen resolution.
         Assert.True(svg == 267);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData5
     {
@@ -348,7 +348,7 @@
         var svg = Convert.ToDouble(cut.Find("#container1_AxisLabel_5").GetAttribute("y"));
         var series = chartobj._visibleSeriesRenderers[0].Points[4].SymbolLocations[0].Y;
         Assert.True(svg < series);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData6
     {
@@ -400,7 +400,7 @@
         Assert.True(xaxislabels.ChildElementCount == 11);
         var yaxislabels = cut.Find("#containerAxisLabels1");
         Assert.True(yaxislabels.ChildElementCount == 10);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData7
     {
@@ -445,7 +445,7 @@
         Assert.True(xaxislabels.ChildElementCount == 8);
         var yaxislabels = cut.Find("#containerAxisLabels1");
         Assert.True(yaxislabels.ChildElementCount == 9);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData8
     {
@@ -497,7 +497,7 @@
         Assert.True(xaxislabels.ChildElementCount == 8);
         var yaxislabels = cut.Find("#containerAxisLabels1");
         Assert.True(yaxislabels.ChildElementCount == 9);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData9
     {
@@ -551,7 +551,7 @@
         Assert.True(svg.GetAttribute("stroke") == "Red");
         var svg1 = cut.Find("#container_Series_1");
         Assert.True(svg1.GetAttribute("stroke") == "rgba(135,206,235,1)");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData10
     {
@@ -636,7 +636,7 @@
         Assert.True(svg2.GetAttribute("stroke") == "Green");
         var svg3 = cut.Find("#container_Series_3");
         Assert.True(svg3.GetAttribute("stroke") == "Black");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData11
     {
@@ -725,7 +725,7 @@
         var svgele = cut.Find("#container_ChartAreaBorder");
         var svgele1 = Convert.ToDouble(cut.Find("#container2_AxisLabel_0").GetAttribute("x"));
         Assert.True((Convert.ToDouble(svgele.GetAttribute("x")) + Convert.ToDouble(svgele.GetAttribute("x"))) > svgele1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData12
     {
@@ -800,7 +800,7 @@
         Assert.True(svg.GetAttribute("d").Split(" ")[2] == "92.5");
         var svg1 = cut.Find("#containerAxisLine_2");
         Assert.True(svg1.GetAttribute("d").Split(" ")[1] == "63.1");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData13
     {
@@ -875,7 +875,7 @@
         Assert.True(svg.GetAttribute("d").Split(" ")[2] == "43.200000000000045");
         var svg1 = cut.Find("#containerAxisLine_2");
         Assert.True(svg1.GetAttribute("d").Split(" ")[2] == "560.4499999999999");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData14
     {
@@ -931,7 +931,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointY1 = chartobj1._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 != pointY1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData15
     {
@@ -985,7 +985,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointY1 = chartobj2._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointY1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData16
     {
@@ -1039,7 +1039,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointY1 = chartobj3._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 < pointY1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData17
     {
@@ -1093,7 +1093,7 @@
         var datalabelY1 = Convert.ToDouble(cut.Find("#container_Series_0_Point_6_TextShape_6").GetAttribute("y"));
         var pointY1 = chartobj4._visibleSeriesRenderers[0].Points[6].SymbolLocations[0].Y;
         Assert.True(datalabelY1 > pointY1);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData18
     {
@@ -1145,7 +1145,7 @@
         var labelheight = Convert.ToDouble(cut.Find("#container_Series_0_Point_1_TextShape_1").GetAttribute("height"));
         var point = chartobj5._visibleSeriesRenderers[0].Points[1].Regions[0];
         Assert.True((labelY + labelheight / 2) == (point.Y + point.Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData19
     {
@@ -1195,7 +1195,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0").GetAttribute("d").Split("L").Length;
         Assert.True(svg == 4);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData20
     {
@@ -1247,7 +1247,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0").GetAttribute("d").Split("L").Length;
         Assert.True(svg == 7);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData21
     {
@@ -1299,7 +1299,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0").GetAttribute("d").Split("L").Length;
         //Assert.True(svg == 3);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData22
     {
@@ -1351,7 +1351,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0").GetAttribute("d").Split("L").Length;
         Assert.True(svg == 6);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData23
     {
@@ -1400,7 +1400,7 @@
         await Task.Delay(200);
         Assert.True(chartobj6._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj6._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData24
     {
@@ -1447,7 +1447,7 @@
         await Task.Delay(200);
         Assert.True(chartobj7._axisContainer.Axes[Constants.PrimaryYAxis].Renderer.Orientation.ToString() == "Horizontal");
         Assert.True(chartobj7._axisContainer.Axes[Constants.PrimaryXAxis].Renderer.Orientation.ToString() == "Vertical");
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData25
     {
@@ -1496,7 +1496,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj8._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData26
     {
@@ -1545,7 +1545,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj9._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData27
     {
@@ -1594,7 +1594,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj10._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel < point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData28
     {
@@ -1643,7 +1643,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj11._visibleSeriesRenderers[0].Points[2].SymbolLocations[0].Y;
         Assert.True(datalabel > point);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData29
     {
@@ -1692,7 +1692,7 @@
         var datalabel = Convert.ToDouble(cut.Find("#container_Series_0_Point_2_Text_0").GetAttribute("y"));
         var point = chartobj12._visibleSeriesRenderers[0].Points[2];
         Assert.True(datalabel > (point.SymbolLocations[0].Y - point.Regions[0].Height / 2));
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData30
     {
@@ -1737,7 +1737,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData31
     {
@@ -1782,7 +1782,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData32
     {
@@ -1827,7 +1827,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData33
     {
@@ -1872,7 +1872,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData34
     {
@@ -1917,7 +1917,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData35
     {
@@ -1962,7 +1962,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData36
     {
@@ -2007,7 +2007,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData37
     {
@@ -2052,7 +2052,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData38
     {
@@ -2097,7 +2097,7 @@
         await Task.Delay(200);
         var svg = cut.Find("#container_Series_0");
         Assert.True(svg != null);
-        cut.SetParametersAndRender();
+        cut.Render();
     }
     public class SplineData39
     {

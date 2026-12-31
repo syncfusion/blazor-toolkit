@@ -27,7 +27,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const string extensions = ".jpg,.png,.pdf";
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, extensions));
 
             // Assert
@@ -42,11 +42,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_AllowedExtensions_UpdatesDynamically()
         {
             // Arrange - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, ".jpg"));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.AllowedExtensions, ".pdf,.docx"));
 
             // Assert
@@ -61,7 +61,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_AutoUpload_HidesActionButtons_WhenTrue()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true));
 
             // Assert
@@ -77,7 +77,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_AutoUpload_ShowsActionButtons_WhenFalse()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, false));
 
             // Assert
@@ -93,7 +93,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_AllowMultiple_AddsMultipleAttributeToInput()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowMultiple, true));
 
             // Assert
@@ -108,7 +108,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_AllowMultiple_RemovesMultipleAttribute_WhenFalse()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowMultiple, false));
 
             // Assert
@@ -123,7 +123,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_DirectoryUpload_AddsDirectoryAttributes()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DirectoryUpload, true));
 
             // Assert
@@ -139,11 +139,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_DirectoryUpload_RemovesDirectoryAttributes_WhenDisabled()
         {
             // Arrange - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DirectoryUpload, true));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.DirectoryUpload, false));
 
             // Assert
@@ -166,7 +166,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const string customClass = "my-custom-uploader custom-style";
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.CssClass, customClass));
 
             // Assert
@@ -183,11 +183,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_CssClass_UpdatesClassesDynamically()
         {
             // Arrange - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.CssClass, "initial-class"));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.CssClass, "updated-class"));
 
             // Assert
@@ -204,7 +204,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Enabled_DisablesComponent_AddsDisabledClass()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Disabled, true));
 
             // Assert
@@ -224,11 +224,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_Enabled_EnablesComponent_RemovesDisabledClass()
         {
             // Arrange - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Disabled, true));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.Disabled, false));
 
             // Assert
@@ -255,7 +255,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const double maxSize = 5242880; // 5 MB
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MaxFileSize, maxSize));
 
             // Assert
@@ -270,7 +270,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const double minSize = 1024; // 1 KB
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MinFileSize, minSize));
 
             // Assert
@@ -282,7 +282,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_EnableHtmlSanitizer_DefaultValue()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.True(uploader.Instance.EnableHtmlSanitizer);
@@ -293,7 +293,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_EnableHtmlSanitizer_CanBeDisabled()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnableHtmlSanitizer, false));
 
             // Assert
@@ -312,7 +312,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const string dropAreaSelector = "#myDropZone";
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropArea, dropAreaSelector));
 
             // Assert
@@ -326,26 +326,26 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             // Act & Assert - Feature Group: API names
             
             // Default
-            var uploaderDefault = RenderComponent<SfUploader>();
+            var uploaderDefault = Render<SfUploader>();
             Assert.Equal(DropEffect.Default, uploaderDefault.Instance.DropEffect);
 
             // Copy
-            var uploaderCopy = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderCopy = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Copy));
             Assert.Equal(DropEffect.Copy, uploaderCopy.Instance.DropEffect);
 
             // Move
-            var uploaderMove = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderMove = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Move));
             Assert.Equal(DropEffect.Move, uploaderMove.Instance.DropEffect);
 
             // Link
-            var uploaderLink = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderLink = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Link));
             Assert.Equal(DropEffect.Link, uploaderLink.Instance.DropEffect);
 
             // None
-            var uploaderNone = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderNone = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.None));
             Assert.Equal(DropEffect.None, uploaderNone.Instance.DropEffect);
         }
@@ -355,7 +355,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_ShowFileList_HidesFileList_WhenFalse()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowFileList, false));
 
             // Assert
@@ -367,7 +367,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_ShowProgressBar_DefaultValue()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.True(uploader.Instance.ShowProgressBar);
@@ -378,7 +378,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_ShowProgressBar_CanBeDisabled()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowProgressBar, false));
 
             // Assert
@@ -390,7 +390,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_SequentialUpload_PropertyValue()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.SequentialUpload, true));
 
             // Assert
@@ -402,7 +402,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Test_EnablePersistence_PropertyValue()
         {
             // Arrange & Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnablePersistence, true));
 
             // Assert
@@ -417,7 +417,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             const int tabIndex = 5;
 
             // Act - Feature Group: API names
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.TabIndex, tabIndex));
 
             // Assert
@@ -444,7 +444,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.HtmlAttributes, htmlAttributes));
 
             // Assert
@@ -466,7 +466,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.InputAttributes, inputAttributes));
 
             // Assert
@@ -486,7 +486,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.HttpClientInstance, customHttpClient));
 
             // Assert
@@ -498,7 +498,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_IDProperty()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ID, "customUploaderID"));
 
             // Assert
@@ -509,7 +509,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_IDProperty_DefaultGenerated()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.NotNull(uploader.Instance.ID);
@@ -521,7 +521,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_HttpClientInstance_Default()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.NotNull(uploader.Instance.HttpClientInstance);
@@ -537,7 +537,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.HttpClientInstance, customHttpClient));
 
             // Assert
@@ -549,27 +549,27 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllDropEffectValues()
         {
             // Test DropEffect.Copy
-            var uploaderCopy = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderCopy = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Copy));
             Assert.Equal(DropEffect.Copy, uploaderCopy.Instance.DropEffect);
 
             // Test DropEffect.Move
-            var uploaderMove = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderMove = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Move));
             Assert.Equal(DropEffect.Move, uploaderMove.Instance.DropEffect);
 
             // Test DropEffect.Link
-            var uploaderLink = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderLink = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Link));
             Assert.Equal(DropEffect.Link, uploaderLink.Instance.DropEffect);
 
             // Test DropEffect.None
-            var uploaderNone = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderNone = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.None));
             Assert.Equal(DropEffect.None, uploaderNone.Instance.DropEffect);
 
             // Test DropEffect.Default
-            var uploaderDefault = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderDefault = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Default));
             Assert.Equal(DropEffect.Default, uploaderDefault.Instance.DropEffect);
         }
@@ -578,11 +578,11 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ChangeDropEffect()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Default));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Copy));
 
             // Assert
@@ -593,7 +593,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllowMultiple_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowMultiple, true));
 
             var inputElement = uploader.Find("input");
@@ -607,7 +607,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllowMultiple_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowMultiple, false));
 
             var inputElement = uploader.Find("input");
@@ -621,7 +621,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DirectoryUpload_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DirectoryUpload, true));
 
             var inputElement = uploader.Find("input");
@@ -635,7 +635,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DirectoryUpload_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DirectoryUpload, false));
 
             var inputElement = uploader.Find("input");
@@ -650,7 +650,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllowedExtensions_SingleExtension()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, ".pdf"));
 
             var inputElement = uploader.Find("input");
@@ -664,7 +664,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllowedExtensions_MultipleExtensions()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, ".jpg,.png,.gif,.bmp"));
 
             var inputElement = uploader.Find("input");
@@ -678,7 +678,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllowedExtensions_MimeTypes()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, "image/*,application/pdf"));
 
             var inputElement = uploader.Find("input");
@@ -692,7 +692,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_MinFileSize_Validation()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MinFileSize, 1024)); // 1 KB
 
             // Assert
@@ -703,7 +703,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_MaxFileSize_Validation()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MaxFileSize, 10 * 1024 * 1024)); // 10 MB
 
             // Assert
@@ -714,7 +714,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_FileSizeRange()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.MinFileSize, 1024) // 1 KB
                 .Add(p => p.MaxFileSize, 50 * 1024 * 1024)); // 50 MB
 
@@ -727,7 +727,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AutoUpload_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true));
 
             // Assert
@@ -738,7 +738,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AutoUpload_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, false));
 
             // Assert
@@ -749,7 +749,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_SequentialUpload_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.SequentialUpload, true));
 
             // Assert
@@ -760,7 +760,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_SequentialUpload_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.SequentialUpload, false));
 
             // Assert
@@ -771,7 +771,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ShowFileList_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowFileList, true));
 
             // Assert
@@ -782,7 +782,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ShowFileList_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowFileList, false));
 
             // Assert
@@ -793,7 +793,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ShowProgressBar_Default()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.True(uploader.Instance.ShowProgressBar);
@@ -803,7 +803,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ShowProgressBar_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ShowProgressBar, false));
 
             // Assert
@@ -814,7 +814,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_EnableHtmlSanitizer_Default()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>();
+            var uploader = Render<SfUploader>();
 
             // Assert
             Assert.True(uploader.Instance.EnableHtmlSanitizer);
@@ -824,7 +824,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_EnableHtmlSanitizer_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnableHtmlSanitizer, false));
 
             // Assert
@@ -835,7 +835,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_EnablePersistence_True()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnablePersistence, true));
 
             // Assert
@@ -846,7 +846,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_EnablePersistence_False()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.EnablePersistence, false));
 
             // Assert
@@ -857,7 +857,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_MultiplePropertiesCombination()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ID, "testUploader")
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.AllowMultiple, true)
@@ -888,12 +888,12 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_UpdateMultipleProperties()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true)
                 .Add(p => p.AllowMultiple, false));
 
             // Act
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.AllowMultiple, true));
 
@@ -906,7 +906,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DropArea_CustomSelector()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropArea, "#customDropZone"));
 
             // Assert
@@ -917,7 +917,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DropArea_MultipleSelectors()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropArea, "#zone1, #zone2, .drop-area"));
 
             // Assert
@@ -928,7 +928,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_TabIndex_CustomValue()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.TabIndex, 5));
 
             var buttonElement = uploader.Find("button");
@@ -942,7 +942,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_TabIndex_NegativeValue()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.TabIndex, -1));
 
             var inputElement = uploader.Find("input");
@@ -960,7 +960,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         [Trait("Category", "API Names")]
         public void Test_UploaderButtons_CustomTexts()
         {
-            var uploaderButtons = RenderComponent<UploaderButtons>(parameters => parameters
+            var uploaderButtons = Render<UploaderButtons>(parameters => parameters
              .Add(b => b.Browse, "Choose")
              .Add(b => b.Clear, "Remove")
              .Add(b => b.Upload, "Send"));
@@ -980,7 +980,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_CompleteConfiguration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ID, "fullConfigUploader")
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.AllowMultiple, true)
@@ -1018,7 +1018,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             Assert.Equal("custom-uploader", uploader.Instance.CssClass);
             Assert.Equal(1, uploader.Instance.TabIndex);
 
-            var uploaderButtons = RenderComponent<UploaderButtons>(parameters => parameters
+            var uploaderButtons = Render<UploaderButtons>(parameters => parameters
                 .Add(b => b.Browse, "Select Files")
                 .Add(b => b.Clear, "Clear All")
                 .Add(b => b.Upload, "Upload Files"));
@@ -1030,7 +1030,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             Assert.Equal("Upload Files", uploaderButtons.Instance.Upload);
 
 
-            var uploaderAsyncSettings = RenderComponent<UploaderAsyncSettings>(parameters => parameters
+            var uploaderAsyncSettings = Render<UploaderAsyncSettings>(parameters => parameters
                 .Add(a => a.SaveUrl, "/api/upload/save")
                 .Add(a => a.RemoveUrl, "/api/upload/remove")
                 .Add(a => a.ChunkSize, 1024 * 1024) // 1 MB chunks
@@ -1055,15 +1055,15 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_WithPreloadedFilesAndConfiguration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true)
                 .Add(p => p.AllowMultiple, true));
 
-            var uploaderAsyncSettings = RenderComponent<UploaderAsyncSettings>(parameters => parameters
+            var uploaderAsyncSettings = Render<UploaderAsyncSettings>(parameters => parameters
                 .Add(a => a.SaveUrl, "/api/upload")
                 .Add(a => a.RemoveUrl, "/api/remove"));
 
-            var uploadedFiles = RenderComponent<UploadedFiles>(parameters => parameters
+            var uploadedFiles = Render<UploadedFiles>(parameters => parameters
                 .AddChildContent<UploadedFile>(file1 => file1
                     .Add(f => f.Name, "Document1")
                     .Add(f => f.Size, 1024000)
@@ -1086,7 +1086,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DisabledState_WithConfiguration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Disabled, true)
                 .Add(p => p.AllowMultiple, true)
                 .Add(p => p.AutoUpload, false)
@@ -1107,7 +1107,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_WithConfiguration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowMultiple, true)
                 .Add(p => p.AllowedExtensions, ".pdf,.doc")
                 .Add(p => p.CssClass, "rtl-uploader"));
@@ -1122,7 +1122,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_ChunkUpload_Configuration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, true)
                 .AddChildContent<UploaderAsyncSettings>(async => async
                     .Add(a => a.SaveUrl, "/api/chunk/upload")
@@ -1130,7 +1130,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                     .Add(a => a.RetryCount, 5)
                     .Add(a => a.RetryAfterDelay, 2000)));
 
-            var uploaderAsyncSettings = RenderComponent<UploaderAsyncSettings>(parameters => parameters
+            var uploaderAsyncSettings = Render<UploaderAsyncSettings>(parameters => parameters
             .Add(a => a.SaveUrl, "/api/chunk/upload")
             .Add(a => a.ChunkSize, 2 * 1024 * 1024)
             .Add(a => a.RetryCount, 5)
@@ -1147,7 +1147,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_FileValidation_Configuration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AllowedExtensions, ".jpg,.jpeg,.png,.gif")
                 .Add(p => p.MinFileSize, 10 * 1024) // 10 KB
                 .Add(p => p.MaxFileSize, 5 * 1024 * 1024) // 5 MB
@@ -1164,7 +1164,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DirectoryUpload_Configuration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DirectoryUpload, true)
                 .Add(p => p.AllowMultiple, true)
                 .Add(p => p.AutoUpload, false));
@@ -1182,7 +1182,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_SequentialUpload_Configuration()
         {
             // Arrange & Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.SequentialUpload, true)
                 .Add(p => p.AllowMultiple, true)
                 .Add(p => p.AutoUpload, true)
@@ -1208,7 +1208,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.HtmlAttributes, htmlAttributes)
                 .Add(p => p.CssClass, "additional-class"));
 
@@ -1235,7 +1235,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             };
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.InputAttributes, inputAttributes));
 
             var inputEle = uploader.Find("input");
@@ -1253,7 +1253,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
             var createdCalled = false;
 
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Created, (object args) => { createdCalled = true; }));
 
             // Assert - Created should be called immediately
@@ -1264,10 +1264,10 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_CustomButtons_WithEvents()
         {
             // Act
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.AutoUpload, false));
 
-            var uploaderButtons = RenderComponent<UploaderButtons>(parameters => parameters
+            var uploaderButtons = Render<UploaderButtons>(parameters => parameters
             .Add(b => b.Browse, "Choose")
             .Add(b => b.Clear, "Remove")
             .Add(b => b.Upload, "Send"));
@@ -1283,13 +1283,13 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_DynamicPropertyUpdates()
         {
             // Arrange
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.Disabled, false)
                 .Add(p => p.AutoUpload, true)
                 .Add(p => p.AllowMultiple, false));
 
             // Act - Update multiple properties
-            uploader.SetParametersAndRender(parameters => parameters
+            uploader.Render(parameters => parameters
                 .Add(p => p.Disabled, true)
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.AllowMultiple, true));
@@ -1304,25 +1304,25 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_AllDropEffects_Scenarios()
         {
             // Test Copy
-            var uploaderCopy = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderCopy = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Copy)
                 .Add(p => p.DropArea, "#dropZone"));
             Assert.Equal(DropEffect.Copy, uploaderCopy.Instance.DropEffect);
 
             // Test Move
-            var uploaderMove = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderMove = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Move)
                 .Add(p => p.DropArea, "#moveZone"));
             Assert.Equal(DropEffect.Move, uploaderMove.Instance.DropEffect);
 
             // Test Link
-            var uploaderLink = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderLink = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.Link)
                 .Add(p => p.DropArea, "#linkZone"));
             Assert.Equal(DropEffect.Link, uploaderLink.Instance.DropEffect);
 
             // Test None
-            var uploaderNone = RenderComponent<SfUploader>(parameters => parameters
+            var uploaderNone = Render<SfUploader>(parameters => parameters
                 .Add(p => p.DropEffect, DropEffect.None));
             Assert.Equal(DropEffect.None, uploaderNone.Instance.DropEffect);
         }
@@ -1331,7 +1331,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
         public void Uploader_MaximumConfiguration_StressTest()
         {
             // Arrange & Act - Test with maximum number of configurations
-            var uploader = RenderComponent<SfUploader>(parameters => parameters
+            var uploader = Render<SfUploader>(parameters => parameters
                 .Add(p => p.ID, "stressTestUploader")
                 .Add(p => p.AutoUpload, false)
                 .Add(p => p.AllowMultiple, true)
@@ -1360,7 +1360,7 @@ namespace Syncfusion.Blazor.Toolkit.Tests.Inputs.Uploader
                     .Add(a => a.RetryCount, 10)
                     .Add(a => a.RetryAfterDelay, 5000)));
 
-            var uploadedFiles = RenderComponent<UploadedFiles>(parameters => parameters
+            var uploadedFiles = Render<UploadedFiles>(parameters => parameters
             .AddChildContent<UploadedFile>(f1 => f1
             .Add(f => f.Name, "PreloadedDoc1")
             .Add(f => f.Size, 2048000)
